@@ -64,9 +64,20 @@ public class ScreenshotTests {
         Context target = instrumentation.getTargetContext();
         Intent intent = new Intent(target, LaunchActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        Activity activity = instrumentation.startActivitySync(intent);
-        instrumentation.waitForIdleSync();
-        SystemClock.sleep(2000);
+        target.startActivity(intent);
+
+        LaunchActivity activity = null;
+        for (int i = 0; i < 60; i++) {
+            activity = LaunchActivity.instance;
+            if (activity != null && !activity.isFinishing()) {
+                break;
+            }
+            SystemClock.sleep(500);
+        }
+        if (activity == null) {
+            throw new IllegalStateException("LaunchActivity did not start within 30s");
+        }
+        SystemClock.sleep(2500);
 
         capture("01_launch");
 
@@ -87,14 +98,15 @@ public class ScreenshotTests {
         capture("05_pill_stack_screen");
 
         // 5. Render FragmentSearchField with PillStack in a container to verify pill sizing & alignment
+        final Activity actRef = activity;
         runOnUi(activity, () -> {
             TgYouPrefs.listAdd(TgYouPillStack.PILLS, "proxy");
-            FrameLayout root = (FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content);
-            FragmentSearchField field = new FragmentSearchField(activity, null);
+            FrameLayout root = (FrameLayout) actRef.getWindow().getDecorView().findViewById(android.R.id.content);
+            FragmentSearchField field = new FragmentSearchField(actRef, null);
             field.setHintText("Поиск", false);
             field.setSectionBackground();
             TgYouPillStack.attach(field);
-            FrameLayout overlay = new FrameLayout(activity);
+            FrameLayout overlay = new FrameLayout(actRef);
             overlay.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
             overlay.setPadding(32, 120, 32, 32);
             overlay.addView(field, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP));
@@ -110,8 +122,7 @@ public class ScreenshotTests {
                 ((LaunchActivity) activity).presentFragment(fragment, false, true);
             }
         });
-        instrumentation.waitForIdleSync();
-        SystemClock.sleep(800);
+        SystemClock.sleep(1000);
     }
 
     private void runOnUi(Activity activity, Runnable action) throws InterruptedException {

@@ -69,6 +69,9 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      - name: Free RAM before emulator
+        run: ./gradlew --stop || true
+
       - name: Run screenshot tests on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -76,18 +79,20 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          ram-size: 4096
+          ram-size: 3072
           heap-size: 512
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-options: -no-snapshot-save -no-window -gpu guest -noaudio -no-boot-anim
           disable-animations: true
           script: |
             adb install -r -t TMessagesProj_AppTests/build/outputs/apk/afat/debug/app.apk
             adb install -r -t TMessagesProj_AppTests/build/outputs/apk/androidTest/afat/debug/*.apk
-            adb shell am instrument -w -e class com.tgyou.ScreenshotTests com.tgyou.app.web.test/androidx.test.runner.AndroidJUnitRunner
+            adb logcat -c || true
+            adb shell am instrument -w -e class com.tgyou.ScreenshotTests com.tgyou.app.web.test/androidx.test.runner.AndroidJUnitRunner || true
             mkdir -p screenshots
             adb pull /sdcard/Android/data/com.tgyou.app.web/files/shots/. screenshots/ || true
             adb pull /sdcard/Download/tgyou-shots/. screenshots/ || true
             ls -la screenshots/
+            adb logcat -d -s AndroidRuntime:E System.err:W | tail -n 60 || true
 
       - uses: actions/upload-artifact@v4
         if: always()

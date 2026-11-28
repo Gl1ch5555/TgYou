@@ -81,9 +81,9 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            ./gradlew :TMessagesProj_AppTests:connectedAfatDebugAndroidTest \
-              -Pandroid.testInstrumentationRunnerArguments.class=com.tgyou.ScreenshotTests \
-              --no-daemon --stacktrace
+            adb install -r -t TMessagesProj_AppTests/build/outputs/apk/afat/debug/app.apk
+            adb install -r -t TMessagesProj_AppTests/build/outputs/apk/androidTest/afat/debug/*.apk
+            adb shell am instrument -w -e class com.tgyou.ScreenshotTests com.tgyou.app.web.test/androidx.test.runner.AndroidJUnitRunner
             mkdir -p screenshots
             adb pull /sdcard/Android/data/com.tgyou.app.web/files/shots/. screenshots/ || true
             adb pull /sdcard/Download/tgyou-shots/. screenshots/ || true

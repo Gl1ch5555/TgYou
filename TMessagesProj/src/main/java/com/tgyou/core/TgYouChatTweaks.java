@@ -138,7 +138,10 @@ public final class TgYouChatTweaks {
         if (!longTextAsFile() || accountInstance == null || text == null) {
             return false;
         }
-        int maxLength = accountInstance.getMessagesController().getMaxMessageLength();
+        org.telegram.tgnet.TLRPC.User me = accountInstance.getUserConfig().getCurrentUser();
+        boolean realPremium = me != null && me.premium;
+        org.telegram.messenger.AppGlobalConfig cfg = accountInstance.getMessagesController().config;
+        int maxLength = realPremium ? cfg.messageLengthLimitPremium.get() : cfg.messageLengthLimitDefault.get();
         if (text.length() <= maxLength) {
             return false;
         }

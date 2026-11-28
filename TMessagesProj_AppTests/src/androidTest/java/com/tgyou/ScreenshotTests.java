@@ -90,7 +90,7 @@ public class ScreenshotTests {
         runOnUi(activity, () -> {
             TgYouPrefs.listAdd(TgYouPillStack.PILLS, "proxy");
             FrameLayout root = (FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content);
-            FragmentSearchField field = new FragmentSearchField(activity, null, null);
+            FragmentSearchField field = new FragmentSearchField(activity, null);
             field.setHintText("Поиск", false);
             field.setSectionBackground();
             TgYouPillStack.attach(field);

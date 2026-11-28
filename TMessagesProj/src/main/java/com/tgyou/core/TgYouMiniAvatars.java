@@ -23,6 +23,8 @@ public final class TgYouMiniAvatars {
         final AvatarDrawable drawable = new AvatarDrawable();
         boolean active;
         boolean attached;
+        long userId;
+        long photoId;
         int size;
         int shift;
     }
@@ -61,9 +63,14 @@ public final class TgYouMiniAvatars {
         }
         state.size = AndroidUtilities.dp(16);
         state.shift = AndroidUtilities.dp(20);
-        state.image.setRoundRadius(state.size / 2);
-        state.drawable.setInfo(account, user);
-        state.image.setForUserOrChat(user, state.drawable);
+        long photoId = user.photo != null ? user.photo.photo_id : 0;
+        if (state.userId != user.id || state.photoId != photoId) {
+            state.userId = user.id;
+            state.photoId = photoId;
+            state.image.setRoundRadius(state.size / 2);
+            state.drawable.setInfo(account, user);
+            state.image.setForUserOrChat(user, state.drawable);
+        }
         state.active = true;
         if (state.attached) {
             state.image.onAttachedToWindow();

@@ -18,6 +18,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Plugin-owned storage kept apart from Telegram's own database: messages the server deleted
@@ -38,22 +41,39 @@ public final class TgYouDb extends SQLiteOpenHelper {
         }
     }
 
-    private static TgYouDb instance;
+    private static volatile TgYouDb instance;
+    private static final ExecutorService IO = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "tgyou-db");
+        t.setDaemon(true);
+        return t;
+    });
 
-    private final Set<String> deleted = new HashSet<>();
-    private final Map<String, Integer> editCounts = new HashMap<>();
+    private final Object dbLock = new Object();
+    private final Set<String> deleted = ConcurrentHashMap.newKeySet();
+    private final Map<String, Integer> editCounts = new ConcurrentHashMap<>();
 
-    public static synchronized TgYouDb get() {
-        if (instance == null) {
-            Context context = ApplicationLoader.applicationContext;
-            instance = new TgYouDb(context);
-            instance.loadCaches();
+    public static TgYouDb get() {
+        TgYouDb local = instance;
+        if (local != null) {
+            return local;
         }
-        return instance;
+        synchronized (TgYouDb.class) {
+            if (instance == null) {
+                Context context = ApplicationLoader.applicationContext;
+                TgYouDb db = new TgYouDb(context);
+                instance = db;
+                IO.execute(db::loadCaches);
+            }
+            return instance;
+        }
     }
 
     private TgYouDb(Context context) {
         super(context, "tgyou.db", null, 2);
+        try {
+            setWriteAheadLoggingEnabled(true);
+        } catch (Throwable ignore) {
+        }
     }
 
     @Override
@@ -76,20 +96,22 @@ public final class TgYouDb extends SQLiteOpenHelper {
     }
 
     private void loadCaches() {
-        try {
-            SQLiteDatabase db = getReadableDatabase();
-            try (Cursor c = db.rawQuery("SELECT account, dialog, msg FROM deleted", null)) {
-                while (c.moveToNext()) {
-                    deleted.add(key(c.getInt(0), c.getLong(1), c.getInt(2)));
+        synchronized (dbLock) {
+            try {
+                SQLiteDatabase db = getReadableDatabase();
+                try (Cursor c = db.rawQuery("SELECT account, dialog, msg FROM deleted", null)) {
+                    while (c.moveToNext()) {
+                        deleted.add(key(c.getInt(0), c.getLong(1), c.getInt(2)));
+                    }
                 }
-            }
-            try (Cursor c = db.rawQuery("SELECT account, dialog, msg, COUNT(*) FROM edits GROUP BY account, dialog, msg", null)) {
-                while (c.moveToNext()) {
-                    editCounts.put(key(c.getInt(0), c.getLong(1), c.getInt(2)), c.getInt(3));
+                try (Cursor c = db.rawQuery("SELECT account, dialog, msg, COUNT(*) FROM edits GROUP BY account, dialog, msg", null)) {
+                    while (c.moveToNext()) {
+                        editCounts.put(key(c.getInt(0), c.getLong(1), c.getInt(2)), c.getInt(3));
+                    }
                 }
+            } catch (Throwable t) {
+                FileLog.e("tgyou: failed to load caches", t);
             }
-        } catch (Throwable t) {
-            FileLog.e("tgyou: failed to load caches", t);
         }
     }
 
@@ -106,65 +128,90 @@ public final class TgYouDb extends SQLiteOpenHelper {
         return dialogKey(message.messageOwner);
     }
 
-    public synchronized boolean hasDeleted() {
+    public boolean hasDeleted() {
         return !deleted.isEmpty();
     }
 
-    public synchronized boolean isDeleted(int account, long dialogKey, int msg) {
+    public boolean isDeleted(int account, long dialogKey, int msg) {
         return deleted.contains(key(account, dialogKey, msg));
     }
 
-    public synchronized void markDeleted(int account, long dialogKey, List<Integer> ids, int date) {
-        try {
-            SQLiteDatabase db = getWritableDatabase();
-            db.beginTransaction();
-            try {
-                for (int id : ids) {
-                    if (deleted.add(key(account, dialogKey, id))) {
-                        ContentValues values = new ContentValues();
-                        values.put("account", account);
-                        values.put("dialog", dialogKey);
-                        values.put("msg", id);
-                        values.put("date", date);
-                        db.insertWithOnConflict("deleted", null, values, SQLiteDatabase.CONFLICT_IGNORE);
-                    }
-                }
-                db.setTransactionSuccessful();
-            } finally {
-                db.endTransaction();
+    public void markDeleted(int account, long dialogKey, List<Integer> ids, int date) {
+        final List<Integer> added = new ArrayList<>();
+        for (int id : ids) {
+            if (deleted.add(key(account, dialogKey, id))) {
+                added.add(id);
             }
-        } catch (Throwable t) {
-            FileLog.e("tgyou: markDeleted failed", t);
         }
+        if (added.isEmpty()) {
+            return;
+        }
+        IO.execute(() -> {
+            synchronized (dbLock) {
+                try {
+                    SQLiteDatabase db = getWritableDatabase();
+                    db.beginTransaction();
+                    try {
+                        for (int id : added) {
+                            ContentValues values = new ContentValues();
+                            values.put("account", account);
+                            values.put("dialog", dialogKey);
+                            values.put("msg", id);
+                            values.put("date", date);
+                            db.insertWithOnConflict("deleted", null, values, SQLiteDatabase.CONFLICT_IGNORE);
+                        }
+                        db.setTransactionSuccessful();
+                    } finally {
+                        db.endTransaction();
+                    }
+                } catch (Throwable t) {
+                    FileLog.e("tgyou: markDeleted failed", t);
+                }
+            }
+        });
     }
 
-    public synchronized int editCount(int account, long dialogKey, int msg) {
+    public int editCount(int account, long dialogKey, int msg) {
         Integer count = editCounts.get(key(account, dialogKey, msg));
         return count == null ? 0 : count;
     }
 
     /** Saves a previous version of a message, skipping a text identical to the last saved one. */
-    public synchronized void addEdit(int account, long dialogKey, int msg, String text, int date) {
-        try {
-            List<Edit> existing = edits(account, dialogKey, msg);
-            if (!existing.isEmpty() && existing.get(existing.size() - 1).text.equals(text)) {
-                return;
+    public void addEdit(int account, long dialogKey, int msg, String text, int date) {
+        String k = key(account, dialogKey, msg);
+        Integer prev = editCounts.get(k);
+        editCounts.put(k, (prev == null ? 0 : prev) + 1);
+        IO.execute(() -> {
+            synchronized (dbLock) {
+                try {
+                    List<Edit> existing = editsLocked(account, dialogKey, msg);
+                    if (!existing.isEmpty() && existing.get(existing.size() - 1).text.equals(text)) {
+                        editCounts.put(k, existing.size());
+                        return;
+                    }
+                    ContentValues values = new ContentValues();
+                    values.put("account", account);
+                    values.put("dialog", dialogKey);
+                    values.put("msg", msg);
+                    values.put("version", existing.size());
+                    values.put("text", text);
+                    values.put("date", date);
+                    getWritableDatabase().insertWithOnConflict("edits", null, values, SQLiteDatabase.CONFLICT_IGNORE);
+                    editCounts.put(k, existing.size() + 1);
+                } catch (Throwable t) {
+                    FileLog.e("tgyou: addEdit failed", t);
+                }
             }
-            ContentValues values = new ContentValues();
-            values.put("account", account);
-            values.put("dialog", dialogKey);
-            values.put("msg", msg);
-            values.put("version", existing.size());
-            values.put("text", text);
-            values.put("date", date);
-            getWritableDatabase().insertWithOnConflict("edits", null, values, SQLiteDatabase.CONFLICT_IGNORE);
-            editCounts.put(key(account, dialogKey, msg), existing.size() + 1);
-        } catch (Throwable t) {
-            FileLog.e("tgyou: addEdit failed", t);
+        });
+    }
+
+    public List<Edit> edits(int account, long dialogKey, int msg) {
+        synchronized (dbLock) {
+            return editsLocked(account, dialogKey, msg);
         }
     }
 
-    public synchronized List<Edit> edits(int account, long dialogKey, int msg) {
+    private List<Edit> editsLocked(int account, long dialogKey, int msg) {
         List<Edit> result = new ArrayList<>();
         try (Cursor c = getReadableDatabase().rawQuery(
                 "SELECT text, date FROM edits WHERE account = ? AND dialog = ? AND msg = ? ORDER BY version",
@@ -181,31 +228,37 @@ public final class TgYouDb extends SQLiteOpenHelper {
     // ---- read dates (kept locally in case Telegram does not give one) ----------------------
 
     /** Remembers that the other side has read everything up to {@code maxId} of the dialog just now. */
-    public synchronized void addRead(int account, long dialogId, int maxId, int date) {
-        try {
-            ContentValues values = new ContentValues();
-            values.put("account", account);
-            values.put("dialog", dialogId);
-            values.put("max_id", maxId);
-            values.put("date", date);
-            getWritableDatabase().insert("reads", null, values);
-        } catch (Throwable t) {
-            FileLog.e("tgyou: addRead failed", t);
-        }
+    public void addRead(int account, long dialogId, int maxId, int date) {
+        IO.execute(() -> {
+            synchronized (dbLock) {
+                try {
+                    ContentValues values = new ContentValues();
+                    values.put("account", account);
+                    values.put("dialog", dialogId);
+                    values.put("max_id", maxId);
+                    values.put("date", date);
+                    getWritableDatabase().insert("reads", null, values);
+                } catch (Throwable t) {
+                    FileLog.e("tgyou: addRead failed", t);
+                }
+            }
+        });
     }
 
     /** @return the earliest recorded moment when the message was known to be read, or 0 */
-    public synchronized int readDate(int account, long dialogId, int msg) {
-        try (Cursor c = getReadableDatabase().rawQuery(
-                "SELECT MIN(date) FROM reads WHERE account = ? AND dialog = ? AND max_id >= ?",
-                new String[]{String.valueOf(account), String.valueOf(dialogId), String.valueOf(msg)})) {
-            if (c.moveToFirst()) {
-                return c.getInt(0);
+    public int readDate(int account, long dialogId, int msg) {
+        synchronized (dbLock) {
+            try (Cursor c = getReadableDatabase().rawQuery(
+                    "SELECT MIN(date) FROM reads WHERE account = ? AND dialog = ? AND max_id >= ?",
+                    new String[]{String.valueOf(account), String.valueOf(dialogId), String.valueOf(msg)})) {
+                if (c.moveToFirst()) {
+                    return c.getInt(0);
+                }
+            } catch (Throwable t) {
+                FileLog.e("tgyou: readDate failed", t);
             }
-        } catch (Throwable t) {
-            FileLog.e("tgyou: readDate failed", t);
+            return 0;
         }
-        return 0;
     }
 
     // ---- maintenance ---------------------------------------------------------------------
@@ -215,29 +268,33 @@ public final class TgYouDb extends SQLiteOpenHelper {
     }
 
     /** Removes every saved deleted message, edit and read date. */
-    public synchronized void clearAll() {
-        try {
-            SQLiteDatabase db = getWritableDatabase();
-            db.delete("deleted", null, null);
-            db.delete("edits", null, null);
-            db.delete("reads", null, null);
-            deleted.clear();
-            editCounts.clear();
-        } catch (Throwable t) {
-            FileLog.e("tgyou: clearAll failed", t);
+    public void clearAll() {
+        synchronized (dbLock) {
+            try {
+                SQLiteDatabase db = getWritableDatabase();
+                db.delete("deleted", null, null);
+                db.delete("edits", null, null);
+                db.delete("reads", null, null);
+                deleted.clear();
+                editCounts.clear();
+            } catch (Throwable t) {
+                FileLog.e("tgyou: clearAll failed", t);
+            }
         }
     }
 
     /** Copies the database file to {@code target}. */
-    public synchronized void exportTo(File target) throws java.io.IOException {
-        SQLiteDatabase db = getWritableDatabase();
-        db.execSQL("PRAGMA wal_checkpoint(FULL)");
-        try (java.io.InputStream in = new java.io.FileInputStream(file(ApplicationLoader.applicationContext));
-             java.io.OutputStream out = new java.io.FileOutputStream(target)) {
-            byte[] buffer = new byte[16 * 1024];
-            int n;
-            while ((n = in.read(buffer)) > 0) {
-                out.write(buffer, 0, n);
+    public void exportTo(File target) throws java.io.IOException {
+        synchronized (dbLock) {
+            SQLiteDatabase db = getWritableDatabase();
+            db.execSQL("PRAGMA wal_checkpoint(FULL)");
+            try (java.io.InputStream in = new java.io.FileInputStream(file(ApplicationLoader.applicationContext));
+                 java.io.OutputStream out = new java.io.FileOutputStream(target)) {
+                byte[] buffer = new byte[16 * 1024];
+                int n;
+                while ((n = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, n);
+                }
             }
         }
     }

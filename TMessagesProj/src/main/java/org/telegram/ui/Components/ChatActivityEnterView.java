@@ -7487,7 +7487,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (parentFragment != null) {
                 TLRPC.Chat chat = parentFragment.getCurrentChat();
                 if (chat != null && chat.slowmode_enabled && !ChatObject.hasAdminRights(chat)) {
-                    if (message.length() > accountInstance.getMessagesController().getMaxMessageLength()) {
+                    if (message.length() > accountInstance.getMessagesController().getMaxMessageLength() && !com.tgyou.core.TgYouChatTweaks.longTextAsFile()) {
                         AlertsCreator.showSimpleAlert(parentFragment, getString("Slowmode", R.string.Slowmode), getString("SlowmodeSendErrorTooLong", R.string.SlowmodeSendErrorTooLong), resourcesProvider);
                         return;
                     } else if (forceShowSendButton && message.length() > 0) {
@@ -7889,6 +7889,13 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (text.length() != 0) {
             if (delegate != null && parentFragment != null && (scheduleDate != 0) == parentFragment.isInScheduleMode()) {
                 delegate.prepareMessageSending();
+            }
+            MessageObject tgyouReplyTop = getThreadMessage();
+            if (tgyouReplyTop == null && replyingTopMessage != null) {
+                tgyouReplyTop = replyingTopMessage;
+            }
+            if (com.tgyou.core.TgYouChatTweaks.sendLongTextAsFileIfNeeded(accountInstance, text, dialog_id, replyingMessageObject, tgyouReplyTop, replyingQuote, notify, scheduleDate)) {
+                return true;
             }
             int end;
             int start = 0;

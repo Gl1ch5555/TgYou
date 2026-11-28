@@ -73,11 +73,14 @@ public final class TgYouPillStack {
                 return ((r.totalMemory() - r.freeMemory()) / 1024 / 1024) + " МБ";
             }
             case "proxy":
-                return TgYouVpn.suspended() ? "VPN, без прокси" : SharedConfig.isProxyEnabled() ? "Прокси вкл." : "Без прокси";
+                return TgYouVpn.suspended() ? "VPN · без прокси" : SharedConfig.isProxyEnabled() ? "Прокси" : "Без прокси";
             case "weather":
                 loadWeather();
                 return weather;
             case "ping": {
+                if (TgYouVpn.suspended()) {
+                    return "VPN";
+                }
                 SharedConfig.ProxyInfo p = SharedConfig.currentProxy;
                 return SharedConfig.isProxyEnabled() && p != null && p.available ? p.ping + " мс" : "Без прокси";
             }
@@ -240,28 +243,38 @@ public final class TgYouPillStack {
                 ((GradientDrawable) getBackground()).setColor(dark ? Theme.multAlpha(0xFF000000, 0.28f)
                         : Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText), 0.08f));
                 String id = list.get(index[0] % list.size());
-                setText(text(id));
+                String nextText = text(id);
+                boolean textChanged = !nextText.contentEquals(getText());
+                if (textChanged) {
+                    setText(nextText);
+                }
                 boolean shieldIcon = "proxy".equals(id) || "ping".equals(id);
-                int color = "ping".equals(id) && SharedConfig.isProxyEnabled() ? 0xFF4CAF50 : Theme.getColor(Theme.key_windowBackgroundWhiteBlackText);
+                int color = "ping".equals(id) && SharedConfig.isProxyEnabled() && !TgYouVpn.suspended() ? 0xFF4CAF50 : Theme.getColor(Theme.key_windowBackgroundWhiteBlackText);
                 setTextColor(color);
                 android.graphics.drawable.Drawable d = null;
                 if ("weather".equals(id)) {
                     d = new CloudDrawable(color);
-                    d.setBounds(0, 0, AndroidUtilities.dp(20), AndroidUtilities.dp(16));
+                    d.setBounds(0, 0, AndroidUtilities.dp(14), AndroidUtilities.dp(12));
                 } else if (shieldIcon) {
                     d = new ShieldDrawable(color, Theme.isCurrentThemeDark() ? 0xFF1C1C1E : 0xFFFFFFFF);
-                    d.setBounds(0, 0, AndroidUtilities.dp(16), AndroidUtilities.dp(18));
+                    d.setBounds(0, 0, AndroidUtilities.dp(12), AndroidUtilities.dp(14));
                 }
                 setCompoundDrawables(d, null, null, null);
+                if (textChanged) {
+                    requestLayout();
+                    field.requestLayout();
+                }
             }
 
             @Override
             protected void onMeasure(int widthSpec, int heightSpec) {
-                // Адаптивность: таблетка занимает не больше 45% поля, остальное — подсказка поиска.
+                // Адаптивность: таблетка занимает не больше 36% поля, чтобы оставалось место под «Поиск» и иконки.
                 View parent = (View) getParent();
                 View field2 = parent == null ? null : (View) parent.getParent();
-                int max = field2 == null || field2.getWidth() == 0 ? AndroidUtilities.dp(140) : (int) (field2.getWidth() * 0.45f);
-                super.onMeasure(MeasureSpec.makeMeasureSpec(Math.min(MeasureSpec.getSize(widthSpec), max), MeasureSpec.AT_MOST), heightSpec);
+                int fw = field2 == null ? 0 : field2.getMeasuredWidth();
+                int max = fw == 0 ? AndroidUtilities.dp(120) : Math.max(AndroidUtilities.dp(56), (int) (fw * 0.36f));
+                int avail = MeasureSpec.getMode(widthSpec) == MeasureSpec.UNSPECIFIED ? max : Math.min(MeasureSpec.getSize(widthSpec), max);
+                super.onMeasure(MeasureSpec.makeMeasureSpec(avail, MeasureSpec.AT_MOST), heightSpec);
             }
 
             @Override
@@ -283,17 +296,18 @@ public final class TgYouPillStack {
                 return super.performClick();
             }
         };
-        pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        pill.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12.5f);
         pill.setTypeface(AndroidUtilities.getTypeface("fonts/rmedium.ttf"));
-        pill.setGravity(Gravity.CENTER);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
         pill.setSingleLine(true);
+        pill.setIncludeFontPadding(false);
         pill.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        pill.setCompoundDrawablePadding(AndroidUtilities.dp(8));
+        pill.setCompoundDrawablePadding(AndroidUtilities.dp(5));
         pill.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(AndroidUtilities.dp(20));
+        bg.setCornerRadius(AndroidUtilities.dp(13));
         pill.setBackground(bg);
-        pill.setPadding(AndroidUtilities.dp(14), 0, AndroidUtilities.dp(16), 0);
+        pill.setPadding(AndroidUtilities.dp(9), 0, AndroidUtilities.dp(9), 0);
         pill.setOnClickListener(v -> { });
         pill.setOnLongClickListener(v -> {
             BaseFragment fragment = LaunchActivity.getSafeLastFragment();
@@ -302,9 +316,9 @@ public final class TgYouPillStack {
             }
             return true;
         });
-        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, AndroidUtilities.dp(34));
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.WRAP_CONTENT, AndroidUtilities.dp(26));
         lp.gravity = Gravity.CENTER_VERTICAL;
-        lp.rightMargin = AndroidUtilities.dp(2);
+        lp.rightMargin = AndroidUtilities.dp(4);
         pill.setLayoutParams(lp);
         field.addAdditionalIcon(pill);
     }

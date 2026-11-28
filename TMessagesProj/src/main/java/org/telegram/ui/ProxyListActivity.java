@@ -93,6 +93,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private int rowCount;
     @Keep
     private int useProxyRow;
+    private int noProxyOnVpnRow;
+    private int vpnStatusInfoRow;
     private int useProxyShadowRow;
     private int connectionsHeaderRow;
     private int proxyStartRow;
@@ -202,7 +204,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         public void updateStatus() {
             int colorKey;
             if (SharedConfig.currentProxy == currentInfo && useProxySettings) {
-                if (currentConnectionState == ConnectionsManager.ConnectionStateConnected || currentConnectionState == ConnectionsManager.ConnectionStateUpdating) {
+                if (com.tgyou.core.TgYouVpn.shouldBlockProxy()) {
+                    colorKey = Theme.key_windowBackgroundWhiteGrayText2;
+                    valueTextView.setText("Отключён (активен VPN)");
+                } else if (currentConnectionState == ConnectionsManager.ConnectionStateConnected || currentConnectionState == ConnectionsManager.ConnectionStateUpdating) {
                     colorKey = Theme.key_windowBackgroundWhiteBlueText6;
                     if (currentInfo.ping != 0) {
                         valueTextView.setText(getString(R.string.Connected) + ", " + LocaleController.formatString("Ping", R.string.Ping, currentInfo.ping));
@@ -454,6 +459,12 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                         cell.updateStatus();
                     }
                 }
+            } else if (position == noProxyOnVpnRow) {
+                boolean enabled = !com.tgyou.core.TgYouVpn.isEnabled();
+                com.tgyou.core.TgYouVpn.setEnabled(enabled);
+                TextCheckCell textCheckCell = (TextCheckCell) view;
+                textCheckCell.setChecked(enabled);
+                updateRows(true);
             } else if (position == rotationRow) {
                 SharedConfig.proxyRotationEnabled = !SharedConfig.proxyRotationEnabled;
                 TextCheckCell textCheckCell = (TextCheckCell) view;
@@ -612,6 +623,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private void updateRows(boolean notify) {
         rowCount = 0;
         useProxyRow = rowCount++;
+        noProxyOnVpnRow = rowCount++;
+        vpnStatusInfoRow = rowCount++;
         if (useProxySettings && SharedConfig.currentProxy != null && SharedConfig.proxyList.size() > 1 && IS_PROXY_ROTATION_AVAILABLE) {
             rotationRow = rowCount++;
             if (SharedConfig.proxyRotationEnabled) {
@@ -735,7 +748,11 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
 
             updateRows(false);
         } else if (id == NotificationCenter.proxySettingsChanged) {
+            useProxySettings = SharedConfig.isProxyEnabled();
             updateRows(true);
+            if (listAdapter != null) {
+                listAdapter.notifyDataSetChanged();
+            }
         } else if (id == NotificationCenter.didUpdateConnectionState) {
             int state = ConnectionsManager.getInstance(account).getConnectionState();
             if (currentConnectionState != state) {
@@ -874,7 +891,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 case VIEW_TYPE_TEXT_CHECK: {
                     TextCheckCell checkCell = (TextCheckCell) holder.itemView;
                     if (position == useProxyRow) {
-                        checkCell.setTextAndCheck(getString(R.string.UseProxySettings), useProxySettings, rotationRow != -1);
+                        checkCell.setTextAndCheck(getString(R.string.UseProxySettings), useProxySettings, true);
+                    } else if (position == noProxyOnVpnRow) {
+                        checkCell.setTextAndCheck("Не использовать прокси при VPN", com.tgyou.core.TgYouVpn.isEnabled(), rotationRow != -1);
                     } else if (position == rotationRow) {
                         checkCell.setTextAndCheck(getString(R.string.UseProxyRotation), SharedConfig.proxyRotationEnabled, true);
                     }
@@ -884,6 +903,18 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
                     if (position == rotationTimeoutInfoRow) {
                         cell.setText(getString(R.string.ProxyRotationTimeoutInfo));
+                    } else if (position == vpnStatusInfoRow) {
+                        boolean vpnOn = com.tgyou.core.TgYouVpn.isVpnActive();
+                        boolean optOn = com.tgyou.core.TgYouVpn.isEnabled();
+                        if (optOn && vpnOn && useProxySettings) {
+                            cell.setText("Активен VPN — прокси сейчас отключён. После выключения VPN прокси включится автоматически.");
+                        } else if (optOn && vpnOn) {
+                            cell.setText("Активен VPN — прокси заблокирован этой настройкой.");
+                        } else if (optOn) {
+                            cell.setText("Включено: VPN не активен, прокси работает как обычно.");
+                        } else {
+                            cell.setText("При включении прокси Telegram автоматически отключается, пока работает системный VPN.");
+                        }
                     }
                     break;
                 }
@@ -930,6 +961,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 TextCheckCell checkCell = (TextCheckCell) holder.itemView;
                 if (position == useProxyRow) {
                     checkCell.setChecked(useProxySettings);
+                } else if (position == noProxyOnVpnRow) {
+                    checkCell.setChecked(com.tgyou.core.TgYouVpn.isEnabled());
                 } else if (position == rotationRow) {
                     checkCell.setChecked(SharedConfig.proxyRotationEnabled);
                 }
@@ -946,6 +979,8 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 int position = holder.getAdapterPosition();
                 if (position == useProxyRow) {
                     checkCell.setChecked(useProxySettings);
+                } else if (position == noProxyOnVpnRow) {
+                    checkCell.setChecked(com.tgyou.core.TgYouVpn.isEnabled());
                 } else if (position == rotationRow) {
                     checkCell.setChecked(SharedConfig.proxyRotationEnabled);
                 }
@@ -955,7 +990,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             int position = holder.getAdapterPosition();
-            return position == useProxyRow || position == rotationRow || position == proxyAddRow || position == deleteAllRow || position >= proxyStartRow && position < proxyEndRow;
+            return position == useProxyRow || position == noProxyOnVpnRow || position == rotationRow || position == proxyAddRow || position == deleteAllRow || position >= proxyStartRow && position < proxyEndRow;
         }
 
         @Override
@@ -1005,6 +1040,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 return -3;
             } else if (position == useProxyRow) {
                 return -4;
+            } else if (position == noProxyOnVpnRow) {
+                return -12;
+            } else if (position == vpnStatusInfoRow) {
+                return -13;
             } else if (position == connectionsHeaderRow) {
                 return -6;
             } else if (position == deleteAllRow) {
@@ -1028,7 +1067,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
                 return VIEW_TYPE_SHADOW;
             } else if (position == proxyAddRow || position == deleteAllRow) {
                 return VIEW_TYPE_TEXT_SETTING;
-            } else if (position == useProxyRow || position == rotationRow) {
+            } else if (position == useProxyRow || position == noProxyOnVpnRow || position == rotationRow) {
                 return VIEW_TYPE_TEXT_CHECK;
             } else if (position == connectionsHeaderRow) {
                 return VIEW_TYPE_HEADER;

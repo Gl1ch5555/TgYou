@@ -52,6 +52,7 @@ public class ChatsScreen extends TgYouScreen {
         toggle(TgYouChatTweaks.HIDE_KEYBOARD_SCROLL, "Скрывать клавиатуру при прокрутке", "Клавиатура закрывается, когда вы листаете историю чата.", false);
         toggle(TgYouChatTweaks.MENTION_COMMA, "Запятая после упоминания", "После выбора @упоминания вставляется «, » вместо пробела.", false);
         toggle(TgYouChatTweaks.HIDE_SEND_AS, "Скрыть «Отправить как...»", "Убирает кнопку выбора отправителя в группах и каналах.", false);
+        toggle(TgYouChatTweaks.LONG_TEXT_AS_FILE, "Отправлять длинный текст файлом", "Если сообщение длиннее лимита (4096 символов), оно сразу отправляется как .txt-файл вместо нескольких сообщений.", true);
         gap();
 
         header("Пустой чат");

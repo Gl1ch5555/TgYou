@@ -25,6 +25,7 @@ public final class TgYouChatTweaks {
     public static final String[] ADMIN_KEYS = {ADMIN_DELBAN, ADMIN_MUTE};
     public static final String ADMIN_MUTE_TERM = "chats.admin_mute_term";
     public static final String CALC = "chats.calc";
+    public static final String LONG_TEXT_AS_FILE = "chats.long_text_as_file";
 
     public static final String[] STICKER_LABELS = {"50%", "75%", "100%", "125%", "150%"};
     private static final float[] SCALES = {0.5f, 0.75f, 1f, 1.25f, 1.5f};
@@ -118,6 +119,63 @@ public final class TgYouChatTweaks {
 
     public static boolean aiSummary() {
         return TgYouPrefs.bool(AI_SUMMARY, true);
+    }
+
+    public static boolean longTextAsFile() {
+        return TgYouPrefs.bool(LONG_TEXT_AS_FILE, true);
+    }
+
+    /** Sends texts exceeding the Telegram message length limit as a .txt document automatically. */
+    public static boolean sendLongTextAsFileIfNeeded(
+            org.telegram.messenger.AccountInstance accountInstance,
+            CharSequence text,
+            long dialogId,
+            org.telegram.messenger.MessageObject replyToMsg,
+            org.telegram.messenger.MessageObject replyToTopMsg,
+            org.telegram.ui.ChatActivity.ReplyQuote quote,
+            boolean notify,
+            int scheduleDate) {
+        if (!longTextAsFile() || accountInstance == null || text == null) {
+            return false;
+        }
+        int maxLength = accountInstance.getMessagesController().getMaxMessageLength();
+        if (text.length() <= maxLength) {
+            return false;
+        }
+        try {
+            java.io.File dir = new java.io.File(org.telegram.messenger.ApplicationLoader.applicationContext.getCacheDir(), "tgyou_text");
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+            String stamp = new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(new java.util.Date());
+            java.io.File file = new java.io.File(dir, "message_" + stamp + ".txt");
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                out.write(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            org.telegram.messenger.SendMessagesHelper.prepareSendingDocument(
+                    accountInstance,
+                    file.getAbsolutePath(),
+                    file.getAbsolutePath(),
+                    null,
+                    null,
+                    "text/plain",
+                    dialogId,
+                    replyToMsg,
+                    replyToTopMsg,
+                    null,
+                    quote,
+                    null,
+                    notify,
+                    scheduleDate,
+                    null,
+                    null,
+                    false
+            );
+            return true;
+        } catch (Throwable t) {
+            org.telegram.messenger.FileLog.e("tgyou: sendLongTextAsFile failed", t);
+            return false;
+        }
     }
 
     public static final String CHAT_THEMES = "chats.chat_themes";

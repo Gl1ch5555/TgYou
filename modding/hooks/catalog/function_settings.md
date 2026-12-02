@@ -1,4 +1,4 @@
-# function / settings (339 методов)
+# function / settings (338 методов)
 
 ## `org.telegram.messenger.GoogleMapsProvider$GoogleUISettings`
 - `setCompassEnabled(boolean enabled)` -> `void`
@@ -57,7 +57,6 @@
 - `static isPassportConfigLoaded()` -> `boolean`
 - `static isProxyEnabled()` -> `boolean`
 - `static isSecretMapPreviewSet()` -> `boolean`
-- `static isUsingCamera2(int currentAccount)` -> `boolean`
 - `static loadConfig()` -> `void`
 - `static loadProxyList()` -> `void`
 - `static loopStickers()` -> `boolean`
@@ -118,8 +117,6 @@
 - `static togglePhotoViewerBlur()` -> `void`
 - `static toggleRaiseToListen()` -> `void`
 - `static toggleRaiseToSpeak()` -> `void`
-- `static toggleRoundCamera()` -> `void`
-- `static toggleRoundCamera16to9()` -> `void`
 - `static toggleSaveStreamMedia()` -> `void`
 - `static toggleSortContactsByName()` -> `void`
 - `static toggleSortFilesByName()` -> `void`
@@ -129,7 +126,6 @@
 - `static toggleSuggestAnimatedEmoji()` -> `void`
 - `static toggleSurfaceInStories()` -> `void`
 - `static toggleUpdateStickersOrderOnSend()` -> `void`
-- `static toggleUseCamera2(int currentAccount)` -> `void`
 - `static toggleUseNewBlur()` -> `void`
 - `static toggleUseSystemBoldFont()` -> `void`
 - `static toggleWidgetStaticLayers()` -> `void`
@@ -228,6 +224,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_peerSettings_layer199`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_peerSettings_layer233`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -418,6 +418,9 @@
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 
 ## `org.telegram.ui.DebugSettingsActivity`
+- `isSupportEdgeToEdge()` -> `boolean`
+
+## `org.telegram.ui.Dictation.SpeechSettingsActivity`
 - `isSupportEdgeToEdge()` -> `boolean`
 
 ## `org.telegram.ui.HeaderSettingsActivity`

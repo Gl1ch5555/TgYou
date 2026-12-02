@@ -52,7 +52,7 @@ jobs:
       - name: Submodules
         run: |
           # Java modules are always needed
-          git submodule update --init TMessagesProj_Modules/media TMessagesProj/lib/jlatexmath
+          git submodule update --init TMessagesProj_Modules/media TMessagesProj_Modules/jlatexmath
           # C++ sources only when the native libs have to be built
           if [ "${{ steps.native.outputs.cache-hit }}" != "true" ]; then
             git submodule update --init --recursive
@@ -108,6 +108,9 @@ jobs:
           fi
           mkdir -p native-libs/arm64-v8a
           cp "$lib" native-libs/arm64-v8a/
+          twidget=$(find . -path '*stripped_native_libs*' -path '*lib/arm64-v8a/libtwidget.so' | head -1)
+          [ -n "$twidget" ] || twidget=$(find . -path '*/obj/arm64-v8a/libtwidget.so' | head -1)
+          [ -z "$twidget" ] || cp "$twidget" native-libs/arm64-v8a/
           ls -l native-libs/arm64-v8a
 
       - uses: actions/upload-artifact@v4

@@ -1,10 +1,9 @@
-# function / theme (568 методов)
+# function / theme (582 методов)
 
 ## `org.telegram.messenger.ChatThemeController`
 - `clearCache()` -> `void`
 - `clearWallpaper(long dialogId, boolean notify)` -> `void`
 - `clearWallpaper(long dialogId, boolean notify, boolean onlyRevert)` -> `void`
-- `clearWallpaperImages()` -> `void`
 - `clearWallpaperThumbImages()` -> `void`
 - `static equals(TLRPC.WallPaper wallPaper, TLRPC.WallPaper oldWallpaper)` -> `boolean`
 - `getDialogTheme(long dialogId)` -> `EmojiThemes`
@@ -505,6 +504,7 @@
 - `getChatTheme()` -> `TLRPC.ChatTheme`
 - `isAnyStub()` -> `boolean`
 - `isGiftTheme()` -> `boolean`
+- `isWallpaperCached(int index)` -> `boolean`
 - `loadPreviewColors(int currentAccount)` -> `void`
 - `loadWallpaper(int index, ResultCallback<Pair<Long, WallpaperBitmapHolder>> callback)` -> `void`
 - `loadWallpaperGiftPattern(int index, ResultCallback<Pair<Long, Bitmap>> callback)` -> `void`
@@ -521,6 +521,11 @@
 - `isHidden()` -> `boolean`
 - `isShowing()` -> `boolean`
 
+## `org.telegram.ui.ActionBar.GlassPillMenuHost`
+- `hasMenuGlassStroke()` -> `boolean`
+- `isMenuCentered()` -> `boolean`
+- `isMenuContentFadeByShape()` -> `boolean`
+
 ## `org.telegram.ui.ActionBar.INavigationLayout`
 - `addFragmentToStack(BaseFragment fragment)` -> `default boolean`
 - `hasIntegratedBlurInPreview()` -> `default boolean`
@@ -533,6 +538,10 @@
 - `saveColors(Theme.ResourcesProvider fragmentResourceProvider)` -> `void`
 
 ## `org.telegram.ui.ActionBar.MenuOverlayHost`
+- `hasButtonGlass()` -> `default boolean`
+- `isMenuAlignedStart()` -> `default boolean`
+- `isMenuCentered()` -> `default boolean`
+- `isMenuContentFadeByShape()` -> `default boolean`
 - `isMenuFromPillBelow()` -> `default boolean`
 
 ## `org.telegram.ui.ActionBar.MessageDrawable`
@@ -564,6 +573,12 @@
 - `isSearchField()` -> `boolean`
 - `isSearchFieldVisible()` -> `boolean`
 - `isSearchFieldVisible2()` -> `boolean`
+
+## `org.telegram.ui.ActionBar.SimpleButtonMenuHost`
+- `hasButtonGlass()` -> `boolean`
+- `hasMenuGlassStroke()` -> `boolean`
+- `isMenuFromPillBelow()` -> `boolean`
+- `isShown()` -> `boolean`
 
 ## `org.telegram.ui.ActionBar.SimpleTextView`
 - `hasOverlappingRendering()` -> `boolean`
@@ -822,6 +837,7 @@
 - `setGlassInvalidationListener(GlassInvalidationListener glassInvalidationListener)` -> `void`
 - `setPositionsMerger(GlassPositionsMerger positionsMerger)` -> `void`
 - `setRoot(View root)` -> `void`
+- `unregisterDrawable(@NonNull GlassDrawable drawable)` -> `void`
 
 ## `org.telegram.utils.glass.fade.GlassFadeBlurredDrawable`
 - `hasDisplayList()` -> `boolean`
@@ -899,5 +915,7 @@
 
 ## `org.telegram.utils.twidget.WidgetSandboxTheme`
 - `static build(Theme.ResourcesProvider resourcesProvider, boolean out)` -> `String`
+- `static page(Theme.ResourcesProvider resourcesProvider)` -> `String`
 - `static scheme(boolean dark)` -> `String`
 - `static signature(Theme.ResourcesProvider resourcesProvider, boolean out)` -> `int`
+- `static solidOutBubble(Theme.ResourcesProvider resourcesProvider, boolean selected)` -> `Integer`

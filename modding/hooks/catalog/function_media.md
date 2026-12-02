@@ -1,4 +1,4 @@
-# function / media (1737 методов)
+# function / media (1878 методов)
 
 ## `org.telegram.messenger.AudioRecorderV2Controller`
 - `cancel()` -> `void`
@@ -111,6 +111,7 @@
 - `static makeVideoBitrate(int originalHeight, int originalWidth, int originalBitrate, int height, int width)` -> `int`
 - `onAccuracyChanged(Sensor sensor, int accuracy)` -> `void`
 - `onAudioFocusChange(int focusChange)` -> `void`
+- `onRoundPipDismissed(RoundVideoPip pip, boolean byUser)` -> `void`
 - `onSensorChanged(SensorEvent event)` -> `void`
 - `pauseByRewind()` -> `void`
 - `pauseMessage(MessageObject messageObject)` -> `boolean`
@@ -151,6 +152,7 @@
 - `setPlaylist(ArrayList<MessageObject> messageObjects, MessageObject current, long mergeDialogId, boolean loadMusic, PlaylistGlobalSearchParams params)` -> `boolean`
 - `setPlaylist(ArrayList<MessageObject> messageObjects, MessageObject current, long mergeDialogId, boolean loadMusic, PlaylistGlobalSearchParams params, long topicId)` -> `boolean`
 - `setReplyingMessage(MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem)` -> `void`
+- `setRoundPipHidden(boolean hidden)` -> `void`
 - `setVoiceMessagesPlaylist(ArrayList<MessageObject> playlist, boolean unread)` -> `void`
 - `static shouldUseAudioRecorderV2(int account)` -> `boolean`
 - `startMediaObserver()` -> `void`
@@ -286,6 +288,11 @@
 - `getTotalCount()` -> `long`
 - `getUploadedCount()` -> `long`
 - `setImportProgress(int value)` -> `void`
+
+## `org.telegram.messenger.VoiceLiveTap`
+- `static clearSink(Sink s)` -> `void`
+- `static feed(ByteBuffer buf, int len, int sampleRate, int source)` -> `void`
+- `static setSink(Sink s)` -> `void`
 
 ## `org.telegram.messenger.audioinfo.AudioInfo`
 - `getAlbum()` -> `String`
@@ -494,33 +501,6 @@
 - `read(byte[] b, int off, int len)` -> `int`
 - `skip(long n)` -> `long`
 
-## `org.telegram.messenger.camera.Camera2Session`
-- `static chooseOptimalSize(Size[] choices, int width, int height, boolean notBigger)` -> `Size`
-- `static create(boolean front, int viewWidth, int viewHeight)` -> `Camera2Session`
-- `destroy(boolean async)` -> `void`
-- `destroy(boolean async, Runnable afterCallback)` -> `void`
-- `getCurrentOrientation()` -> `int`
-- `getDisplayOrientation()` -> `int`
-- `getFlash()` -> `boolean`
-- `getMaxZoom()` -> `float`
-- `getMinZoom()` -> `float`
-- `getPreviewHeight()` -> `int`
-- `getPreviewWidth()` -> `int`
-- `getWorldAngle()` -> `int`
-- `getZoom()` -> `float`
-- `isInitiated()` -> `boolean`
-- `open(SurfaceTexture surfaceTexture)` -> `void`
-- `setFlash(boolean flash)` -> `void`
-- `setNightMode(boolean enable)` -> `void`
-- `setRecordingVideo(boolean recording)` -> `void`
-- `setScanningBarcode(boolean scanning)` -> `void`
-- `setZoom(float value)` -> `void`
-- `takePicture(final File file, Utilities.Callback<Integer> whenDone)` -> `boolean`
-- `whenDone(Runnable doneCallback)` -> `void`
-
-## `org.telegram.messenger.camera.Camera2Session$CompareSizesByArea`
-- `compare(Size lhs, Size rhs)` -> `int`
-
 ## `org.telegram.messenger.camera.CameraController`
 - `addOnErrorListener(ErrorCallback callback)` -> `void`
 - `cancelOnInitRunnable(final Runnable onInitRunnable)` -> `void`
@@ -601,7 +581,6 @@
 - `isInitiated()` -> `boolean`
 - `isSameTakePictureOrientation()` -> `boolean`
 - `static of(CameraSession session)` -> `CameraSessionWrapper`
-- `static of(Camera2Session session)` -> `CameraSessionWrapper`
 - `setCurrentFlashMode(String flashMode)` -> `void`
 - `setFlipFront(boolean flip)` -> `void`
 - `setOptimizeForBarcode(boolean optimize)` -> `void`
@@ -806,6 +785,25 @@
 ## `org.telegram.messenger.video.resample.UpsampleAudioResampler`
 - `resample(@NonNull ShortBuffer inputBuffer, int inputSampleRate, @NonNull ShortBuffer outputBuffer, int outputSampleRate, int channels)` -> `void`
 
+## `org.telegram.messenger.voip.CallAudioDevice`
+- `static createJavaModule(long webrtcEnvRef)` -> `long`
+- `static getDebugOverride()` -> `String`
+- `static getMode(int account)` -> `int`
+- `static getModeName(int account)` -> `String`
+- `static isSpeakerMuted()` -> `boolean`
+- `static modeToString(int mode)` -> `String`
+- `static setDebugOverride(String value)` -> `void`
+- `static setOnRecordedSamples(SamplesCallback callback)` -> `void`
+- `static setPlayoutStreamType(int streamType)` -> `void`
+- `static setPlayoutUsage(int usage)` -> `void`
+- `static setSpeakerMute(boolean mute)` -> `void`
+
+## `org.telegram.messenger.voip.CameraRotationObserver`
+- `onCapturerStarted(boolean success)` -> `void`
+- `onCapturerStopped()` -> `void`
+- `onFrameCaptured(VideoFrame frame)` -> `void`
+- `setFrontFacing(boolean frontFacing)` -> `void`
+
 ## `org.telegram.messenger.voip.VoipAudioManager`
 - `findBluetoothDevice()` -> `AudioDeviceInfo`
 - `static get()` -> `VoipAudioManager`
@@ -817,11 +815,6 @@
 - `setSpeakerphoneOn(boolean on)` -> `void`
 - `startBluetooth()` -> `void`
 - `stopBluetooth()` -> `void`
-
-## `org.telegram.messenger.wallpaper.WallpaperGiftPatternPosition`
-- `static create(Attributes attributes, float scale)` -> `WallpaperGiftPatternPosition`
-- `static deserialize(InputSerializedData data)` -> `WallpaperGiftPatternPosition`
-- `serialize(OutputSerializedData data)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$Audio`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `Audio`
@@ -1127,6 +1120,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftOnchainOffer`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1753,6 +1750,9 @@
 ## `org.telegram.tgnet.tl.TL_stars$StarGiftCollections`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftCollections`
 
+## `org.telegram.tgnet.tl.TL_stars$StarGiftOnchainSalePayload`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
+
 ## `org.telegram.tgnet.tl.TL_stars$StarGiftUpgradePrice`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftUpgradePrice`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -1802,6 +1802,29 @@
 
 ## `org.telegram.tgnet.tl.TL_stars$TL_payments_savedStarGifts`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_savedStarGifts`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainFixedSalePayload`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainOfferTx`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainOfferTxInitState`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTxInitState`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainOfferTxMessage`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTxMessage`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainSalePayload`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1955,6 +1978,14 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique_layer233`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique_layer234_old`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_stars$TL_starGift_layer190`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2005,6 +2036,22 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_stars$acceptStarGiftOnchainOffer`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$buyStarGiftOnchain`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$cancelStarGiftOnchainOffer`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$cancelStarGiftOnchainSale`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_stars$checkCanSendGift`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2028,6 +2075,10 @@
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_stars$declineStarGiftOnchainOffer`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_stars$deleteStarGift`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2049,6 +2100,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_stars$getResaleStarGifts`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$getResaleStarGiftsMerged`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -2099,6 +2154,10 @@
 
 ## `org.telegram.tgnet.tl.TL_stars$saveStarGift`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_stars$sendStarGiftOnchainOffer`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeBackdrop`
@@ -2190,6 +2249,10 @@
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_stars$updateStarGiftOnchainPrice`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_stars$updateStarGiftPrice`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2257,6 +2320,15 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_update$TL_updateTranscribedAudioFile`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$WalletOnchainGiftAction`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WalletOnchainGiftAction`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+
 ## `org.telegram.tgnet.tl.TL_wallet$cardSticker`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `cardSticker`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -2269,6 +2341,53 @@
 
 ## `org.telegram.tgnet.tl.TL_wallet$setCardStickers`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `card`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionBuy`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionChangePrice`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hasOldPrice()` -> `boolean`
+- `hashCode()` -> `int`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionDelist`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionOfferAccept`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionOfferCancel`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionOfferCreate`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionOfferDecline`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionOfferExpire`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletTransactionPeerOnchainGift`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_wallet$walletTransactionPeerTelegramGift`
@@ -2320,22 +2439,14 @@
 - `static isShowing()` -> `boolean`
 - `pinnedToCenter(boolean pinned)` -> `void`
 
-## `org.telegram.ui.Components.InstantCameraView`
-- `cancel(boolean byGesture)` -> `void`
-- `onPanTranslationUpdate(float y)` -> `void`
-- `send(int state, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, long effectId, long stars)` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$CameraGLThread`
-- `requestRender(boolean updateTexImage1, boolean updateTexImage2)` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$Delegate`
-- `isInScheduleMode()` -> `default boolean`
-- `isSecretChat()` -> `default boolean`
-
 ## `org.telegram.ui.Components.InstantCameraView2`
 - `cancel(boolean byGesture)` -> `void`
 - `onPanTranslationUpdate(float translationY)` -> `void`
 - `send(int state, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, long effectId, long stars)` -> `void`
+
+## `org.telegram.ui.Components.InstantCameraViewBase$Delegate`
+- `isInScheduleMode()` -> `default boolean`
+- `isSecretChat()` -> `default boolean`
 
 ## `org.telegram.ui.Components.Paint.Views.StickerMakerView`
 - `hasSegmentedBitmap()` -> `boolean`
@@ -2345,7 +2456,6 @@
 - `addEmojiToRecent(String code)` -> `void`
 
 ## `org.telegram.ui.Components.PhotoViewerWebView`
-- `checkInlinePermissions()` -> `boolean`
 - `hasError()` -> `boolean`
 - `hasYoutubeStoryboards()` -> `boolean`
 - `processTouch(MotionEvent event)` -> `void`
@@ -2364,6 +2474,14 @@
 
 ## `org.telegram.ui.Components.RecordedAudioPlayerView`
 - `checkWaveform()` -> `void`
+
+## `org.telegram.ui.Components.RoundVideoPip`
+- `hasPlaybackControls()` -> `boolean`
+- `isCompleted()` -> `boolean`
+- `isOverlayAllowed()` -> `boolean`
+- `isPlaying()` -> `boolean`
+- `isPrimaryVisible()` -> `boolean`
+- `isSecure()` -> `boolean`
 
 ## `org.telegram.ui.Components.StickerMasksAlert`
 - `addRecentSticker(TLRPC.Document document)` -> `void`
@@ -2404,6 +2522,7 @@
 - `isMuted()` -> `boolean`
 - `isPlayerPrepared()` -> `boolean`
 - `isPlaying()` -> `boolean`
+- `isSeekable()` -> `boolean`
 - `isStreaming()` -> `boolean`
 - `onSurfaceTextureUpdated(SurfaceTexture surfaceTexture)` -> `void`
 - `static saveLooping(boolean looping, MessageObject messageObject)` -> `void`
@@ -2421,6 +2540,11 @@
 - `isCached()` -> `boolean`
 - `isManifestCached()` -> `boolean`
 
+## `org.telegram.ui.Components.VideoPlayerCaptions`
+- `isActive()` -> `boolean`
+- `isAvailable()` -> `boolean`
+- `static isWanted()` -> `boolean`
+
 ## `org.telegram.ui.Components.VideoPlayerSeekBar`
 - `isDragging()` -> `boolean`
 
@@ -2429,6 +2553,13 @@
 
 ## `org.telegram.ui.Components.emojiview.FoundStickerPacksHeaderCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
+
+## `org.telegram.ui.Components.voice.NewVoice`
+- `static isEnabled()` -> `boolean`
+
+## `org.telegram.ui.Components.voice.VoiceTranscriber`
+- `cancel()` -> `void`
+- `isFinished()` -> `boolean`
 
 ## `org.telegram.ui.Components.voip.CallSystemPipView`
 - `static hasRemoteVideo(@Nullable VoIPService service)` -> `boolean`
@@ -2462,6 +2593,9 @@
 - `isPlaying()` -> `boolean`
 - `isPrimaryVisible()` -> `boolean`
 
+## `org.telegram.ui.Dictation.DictationAudio`
+- `isStopped()` -> `boolean`
+
 ## `org.telegram.ui.FeaturedStickersActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 
@@ -2477,12 +2611,41 @@
 ## `org.telegram.ui.Gifts.AuctionWearingSheet`
 - `onUpdate(GiftAuctionController.Auction auction)` -> `void`
 
+## `org.telegram.ui.Gifts.GiftMarketMorphMenu`
+- `addCheck(CharSequence text, boolean checked, Runnable action)` -> `GiftMarketMorphMenu`
+- `addGap()` -> `GiftMarketMorphMenu`
+- `addItems(ItemOptions o)` -> `GiftMarketMorphMenu`
+- `addRow(View row, int heightDp, Runnable action)` -> `GiftMarketMorphMenu`
+
 ## `org.telegram.ui.Gifts.GiftMessageBottomSheet`
 - `canDismissWithSwipe()` -> `boolean`
 
 ## `org.telegram.ui.Gifts.GiftSheet$GiftCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 - `removeImage()` -> `void`
+
+## `org.telegram.ui.Gifts.OnchainGiftConfirmSheet`
+- `static checkBalance(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, long amount, int notEnoughResId)` -> `boolean`
+
+## `org.telegram.ui.Gifts.OnchainGiftOffers`
+- `static canOffer(int currentAccount, TL_stars.TL_starGiftUnique gift, boolean inMyWallet)` -> `boolean`
+- `static canOfferOffchain(TL_stars.TL_starGiftUnique gift)` -> `boolean`
+- `static canWithdraw(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static hasAction(int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static isAcceptSent(int currentAccount, long offerId)` -> `boolean`
+- `static isBusy(int currentAccount, long offerId)` -> `boolean`
+- `static isPending(int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static isResolution(TLRPC.Message message)` -> `boolean`
+- `static isSent(int currentAccount, long offerId)` -> `boolean`
+- `static isSold(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static send(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, long ownerDialogId, long amount, int duration, long randomId, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent, Runnable onBroadcast)` -> `void`
+
+## `org.telegram.ui.Gifts.OnchainGiftSale`
+- `static addAttributeRows(OnchainGiftConfirmSheet sheet, TL_stars.StarGift gift)` -> `void`
+- `static addSellerRows(OnchainGiftConfirmSheet sheet, long price, int feeBps, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static canPayStarsLotFromWallet(int currentAccount, TL_stars.TL_starGiftUnique gift, long recipientId)` -> `boolean`
+- `static cancel(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent)` -> `void`
+- `static isOnchainLot(TL_stars.StarGift gift)` -> `boolean`
 
 ## `org.telegram.ui.Gifts.ProfileGiftsContainer`
 - `addGifts()` -> `void`
@@ -2495,9 +2658,21 @@
 - `processColor(int color)` -> `int`
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$ResaleGiftsList`
+- `canFilterFragment()` -> `boolean`
+- `canFilterStars()` -> `boolean`
+- `canFilterTon()` -> `boolean`
 - `cancel()` -> `void`
+- `hasListingFilters()` -> `boolean`
+- `hasSeveralCollections()` -> `boolean`
+- `hasSourceOffByDefault()` -> `boolean`
+- `isFragmentPicked()` -> `boolean`
+- `isMerged()` -> `boolean`
+- `isStarsOnly()` -> `boolean`
+- `isStarsPicked()` -> `boolean`
+- `isTonPicked()` -> `boolean`
 - `load()` -> `void`
 - `load(boolean force)` -> `void`
+- `removeGift(TL_stars.TL_starGiftUnique gift)` -> `void`
 
 ## `org.telegram.ui.Gifts.SendGiftSheet`
 - `onUpdate(GiftAuctionController.Auction auction)` -> `void`
@@ -2572,7 +2747,9 @@
 - `requestLayout()` -> `void`
 
 ## `org.telegram.ui.Stars.StarGiftSheet`
+- `static addAddressRow(org.telegram.ui.Components.TableView tableView, CharSequence title, String address, Theme.ResourcesProvider resourcesProvider)` -> `android.widget.TableRow`
 - `static addAttributeRow(TableView tableView, TL_stars.StarGiftAttribute attr)` -> `void`
+- `static addressBlocks(String address, Theme.ResourcesProvider resourcesProvider)` -> `CharSequence`
 - `canCraft()` -> `boolean`
 - `canDismissWithSwipe()` -> `boolean`
 - `canDismissWithTouchOutside()` -> `boolean`
@@ -2590,6 +2767,9 @@
 - `cancel()` -> `void`
 - `put(View view, int face, int frames)` -> `AnimSequence`
 - `put(View view, int face, int frames, float rotation)` -> `AnimSequence`
+
+## `org.telegram.ui.Stars.StarGiftSheet$ResaleBuyTransferAlert`
+- `setGiftMessage(TLRPC.TL_textWithEntities message, boolean hideMyName)` -> `ResaleBuyTransferAlert`
 
 ## `org.telegram.ui.Stars.StarGiftSheet$Roller`
 - `isRolling()` -> `boolean`
@@ -2623,6 +2803,7 @@
 ## `org.telegram.ui.Stars.StarsController$GiftsList`
 - `cancel()` -> `void`
 - `hasFilters()` -> `boolean`
+- `hasUniqueGift(String slug)` -> `boolean`
 - `isInclude_displayed()` -> `boolean`
 - `isInclude_hidden()` -> `boolean`
 - `isInclude_limited()` -> `boolean`
@@ -2646,6 +2827,10 @@
 - `isPlaying()` -> `boolean`
 - `isPrimaryVisible()` -> `boolean`
 
+## `org.telegram.ui.Stories.LiveStreamPipOutput`
+- `isWatched()` -> `boolean`
+- `onSurfaceTextureUpdated(@NonNull SurfaceTexture texture)` -> `void`
+
 ## `org.telegram.ui.Stories.PeerStoriesView$VideoPlayerSharedScope`
 - `isBuffering()` -> `boolean`
 
@@ -2655,6 +2840,29 @@
 
 ## `org.telegram.ui.Stories.recorder.GallerySheet`
 - `canDismissWithSwipe()` -> `boolean`
+
+## `org.telegram.ui.VoiceLive.VoiceFieldOverlay$Delegate`
+- `hasEnhance()` -> `default boolean`
+- `hasLanguagePill()` -> `default boolean`
+- `isCovered()` -> `default boolean`
+- `isIconPlus()` -> `default boolean`
+
+## `org.telegram.ui.VoiceLive.VoiceLive`
+- `static isAvailable(long dialogId)` -> `boolean`
+- `static isEnabled()` -> `boolean`
+- `static isFieldMode()` -> `boolean`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveController`
+- `isFieldActive()` -> `boolean`
+- `isLive()` -> `boolean`
+- `isReview()` -> `boolean`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveController$Host`
+- `isChatCovered()` -> `default boolean`
+- `isVoicePaused()` -> `default boolean`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveResampler`
+- `process(ByteBuffer buf, int len, int sampleRate)` -> `int`
 
 ## `org.telegram.ui.Wallet.WalletGiftPalette`
 - `static putBackdrop(float[] style, int side, TL_stars.starGiftAttributeBackdrop backdrop)` -> `void`
@@ -2671,6 +2879,7 @@
 - `static getTargetRect(int contentWidth, int contentHeight, @NonNull RectF out)` -> `void`
 - `hasFloatingView()` -> `boolean`
 - `isOverlay()` -> `boolean`
+- `static isWindowRoot(@Nullable View view)` -> `boolean`
 - `onAppHidden()` -> `void`
 - `onAppShown()` -> `void`
 - `onConfigurationChanged()` -> `void`
@@ -2679,9 +2888,10 @@
 - `onRewindStart(boolean forward)` -> `void`
 - `onVideoCompleted()` -> `void`
 - `removeForExpand(@NonNull Utilities.Callback<SurfaceTexture> onTexture)` -> `void`
+- `setHidden(boolean hidden)` -> `void`
 
 ## `org.telegram.utils.pip.FloatingHost$PipConfig`
-- `static get()` -> `PipConfig`
+- `static get(boolean round)` -> `PipConfig`
 - `getScaleFactor()` -> `float`
 - `getX()` -> `float`
 - `getY()` -> `float`
@@ -2701,24 +2911,28 @@
 
 ## `org.telegram.utils.pip.PipContent`
 - `canEnterWithoutUi()` -> `default boolean`
+- `getFloatingShape()` -> `default int`
 - `getPriority()` -> `default int`
 - `getSystemActions(@NonNull java.util.List<PipAction> out, int maxActions)` -> `default void`
 - `hasPlaybackControls()` -> `default boolean`
 - `isOverlayAllowed()` -> `default boolean`
+- `isSecure()` -> `default boolean`
 - `onSystemAction(int actionId)` -> `default void`
 - `onSystemEnter(@NonNull View systemView)` -> `default void`
 - `onSystemEntered(@NonNull View systemView)` -> `default void`
 - `onSystemExit(@NonNull View systemView)` -> `default void`
+- `pausesWhenAppHidden()` -> `default boolean`
 - `releaseSystemView(@NonNull View systemView)` -> `default void`
+- `restorePrimary(@NonNull SurfaceTexture surfaceTexture, @Nullable Bitmap lastFrame)` -> `default void`
 - `resumesWithApp()` -> `default boolean`
 
 ## `org.telegram.utils.pip.PipCoordinator`
-- `static canEnterSystemPip()` -> `boolean`
 - `dismissOtherFloating(PipSession except)` -> `void`
 - `enterSystemPip(PipSession session)` -> `boolean`
 - `static getInstance()` -> `PipCoordinator`
 - `getSessions()` -> `ArrayList<PipSession>`
 - `isActivityStarted()` -> `boolean`
+- `static isFloatingWindow(@Nullable android.view.View view)` -> `boolean`
 - `static log(String message)` -> `void`
 - `onActivityCreate(@NonNull Activity activity, @Nullable WindowVisibilityManager.Controller contentVisibility)` -> `void`
 - `onActivityDestroy(@NonNull Activity activity)` -> `void`
@@ -2743,6 +2957,7 @@
 ## `org.telegram.utils.pip.PipSession`
 - `completeExpand(@NonNull Utilities.Callback<SurfaceTexture> onTexture)` -> `void`
 - `dismiss()` -> `void`
+- `dismissByUser(boolean animated)` -> `void`
 - `enterSystemPip()` -> `boolean`
 - `expand()` -> `void`
 - `static getFloatingCornerRadius()` -> `float`
@@ -2750,12 +2965,14 @@
 - `static getFloatingTargetRect(int contentWidth, int contentHeight, @NonNull RectF out)` -> `void`
 - `getState()` -> `int`
 - `isAlive()` -> `boolean`
+- `isDismissedByUser()` -> `boolean`
 - `isFloating()` -> `boolean`
 - `onRewindCanceled()` -> `void`
 - `onRewindProgress(long timeDiff, float progress, boolean byBackSeek)` -> `void`
 - `onRewindStart(boolean forward)` -> `void`
 - `onVideoCompleted()` -> `void`
 - `release()` -> `void`
+- `setFloatingHidden(boolean hidden)` -> `void`
 - `setOwnFloating(boolean shown, boolean overlay)` -> `void`
 
 ## `org.telegram.utils.pip.PipTextureView`
@@ -2855,6 +3072,18 @@
 - `startSegment(@NonNull RoundVideoMp4Writer writer, long timelineOffsetUs, @NonNull RoundVideoSession.CameraFacing facing)` -> `void`
 - `stopSegment()` -> `boolean`
 
+## `org.telegram.utils.recorder.round.RoundVideoCameraController$OpenRequest`
+- `onClosed(@NonNull CameraDevice device)` -> `void`
+- `onDisconnected(@NonNull CameraDevice device)` -> `void`
+- `onError(@NonNull CameraDevice device, int error)` -> `void`
+- `onOpened(@NonNull CameraDevice device)` -> `void`
+- `settle()` -> `void`
+
 ## `org.telegram.utils.recorder.round.RoundVideoSession$CameraCapabilities`
 - `getMaximumZoomRatio()` -> `float`
 - `isZoomSupported()` -> `boolean`
+
+## `org.telegram.utils.wallpaper.WallpaperGiftPatternPosition`
+- `static create(Attributes attributes, float scale)` -> `WallpaperGiftPatternPosition`
+- `static deserialize(InputSerializedData data)` -> `WallpaperGiftPatternPosition`
+- `serialize(OutputSerializedData data)` -> `void`

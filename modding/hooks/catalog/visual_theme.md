@@ -1,4 +1,4 @@
-# visual / theme (3202 методов)
+# visual / theme (3257 методов)
 
 ## `org.telegram.messenger.MessagesController$PeerColor`
 - `getColor(int i, Theme.ResourcesProvider resourcesProvider)` -> `int`
@@ -39,6 +39,7 @@
 - `getButtonsGlassBackgroundColor()` -> `int`
 - `getButtonsGlassColorProvider()` -> `BlurredBackgroundColorProvider`
 - `getCastShadows()` -> `boolean`
+- `getCenterGlassRect(Rect out)` -> `boolean`
 - `static getCurrentActionBarHeight()` -> `int`
 - `getExtraHeight()` -> `int`
 - `getMeasuredHeightNoExtra()` -> `int`
@@ -513,6 +514,7 @@
 - `getIconResId()` -> `int`
 - `getImageView()` -> `ImageView`
 - `getRightIcon()` -> `ImageView`
+- `getSubtextView()` -> `TextView`
 - `getTextView()` -> `AnimatedEmojiSpan.TextViewEmojis`
 - `makeCheckView(int needCheck)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
@@ -795,7 +797,9 @@
 - `attachSheets(ActionBarLayout.LayoutContainer parentLayout)` -> `void`
 - `clearSheets()` -> `void`
 - `clearViews()` -> `void`
+- `clipsScrimUnderOccluders()` -> `boolean`
 - `closeLastFragment()` -> `boolean`
+- `closeOpenMenuOverlay(boolean invoked)` -> `boolean`
 - `closeSheet()` -> `boolean`
 - `createActionBar(Context context)` -> `ActionBar`
 - `createArticleViewer(boolean forceRecreate)` -> `ArticleViewer`
@@ -926,6 +930,7 @@
 - `setTitleOverlayText(String title, int titleId, Runnable action)` -> `void`
 - `setTitleOverlayTextIfActionBarAttached(String title, int titleId, Runnable action)` -> `void`
 - `setVisibleDialog(Dialog dialog)` -> `void`
+- `setupBulletinGlass(@NonNull Bulletin bulletin)` -> `void`
 - `showAsSheet(BaseFragment fragment)` -> `INavigationLayout[]`
 - `showAsSheet(BaseFragment fragment, BottomSheetParams params)` -> `INavigationLayout[]`
 - `showDialog(Dialog dialog)` -> `Dialog`
@@ -974,6 +979,8 @@
 - `getRightInset()` -> `int`
 - `getSheetAnimationType()` -> `int`
 - `getSheetContainer()` -> `ViewGroup`
+- `getSimpleMenuGlass()` -> `BaseFragmentSimpleGlass`
+- `getSimpleMenuOverlay()` -> `SimpleActionBarMenuOverlay`
 - `getStatusBarHeight()` -> `int`
 - `getSystemBottomInset()` -> `int`
 - `getTag()` -> `int`
@@ -988,6 +995,7 @@
 - `isFullyVisible()` -> `boolean`
 - `isKeyboardVisible()` -> `boolean`
 - `isShown()` -> `boolean`
+- `isSimpleMenuShown()` -> `boolean`
 - `isTouchOutside(float x, float y)` -> `boolean`
 - `mainContainerDispatchDraw(Canvas canvas)` -> `void`
 - `makeAttached(BaseFragment fragment)` -> `void`
@@ -1051,6 +1059,8 @@
 - `setUseLightStatusBar(boolean value)` -> `void`
 - `show()` -> `void`
 - `showDialog(Dialog dialog)` -> `boolean`
+- `showSimpleMenu(View button, ItemOptions options)` -> `void`
+- `showSimpleMenu(View button, ItemOptions options, boolean down)` -> `void`
 - `skipDismissAnimation()` -> `void`
 - `smoothContainerViewLayout()` -> `void`
 - `transitionFromRight(boolean transitionFromRight)` -> `void`
@@ -1365,6 +1375,21 @@
 - `calculateWidth(MenuItem menuItem)` -> `int`
 - `getView(MenuItem menuItem, int minimumWidth, View convertView)` -> `View`
 
+## `org.telegram.ui.ActionBar.GlassPillMenuHost`
+- `createMenuGlass(View owner)` -> `BlurredBackgroundDrawable`
+- `getButtonsGlassBackgroundColor()` -> `int`
+- `getButtonsGlassColorProvider()` -> `BlurredBackgroundColorProvider`
+- `getMenuGlassColorProvider()` -> `BlurredBackgroundColorProvider`
+- `getMenuHostView()` -> `View`
+- `getMenuItemGlassRect(@Nullable ActionBarMenuItem item, RectF out)` -> `boolean`
+- `getMenuResourcesProvider()` -> `Theme.ResourcesProvider`
+- `getMenuRise()` -> `int`
+- `getMenuView()` -> `View`
+- `getOpenMenuOverlay()` -> `SimpleActionBarMenuOverlay`
+- `setMenuGlassFrostedProgress(float progress)` -> `void`
+- `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
+- `show(FrameLayout pill, View content, boolean centered, @Nullable SimpleActionBarMenuOverlay overlay, ItemOptions options)` -> `boolean`
+
 ## `org.telegram.ui.ActionBar.INavigationLayout`
 - `animateThemedValues(Theme.ThemeInfo theme, int accentId, boolean nightTheme, boolean instant)` -> `default void`
 - `animateThemedValues(Theme.ThemeInfo theme, int accentId, boolean nightTheme, boolean instant, Runnable onDone)` -> `default void`
@@ -1441,7 +1466,11 @@
 
 ## `org.telegram.ui.ActionBar.MenuOverlayHost`
 - `getButtonsGlassColorProvider()` -> `default BlurredBackgroundColorProvider`
+- `getMenuAnchorTint()` -> `default int`
+- `getMenuDimAlpha()` -> `default int`
+- `getMenuExtraBelow()` -> `default int`
 - `getMenuHostView()` -> `default View`
+- `getMenuMaxHeight()` -> `default int`
 - `getMenuRise()` -> `default int`
 
 ## `org.telegram.ui.ActionBar.MessageDrawable`
@@ -1464,6 +1493,7 @@
 - `getShadowDrawables()` -> `Drawable[]`
 - `getTopY()` -> `int`
 - `getTransitionDrawable(int color)` -> `Drawable`
+- `isMediaType()` -> `boolean`
 - `makePath()` -> `Path`
 - `makePath(PathDrawParams pathDrawCacheParams)` -> `Path`
 - `setAlpha(int alpha)` -> `void`
@@ -1538,6 +1568,7 @@
 - `getMenuView()` -> `View`
 - `getOccupyStatusBar()` -> `boolean`
 - `getOpenMenuOverlay()` -> `SimpleActionBarMenuOverlay`
+- `getScrimOcclusions(Utilities.Callback<Path> shapes)` -> `void`
 - `getSearchFactor()` -> `float`
 - `getSearchField()` -> `EditTextBoldCursor`
 - `getSubtitle()` -> `String`
@@ -1562,6 +1593,7 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onMenuButtonPressed()` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
+- `openMenu(ActionBarMenuItem item, ActionBarPopupWindow.ActionBarPopupWindowLayout content)` -> `boolean`
 - `openSearchField(boolean animated)` -> `void`
 - `openSearchField(String text, boolean animated)` -> `void`
 - `openSearchField(boolean openKeyboard, boolean animated)` -> `boolean`
@@ -1585,7 +1617,9 @@
 - `setMenuGlassStroke(boolean stroke)` -> `void`
 - `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
 - `setMenuOverlayProvider(Utilities.Callback0Return<SimpleActionBarMenuOverlay> provider)` -> `void`
+- `setMenuPillAlpha(float alpha)` -> `void`
 - `setOccupyStatusBar(boolean value)` -> `void`
+- `setSearchCloseAnchor(@Nullable View anchor)` -> `void`
 - `setSearchFieldCaption(CharSequence caption)` -> `void`
 - `setSearchFieldHint(CharSequence hint)` -> `void`
 - `setSearchFieldText(CharSequence text)` -> `void`
@@ -1597,6 +1631,7 @@
 - `setTitleAnimated(CharSequence title, boolean fromBottom, long duration)` -> `void`
 - `setTitleAnimated(CharSequence title, boolean fromBottom, long duration, Interpolator interpolator)` -> `void`
 - `setTitleColor(int color)` -> `void`
+- `setTitleMinSideInset(int value)` -> `void`
 - `setTitlesAlpha(float alpha)` -> `void`
 - `setupGlass(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundColorProvider colorProvider)` -> `void`
 - `showActionMode()` -> `void`
@@ -1703,9 +1738,26 @@
 - `open(MenuOverlayHost host, ActionBarPopupWindow.ActionBarPopupWindowLayout content)` -> `void`
 - `open(MenuOverlayHost bar, @Nullable ActionBarMenuItem item, ActionBarPopupWindow.ActionBarPopupWindowLayout content)` -> `void`
 - `setOnClosed(Runnable onClosed)` -> `void`
+- `setOnShownChanged(@Nullable Utilities.Callback<Boolean> onShownChanged)` -> `void`
+- `updateMenuPosition()` -> `void`
 
 ## `org.telegram.ui.ActionBar.SimpleActionBarMenuOverlay$PopupState`
 - `restore()` -> `void`
+
+## `org.telegram.ui.ActionBar.SimpleButtonMenuHost`
+- `createMenuGlass(View owner)` -> `BlurredBackgroundDrawable`
+- `getButtonsGlassBackgroundColor()` -> `int`
+- `getButtonsGlassColorProvider()` -> `BlurredBackgroundColorProvider`
+- `getMenuGlassColorProvider()` -> `BlurredBackgroundColorProvider`
+- `getMenuHostView()` -> `View`
+- `getMenuItemGlassRect(@Nullable ActionBarMenuItem item, RectF out)` -> `boolean`
+- `getMenuResourcesProvider()` -> `Theme.ResourcesProvider`
+- `getMenuView()` -> `View`
+- `getOpenMenuOverlay()` -> `SimpleActionBarMenuOverlay`
+- `setButton(View button)` -> `void`
+- `setMenuDown(boolean down)` -> `void`
+- `setMenuGlassFrostedProgress(float progress)` -> `void`
+- `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
 
 ## `org.telegram.ui.ActionBar.SimpleTextView`
 - `copyScrolling(SimpleTextView textView)` -> `void`
@@ -1829,7 +1881,7 @@
 - `static changeColorAccent(float[] baseHsv, float[] accentHsv, int color, boolean isDarkTheme, int fallback)` -> `int`
 - `static clearPreviousTheme()` -> `void`
 - `static createBackgroundDrawable(ThemeInfo currentTheme, SparseIntArray currentColors, String wallpaperLink, int prevoiusPhase, boolean local)` -> `BackgroundDrawableSettings`
-- `static createBackgroundDrawable(ThemeInfo currentTheme, OverrideWallpaperInfo overrideWallpaper, SparseIntArray currentColors, File wallpaperFile, String themedWallpaperLink, int themedWallpaperFileOffset, int intensity, int previousPhase, boolean defaultTheme, boolean hasPreviousTheme, boolean isApplyingAccent, boolean wallpaperMotion, TLRPC.Document wallpaperDocument, boolean local)` -> `BackgroundDrawableSettings`
+- `static createBackgroundDrawable(ThemeInfo currentTheme, OverrideWallpaperInfo overrideWallpaper, SparseIntArray currentColors, String patternSlug, String themedWallpaperLink, int themedWallpaperFileOffset, int intensity, int previousPhase, boolean defaultTheme, boolean hasPreviousTheme, boolean isApplyingAccent, boolean wallpaperMotion, TLRPC.Document wallpaperDocument, boolean local)` -> `BackgroundDrawableSettings`
 - `static createChatResources(Context context, boolean fontsOnly)` -> `void`
 - `static createCircleDrawable(int size, int color)` -> `ShapeDrawable`
 - `static createCircleDrawable(int size, int colorTop, int colorBottom)` -> `ShapeDrawable`
@@ -1876,7 +1928,7 @@
 - `static createSimpleSelectorRoundRectDrawable(int rad, int defaultColor, int pressedColor)` -> `Drawable`
 - `static createSimpleSelectorRoundRectDrawable(int rad, int defaultColor, int pressedColor, int maskColor)` -> `Drawable`
 - `static createSimpleSelectorRoundRectDrawable(int leftTop, int rightTop, int rightBottom, int leftBottom, int defaultColor, int pressedColor, int maskColor)` -> `Drawable`
-- `static createThemePreviewImage(String pathToFile, String wallpaperPath, Theme.ThemeAccent accent)` -> `String`
+- `static createThemePreviewImage(String pathToFile, Theme.ThemeAccent accent)` -> `String`
 - `static destroyResources()` -> `void`
 - `static fillThemeValues(File file, String themeName, TLRPC.TL_theme theme)` -> `ThemeInfo`
 - `static fillingPaint(int color)` -> `Paint`
@@ -2022,10 +2074,6 @@
 - `getTextKey(boolean out)` -> `int`
 - `static of(TL_keyboard.RichButtonStyle style)` -> `IvButtonColors`
 
-## `org.telegram.ui.ActionBar.Theme$PatternsLoader`
-- `static createLoader(boolean force)` -> `void`
-- `didReceivedNotification(int id, int account, Object... args)` -> `void`
-
 ## `org.telegram.ui.ActionBar.Theme$ResourcesProvider`
 - `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `default void`
 - `getAnimatedEmojiColorFilter()` -> `default ColorFilter`
@@ -2046,7 +2094,6 @@
 
 ## `org.telegram.ui.ActionBar.Theme$ThemeAccent`
 - `fillAccentColors(SparseIntArray currentColorsNoAccent, SparseIntArray currentColors)` -> `boolean`
-- `getPathToWallpaper()` -> `File`
 - `resetAccentColorsForMyMessagesGiftThemeLight(SparseIntArray currentColors)` -> `void`
 
 ## `org.telegram.ui.ActionBar.Theme$ThemeInfo`
@@ -3016,6 +3063,7 @@
 - `draw(@NonNull Canvas canvas)` -> `void`
 - `enableInAppKeyboardOptimization()` -> `void`
 - `getBoundsWithPaddingInset(@NonNull Rect rect)` -> `void`
+- `getColorProvider()` -> `BlurredBackgroundColorProvider`
 - `getOpacity()` -> `int`
 - `getOutline(@NonNull Outline outline)` -> `void`
 - `getOutsetX()` -> `int`
@@ -3170,6 +3218,7 @@
 - `static topPanelChatActivity(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 - `static topPanelChatActivitySearchListBg(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 - `static topPanelChatActivityTags(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
+- `static topPanelTabs(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 
 ## `org.telegram.ui.Components.blur3.utils.BitmapChangeTracker`
 - `invalidate()` -> `void`
@@ -3243,6 +3292,11 @@
 - `updateColors()` -> `void`
 - `updateDayNightMode()` -> `void`
 - `updateLayoutManager()` -> `void`
+
+## `org.telegram.ui.Dictation.GlassLight`
+- `static drawReflection(Canvas c, float l, float t, float rr, float b, float radius, boolean dark, float alpha, float boost)` -> `void`
+- `static drawSpecularRim(Canvas c, float l, float t, float rr, float b, float radius, float alpha)` -> `void`
+- `static setLightColors(int a, int b)` -> `void`
 
 ## `org.telegram.ui.FilterCreateActivity$ColorImageSpan`
 - `draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint)` -> `void`
@@ -3426,6 +3480,11 @@
 - `static drawSheen(Canvas c, RectF r, boolean light, float alpha)` -> `void`
 - `static drawSheenRound(Canvas c, RectF r, float radius, boolean light, float alpha)` -> `void`
 
+## `org.telegram.ui.RtmpStreamActivity$ScreenGlassSource`
+- `createDrawable()` -> `BlurredBackgroundDrawable`
+- `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
+- `update(int width, int height)` -> `void`
+
 ## `org.telegram.ui.Stars.StarsController$ThemedTimerView`
 - `static bindColor(ThemedTimerView view, int key, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `setColor(int color)` -> `void`
@@ -3440,6 +3499,10 @@
 ## `org.telegram.ui.Stories.recorder.DominantColors`
 - `static getColors(boolean smart, Bitmap bitmap, boolean themeIsDark, Utilities.Callback<int[]> callback)` -> `void`
 - `static getColorsSync(boolean smart, Bitmap bitmap, boolean themeIsDark)` -> `int[]`
+
+## `org.telegram.ui.Stories.recorder.LivePlayerView$StreamBlurView`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `setBitmap(Bitmap bitmap)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.StoryThemeSheet`
 - `dismiss()` -> `void`

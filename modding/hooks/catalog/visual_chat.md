@@ -1,4 +1,4 @@
-# visual / chat (2225 методов)
+# visual / chat (2263 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text)` -> `CharSequence`
@@ -270,6 +270,7 @@
 - `isCheckBoxVisible()` -> `boolean`
 - `isCompactLayout()` -> `boolean`
 - `isCompactMode()` -> `boolean`
+- `isCompactTimeInName()` -> `boolean`
 - `isDraggingdAnyMusicSeekBar()` -> `boolean`
 - `isDrawNameLayout()` -> `boolean`
 - `isDrawPinnedBottom()` -> `boolean`
@@ -541,6 +542,7 @@
 - `clearTextSelection()` -> `void`
 - `closeMenu()` -> `void`
 - `static createEntriesFromMedia(ArrayList<SendMessagesHelper.SendingMediaInfo> photoPathes, boolean isSecretChat, CharSequence caption)` -> `ArrayList<MediaController.PhotoEntry>`
+- `createPillMenu(View menuView, org.telegram.ui.Components.ChannelMembershipMenu.PillGlass pill)` -> `org.telegram.ui.Components.PillMenu`
 - `createThemeDelegate()` -> `ThemeDelegate`
 - `createView(Context context)` -> `View`
 - `didLongPressCard(ChatMessageCell cell, CharacterStyle link, String card)` -> `void`
@@ -601,6 +603,7 @@
 - `getGlassHintFactory()` -> `BlurredBackgroundDrawableViewFactory`
 - `getGroup(long id)` -> `MessageObject.GroupedMessages`
 - `getGroupCall()` -> `ChatObject.Call`
+- `getGroupedMessagesMap()` -> `LongSparseArray<MessageObject.GroupedMessages>`
 - `getHeaderItem()` -> `ActionBarMenuItem`
 - `getInlineReturn()` -> `long`
 - `getInputIslandHeightTarget()` -> `float`
@@ -622,6 +625,7 @@
 - `getReplyingQuote()` -> `ReplyQuote`
 - `getResourceProvider()` -> `Theme.ResourcesProvider`
 - `getSavedDialogId()` -> `long`
+- `getScrimDim()` -> `float`
 - `getSendMessageSuggestionParams()` -> `MessageSuggestionParams`
 - `getSendMonoForumPeerId()` -> `long`
 - `getServiceHeight(View view)` -> `int`
@@ -651,9 +655,11 @@
 - `isInScheduleMode()` -> `boolean`
 - `isKeyboardVisible()` -> `boolean`
 - `isLightStatusBar()` -> `boolean`
+- `isNewsPreviewPending()` -> `boolean`
 - `isPeerNoForwards()` -> `boolean`
 - `isReplyChatComment()` -> `boolean`
 - `isReport()` -> `boolean`
+- `isSearchListShown()` -> `boolean`
 - `isSecretChat()` -> `boolean`
 - `isShouldHaveLightNavigationBarIcons()` -> `boolean`
 - `isSupportEdgeToEdge()` -> `boolean`
@@ -675,6 +681,7 @@
 - `onConfigurationChanged(android.content.res.Configuration newConfig)` -> `void`
 - `onCustomTransitionAnimation(boolean isOpen, Runnable callback)` -> `AnimatorSet`
 - `onDialogDismiss(Dialog dialog)` -> `void`
+- `onDictationListeningChanged()` -> `void`
 - `onEditTextDialogClose(boolean resetAdjust, boolean reset)` -> `void`
 - `onFactorChangeFinished(int id, float finalFactor, FactorAnimator callee)` -> `void`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
@@ -696,7 +703,7 @@
 - `openAttachMenuForCreatingSticker()` -> `void`
 - `openHashtagSearch(String hashtag)` -> `void`
 - `openHashtagSearch(String hashtag, boolean forcePublic)` -> `void`
-- `openPhotoViewerForMessage(ChatMessageCell cell, MessageObject message)` -> `void`
+- `openPhotoViewerForMessage(ChatMessageCell cell, MessageObject message)` -> `boolean`
 - `openPhotosEditor(ArrayList<SendMessagesHelper.SendingMediaInfo> photoPathes, CharSequence caption)` -> `boolean`
 - `openPollCreate(Boolean quiz)` -> `void`
 - `static openReportChat(long dialogId, String title, byte[] option, String message)` -> `ChatActivity`
@@ -730,6 +737,7 @@
 - `setInPreviewMode(boolean value)` -> `void`
 - `setKeepVoiceRecordingOnPause(boolean value)` -> `void`
 - `setMonoForumThreadMessages(int maxInboxReadId, int maxOutboxReadId, TLRPC.TL_forumTopic forumTopic)` -> `void`
+- `setNewsPreviewMessage(MessageObject message)` -> `void`
 - `setNextChannels(ArrayList<TLRPC.Chat> channels)` -> `void`
 - `setOpenImport()` -> `void`
 - `setPreloadedSticker(TLRPC.Document preloadedSticker, boolean historyEmpty)` -> `void`
@@ -847,6 +855,7 @@
 
 ## `org.telegram.ui.ChatActivity$ChatActivityFragmentView`
 - `dispatchDraw(Canvas canvas)` -> `void`
+- `dispatchGenericMotionEvent(MotionEvent event)` -> `boolean`
 - `dispatchKeyEvent(KeyEvent event)` -> `boolean`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint, boolean top)` -> `void`
@@ -1088,6 +1097,7 @@
 - `clearRichDraft()` -> `void`
 - `closeCreationLinkDialog(boolean invoked)` -> `boolean`
 - `closeKeyboard()` -> `void`
+- `closeVoiceLangMenu()` -> `boolean`
 - `createEmojiView()` -> `void`
 - `createSuggestionButton()` -> `void`
 - `didPressedBotButton(final TL_keyboard.KeyboardButtonProto button, final MessageObject replyMessageObject, final MessageObject messageObject)` -> `boolean`
@@ -1112,6 +1122,7 @@
 - `getCursorPosition()` -> `int`
 - `getDraftMessage()` -> `CharSequence`
 - `getEditField()` -> `EditTextCaption`
+- `getEditFieldBottomOffset()` -> `float`
 - `getEditText()` -> `Editable`
 - `getEditingMessageObject()` -> `MessageObject`
 - `getEffectId()` -> `long`
@@ -1122,6 +1133,9 @@
 - `getFieldText()` -> `CharSequence`
 - `getHeightWithTopView()` -> `int`
 - `getIslandTotalHeight(boolean target)` -> `float`
+- `getLineAnimationDelay()` -> `long`
+- `getLineAnimationDuration(long def)` -> `long`
+- `getLineAnimationInterpolator(android.view.animation.Interpolator def)` -> `android.view.animation.Interpolator`
 - `getLockAnimatedTranslation()` -> `float`
 - `getMessagesCount()` -> `int`
 - `getParentFragment()` -> `ChatActivity`
@@ -1129,11 +1143,13 @@
 - `getRecordCircle()` -> `RecordCircle`
 - `getRecordTimerStartTime()` -> `long`
 - `getReplyingMessageObject()` -> `MessageObject`
+- `getRestingFieldHeight()` -> `int`
 - `getSelectionLength()` -> `int`
 - `getSendButton()` -> `View`
 - `getSendButtonInternal()` -> `View`
 - `getSendMessageSuggestionParams()` -> `MessageSuggestionParams`
 - `getSendMonoForumPeerId()` -> `long`
+- `getSendRestInWindow(float[] out)` -> `boolean`
 - `getSenderSelectView()` -> `SenderSelectView`
 - `getSizeNotifierLayout()` -> `SizeNotifierFrameLayout`
 - `getSlideToCancelProgress()` -> `float`
@@ -1156,7 +1172,9 @@
 - `hidePopup(boolean byBackButton, boolean forceAnimate)` -> `boolean`
 - `hidePopup(boolean byBackButton, boolean forceAnimate, boolean waitKeyboardOpen)` -> `boolean`
 - `hideTopView(final boolean animated)` -> `void`
+- `isAiSendRecent()` -> `boolean`
 - `isCurrentPageEmoji()` -> `boolean`
+- `isDictationListening()` -> `boolean`
 - `isEditingCaption()` -> `boolean`
 - `isEditingMessage()` -> `boolean`
 - `isEphemeralMessageVisible()` -> `boolean`
@@ -1165,6 +1183,7 @@
 - `isInVideoMode()` -> `boolean`
 - `isKeyboardVisible()` -> `boolean`
 - `isMessageWebPageSearchEnabled()` -> `boolean`
+- `isPlainMediaSend()` -> `boolean`
 - `isPopupShowing()` -> `boolean`
 - `isPopupView(View view)` -> `boolean`
 - `isRecordCircle(View view)` -> `boolean`
@@ -1179,8 +1198,10 @@
 - `isTopViewVisible()` -> `boolean`
 - `isVoiceOnce()` -> `boolean`
 - `isWaitingForKeyboard()` -> `boolean`
+- `nightGlyphLayer()` -> `Paint`
 - `onAdjustPanTransitionEnd()` -> `void`
 - `onAdjustPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
+- `onAttachedToWindow()` -> `void`
 - `onBeginHide()` -> `void`
 - `onBotWebViewBackPressed()` -> `boolean`
 - `onChangedIslandTotalHeight(float newTotalHeight)` -> `void`
@@ -1282,6 +1303,7 @@
 - `startMessageTransition()` -> `void`
 - `swipeToBackEnabled()` -> `boolean`
 - `topViewVisible()` -> `float`
+- `updateAiAlways()` -> `void`
 - `updateBotWebView(boolean animated)` -> `void`
 - `updateColors()` -> `void`
 - `updateFieldHint(boolean animated)` -> `void`
@@ -1293,6 +1315,7 @@
 - `updateSendAsButton(boolean animated)` -> `void`
 - `updateSendAsButton(boolean forceHide, boolean animated)` -> `void`
 - `updateSendButtonPaid()` -> `void`
+- `static vtBinOut(float t, float[] out)` -> `void`
 
 ## `org.telegram.ui.Components.ChatActivityEnterView$ChatActivityEditTextCaption`
 - `dispatchKeyEvent(KeyEvent event)` -> `boolean`
@@ -1331,6 +1354,7 @@
 - `setDefaultSendAs(long dialogId, long newPeer)` -> `default boolean`
 
 ## `org.telegram.ui.Components.ChatActivityEnterView$ControlsView`
+- `dictCommitFlash()` -> `void`
 - `dispatchHoverEvent(MotionEvent event)` -> `boolean`
 - `hideHintView()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
@@ -1386,8 +1410,15 @@
 - `onExternalFrame(long durationMs)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `playDeleteAnimation()` -> `void`
+- `prepareTrash()` -> `void`
 - `resetAlpha()` -> `void`
+- `setDictBin(boolean on)` -> `void`
 - `setExternalFrameClock(boolean enabled)` -> `void`
+- `setSwapProgress(float t)` -> `void`
+- `setTrashLid(float open, float close)` -> `void`
+- `startTrashMorph()` -> `void`
+- `trashMouthY()` -> `float`
+- `trashTiltDeg()` -> `float`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.ChatActivityEnterView$ScrimDrawable`
@@ -1421,6 +1452,7 @@
 - `setEffect(long effectId)` -> `void`
 - `setEmoji(Drawable drawable)` -> `void`
 - `setEphemeralFactor(float factor)` -> `void`
+- `setIconDimmed(boolean dimmed)` -> `void`
 - `setLoading(boolean shown, float progress)` -> `void`
 - `setLocked(boolean locked)` -> `void`
 - `setPressed(boolean pressed)` -> `void`
@@ -1459,6 +1491,11 @@
 - `setText(CharSequence text)` -> `void`
 - `setTextColor(int color)` -> `void`
 - `setTextSize(int size)` -> `void`
+
+## `org.telegram.ui.Components.ChatActivityEnterView$TailHint`
+- `drawBgPath(Canvas canvas, float alpha)` -> `void`
+- `place(RectF pill)` -> `void`
+- `setJointPx(float joint, float px)` -> `HintView2`
 
 ## `org.telegram.ui.Components.ChatActivityEnterView$TimerView`
 - `getLeftProperty()` -> `float`
@@ -2177,8 +2214,13 @@
 - `setRecyclerView(RecyclerView recyclerView)` -> `void`
 
 ## `org.telegram.ui.Components.chat.ChatActivityMessageMetricsView`
+- `feedAction(MessageObject message, String action, String kind, String ivUrl)` -> `void`
+- `feedForwardHeader(MessageObject message, TLRPC.Chat source, android.os.Bundle args)` -> `void`
+- `feedInstantView(MessageObject message, String url)` -> `void`
+- `feedLink(MessageObject message, String url)` -> `void`
+- `feedPlay(MessageObject message)` -> `void`
 - `finish()` -> `void`
-- `init(int currentAccount, long dialogId, ViewGroup root, ViewGroup list)` -> `void`
+- `init(ChatActivity chat, long dialogId, ViewGroup root, ViewGroup list)` -> `void`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
@@ -2188,11 +2230,6 @@
 - `onScrollChanged()` -> `void`
 - `setIsUserActive()` -> `void`
 - `setViewportPadding(float left, float top, float right, float bottom)` -> `void`
-
-## `org.telegram.ui.Components.chat.ChatActivityMessageMetricsView$MessageWatcher`
-- `buildMetrics()` -> `TLRPC.TL_inputMessageReadMetric`
-- `getHeightToViewportRatioPermille()` -> `int`
-- `getSeenRangeRatioPermille()` -> `int`
 
 ## `org.telegram.ui.Components.chat.ChatActivitySearchContainer`
 - `onViewAdded(View child)` -> `void`
@@ -2256,6 +2293,7 @@
 - `setButtonOnClickListener(int buttonId, View.OnClickListener listener)` -> `void`
 - `setButtonOnFullyVisibleListener(int buttonId, OnButtonFullyVisibleListener listener)` -> `void`
 - `setCenterAccentBackground(boolean accent, boolean animated)` -> `void`
+- `setCenterMenuVisible(boolean visible)` -> `void`
 - `setOnButtonsTotalWidthChanged(OnButtonsTotalWidthChanged onButtonsTotalWidthChanged)` -> `void`
 - `setTotalVisibilityFactor(float factor)` -> `void`
 - `setVisibility(int visibility)` -> `void`

@@ -1,4 +1,4 @@
-# function / other (5773 методов)
+# function / other (6332 методов)
 
 ## `org.telegram.DispatchQueuePriority`
 - `cancelRunnable(Runnable runnable)` -> `void`
@@ -505,62 +505,10 @@
 
 ## `org.telegram.messenger.AppGlobalConfig`
 - `apply(SharedPreferences.Editor editor, TLRPC.TL_jsonObject object)` -> `boolean`
+- `dispatchChanges()` -> `void`
 - `static getInstance(int num)` -> `AppGlobalConfig`
 - `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigBoolean`
-- `get()` -> `boolean`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigBoolean$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigDouble`
-- `get()` -> `double`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigDouble$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigInt`
-- `get()` -> `int`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigInt$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigLong`
-- `get()` -> `long`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigLong$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigLongSet`
-- `contains(long id)` -> `boolean`
-- `get()` -> `Set<Long>`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigLongSet$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigString`
-- `get()` -> `String`
-- `is(String value)` -> `boolean`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigString$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigStringSet`
-- `get()` -> `Set<String>`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigStringSet$Internal`
-- `apply(SharedPreferences.Editor editor, TLRPC.JSONValue tlValue)` -> `boolean`
-- `load(SharedPreferences preferences)` -> `void`
-
-## `org.telegram.messenger.AppGlobalConfig$ConfigTime`
-- `get(TimeUnit timeUnit)` -> `long`
+- `static resaleFilterMode(ConfigString key)` -> `String`
 
 ## `org.telegram.messenger.AppStartReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -1266,6 +1214,107 @@
 - `onDataSetChanged()` -> `void`
 - `onDestroy()` -> `void`
 
+## `org.telegram.messenger.FeedReports`
+- `static closeChat(int account, Object screen)` -> `void`
+- `static connectionChanged(int account, int state)` -> `void`
+- `static event(int account, FeedTelemetry.Event event)` -> `void`
+- `static hasDialog(BaseFragment screen)` -> `boolean`
+- `static hold(int account, FeedTelemetry.Event event, String url)` -> `void`
+- `static instantViewAnswered(String url, boolean shown)` -> `void`
+- `static isCovered(BaseFragment screen)` -> `boolean`
+- `static isHalfOnScreen(View view)` -> `boolean`
+- `static isOnView(BaseFragment screen)` -> `boolean`
+- `static isVisible(BaseFragment screen)` -> `boolean`
+- `static isVisitOn(int account, Object screen, FeedTelemetry.Visit visit)` -> `boolean`
+- `static listViews(int account)` -> `FeedTelemetry.ListViews`
+- `static loggedOut(int account)` -> `void`
+- `static mediaKind(MessageObject item)` -> `String`
+- `static newVisit(FeedTelemetry.Attribution rec, int[] ids, long groupId)` -> `FeedTelemetry.Visit`
+- `static now(int account)` -> `int`
+- `static openChat(int account, Object screen)` -> `void`
+- `static resume(int account)` -> `void`
+- `static timed(int account)` -> `FeedTelemetry.Timed`
+- `static top(BaseFragment screen)` -> `Object`
+
+## `org.telegram.messenger.FeedReports$Reads`
+- `finish()` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry`
+- `static albumBounds(float top, float bottom, float photoTop, float photoBottom, float[] rows, int first, int last)` -> `float[]`
+- `static calls(List<T> items)` -> `List<List<T>>`
+- `static forwardHeader(String surface, long dialogId, int msgId, long fwdChannel, int fwdPost, int now, long randomId)` -> `Event`
+- `static inView(long dialogId, int msgId, long groupId, float top, float bottom, float viewTop, float viewBottom, Attribution attr)` -> `Entry`
+- `static keepLowest(HashMap<String, Integer> ids, String key, int id)` -> `void`
+- `static linkKind(String url, boolean telegram)` -> `String`
+- `static place(long dialogId, boolean broadcast, boolean comments, boolean bot, boolean saved)` -> `String`
+- `static source(boolean channel, long dialogId, int msgId, long fwdChannel, int fwdPost)` -> `long[]`
+
+## `org.telegram.messenger.FeedTelemetry$Attribution`
+- `with(String role)` -> `Attribution`
+
+## `org.telegram.messenger.FeedTelemetry$Entry`
+- `key()` -> `String`
+
+## `org.telegram.messenger.FeedTelemetry$Event`
+- `static decode(String line)` -> `Event`
+- `encode()` -> `String`
+- `isCall()` -> `boolean`
+
+## `org.telegram.messenger.FeedTelemetry$InFlight`
+- `add(int account, int token, int cancelAt)` -> `void`
+- `answered(int account, int token)` -> `void`
+- `dropped(int account)` -> `List<int[]>`
+- `due(int now)` -> `List<int[]>`
+- `take(int account, int token)` -> `List<int[]>`
+
+## `org.telegram.messenger.FeedTelemetry$ListViews`
+- `moved()` -> `void`
+- `still(List<long[]> rows)` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry$Outbox`
+- `static classify(String error, int code, boolean accepted)` -> `int`
+- `enqueue(Event event)` -> `void`
+- `hold(Event event)` -> `void`
+- `resume()` -> `void`
+- `size()` -> `int`
+
+## `org.telegram.messenger.FeedTelemetry$PendingLink`
+- `hold(Object key, Runnable action)` -> `void`
+- `left()` -> `void`
+- `opened(Object key)` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry$Reads`
+- `endAll()` -> `void`
+- `idle()` -> `boolean`
+- `setActive(boolean value)` -> `void`
+- `tick()` -> `void`
+- `static union(List<float[]> parts, float height)` -> `float`
+- `update(List<Entry> entries)` -> `void`
+- `userActivity()` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry$Reads$Phase`
+- `accrue(long now)` -> `void`
+- `metric()` -> `Metric`
+- `see(Entry e, long now)` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry$SameLink`
+- `repeat(String url, long now)` -> `boolean`
+
+## `org.telegram.messenger.FeedTelemetry$Screens`
+- `close(int account, Object screen)` -> `void`
+- `isLatest(int account, Object screen)` -> `boolean`
+- `open(int account, Object screen)` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry$Timed`
+- `begin(Event event, boolean media, boolean viewer)` -> `void`
+- `close()` -> `void`
+- `end()` -> `void`
+- `tick(boolean visible, boolean active, boolean viewer, Object top)` -> `void`
+- `touch(long downTime)` -> `void`
+
+## `org.telegram.messenger.FeedTelemetry$Visit`
+- `of(int msgId, long groupId)` -> `Attribution`
+
 ## `org.telegram.messenger.FeedWidgetProvider`
 - `onDeleted(Context context, int[] appWidgetIds)` -> `void`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -1640,7 +1689,7 @@
 - `setIcon(Bitmap bitmap)` -> `void`
 - `setIcon(int resId)` -> `void`
 - `setPosition(LatLng latLng)` -> `void`
-- `setRotation(int rotation)` -> `void`
+- `setRotation(float rotation)` -> `void`
 - `setTag(Object tag)` -> `void`
 
 ## `org.telegram.messenger.GoogleMapsProvider$GoogleMapView`
@@ -2394,6 +2443,7 @@
 - `findBotInAttachMenu(long id)` -> `TLRPC.TL_attachMenuBot`
 - `findStickerSetByNameInCache(String name, Utilities.Callback<TLRPC.TL_messages_stickerSet> whenFound)` -> `void`
 - `generateEmojiPreviewThemes(final ArrayList<TLRPC.TL_theme> emojiPreviewThemes, int currentAccount)` -> `void`
+- `getAiChatStyle(long dialogId)` -> `TL_aicompose.inputAiComposeStyle`
 - `getAllStickers()` -> `HashMap<String, ArrayList<TLRPC.Document>>`
 - `getAllStickersFeatured()` -> `HashMap<String, ArrayList<TLRPC.Document>>`
 - `static getAnimatedAttachMenuBotIcon(@NonNull TLRPC.TL_attachMenuBot bot, boolean selected)` -> `TLRPC.TL_attachMenuBotIcon`
@@ -2535,6 +2585,7 @@
 - `processLoadedPremiumPromo(TLRPC.TL_help_premiumPromo premiumPromo, int date, boolean cache)` -> `void`
 - `processLoadedReactions(List<TLRPC.TL_availableReaction> reactions, int hash, int date, boolean cache)` -> `void`
 - `processLoadedRecentDocuments(int type, ArrayList<TLRPC.Document> documents, boolean gif, int date, boolean replace)` -> `void`
+- `processServerAiChatStyle(long dialogId, long threadId, TLRPC.DraftMessage draft)` -> `void`
 - `processStickerSetInstallResultArchive(BaseFragment baseFragment, boolean showSettings, int type, TLRPC.TL_messages_stickerSetInstallResultArchive response)` -> `void`
 - `pushDraftVoiceMessage(long dialog_id, long topic_id, DraftVoice draft)` -> `void`
 - `pushRecentEmojiStatus(TLRPC.EmojiStatus status)` -> `void`
@@ -2563,6 +2614,7 @@
 - `searchStickerSets(boolean emojis, String query, Utilities.Callback<ArrayList<TLRPC.StickerSetCovered>> callback)` -> `void`
 - `searchStickers(boolean emojis, String lang_code, String q, Utilities.Callback<ArrayList<TLRPC.Document>> whenDone)` -> `SearchStickersKey`
 - `searchStickers(boolean emojis, String lang_code, String q, Utilities.Callback<ArrayList<TLRPC.Document>> whenDone, boolean next)` -> `SearchStickersKey`
+- `setAiChatStyle(long dialogId, TL_aicompose.inputAiComposeStyle style)` -> `void`
 - `setDoubleTapReaction(String reaction)` -> `void`
 - `setDraftFolderId(long dialogId, int folderId)` -> `void`
 - `setDraftVoiceRegion(long dialog_id, long topic_id, float left, float right)` -> `void`
@@ -2750,6 +2802,7 @@
 - `isPinnedTop()` -> `boolean`
 - `isPressingLink()` -> `boolean`
 - `isRtl()` -> `boolean`
+- `isSameWidget(RichMessageLayout other)` -> `boolean`
 - `isTranslating()` -> `boolean`
 - `needsUpdate(TL_iv.RichMessage newRichMessage, int maxWidth)` -> `boolean`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
@@ -3364,6 +3417,7 @@
 - `static getDrawable(int resId, Integer color)` -> `SvgDrawable`
 - `static getDrawableByPath(String pathString, int w, int h)` -> `SvgDrawable`
 - `static getDrawableByPath(Path path, int w, int h)` -> `SvgDrawable`
+- `static getMask(InputStream stream, int width, int height, ScaleMode scaleMode)` -> `SvgResult`
 - `static getSvgBitmap(File file, int width, int height, boolean white)` -> `SvgResult`
 - `static parseTransform(String s)` -> `Matrix`
 
@@ -3455,12 +3509,14 @@
 - `getCurrentPinnedOrder(long chatId)` -> `ArrayList<Integer>`
 - `getForumUnreadCount(long chatId)` -> `int[]`
 - `getLoadOffset(long chatId)` -> `TopicsLoadOffset`
+- `getTopIcons(long chatId)` -> `ArrayList<Long>`
 - `getTopicIconName(TLRPC.Chat chat, MessageObject message, TextPaint paint, Drawable[] drawableToSet)` -> `CharSequence`
 - `getTopicName(TLRPC.Chat chat, MessageObject message)` -> `String`
 - `getTopicRepliesCount(long dialogId, long topicId)` -> `void`
 - `getTopics(long chatId)` -> `ArrayList<TLRPC.TL_forumTopic>`
 - `getTopicsCount(long chatId)` -> `int`
 - `isLoading(long chatId)` -> `boolean`
+- `loadTopIcons(long chatId)` -> `void`
 - `loadTopic(long chatId, long topicId, Runnable runnable)` -> `void`
 - `loadTopics(long chatId)` -> `void`
 - `loadTopics(long chatId, boolean fromCache, int loadType)` -> `void`
@@ -3487,7 +3543,7 @@
 - `reorderPinnedTopics(long chatId, ArrayList<Integer> topics)` -> `void`
 - `saveLoadOffset(long chatId, int lastMessageId, int lastMessageDate, long lastTopicId)` -> `void`
 - `saveTopics(long chatId)` -> `void`
-- `searchTopics(long chatId, String query, Utilities.Callback<ArrayList<TLRPC.TL_forumTopic>> onResult)` -> `int`
+- `searchTopics(long chatId, String query, long iconEmojiId, Boolean closed, TopicsSearchOffset offset, int limit, Utilities.Callback3<ArrayList<TLRPC.TL_forumTopic>, TopicsSearchOffset, Integer> onResult)` -> `int`
 - `sortTopics(long chatId, boolean notify)` -> `void`
 - `toggleCloseTopic(long chatId, int topicId, boolean close)` -> `void`
 - `toggleShowTopic(long chatId, int topicId, boolean show)` -> `void`
@@ -3710,6 +3766,7 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `static isRunning()` -> `boolean`
 - `onBind(Intent arg2)` -> `IBinder`
+- `static onConversionFinished(MediaController.VideoConvertMessage message)` -> `void`
 - `onDestroy()` -> `void`
 - `onStartCommand(Intent intent, int flags, int startId)` -> `int`
 - `onTimeout(int startId, int fgsType)` -> `void`
@@ -3729,6 +3786,102 @@
 - `static getPermissionManagerIntent()` -> `Intent`
 - `static isCustomPermissionGranted(int permission)` -> `boolean`
 - `static isMIUI()` -> `boolean`
+
+## `org.telegram.messenger.broadcast.BroadcastController`
+- `chooseQuality()` -> `int`
+- `chooseVideoQualities()` -> `int[]`
+- `getStallCount()` -> `int`
+- `latencyMs()` -> `long`
+- `levelBitrate(int quality)` -> `long`
+- `liveSyncPosition(long edgeMs)` -> `long`
+- `playbackRate()` -> `float`
+- `rejoined()` -> `void`
+- `setNetworkClass(int networkClass)` -> `void`
+- `setRequestedVideoChannels(java.util.List<VideoChannelRequest> requests)` -> `void`
+- `setVideoWatched(boolean watched)` -> `void`
+- `start()` -> `void`
+- `stop()` -> `void`
+- `ttfbEstimateMs()` -> `double`
+- `updatePlayback(long positionMs, boolean isPlaying)` -> `void`
+
+## `org.telegram.messenger.broadcast.BroadcastController$Host`
+- `play(long timestampMs, long hostTimeMs, int offsetMs)` -> `default void`
+- `setPlaybackRate(float rate)` -> `default void`
+
+## `org.telegram.messenger.broadcast.BroadcastController$Load`
+- `isComplete()` -> `boolean`
+- `isInFlight()` -> `boolean`
+- `isLoaded()` -> `boolean`
+
+## `org.telegram.messenger.broadcast.BroadcastController$PartAnswer`
+- `static data(byte[] data, int length, long responseTimestampMs)` -> `PartAnswer`
+- `static notReady(long responseTimestampMs)` -> `PartAnswer`
+- `static rejoin()` -> `PartAnswer`
+- `static resync(long responseTimestampMs)` -> `PartAnswer`
+- `withAudioInfo(int durationMs, Map<String, Integer> videoChannels)` -> `PartAnswer`
+- `withDuration(int durationMs)` -> `PartAnswer`
+
+## `org.telegram.messenger.broadcast.BroadcastController$PartRequest`
+- `toString()` -> `String`
+
+## `org.telegram.messenger.broadcast.BroadcastController$Play`
+- `audioEndMs()` -> `long`
+- `latestEndMs()` -> `long`
+
+## `org.telegram.messenger.broadcast.BroadcastController$VideoLoad`
+- `isInFlight()` -> `boolean`
+
+## `org.telegram.messenger.broadcast.BroadcastNetwork`
+- `loadPart(BroadcastController.PartRequest request, BroadcastController.PartCallback callback)` -> `BroadcastController.Cancellable`
+- `static mapAnswer(Object response, TLRPC.TL_error error, long responseTime)` -> `BroadcastController.PartAnswer`
+- `requestLiveEdge(BroadcastController.LiveEdgeCallback callback)` -> `void`
+
+## `org.telegram.messenger.broadcast.BroadcastPartHeader`
+- `static parse(byte[] data, int length)` -> `BroadcastPartHeader`
+
+## `org.telegram.messenger.broadcast.BroadcastPartHeader$Reader`
+- `readInt32()` -> `int`
+- `readTLString()` -> `String`
+
+## `org.telegram.messenger.broadcast.EwmaBandwidthEstimator`
+- `canEstimate()` -> `boolean`
+- `getEstimate()` -> `double`
+- `getEstimateTTFB()` -> `double`
+- `sample(double durationMs, long numBytes)` -> `void`
+- `sampleTTFB(double ttfbMs)` -> `void`
+
+## `org.telegram.messenger.broadcast.EwmaBandwidthEstimator$Ewma`
+- `getEstimate()` -> `double`
+- `getTotalWeight()` -> `double`
+- `sample(double weight, double value)` -> `void`
+
+## `org.telegram.messenger.broadcast.RtmpStreamPlayer`
+- `deliver(BroadcastController.Segment segment)` -> `void`
+- `loadPart(BroadcastController.PartRequest request, BroadcastController.PartCallback callback)` -> `BroadcastController.Cancellable`
+- `log(String message)` -> `void`
+- `nowMs()` -> `long`
+- `rejoined()` -> `void`
+- `release(Runnable onReleased)` -> `void`
+- `requestLiveEdge(BroadcastController.LiveEdgeCallback callback)` -> `void`
+- `requestRejoin()` -> `void`
+- `schedule(long delayMs, Runnable action)` -> `BroadcastController.Cancellable`
+- `setNetworkClass(boolean wifi)` -> `void`
+- `setPlaybackRate(float rate)` -> `void`
+- `setUnifiedPosition(long positionMs)` -> `void`
+- `setVideoOutput(VideoOutput output, Runnable onDetached)` -> `void`
+- `setVolume(float volume)` -> `void`
+- `start()` -> `void`
+
+## `org.telegram.messenger.broadcast.RtmpStreamPlayer$PartExtractor`
+- `init(ExtractorOutput output)` -> `void`
+
+## `org.telegram.messenger.broadcast.RtmpStreamPlayer$StreamRenderersFactory`
+- `buildAudioRenderers(Context context, int extensionRendererMode, MediaCodecSelector mediaCodecSelector, boolean enableDecoderFallback, AudioSink audioSink, Handler eventHandler, AudioRendererEventListener eventListener, ArrayList<Renderer> out)` -> `void`
+- `buildVideoRenderers(Context context, int extensionRendererMode, MediaCodecSelector mediaCodecSelector, boolean enableDecoderFallback, Handler eventHandler, VideoRendererEventListener eventListener, long allowedVideoJoiningTimeMs, ArrayList<Renderer> out)` -> `void`
+
+## `org.telegram.messenger.broadcast.RtmpStreamPlayer$StreamVideoRenderer`
+- `shouldUseDetachedSurface(MediaCodecInfo codecInfo)` -> `boolean`
+- `shouldUsePlaceholderSurface(MediaCodecInfo codecInfo)` -> `boolean`
 
 ## `org.telegram.messenger.browser.Browser`
 - `static IDN_toUnicode(String host)` -> `String`
@@ -4409,6 +4562,16 @@
 - `removeFrameCallback(FrameCallback callback)` -> `void`
 - `removeFrameCallbackOnce(Runnable callback)` -> `void`
 
+## `org.telegram.messenger.utils.CompassHeading`
+- `getHeading()` -> `float`
+- `hasHeading()` -> `boolean`
+- `static isSupported()` -> `boolean`
+- `onAccuracyChanged(Sensor sensor, int accuracy)` -> `void`
+- `onSensorChanged(SensorEvent event)` -> `void`
+- `setLocation(Location location)` -> `void`
+- `start()` -> `void`
+- `stop()` -> `void`
+
 ## `org.telegram.messenger.utils.CopyUtilities`
 - `static fromHTML(String html)` -> `Spannable`
 
@@ -4611,6 +4774,7 @@
 - `static of(TL_stars.StarsAmount amount)` -> `Amount`
 - `static ofSafe(TL_stars.StarsAmount amount)` -> `Amount`
 - `round(int decimals)` -> `Amount`
+- `roundUp(int decimals)` -> `Amount`
 - `toTl()` -> `TL_stars.StarsAmount`
 
 ## `org.telegram.messenger.utils.tlutils.AmountUtils$AmountLimits`
@@ -4885,12 +5049,6 @@
 
 ## `org.telegram.messenger.video.WebmEncoder$FrameDrawer`
 - `setBreakStrategy(EditTextOutline editText)` -> `void`
-
-## `org.telegram.messenger.wallpaper.pgm.PGMImage`
-- `static read(InputStream in)` -> `Bitmap`
-- `static read(InputStream in, List<String> comments)` -> `Bitmap`
-- `static write(Bitmap bmp, OutputStream out)` -> `void`
-- `static write(Bitmap bmp, OutputStream out, List<String> comments)` -> `void`
 
 ## `org.telegram.ui.AccountFrozenAlert`
 - `static isSpamBot(int currentAccount, TLRPC.User user)` -> `boolean`
@@ -5168,6 +5326,9 @@
 ## `org.telegram.ui.Cells.DialogMeUrlCell`
 - `hasOverlappingRendering()` -> `boolean`
 
+## `org.telegram.ui.Cells.FeedItemCell`
+- `canShowMore()` -> `boolean`
+
 ## `org.telegram.ui.Cells.GroupMedia`
 - `checkBlurBitmap()` -> `void`
 - `setMessageObject(MessageObject messageObject, boolean pinnedBottom, boolean pinnedTop)` -> `void`
@@ -5325,6 +5486,14 @@
 ## `org.telegram.ui.Components.AdminLogFilterAlert2`
 - `canDismissWithSwipe()` -> `boolean`
 
+## `org.telegram.ui.Components.AiAlways`
+- `static request(int account, CharSequence text, Setting s, Utilities.Callback2<CharSequence, TLRPC.TL_error> done)` -> `int`
+
+## `org.telegram.ui.Components.AiAlways$SendFx`
+- `addMirror(View v)` -> `void`
+- `isBusy()` -> `boolean`
+- `removeMirror(View v)` -> `void`
+
 ## `org.telegram.ui.Components.AlertsCreator`
 - `static checkFormattedDateInput(ButtonWithCounterView button, NumberPicker dayPicker, NumberPicker monthPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `long`
 - `static checkPollCloseCustomDeadline(TextView button, NumberPicker dayPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `void`
@@ -5365,6 +5534,7 @@
 ## `org.telegram.ui.Components.Bulletin`
 - `static addDelegate(BaseFragment fragment, @NonNull Delegate delegate)` -> `void`
 - `static addDelegate(FrameLayout containerLayout, @NonNull Delegate delegate)` -> `void`
+- `isPillStyle()` -> `boolean`
 - `isShowing()` -> `boolean`
 - `static removeDelegate(BaseFragment fragment)` -> `void`
 - `static removeDelegate(FrameLayout containerLayout)` -> `void`
@@ -5375,6 +5545,7 @@
 
 ## `org.telegram.ui.Components.Bulletin$Layout`
 - `addCallback(@NonNull Callback callback)` -> `void`
+- `canHaveGlassBackground()` -> `boolean`
 - `removeCallback(@NonNull Callback callback)` -> `void`
 
 ## `org.telegram.ui.Components.BulletinFactory`
@@ -5391,6 +5562,13 @@
 - `addRect(RectF rectF)` -> `void`
 - `cancelRipple()` -> `void`
 - `checkTouchEvent(MotionEvent event)` -> `boolean`
+
+## `org.telegram.ui.Components.ChannelMembershipMenu`
+- `add(int icon, CharSequence text, Runnable action)` -> `ChannelMembershipMenu`
+- `add(int icon, CharSequence text, boolean destructive, Runnable action)` -> `ChannelMembershipMenu`
+- `hasMenuGlassStroke()` -> `boolean`
+- `isMenuFromPillBelow()` -> `boolean`
+- `isShowing()` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAvatarContainer`
 - `canSearch()` -> `boolean`
@@ -5488,7 +5666,6 @@
 ## `org.telegram.ui.Components.EmbedBottomSheet`
 - `canDismissWithSwipe()` -> `boolean`
 - `canDismissWithTouchOutside()` -> `boolean`
-- `checkInlinePermissions()` -> `boolean`
 
 ## `org.telegram.ui.Components.EmptyTextProgressView`
 - `hasOverlappingRendering()` -> `boolean`
@@ -5832,6 +6009,11 @@
 ## `org.telegram.ui.Components.Paint.UndoStore`
 - `canUndo()` -> `boolean`
 
+## `org.telegram.ui.Components.Paint.Views.CaptionsView`
+- `addSegment(long start, long end, CharSequence text, int[] words)` -> `void`
+- `canEdit()` -> `boolean`
+- `editNeighbour(int delta)` -> `boolean`
+
 ## `org.telegram.ui.Components.Paint.Views.EntityView`
 - `hasPanned()` -> `boolean`
 - `hasTouchDown()` -> `boolean`
@@ -5900,6 +6082,13 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `saveValues()` -> `void`
 
+## `org.telegram.ui.Components.PillMenu`
+- `addRow(View row, int heightDp, Runnable action)` -> `PillMenu`
+- `hasMenuGlassStroke()` -> `boolean`
+- `isMenuCentered()` -> `boolean`
+- `isMenuFromPillBelow()` -> `boolean`
+- `isShowing()` -> `boolean`
+
 ## `org.telegram.ui.Components.PollVotesAlert`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 - `canDismissWithSwipe()` -> `boolean`
@@ -5967,10 +6156,6 @@
 
 ## `org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet`
 - `hasChanges()` -> `boolean`
-
-## `org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet`
-- `addMyGiftsOption()` -> `void`
-- `addTONOption(int days)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.adapters.BoostAdapter`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
@@ -6234,6 +6419,9 @@
 ## `org.telegram.ui.Components.StableAnimator`
 - `addUpdateListener(AnimatorUpdateListener listener)` -> `void`
 
+## `org.telegram.ui.Components.Stardust`
+- `isAlive()` -> `boolean`
+
 ## `org.telegram.ui.Components.SubstringLayoutAnimator`
 - `cancel()` -> `void`
 
@@ -6323,6 +6511,8 @@
 ## `org.telegram.ui.Components.TranscribeButton`
 - `static canTranscribeTrial(MessageObject messageObject)` -> `boolean`
 - `static isFreeTranscribeInChat(MessageObject messageObject)` -> `boolean`
+- `static isSecret(MessageObject messageObject)` -> `boolean`
+- `static isStale(MessageObject messageObject)` -> `boolean`
 - `static isTranscribing(MessageObject messageObject)` -> `boolean`
 - `static isVideoTranscriptionOpen(MessageObject messageObject)` -> `boolean`
 
@@ -6550,6 +6740,98 @@
 ## `org.telegram.ui.DialogOrContactPickerActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 
+## `org.telegram.ui.Dictation.Dictation`
+- `static canReplaceVoice(Context context)` -> `boolean`
+- `static isEnabled()` -> `boolean`
+- `static isSimulated()` -> `boolean`
+
+## `org.telegram.ui.Dictation.DictationAi`
+- `cancel()` -> `void`
+
+## `org.telegram.ui.Dictation.DictationAsr`
+- `static addListener(Runnable r)` -> `void`
+- `static deleteAll()` -> `void`
+- `static hasUpdate(Model m)` -> `boolean`
+- `static isAllowed(int account)` -> `boolean`
+- `static isAutoDetect()` -> `boolean`
+- `static isDownloaded(Model m)` -> `boolean`
+- `static isDownloading(Model m)` -> `boolean`
+- `static isLanguageDownloaded(String lang)` -> `boolean`
+- `static isLanguageDownloading(String lang)` -> `boolean`
+- `static isLanguageEnabled(String lang)` -> `boolean`
+- `static isLoaded(Model m)` -> `boolean`
+- `static isLocalTranscription(int account)` -> `boolean`
+- `static isLocalTranscriptionAvailable(int account)` -> `boolean`
+- `static isManual(Model m)` -> `boolean`
+- `static isShowDetected()` -> `boolean`
+- `static isSupported()` -> `boolean`
+- `static isUsable()` -> `boolean`
+- `static pinToFastCores()` -> `void`
+- `static removeListener(Runnable r)` -> `void`
+
+## `org.telegram.ui.Dictation.DictationAsr$Session`
+- `cancel()` -> `void`
+
+## `org.telegram.ui.Dictation.DictationController`
+- `cancelEmbedded()` -> `void`
+- `isActive()` -> `boolean`
+- `isBusy()` -> `boolean`
+- `isEmbedded()` -> `boolean`
+- `isFinishing()` -> `boolean`
+- `isListening()` -> `boolean`
+- `static readableTone(int accent, int bg, boolean dark)` -> `int`
+- `sendEmbedded()` -> `void`
+
+## `org.telegram.ui.Dictation.DictationGlow`
+- `static isDark(int windowBackground)` -> `boolean`
+
+## `org.telegram.ui.Dictation.DictationGlowConfig`
+- `static addListener(Listener l)` -> `void`
+- `static isContrast()` -> `boolean`
+- `static load()` -> `void`
+- `static removeListener(Listener l)` -> `void`
+
+## `org.telegram.ui.Dictation.DictationLanguages`
+- `static request(int currentAccount, long dialogId)` -> `void`
+
+## `org.telegram.ui.Dictation.DictationLid`
+- `static delete(Context context)` -> `void`
+- `static isReady()` -> `boolean`
+- `static saveLanguage(String lang)` -> `void`
+
+## `org.telegram.ui.Dictation.DictationModels`
+- `static canAutoDownload()` -> `boolean`
+- `static hasModels()` -> `boolean`
+- `static hasUpdate(TLRPC.TL_transcriptionModel m, File f)` -> `boolean`
+
+## `org.telegram.ui.Dictation.DictationOverlay`
+- `addMenu(org.telegram.ui.Gifts.GiftMarketMorphMenu menu)` -> `void`
+
+## `org.telegram.ui.Dictation.DictationRebuild`
+- `isActive()` -> `boolean`
+
+## `org.telegram.ui.Dictation.DictationRecognizer`
+- `cancel()` -> `void`
+- `isSimulated()` -> `boolean`
+
+## `org.telegram.ui.Dictation.DictationTextAnimator`
+- `isAnimating()` -> `boolean`
+
+## `org.telegram.ui.Dictation.DictationTranscript`
+- `static isNewPhrase(String prev, String next)` -> `boolean`
+- `isOpen(int id)` -> `boolean`
+
+## `org.telegram.ui.Dictation.FitHintText`
+- `isVisible()` -> `boolean`
+
+## `org.telegram.ui.Dictation.LiveCaptions`
+- `static isAvailable()` -> `boolean`
+- `static isEnabled()` -> `boolean`
+- `isRunning()` -> `boolean`
+
+## `org.telegram.ui.Dictation.LiveCaptions$Speaker`
+- `checkLanguage()` -> `void`
+
 ## `org.telegram.ui.EditWidgetActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 
@@ -6706,6 +6988,10 @@
 ## `org.telegram.ui.NewContactBottomSheet`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 - `static saveContact(Context context, String phone, String firstName, String lastName, String notes, AccountInfo into)` -> `boolean`
+
+## `org.telegram.ui.NewsActivity$MorphValue`
+- `cancel()` -> `void`
+- `isRunning()` -> `boolean`
 
 ## `org.telegram.ui.OrientationController`
 - `requestPortrait()` -> `Request`
@@ -6896,6 +7182,12 @@
 - `remove(CacheControlActivity.DialogFileEntities dialogEntities)` -> `void`
 - `removeSelectedFiles()` -> `CacheControlActivity.DialogFileEntities`
 
+## `org.telegram.ui.TON.GramEarningsWithdraw`
+- `static isAvailable(int currentAccount)` -> `boolean`
+- `static loadAvailable(int currentAccount, Utilities.Callback2<Long, TLRPC.TL_error> done)` -> `void`
+- `static loadBalance(int currentAccount, Utilities.Callback2<Long, TLRPC.TL_error> done)` -> `void`
+- `static loadForPurchase(int currentAccount, Utilities.Callback2<Long, TLRPC.TL_error> done)` -> `void`
+
 ## `org.telegram.ui.TON.TONIntroActivity`
 - `isSwipeBackEnabled(MotionEvent event)` -> `boolean`
 - `saveScrollPosition()` -> `void`
@@ -6964,6 +7256,7 @@
 - `cantAccessWallet()` -> `boolean`
 - `hasWaltBalance()` -> `boolean`
 - `isBackupEnabled()` -> `boolean`
+- `static isCancelled(String error)` -> `boolean`
 - `isGaslessAvailable()` -> `boolean`
 - `isReady()` -> `boolean`
 - `onUpdate(TL_update.TL_updateWalletState update)` -> `void`
@@ -6979,9 +7272,12 @@
 - `sendNFT(String address, TL_wallet.nftItem collectible, Utilities.Callback<String> whenSent)` -> `void`
 - `sendNFT(TLRPC.User user, String address, TL_wallet.nftItem collectible, Utilities.Callback<String> whenSent)` -> `void`
 - `sendNFT(TLRPC.User user, String address, TL_wallet.nftItem collectible, String comment, Utilities.Callback<String> whenSent)` -> `void`
+- `sendPreparedMessage(PreparedMessage message, Utilities.Callback<String> whenSent, Utilities.Callback<Boolean> whenCompleted)` -> `void`
+- `sendPreparedMessage(PreparedMessage message, Utilities.Callback<String> whenSent, Utilities.Callback<Boolean> whenCompleted, Runnable whenBroadcast)` -> `void`
 
 ## `org.telegram.ui.Wallet.GramWallet$CollectiblesList`
 - `cancel()` -> `void`
+- `isCompleteSince(long since)` -> `boolean`
 - `isEndReached()` -> `boolean`
 - `isLoaded()` -> `boolean`
 - `isLoading()` -> `boolean`
@@ -6991,6 +7287,9 @@
 ## `org.telegram.ui.Wallet.GramWallet$EmulationRequest`
 - `cancel()` -> `void`
 - `cancel()` -> `void`
+
+## `org.telegram.ui.Wallet.GramWallet$PreparedMessage`
+- `isSignable()` -> `boolean`
 
 ## `org.telegram.ui.Wallet.GramWallet$SecretPhrase`
 - `isEmpty()` -> `boolean`
@@ -7060,6 +7359,9 @@
 
 ## `org.telegram.ui.Wallet.WalletActivity$WalletNestedLayout`
 - `cancelChildTouches()` -> `void`
+
+## `org.telegram.ui.Wallet.WalletAddressChipsSpan`
+- `static isChips(CharSequence text)` -> `boolean`
 
 ## `org.telegram.ui.Wallet.WalletCard2DMaterial`
 - `static isPrepared(int icon)` -> `boolean`
@@ -7145,6 +7447,9 @@
 - `isDownloaded()` -> `boolean`
 - `isDownloading()` -> `boolean`
 - `isOver()` -> `boolean`
+
+## `org.telegram.ui.bots.BotInvite`
+- `static canInvite(TLRPC.User bot)` -> `boolean`
 
 ## `org.telegram.ui.bots.BotLocation`
 - `checkObject()` -> `JSONObject`
@@ -7502,6 +7807,27 @@
 - `add(int start, int end, int style)` -> `void`
 - `finish()` -> `int[]`
 
+## `org.telegram.utils.file.pgm.PGMImage`
+- `static read(InputStream in)` -> `Bitmap`
+- `static read(InputStream in, List<String> comments)` -> `Bitmap`
+- `static write(Bitmap bmp, OutputStream out)` -> `void`
+- `static write(Bitmap bmp, OutputStream out, List<String> comments)` -> `void`
+
+## `org.telegram.utils.file.pkpass.PkPassCard`
+- `static placeholderHeight(int width)` -> `int`
+
+## `org.telegram.utils.file.pkpass.PkPassLoader`
+- `static canPreview(int account, TLRPC.Document document)` -> `boolean`
+- `static get(long documentId)` -> `PkPass`
+- `static isDisabled(int account)` -> `boolean`
+- `static isFailed(long documentId)` -> `boolean`
+- `static isPkPass(TLRPC.Document document)` -> `boolean`
+- `static load(int account, MessageObject messageObject, Runnable onDone)` -> `void`
+- `static markFailed(long documentId)` -> `void`
+
+## `org.telegram.utils.file.pkpass.PkPassParser`
+- `static parse(File file, String lang, float density)` -> `PkPass`
+
 ## `org.telegram.utils.localization.Localization`
 - `get(int resNameHash)` -> `String`
 - `getByResId(Context context, @StringRes int resId)` -> `String`
@@ -7543,7 +7869,6 @@
 
 ## `org.telegram.utils.recorder.round.RoundVideoDiagnostics`
 - `error(@NonNull String message, @NonNull Throwable error)` -> `void`
-- `getSessionId()` -> `long`
 - `isEnabled()` -> `boolean`
 - `log(@NonNull String message)` -> `void`
 
@@ -7553,6 +7878,7 @@
 - `getCameraSurface()` -> `Surface`
 - `getSecondaryCameraSurface()` -> `Surface`
 - `onCameraSessionConfigured()` -> `void`
+- `setDisplayRotation(int degrees)` -> `void`
 - `setFirstFrameListener(@Nullable Runnable listener)` -> `void`
 - `setSecondaryInputActive(boolean secondary)` -> `void`
 - `setSecondaryInputActive(boolean secondary, @Nullable Runnable firstSelectedFrameListener)` -> `void`
@@ -7587,6 +7913,7 @@
 - `render(int cameraTexture, @NonNull float[] textureMatrix, long frameTimeNs, int outputWidth, int outputHeight)` -> `void`
 - `renderPreview(int cameraTexture, @NonNull float[] textureMatrix, int outputWidth, int outputHeight)` -> `void`
 - `renderSwitch(float oldBlurRadius, float newBlur, float mix, int outputWidth, int outputHeight)` -> `void`
+- `setDisplayRotation(int degrees)` -> `void`
 - `updateInputConfiguration(@NonNull Size inputSize, int sourceCropSize)` -> `void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoOverlayRenderer$Program`
@@ -7677,9 +8004,193 @@
 - `getInputSurface()` -> `Surface`
 - `release()` -> `void`
 
+## `org.telegram.utils.server.config.ConfigBoolean`
+- `static builder()` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigBoolean$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigBoolean`
+- `defaultValue(boolean defaultValue)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigBooleanImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `boolean`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigBuilder`
+- `absentPolicy()` -> `AbsentPolicy`
+- `ifAbsent(@NonNull AbsentPolicy absentPolicy)` -> `B`
+- `name(@NonNull String name)` -> `B`
+- `register(@NonNull ConfigRegistry registry, @NonNull ConfigEntry entry)` -> `void`
+- `requireInRange(boolean inRange, Object defaultValue)` -> `void`
+- `requireName()` -> `String`
+- `storageKey(@NonNull String storageKey)` -> `B`
+
+## `org.telegram.utils.server.config.ConfigDouble`
+- `static builder()` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigDouble$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigDouble`
+- `defaultValue(double defaultValue)` -> `Builder`
+- `precision(double precision)` -> `Builder`
+- `range(double min, double max)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigDoubleImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `double`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigEntry`
+- `addListener(@NonNull Runnable listener)` -> `void`
+- `collectListeners(@NonNull Collection<Runnable> out)` -> `void`
+- `key()` -> `String`
+- `removeListener(@NonNull Runnable listener)` -> `void`
+- `setStorageKey(@NonNull String storageKey)` -> `void`
+- `storageKey()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigFloat`
+- `static builder()` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigFloat$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigFloat`
+- `defaultValue(float defaultValue)` -> `Builder`
+- `range(float min, float max)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigFloatImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `float`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigInt`
+- `static builder()` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigInt$Builder`
+- `acceptBoolean(int valueForTrue)` -> `Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigInt`
+- `defaultValue(int defaultValue)` -> `Builder`
+- `defaultValue(@NonNull IntSupplier defaultValue)` -> `Builder`
+- `range(int min, int max)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigIntImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `int`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigLong`
+- `static builder()` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigLong$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigLong`
+- `defaultValue(long defaultValue)` -> `Builder`
+- `range(long min, long max)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigLongImpl`
+- `get()` -> `long`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigLongSet`
+- `static builder()` -> `Builder`
+- `contains(long id)` -> `default boolean`
+
+## `org.telegram.utils.server.config.ConfigLongSet$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigLongSet`
+- `defaultValue(@NonNull Set<Long> defaultValue)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigLongSetImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `Set<Long>`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigRegistry`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.TL_jsonObject object)` -> `boolean`
+- `dispatchChanges()` -> `void`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `register(@NonNull ConfigEntry entry)` -> `void`
+
+## `org.telegram.utils.server.config.ConfigString`
+- `static builder()` -> `Builder`
+- `is(@Nullable String value)` -> `default boolean`
+
+## `org.telegram.utils.server.config.ConfigString$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigString`
+- `defaultValue(@Nullable String defaultValue)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigStringImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `String`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigStringSet`
+- `static builder()` -> `Builder`
+- `contains(@NonNull String value)` -> `default boolean`
+
+## `org.telegram.utils.server.config.ConfigStringSet$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigStringSet`
+- `defaultValue(@NonNull Set<String> defaultValue)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigStringSetImpl`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `get()` -> `Set<String>`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.ConfigTime`
+- `static builder()` -> `Builder`
+- `getMillis()` -> `default long`
+- `getSeconds()` -> `default long`
+
+## `org.telegram.utils.server.config.ConfigTime$Builder`
+- `build(@NonNull ConfigRegistry registry)` -> `ConfigTime`
+- `defaultValue(long defaultValue)` -> `Builder`
+- `defaultValue(@NonNull LongSupplier defaultValue)` -> `Builder`
+- `range(long min, long max)` -> `Builder`
+- `unit(@NonNull TimeUnit unit)` -> `Builder`
+
+## `org.telegram.utils.server.config.ConfigTimeImpl`
+- `get(@NonNull TimeUnit timeUnit)` -> `long`
+- `toString()` -> `String`
+
+## `org.telegram.utils.server.config.LongValueEntry`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
+- `load(@NonNull SharedPreferences preferences)` -> `void`
+- `value()` -> `long`
+
+## `org.telegram.utils.twidget.WidgetAttackRunner`
+- `run()` -> `void`
+
+## `org.telegram.utils.twidget.WidgetAttackRunner$Run`
+- `actionCount()` -> `int`
+- `actionsText()` -> `String`
+- `awaitLoaded(long timeoutMs)` -> `void`
+- `haptics()` -> `int`
+- `hapticsAfter(int count)` -> `int`
+- `hapticsBefore(int count)` -> `int`
+- `onAction(JSONObject action)` -> `void`
+- `onDiagnostics(JSONObject value)` -> `void`
+- `onFailure(String message)` -> `void`
+- `onFrame(WidgetSandboxSession session)` -> `void`
+- `onGesture(boolean x, boolean y, boolean hold)` -> `void`
+- `onLeak(String leak)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetBootRunner`
+- `run()` -> `void`
+- `setExpect(int ms)` -> `WidgetBootRunner`
+- `setHold(int ms)` -> `WidgetBootRunner`
+
 ## `org.telegram.utils.twidget.WidgetCanvas`
-- `allocationBytes()` -> `long`
-- `bitmap()` -> `Bitmap`
 - `read(int x, int y, int width, int height)` -> `byte[]`
 - `release()` -> `void`
 - `run(int width, int height, int[] ops, Resources resources)` -> `void`
@@ -7688,11 +8199,116 @@
 ## `org.telegram.utils.twidget.WidgetCanvas$Blend`
 - `static apply(Paint target, int index)` -> `void`
 
+## `org.telegram.utils.twidget.WidgetConformanceRunner`
+- `static hostileClientCheck(android.content.Context context, Progress progress)` -> `Runnable`
+- `static poolCheck(android.content.Context context, Progress progress)` -> `Runnable`
+- `static read(File file)` -> `String`
+- `run()` -> `void`
+
+## `org.telegram.utils.twidget.WidgetConformanceRunner$Bubble`
+- `down(float x, float y)` -> `void`
+- `hold(long ms, float x, float y)` -> `void`
+- `move(float x, float y)` -> `void`
+- `release()` -> `void`
+- `tap(float[] at, long holdMs)` -> `void`
+- `up(float x, float y)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetConformanceRunner$Run`
+- `await(Utilities.CallbackReturn<JSONObject, Boolean> until, long timeoutMs)` -> `void`
+- `awaitClaim(long timeoutMs)` -> `boolean[]`
+- `awaitDead(long timeoutMs)` -> `void`
+- `checks(JSONArray ids)` -> `int[]`
+- `dead()` -> `String`
+- `onAction(JSONObject action)` -> `void`
+- `onDiagnostics(JSONObject diagnostics)` -> `void`
+- `onFailure(String message)` -> `void`
+- `onFrame(WidgetSandboxSession session)` -> `void`
+- `onGesture(boolean x, boolean y, boolean hold)` -> `void`
+- `onRequest(long id, String data, boolean wallet)` -> `void`
+- `onVerdict(String json)` -> `void`
+- `settle(JSONArray ids, int[] before)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetDisplayList`
+- `cursor()` -> `Cursor`
+- `static invalid()` -> `IllegalArgumentException`
+- `static parse(byte[] bytes, int maxCommands)` -> `WidgetDisplayList`
+- `string(int index)` -> `String`
+- `stringBytes(int index)` -> `int`
+- `static toJson(byte[] bytes)` -> `String`
+
+## `org.telegram.utils.twidget.WidgetDisplayList$Cursor`
+- `count(int max, int words)` -> `int`
+- `f()` -> `float`
+- `floats(float[] out, int n)` -> `void`
+- `i()` -> `int`
+- `op(int start, int k)` -> `int`
+- `ops(int n)` -> `int`
+- `rect(RectF out)` -> `RectF`
+- `skip(int words)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetEngine`
+- `static attackScan(boolean enabled)` -> `void`
+- `static conformance(boolean enabled)` -> `void`
+- `static current()` -> `WidgetEngine`
+- `hung(long session)` -> `void`
+- `static limits(byte[] json)` -> `void`
+- `static utf8(String value)` -> `byte[]`
+
+## `org.telegram.utils.twidget.WidgetEngineBackend`
+- `canvasRead(int id, int x, int y, int width, int height)` -> `byte[]`
+- `canvasRelease(int id)` -> `void`
+- `canvasRun(int id, int width, int height, int[] ops)` -> `void`
+- `createFont(byte[] encodedFamilies, float size, int weight, boolean italic, byte[] encodedFeatures)` -> `float[]`
+- `formatIntl(byte[] request)` -> `byte[]`
+- `loadImage(int id, byte[] encodedUrl)` -> `float[]`
+- `record(byte[] encodedList, byte[] encodedComposition, double nativeClock, int width, int height, float density, float layoutMs, int passes, int builds)` -> `void`
+- `recordLayer(int index, int version, byte[] encodedList)` -> `void`
+- `selectableText(byte[] encodedRuns)` -> `void`
+- `signal(int kind, byte[] message)` -> `void`
+- `state(int bits, float delay)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetEngineBackend$Stats`
+- `static start()` -> `void`
+
+## `org.telegram.utils.twidget.WidgetEnginePreload`
+- `doPreload(ApplicationInfo appInfo)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetEngineService`
+- `static isEngineProcess()` -> `boolean`
+- `onBind(Intent intent)` -> `IBinder`
+- `onCreate()` -> `void`
+- `onUnbind(Intent intent)` -> `boolean`
+- `static preload(String apk)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetEngineService$Memory`
+- `static sessionEnded()` -> `void`
+- `static sessionStarted()` -> `void`
+- `static start()` -> `void`
+
+## `org.telegram.utils.twidget.WidgetFileGate`
+- `static instance()` -> `WidgetFileGate`
+- `onTransact(int code, Parcel data, Parcel reply, int flags)` -> `boolean`
+
 ## `org.telegram.utils.twidget.WidgetFrameNode$Node`
 - `beginRecording()` -> `Canvas`
+- `canDraw(Canvas canvas)` -> `boolean`
+- `discard()` -> `void`
+- `endRecording()` -> `void`
+- `recorded()` -> `boolean`
 
 ## `org.telegram.utils.twidget.WidgetFrameNode$PictureNode`
 - `beginRecording()` -> `Canvas`
+
+## `org.telegram.utils.twidget.WidgetGate`
+- `answered(boolean answered)` -> `void`
+- `static copyText(String text)` -> `boolean`
+- `haptic(boolean visible)` -> `boolean`
+- `static link(String url, boolean telegram)` -> `boolean`
+- `press()` -> `void`
+- `privileged(boolean visible)` -> `boolean`
+- `request(String data, boolean withWallet, boolean visible)` -> `boolean`
+- `static storageCommit(String commit)` -> `boolean`
+- `walletCall(String call, boolean visible)` -> `boolean`
 
 ## `org.telegram.utils.twidget.WidgetGestureArbiter`
 - `static action(int verdict)` -> `int`
@@ -7708,6 +8324,23 @@
 - `release()` -> `void`
 - `tick(double t)` -> `int`
 - `up(double t, double x, double y)` -> `int`
+
+## `org.telegram.utils.twidget.WidgetHostileClientCheck`
+- `run()` -> `void`
+
+## `org.telegram.utils.twidget.WidgetHostileClientCheck$DisplayList`
+- `backdrop(float x, float y, float w, float h, float blur)` -> `void`
+- `bytes()` -> `byte[]`
+- `bytes(int padding)` -> `byte[]`
+- `fill(float x, float y, float w, float h, int color)` -> `void`
+- `filter(float x, float y, float w, float h, int kind, float amount)` -> `void`
+- `group(float x, float y, float w, float h, float opacity)` -> `void`
+- `groupPop()` -> `void`
+- `pop()` -> `void`
+- `text(float x, float y, int font, int string)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetHostileClientCheck$Tally`
+- `call(Call call)` -> `void`
 
 ## `org.telegram.utils.twidget.WidgetMedia`
 - `static anchorBottom(String url, WidgetSandboxMessage message)` -> `boolean`
@@ -7725,12 +8358,17 @@
 - `static onHidden(WidgetSandboxMessage message)` -> `void`
 - `static onKillSwitch()` -> `void`
 - `static onMessageSent(int account, long dialogId, int oldId, int newId)` -> `void`
+- `static onProfileDataEdited(int account, long botId, String chatData)` -> `void`
 - `static onShown(WidgetSandboxMessage message)` -> `void`
 - `static onStateCleared(int account)` -> `void`
+- `static previewRichMessage(int account, TLRPC.BotInlineResult result)` -> `TL_iv.RichMessage`
 - `static previewUrl(int account, TLRPC.BotInlineResult result)` -> `String`
+- `static profileWidget(int account, long botId, TL_bots.TL_botProfileWidget widget)` -> `WidgetSandboxMessage`
 - `static register(String url, RichWidgetBlock block)` -> `void`
 - `static registered(String url)` -> `RichWidgetBlock`
+- `static releasePage(WidgetSandboxMessage message)` -> `void`
 - `static richMessage(MessageObject object, TLRPC.TL_messageMediaWidget media)` -> `TL_iv.RichMessage`
+- `static setPage(WidgetSandboxMessage message, PageHost host)` -> `void`
 - `static whenShownHeightsKnown(Runnable then, long limitMs)` -> `void`
 - `static widgetWidthPx(String url, int bubbleWidthPx)` -> `int`
 
@@ -7745,17 +8383,92 @@
 - `put(int width, int height)` -> `boolean`
 - `put(int width, int height, boolean anchorBottom)` -> `boolean`
 
+## `org.telegram.utils.twidget.WidgetMedia$Poll`
+- `key()` -> `String`
+
 ## `org.telegram.utils.twidget.WidgetPng`
 - `static decodeBroken(byte[] bytes)` -> `Bitmap`
 
+## `org.telegram.utils.twidget.WidgetPoolCheck`
+- `run()` -> `void`
+
+## `org.telegram.utils.twidget.WidgetPoolCheck$Widget`
+- `await(long ms)` -> `boolean`
+- `close()` -> `void`
+- `live()` -> `boolean`
+- `onDiagnostics(JSONObject diagnostics)` -> `void`
+- `onEngineDied()` -> `void`
+- `onEngineEvicted()` -> `void`
+- `onFailure(String message)` -> `void`
+- `onFrame(WidgetSandboxSession session)` -> `void`
+- `onGesture(boolean x, boolean y, boolean hold)` -> `void`
+- `process()` -> `int`
+- `show(boolean shown)` -> `void`
+- `start()` -> `Widget`
+
+## `org.telegram.utils.twidget.WidgetRemoteEngine`
+- `answerRequest(long session, long request, int failure, byte[] result)` -> `void`
+- `background()` -> `void`
+- `create(Context context, String html, String theme, float width, float density, int cpuMultiplier, String locale, String storage, String sdk, String stoppedLabel, boolean visible, WidgetSandboxBackend backend)` -> `long`
+- `data(long session, byte[] data)` -> `void`
+- `debugCallback(long session)` -> `IWidgetEngineCallback`
+- `debugDrop()` -> `void`
+- `debugNoFilter(boolean noFilter)` -> `void`
+- `debugProcessOf(long session)` -> `int`
+- `debugState()` -> `String`
+- `destroy(long session)` -> `void`
+- `expect()` -> `void`
+- `hover(long session, int action, float x, float y, int modifiers)` -> `void`
+- `hung(long session)` -> `void`
+- `prewarm(Context context)` -> `void`
+- `repaint(long session)` -> `void`
+- `safeArea(long session, byte[] area)` -> `void`
+- `theme(long session, byte[] theme)` -> `void`
+- `tick(long session, float timeMs, boolean frame, boolean animate, boolean paint)` -> `void`
+- `touch(long session, int action, float x, float y, int pointer, boolean primary, boolean mouse, int modifiers, int button)` -> `void`
+- `visible(long session, boolean visible)` -> `void`
+- `width(long session, float width)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetRemoteEngine$Client`
+- `canvasRead(int id, int x, int y, int width, int height)` -> `byte[]`
+- `canvasRelease(int id)` -> `void`
+- `canvasRun(int id, int width, int height, int[] ops)` -> `void`
+- `defineFont(int id, byte[] families, float size, int weight, boolean italic, byte[] features)` -> `float[]`
+- `defineImage(int id, int width, int height, byte[] pixels)` -> `void`
+- `deleteFont(int id)` -> `void`
+- `part(byte[] value)` -> `void`
+- `record(byte[] list, byte[] composition, double clock, int width, int height, float density, float layoutMs, int passes, int builds)` -> `void`
+- `recordLayer(int index, int version, byte[] list)` -> `void`
+- `selectableText(byte[] runs)` -> `void`
+- `signal(int kind, byte[] message)` -> `void`
+- `state(int bits, float delay)` -> `void`
+- `textWidth(int id, byte[] text)` -> `float`
+
+## `org.telegram.utils.twidget.WidgetRemoteEngine$EngineProcess`
+- `full()` -> `boolean`
+- `onBindingDied(ComponentName name)` -> `void`
+- `onNullBinding(ComponentName name)` -> `void`
+- `onServiceConnected(ComponentName name, IBinder binder)` -> `void`
+- `onServiceDisconnected(ComponentName name)` -> `void`
+
 ## `org.telegram.utils.twidget.WidgetSandboxBackend`
+- `static checkJsonDepth(String json)` -> `void`
+- `createFont(byte[] encodedFamilies, float size, int weight, boolean italic, byte[] encodedFeatures)` -> `float[]`
+- `static decodeImage(String url, long imageBytes)` -> `Bitmap`
+- `defineFont(int id, byte[] encodedFamilies, float size, int weight, boolean italic, byte[] encodedFeatures)` -> `float[]`
+- `defineImage(int id, int width, int height, byte[] pixels)` -> `void`
 - `static featureSettings(String features)` -> `String`
 - `formatIntl(byte[] request)` -> `byte[]`
 - `loadImage(int id, byte[] encodedUrl)` -> `float[]`
+- `static metrics(int id, Paint device, float density, Rect bounds)` -> `float[]`
 - `record(byte[] encodedList, byte[] encodedComposition, double nativeClock, int width, int height, float density, float layoutMs, int passes, int builds)` -> `void`
 - `recordLayer(int index, int version, byte[] encodedList)` -> `void`
 - `selectableText(byte[] encodedRuns)` -> `void`
+- `session()` -> `WidgetSandboxSession`
 - `signal(int kind, byte[] message)` -> `void`
+- `state(int bits, float delay)` -> `void`
+- `static text(byte[] value)` -> `String`
+- `static typeface(String families, int weight, boolean italic)` -> `Typeface`
 
 ## `org.telegram.utils.twidget.WidgetSandboxIntl`
 - `static format(String json)` -> `String`
@@ -7782,6 +8495,8 @@
 - `onCopyText(String text)` -> `void`
 - `onCursor(String cursor)` -> `void`
 - `onDiagnostics(JSONObject diagnostics)` -> `void`
+- `onEngineDied()` -> `void`
+- `onEngineEvicted()` -> `void`
 - `onFailure(String message)` -> `void`
 - `onFrame(WidgetSandboxSession from)` -> `void`
 - `onGesture(boolean x, boolean y, boolean hold)` -> `void`
@@ -7799,7 +8514,9 @@
 - `setDarkTheme(boolean dark)` -> `void`
 - `setData(String data)` -> `void`
 - `setEvents(Events events)` -> `void`
+- `setPageGeometry(float top, float bottom, float left, float right, float chromeTop, float chromeBottom, float viewportHeight)` -> `void`
 - `setPaused(boolean paused)` -> `void`
+- `setProcessKey(long key)` -> `void`
 - `setSafeArea(float bottom, float corner, boolean exact)` -> `void`
 - `setSdk(String locale, String storage)` -> `void`
 - `setTheme(String theme)` -> `void`
@@ -7812,6 +8529,7 @@
 
 ## `org.telegram.utils.twidget.WidgetSandboxMessage$Events`
 - `onCopyText(WidgetSandboxMessage message, String text)` -> `default void`
+- `onEngineDied(WidgetSandboxMessage message, boolean restart)` -> `default void`
 - `onLoadedFrame(WidgetSandboxMessage message)` -> `default void`
 - `onRequest(WidgetSandboxMessage message, long id, String data, boolean wallet)` -> `default void`
 - `onResized(WidgetSandboxMessage message)` -> `default void`
@@ -7819,20 +8537,26 @@
 - `onWallet(WidgetSandboxMessage message, long id, JSONObject call)` -> `default void`
 - `onWatchPublicData(WidgetSandboxMessage message)` -> `default void`
 
+## `org.telegram.utils.twidget.WidgetSandboxNative`
+- `static available()` -> `boolean`
+
 ## `org.telegram.utils.twidget.WidgetSandboxPainter`
-- `static argb(JSONObject json, String key)` -> `int`
-- `static floats(JSONArray array, float[] out, int count, float... fallback)` -> `void`
-- `static lineStyle(Paint paint, JSONObject json, float width, float defaultMiter)` -> `void`
-- `paint(Canvas canvas, JSONArray list, Resources resources, float density)` -> `void`
-- `static readPath(JSONObject json, Path into)` -> `Path`
-- `static readRect(JSONObject json, String key, RectF out)` -> `RectF`
-- `static stopColors(JSONArray stops)` -> `int[]`
+- `beginFrame(int width, int height)` -> `void`
+- `static lineStyle(Paint paint, float width, int cap, int join, float miter, float[] dashes, float dashOffset)` -> `void`
+- `paint(Canvas canvas, WidgetDisplayList list, Resources resources, float density, float left, float top, float right, float bottom)` -> `void`
 
 ## `org.telegram.utils.twidget.WidgetSandboxPainter$Effects`
-- `static backdrop(WidgetSandboxPainter painter, State s, JSONArray list, int end, JSONObject command, Resources resources, float density)` -> `void`
-- `static beginFilter(FilterFrame frame, RectF box, JSONArray functions, float density)` -> `Canvas`
-- `static effect(JSONArray functions, float density, Shader.TileMode edges)` -> `RenderEffect`
+- `static backdrop(WidgetSandboxPainter painter, State s, WidgetDisplayList list, int end, Filters functions, RectF box, float[] corners, Resources resources, float density)` -> `void`
+- `static beginFilter(WidgetSandboxPainter painter, FilterFrame frame, RectF box, Filters functions, float density)` -> `Canvas`
+- `static effect(Filters functions, float density, Shader.TileMode edges)` -> `RenderEffect`
 - `static endFilter(FilterFrame frame, float density)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetSandboxPainter$Filters`
+- `size()` -> `int`
+
+## `org.telegram.utils.twidget.WidgetSandboxPainter$State`
+- `push()` -> `void`
+- `push(boolean layer)` -> `void`
 
 ## `org.telegram.utils.twidget.WidgetSandboxResources`
 - `static prepare(Context context)` -> `File`
@@ -7844,22 +8568,33 @@
 - `closed()` -> `boolean`
 - `static disabledByConfig()` -> `boolean`
 - `dump()` -> `String`
+- `engineSession()` -> `long`
 - `ensureDisplayList()` -> `void`
+- `static expectSession()` -> `void`
 - `failure()` -> `String`
 - `frame()` -> `Frame`
 - `hasLoadedFrame()` -> `boolean`
 - `hover(int action, float x, float y, int modifiers)` -> `void`
 - `loaded()` -> `boolean`
+- `onEngineDied()` -> `void`
+- `onEngineEvicted()` -> `void`
 - `onRecorded(float parseMs, float canvasMs)` -> `void`
 - `onWorkerFrame(WidgetFrameNode node, Layer[] layers, double clockOffset, int width, int height, float layout, float record, int passes, int builds, int ops, WidgetText text)` -> `void`
 - `onWorkerSignal(int kind, String message)` -> `void`
+- `onWorkerState(int bits, float delay)` -> `void`
+- `static prewarmEngine(Context context)` -> `void`
+- `static processKey(int account, long botId)` -> `long`
 - `releaseScripts()` -> `void`
 - `scriptsReleased()` -> `boolean`
 - `setAttackListener(Utilities.Callback<String> listener)` -> `void`
 - `setConformanceListener(Utilities.Callback<String> listener)` -> `void`
 - `setDarkTheme(boolean dark)` -> `void`
 - `setData(String data)` -> `void`
+- `static setDebugNoFilter(boolean noFilter)` -> `void`
+- `static setDebugProcesses(int max, boolean zygote)` -> `void`
+- `static setInProcessEngine(boolean inProcess)` -> `void`
 - `setListener(Listener listener)` -> `void`
+- `setProcessKey(long key)` -> `void`
 - `setSafeArea(String area)` -> `void`
 - `setSdk(String json)` -> `void`
 - `setStressListener(Utilities.Callback2<Integer, String> listener)` -> `void`
@@ -7867,6 +8602,7 @@
 - `setVisible(boolean visible)` -> `void`
 - `setWidthPx(int width)` -> `void`
 - `setWorkListener(Utilities.Callback<float[]> listener)` -> `void`
+- `shown()` -> `boolean`
 - `start(int widthPx, boolean holdScripts)` -> `void`
 - `touch(int action, float x, float y, int pointer, boolean primary)` -> `void`
 - `touch(int action, float x, float y, int pointer, boolean primary, boolean mouse, int modifiers, int button)` -> `void`
@@ -7879,10 +8615,67 @@
 - `onAction(JSONObject action)` -> `default void`
 - `onCopyText(String text)` -> `default void`
 - `onCursor(String cursor)` -> `default void`
+- `onEngineDied()` -> `default void`
+- `onEngineEvicted()` -> `default void`
 - `onRequest(long id, String data, boolean wallet)` -> `default void`
 - `onStorageCommit(String area, JSONObject values)` -> `default void`
 - `onWallet(long id, JSONObject call)` -> `default void`
 - `onWatchPublicData(boolean on)` -> `default void`
 
+## `org.telegram.utils.twidget.WidgetStressRunner`
+- `run()` -> `void`
+- `setDrag(boolean drag)` -> `WidgetStressRunner`
+
+## `org.telegram.utils.twidget.WidgetStressRunner$Probe`
+- `noteDead(JSONObject diagnostics, long created)` -> `void`
+- `on(int kind, String message)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetStressRunner$Recorder`
+- `doFrame(long nanos)` -> `void`
+- `frames(double seconds)` -> `JSONObject`
+- `noteGap(double gap)` -> `void`
+- `renderer()` -> `JSONObject`
+- `start()` -> `void`
+- `stop()` -> `void`
+
 ## `org.telegram.utils.twidget.WidgetText`
 - `static parse(String json, Fonts fonts, float density)` -> `WidgetText`
+
+## `org.telegram.utils.wallpaper.WallpaperFiles`
+- `static copy(File fromFile, File toFile)` -> `boolean`
+- `static deleteLegacyFiles()` -> `void`
+- `static getPicturesDirectory()` -> `File`
+- `static saveBitmap(Bitmap bitmap, Bitmap.CompressFormat format, int quality, File toFile)` -> `boolean`
+- `static setPicturesDirectory(File dir, File legacyDir)` -> `void`
+- `static themePicture(String link)` -> `File`
+- `static userPicture(String name)` -> `File`
+
+## `org.telegram.utils.wallpaper.WallpaperImageStore`
+- `static contains(String name)` -> `boolean`
+- `static load(String name)` -> `Bitmap`
+- `static photoName(long wallpaperId)` -> `String`
+- `static save(String name, Bitmap bitmap)` -> `boolean`
+- `static setDirectory(File dir)` -> `void`
+- `static thumbName(long themeId)` -> `String`
+
+## `org.telegram.utils.wallpaper.WallpaperMaskLoader`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `static getPatternName(TLRPC.WallPaper wallPaper)` -> `String`
+- `static load(int account, TLRPC.WallPaper wallPaper, Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
+- `static load(int account, String slug, @Nullable TLRPC.Document document, @Nullable Object parentObject, @Nullable Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
+
+## `org.telegram.utils.wallpaper.WallpaperMaskStore`
+- `static contains(Key key)` -> `boolean`
+- `static isBundled(String slug)` -> `boolean`
+- `static load(Key key)` -> `WallpaperBitmapHolder`
+- `static loadBundled()` -> `WallpaperBitmapHolder`
+- `static loadLocal(String slug)` -> `WallpaperBitmapHolder`
+- `static loadOrCreate(Key key, Source source)` -> `WallpaperBitmapHolder`
+- `static screenWidth()` -> `int`
+- `static setDirectory(File dir)` -> `void`
+
+## `org.telegram.utils.wallpaper.WallpaperMaskStore$Key`
+- `fileName()` -> `String`
+- `static of(String slug)` -> `Key`
+- `static of(String slug, int width)` -> `Key`
+- `static ofBundled()` -> `Key`

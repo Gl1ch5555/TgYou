@@ -1,4 +1,4 @@
-# visual / settings (391 методов)
+# visual / settings (410 методов)
 
 ## `org.telegram.messenger.SharedConfig`
 - `static measureDevicePerformanceClass()` -> `int`
@@ -146,8 +146,31 @@
 - `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getTitle()` -> `CharSequence`
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
+- `onFragmentCreate()` -> `boolean`
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
 - `useSimpleActionBar()` -> `boolean`
+
+## `org.telegram.ui.Dictation.SpeechSettingsActivity`
+- `createView(Context context)` -> `View`
+- `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
+- `getResourceProvider()` -> `Theme.ResourcesProvider`
+- `getTitle()` -> `CharSequence`
+- `onClick(UItem item, View view, int position, float x, float y)` -> `void`
+- `onFragmentDestroy()` -> `void`
+- `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
+- `useSimpleActionBar()` -> `boolean`
+
+## `org.telegram.ui.Dictation.SpeechSettingsActivity$Row`
+- `onClick()` -> `void`
+- `onDraw(Canvas canvas)` -> `void`
+- `onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo info)` -> `void`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(android.view.MotionEvent e)` -> `boolean`
+- `performAccessibilityAction(int action, android.os.Bundle arguments)` -> `boolean`
+- `setDivider(boolean divider)` -> `void`
+- `update()` -> `void`
 
 ## `org.telegram.ui.HeaderSettingsActivity`
 - `createView(Context context)` -> `View`

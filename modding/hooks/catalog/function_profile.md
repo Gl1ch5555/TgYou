@@ -1,4 +1,4 @@
-# function / profile (104 методов)
+# function / profile (125 методов)
 
 ## `org.telegram.tgnet.TLRPC$ProfileTab`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ProfileTab`
@@ -110,6 +110,27 @@
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_bots$TL_botProfileWidget`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_botProfileWidget`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_bots$editProfileWidgetChatData`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_bots$editProfileWidgetData`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_bots$getProfileWidgetPublicData`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.messages_WidgetPublicData`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_bots$getProfileWidgetQueryAnswer`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.TL_messages_botWidgetQueryAnswer`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeUserProfile`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 
@@ -127,6 +148,18 @@
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_keyboardButtonUserProfile_layer228`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_update$TL_updateBotProfileWidget`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_update$TL_updateBotProfileWidgetData`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_update$TL_updateBotProfileWidgetQuery`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.ui.Business.ProfileHoursCell`
 - `processColor(int color)` -> `int`
@@ -159,6 +192,9 @@
 
 ## `org.telegram.ui.ChannelColorActivity$ProfilePreview`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
+
+## `org.telegram.ui.Components.BotProfileWidgetPage`
+- `hasLoadedFrame()` -> `boolean`
 
 ## `org.telegram.ui.Components.PollVotesAlert$UserCell`
 - `addColorKeys(java.util.HashSet<Integer> colors)` -> `void`
@@ -235,3 +271,8 @@
 
 ## `org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet$UserCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
+
+## `org.telegram.utils.twidget.WidgetProfileDebug`
+- `static override(long bot)` -> `TL_bots.TL_botProfileWidget`
+- `static set(Context context, String file, long bot)` -> `boolean`
+- `static watch(WidgetSandboxMessage message)` -> `void`

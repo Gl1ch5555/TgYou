@@ -1,4 +1,4 @@
-# function / call (664 методов)
+# function / call (802 методов)
 
 ## `org.telegram.PhoneFormat.CallingCodeInfo`
 - `format(String orig)` -> `String`
@@ -156,6 +156,12 @@
 - `static emojify(byte[] sha256)` -> `String[]`
 - `static emojifyForCall(byte[] sha256)` -> `String[]`
 
+## `org.telegram.messenger.voip.GroupCallEngine`
+- `static getDebugOverride()` -> `String`
+- `static getName(int account)` -> `String`
+- `static isReference(int account)` -> `boolean`
+- `static setDebugOverride(String value)` -> `void`
+
 ## `org.telegram.messenger.voip.GroupCallMessage`
 - `isOut()` -> `boolean`
 - `isSendConfirmed()` -> `boolean`
@@ -187,7 +193,7 @@
 - `static destroyInstance()` -> `void`
 - `static getConnectionMaxLayer()` -> `int`
 - `static getGlobalServerConfig()` -> `ServerConfig`
-- `static makeInstance(String version, Config config, String persistentStateFilePath, Endpoint[] endpoints, Proxy proxy, int networkType, EncryptionKey encryptionKey, VideoSink remoteSink, long videoCapturer, NativeInstance.AudioLevelsCallback audioLevelsCallback)` -> `NativeInstance`
+- `static makeInstance(String version, Config config, String persistentStateFilePath, Endpoint[] endpoints, Proxy proxy, int networkType, EncryptionKey encryptionKey, VideoSink remoteSink, long videoCapturer, NativeInstance.AudioLevelsCallback audioLevelsCallback, int audioDeviceMode, String opusDnnWeightsPath)` -> `NativeInstance`
 - `static setBufferSize(int size)` -> `void`
 - `static setGlobalServerConfig(String serverConfigJson)` -> `void`
 
@@ -220,16 +226,38 @@
 - `toString()` -> `String`
 
 ## `org.telegram.messenger.voip.NativeInstance`
+- `addIncomingVideoOutput(int quality, String endpointId, SsrcGroup[] ssrcGroups, VideoSink remoteSink, long userId)` -> `long`
+- `getIncomingVideoSink(String endpointId)` -> `VideoSink`
+- `static getOwnAudioLevel()` -> `float`
 - `getPeerCapabilities()` -> `int`
 - `isGroup()` -> `boolean`
-- `static make(String version, Instance.Config config, String path, Instance.Endpoint[] endpoints, Instance.Proxy proxy, int networkType, Instance.EncryptionKey encryptionKey, VideoSink remoteSink, long videoCapturer, AudioLevelsCallback audioLevelsCallback)` -> `NativeInstance`
-- `static makeGroup(String logPath, long videoCapturer, boolean screencast, boolean noiseSupression, PayloadCallback payloadCallback, AudioLevelsCallback audioLevelsCallback, VideoSourcesCallback unknownParticipantsCallback, RequestBroadcastPartCallback requestBroadcastPartCallback, RequestBroadcastPartCallback cancelRequestBroadcastPartCallback, RequestCurrentTimeCallback requestCurrentTimeCallback, boolean isConference)` -> `NativeInstance`
+- `static make(String version, Instance.Config config, String path, Instance.Endpoint[] endpoints, Instance.Proxy proxy, int networkType, Instance.EncryptionKey encryptionKey, VideoSink remoteSink, long videoCapturer, AudioLevelsCallback audioLevelsCallback, int audioDeviceMode, String opusDnnWeightsPath)` -> `NativeInstance`
+- `static makeGroup(String logPath, long videoCapturer, boolean screencast, boolean noiseSupression, PayloadCallback payloadCallback, AudioLevelsCallback audioLevelsCallback, VideoSourcesCallback unknownParticipantsCallback, boolean isConference, int audioDeviceMode, boolean referenceEngine, OpusDred.GroupSettings dred)` -> `NativeInstance`
+- `removeIncomingVideoOutput(long nativeRemoteSink)` -> `void`
+- `setBroadcastStateCallback(BroadcastStateCallback callback)` -> `void`
+- `static setIncomingAudioCapture(boolean enabled)` -> `void`
 - `setOnRemoteMediaStateUpdatedListener(Instance.OnRemoteMediaStateUpdatedListener listener)` -> `void`
 - `setOnSignalBarsUpdatedListener(Instance.OnSignalBarsUpdatedListener listener)` -> `void`
 - `setOnSignalDataListener(Instance.OnSignalingDataListener listener)` -> `void`
 - `setOnStateUpdatedListener(Instance.OnStateUpdatedListener listener)` -> `void`
+- `static setOwnAudioLevelMeter(boolean enabled)` -> `void`
 - `stop()` -> `Instance.FinalState`
 - `stopGroup()` -> `void`
+
+## `org.telegram.messenger.voip.OpusDred`
+- `static forGroupCall(int account)` -> `GroupSettings`
+- `static prefetch(int account)` -> `void`
+- `static weightsForPrivateCall(int account)` -> `String`
+- `static whenReadyForGroupCall(int account, Runnable start)` -> `void`
+
+## `org.telegram.messenger.voip.OrientationHelper`
+- `getOrientation()` -> `int`
+- `onOrientationUpdate(int orientation)` -> `void`
+- `start()` -> `void`
+- `stop()` -> `void`
+
+## `org.telegram.messenger.voip.ScreenCapturer`
+- `startCapture(int width, int height, int ignoredFramerate)` -> `void`
 
 ## `org.telegram.messenger.voip.TelegramConnectionService`
 - `onCreate()` -> `void`
@@ -315,6 +343,7 @@
 - `checkVideoFrame(TLRPC.GroupCallParticipant participant, boolean screencast)` -> `void`
 - `clearCamera()` -> `void`
 - `clearRemoteSinks()` -> `void`
+- `static compareLibraryVersions(String a, String b)` -> `int`
 - `static convertStreamToString(InputStream is)` -> `String`
 - `convertToConferenceCall(boolean video, HashSet<Long> inviteUserIds)` -> `void`
 - `createCaptureDevice(boolean screencast)` -> `void`
@@ -419,6 +448,7 @@
 - `setParticipantVolume(TLRPC.GroupCallParticipant participant, int volume)` -> `void`
 - `setParticipantsVolume()` -> `void`
 - `setRemoteSink(VideoSink remote, boolean screencast)` -> `void`
+- `setRtmpStreamVideoOutput(RtmpStreamPlayer.VideoOutput output, Runnable onDetached)` -> `void`
 - `setSinks(VideoSink local, VideoSink remote)` -> `void`
 - `setSinks(VideoSink local, boolean screencast, VideoSink remote)` -> `void`
 - `setSwitchingCamera(boolean switching, boolean isFrontFace)` -> `void`
@@ -470,6 +500,151 @@
 
 ## `org.telegram.messenger.voip.VoIPServiceState`
 - `getCallDuration()` -> `default long`
+
+## `org.telegram.messenger.voip.broadcast.BroadcastHardwareVideo`
+- `deliver(long timestampMs, BroadcastController.VideoPart part)` -> `boolean`
+- `play(long timestampMs, long hostTimeMs, int offsetMs)` -> `void`
+- `release()` -> `void`
+- `setRequests(List<BroadcastController.VideoChannelRequest> requests)` -> `void`
+
+## `org.telegram.messenger.voip.broadcast.BroadcastHardwareVideo$ByteDataSource`
+- `close()` -> `void`
+- `getSize()` -> `long`
+- `readAt(long position, byte[] buffer, int offset, int size)` -> `int`
+
+## `org.telegram.messenger.voip.broadcast.BroadcastHardwareVideo$Tile`
+- `deliver(long timestampMs, byte[] slice, int rotation)` -> `void`
+- `release()` -> `void`
+
+## `org.telegram.messenger.voip.broadcast.BroadcastListenerSession`
+- `deliver(BroadcastController.Segment segment)` -> `void`
+- `loadPart(BroadcastController.PartRequest request, BroadcastController.PartCallback callback)` -> `BroadcastController.Cancellable`
+- `log(String message)` -> `void`
+- `nowMs()` -> `long`
+- `play(long timestampMs, long hostTimeMs, int offsetMs)` -> `void`
+- `rejoined()` -> `void`
+- `requestLiveEdge(BroadcastController.LiveEdgeCallback callback)` -> `void`
+- `requestRejoin()` -> `void`
+- `schedule(long delayMs, Runnable action)` -> `BroadcastController.Cancellable`
+- `setNetworkClass(boolean wifi)` -> `void`
+- `setRequestedVideoChannels(java.util.List<BroadcastController.VideoChannelRequest> requests)` -> `void`
+- `setUnifiedPosition(long positionMs)` -> `void`
+- `start()` -> `void`
+- `stop()` -> `void`
+
+## `org.telegram.messenger.voip.broadcast.RtmpStreamVideoSinks`
+- `addSink(VideoSink sink)` -> `void`
+- `getSurface()` -> `Surface`
+- `isWatched()` -> `boolean`
+- `onVideoSizeChanged(int width, int height, int unappliedRotationDegrees)` -> `void`
+- `release()` -> `void`
+- `removeSink(VideoSink sink)` -> `void`
+
+## `org.telegram.messenger.voip.render.TextureViewRenderer`
+- `addFrameListener(VoIPEglRenderer.FrameListener listener, float scale, VoIPGlDrawer drawerParam)` -> `void`
+- `addFrameListener(VoIPEglRenderer.FrameListener listener, float scale)` -> `void`
+- `onSurfaceTextureUpdated(SurfaceTexture surfaceTexture)` -> `void`
+- `removeFrameListener(VoIPEglRenderer.FrameListener listener)` -> `void`
+
+## `org.telegram.messenger.voip.render.TextureViewRenderer$TextureEglRenderer`
+- `disableFpsReduction()` -> `void`
+- `init(final EglBase.Context sharedContext, RendererCommon.RendererEvents rendererEvents, final int[] configAttributes, VoIPGlDrawer drawer)` -> `void`
+- `init(final EglBase.Context sharedContext, final int[] configAttributes, VoIPGlDrawer drawer)` -> `void`
+- `onFirstFrameRendered()` -> `void`
+- `onFrame(VideoFrame frame)` -> `void`
+- `onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int width, int height)` -> `void`
+- `onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture)` -> `boolean`
+- `onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int width, int height)` -> `void`
+- `onSurfaceTextureUpdated(SurfaceTexture surfaceTexture)` -> `void`
+- `pauseVideo()` -> `void`
+- `setFpsReduction(float fps)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPEglBase`
+- `static create(@Nullable EglBase.Context sharedContext, int[] configAttributes)` -> `VoIPEglBase`
+- `createBackgroundSurface(SurfaceTexture surface)` -> `void`
+- `createDummyPbufferSurface()` -> `void`
+- `createPbufferSurface(int width, int height)` -> `void`
+- `createSurface(Surface surface)` -> `void`
+- `createSurface(SurfaceTexture surfaceTexture)` -> `void`
+- `detachCurrent()` -> `void`
+- `getEglBaseContext()` -> `Context`
+- `hasBackgroundSurface()` -> `boolean`
+- `hasSurface()` -> `boolean`
+- `makeBackgroundCurrent()` -> `void`
+- `makeCurrent()` -> `void`
+- `release()` -> `void`
+- `releaseSurface()` -> `void`
+- `releaseSurface(boolean background)` -> `void`
+- `surfaceHeight()` -> `int`
+- `surfaceWidth()` -> `int`
+- `swapBuffers()` -> `void`
+- `swapBuffers(long timeStampNs)` -> `void`
+- `swapBuffers(boolean background)` -> `void`
+- `swapBuffers(long timeStampNs, boolean background)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPEglBase$Context`
+- `getNativeEglContext()` -> `long`
+- `getRawContext()` -> `EGLContext`
+
+## `org.telegram.messenger.voip.render.VoIPEglRenderer`
+- `addFrameListener(final FrameListener listener, final float scale)` -> `void`
+- `addFrameListener(final FrameListener listener, final float scale, final VoIPGlDrawer drawerParam)` -> `void`
+- `addFrameListener(final FrameListener listener, final float scale, @Nullable final VoIPGlDrawer drawerParam, final boolean applyFpsReduction)` -> `void`
+- `clearImage()` -> `void`
+- `clearImage(final float r, final float g, final float b, final float a)` -> `void`
+- `createBackgroundSurface(SurfaceTexture surface)` -> `void`
+- `createEglSurface(Surface surface)` -> `void`
+- `createEglSurface(SurfaceTexture surfaceTexture)` -> `void`
+- `disableFpsReduction()` -> `void`
+- `getTexture(VoIPGlGenericDrawer.TextureCallback callback)` -> `void`
+- `init(@Nullable final EglBase.Context sharedContext, final int[] configAttributes, VoIPGlDrawer drawer, boolean usePresentationTimeStamp)` -> `void`
+- `init(@Nullable final EglBase.Context sharedContext, final int[] configAttributes, VoIPGlDrawer drawer)` -> `void`
+- `onFirstFrameRendered()` -> `void`
+- `onFrame(VideoFrame frame)` -> `void`
+- `pauseVideo()` -> `void`
+- `printStackTrace()` -> `void`
+- `release()` -> `void`
+- `releaseEglSurface(final Runnable completionCallback, boolean background)` -> `void`
+- `removeFrameListener(final FrameListener listener)` -> `void`
+- `setErrorCallback(ErrorCallback errorCallback)` -> `void`
+- `setFpsReduction(float fps)` -> `void`
+- `setLayoutAspectRatio(float layoutAspectRatio)` -> `void`
+- `setMirror(final boolean mirror)` -> `void`
+- `setMirrorVertically(final boolean mirrorVertically)` -> `void`
+- `setRotation(int value)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPEglRenderer$EglSurfaceCreation`
+- `run()` -> `void`
+- `setSurface(Object surface)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPEglRenderer$HandlerWithExceptionCallback`
+- `dispatchMessage(Message msg)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPGlGenericDrawer`
+- `static createFragmentShaderString(String genericFragmentSource, int shaderType, boolean blur)` -> `String`
+- `createShader(int shaderType, boolean blur)` -> `GlShader`
+- `getRenderBufferBitmap(int baseRotation, TextureCallback callback)` -> `void`
+- `release()` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPGlRectDrawer$ShaderCallbacks`
+- `onNewShader(GlShader shader)` -> `void`
+- `onPrepareShader(GlShader shader, float[] texMatrix, int frameWidth, int frameHeight, int viewportWidth, int viewportHeight)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPVideoFrameDrawer`
+- `getRenderBufferBitmap(VoIPGlDrawer drawer, int rotation, VoIPGlGenericDrawer.TextureCallback callback)` -> `void`
+- `prepareBufferForViewportSize(VideoFrame.Buffer buffer, int width, int height)` -> `VideoFrame.Buffer`
+- `release()` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPVideoFrameDrawer$YuvUploader`
+- `getYuvTextures()` -> `int[]`
+- `release()` -> `void`
+- `uploadFromBuffer(VideoFrame.I420Buffer buffer)` -> `int[]`
+- `uploadYuvData(int width, int height, int[] strides, ByteBuffer[] planes)` -> `int[]`
+
+## `org.telegram.messenger.voip.render.VoIPVideoLayoutMeasure`
+- `setScalingType(RendererCommon.ScalingType scalingType)` -> `void`
+- `setScalingType(RendererCommon.ScalingType scalingTypeMatchOrientation, RendererCommon.ScalingType scalingTypeMismatchOrientation)` -> `void`
+- `setVisibleFraction(float visibleFractionMatchOrientation, float visibleFractionMismatchOrientation)` -> `void`
 
 ## `org.telegram.tgnet.ResultCallback`
 - `onError(TLRPC.TL_error error)` -> `default void`
@@ -631,6 +806,10 @@
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_botCallbackAnswer`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_messages_getVoipModels`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_messages_setBotCallbackAnswer`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -658,6 +837,11 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_topPeerCategoryPhoneCalls`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_voipModel`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_voipModel`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_ephemeral$TL_getCallbackAnswer`

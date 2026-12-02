@@ -1,4 +1,4 @@
-# visual / profile (663 методов)
+# visual / profile (710 методов)
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeUserProfile`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -17,6 +17,35 @@
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_keyboardButtonUserProfile_layer228`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.ui.BotProfileWidgetActivity`
+- `createView(Context context)` -> `View`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `drawEdgeNavigationBar()` -> `boolean`
+- `isLightStatusBar()` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`
+- `needDelayOpenAnimation()` -> `boolean`
+- `static of(int account, long userId)` -> `BotProfileWidgetActivity`
+- `onCustomTransitionAnimation(boolean isOpen, Runnable callback)` -> `AnimatorSet`
+- `onFragmentCreate()` -> `boolean`
+- `onFragmentDestroy()` -> `void`
+- `onPause()` -> `void`
+- `onResume()` -> `void`
+- `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
+- `static profileOf(int account, long userId)` -> `BaseFragment`
+- `useSimpleActionBar()` -> `boolean`
+
+## `org.telegram.ui.BotProfileWidgetActivity$RootLayout`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `onViewAdded(View child)` -> `void`
+
+## `org.telegram.ui.BotProfileWidgetActivity$TitlePill`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `onTouchEvent(android.view.MotionEvent event)` -> `boolean`
+- `updateLayout()` -> `void`
+- `updateTexts()` -> `void`
 
 ## `org.telegram.ui.Business.ProfileHoursCell`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
@@ -242,6 +271,36 @@
 - `setEmojiStatus(TLRPC.EmojiStatus emojiStatus, boolean animated)` -> `void`
 - `setTitleSize()` -> `void`
 - `updateColors()` -> `void`
+
+## `org.telegram.ui.Components.BotProfileWidgetPage`
+- `capture(Canvas canvas, RectF position)` -> `void`
+- `deviceTop()` -> `int`
+- `disallowParentIntercept(boolean disallow)` -> `void`
+- `getBottomBar()` -> `View`
+- `getWidgetView()` -> `View`
+- `hostView()` -> `View`
+- `invalidateWidget()` -> `void`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `onWidgetResized()` -> `void`
+- `release()` -> `void`
+- `restartWidget()` -> `void`
+- `setActive(boolean active)` -> `void`
+- `setChromeTop(int px)` -> `void`
+- `setCursor(String cursor)` -> `void`
+- `setInsets(int left, int top, int right, int bottom)` -> `void`
+- `setWidget(@NonNull TL_bots.TL_botProfileWidget widget)` -> `void`
+- `updateState()` -> `void`
+
+## `org.telegram.ui.Components.BotProfileWidgetPage$Delegate`
+- `onContentChanged()` -> `default void`
+
+## `org.telegram.ui.Components.BotProfileWidgetPage$WidgetView`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `onHoverEvent(MotionEvent event)` -> `boolean`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
 
 ## `org.telegram.ui.Components.InviteLinkBottomSheet$RevenueUserCell`
 - `setRevenue(TL_stars.TL_starsSubscriptionPricing pricing, int joined_date)` -> `void`

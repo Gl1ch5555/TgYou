@@ -1,4 +1,4 @@
-# visual / emoji (1458 методов)
+# visual / emoji (1459 методов)
 
 ## `org.telegram.messenger.CompoundEmoji`
 - `static setPlaceholderColor(int color)` -> `void`
@@ -1346,6 +1346,9 @@
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
+
+## `org.telegram.ui.Components.SuggestEmojiView$AnchorViewDelegate`
+- `getEditFieldBottomOffset()` -> `default float`
 
 ## `org.telegram.ui.Components.SuggestEmojiView$EmojiImageView`
 - `attach()` -> `void`

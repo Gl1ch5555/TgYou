@@ -1,4 +1,4 @@
-# function / network (6466 методов)
+# function / network (6593 методов)
 
 ## `org.telegram.messenger.MessagesController`
 - `addDialogAction(long did, boolean clean)` -> `void`
@@ -12,13 +12,16 @@
 - `addUserToChat(long chatId, TLRPC.User user, int forwardCount, String botHash, BaseFragment fragment, Runnable onFinishRunnable)` -> `void`
 - `addUserToChat(long chatId, TLRPC.User user, int forwardCount, String botHash, BaseFragment fragment, boolean ignoreIfAlreadyExists, Runnable onFinishRunnable, ErrorDelegate onError)` -> `void`
 - `addUserToChat(long chatId, TLRPC.User user, int forwardCount, String botHash, BaseFragment fragment, boolean ignoreIfAlreadyExists, Runnable onFinishRunnable, ErrorDelegate onError, Utilities.Callback<TLRPC.TL_messages_invitedUsers> processInvitedUsers)` -> `void`
+- `addUserToChat(long chatId, TLRPC.User user, int forwardCount, String botHash, BaseFragment fragment, boolean ignoreIfAlreadyExists, Runnable onFinishRunnable, ErrorDelegate onError, Utilities.Callback<TLRPC.TL_messages_invitedUsers> processInvitedUsers, boolean forNews)` -> `void`
 - `addUsersToChannel(long chatId, ArrayList<TLRPC.InputUser> users, BaseFragment fragment)` -> `void`
 - `addUsersToChat(TLRPC.Chat currentChat, BaseFragment baseFragment, ArrayList<TLRPC.User> users, int fwdCount, Consumer<TLRPC.User> onAddUser, Consumer<TLRPC.User> onRestricted, Runnable onComplete)` -> `void`
 - `addWebBrowserException(String url, boolean open_external_browser)` -> `void`
 - `approveSuggestedMessage(long dialogId, int messageId, int scheduleDate)` -> `void`
 - `blockPeer(long id)` -> `void`
 - `buildCommunityPeers(long communityId)` -> `CommunityPeersDialog`
+- `callsTabShown()` -> `boolean`
 - `canAddToForward(TLRPC.Dialog d)` -> `boolean`
+- `canFilterBeUnreadOnly(DialogFilter filter)` -> `boolean`
 - `cancelLoadFullChat(long chatId)` -> `void`
 - `cancelLoadFullUser(long userId)` -> `void`
 - `cancelTyping(int action, long dialogId, long threadMsgId)` -> `void`
@@ -78,6 +81,7 @@
 - `deleteUserChannelAllReactions(TLRPC.Chat currentChat, TLRPC.User fromUser, TLRPC.Chat fromChat)` -> `void`
 - `deleteUserChannelHistory(TLRPC.Chat currentChat, TLRPC.User fromUser, TLRPC.Chat fromChat, int offset)` -> `void`
 - `deleteUserPhoto(TLRPC.InputPhoto photo)` -> `void`
+- `dialogsListsHideRead()` -> `boolean`
 - `didAddedNewTask(int minDate, long dialogId, SparseArray<ArrayList<Integer>> mids)` -> `void`
 - `didPressTranscribeButtonEnough()` -> `boolean`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -94,6 +98,7 @@
 - `fetchCommunityJoinedChats(long communityId, long dialogId, Utilities.Callback2<TL_communities.ParticipantJoinedChats, TLRPC.TL_error> callback)` -> `int`
 - `fetchCommunityPendingJoinRequests(long communityId, String nextOffset, Utilities.Callback2<TL_communities.PeerLinkRequests, TLRPC.TL_error> callback)` -> `void`
 - `fetchJoinedCommunities(Utilities.Callback<ArrayList<TLRPC.Chat>> callback, int guid)` -> `void`
+- `filterHidesRead(DialogFilter filter)` -> `boolean`
 - `filterPremiumStickers(ArrayList<TLRPC.TL_messages_stickerSet> stickerSets)` -> `ArrayList<TLRPC.TL_messages_stickerSet>`
 - `filterPremiumStickers(TLRPC.TL_messages_stickerSet stickerSet)` -> `TLRPC.TL_messages_stickerSet`
 - `findCommunityLastMessage(long communityId)` -> `MessageObject`
@@ -228,6 +233,7 @@
 - `incrementMoveCaptionHint()` -> `void`
 - `installTheme(Theme.ThemeInfo themeInfo, Theme.ThemeAccent accent, boolean night)` -> `void`
 - `isAdmin(long chatId, long uid)` -> `boolean`
+- `isAllChatsUnreadOnly()` -> `boolean`
 - `isChannelAdminsLoaded(long chatId)` -> `boolean`
 - `isChatNoForwards(TLRPC.Chat chat)` -> `boolean`
 - `isChatNoForwards(long chatId)` -> `boolean`
@@ -236,8 +242,11 @@
 - `isDialogMuted(long dialogId, long topicId)` -> `boolean`
 - `isDialogMuted(long dialogId, long topicId, TLRPC.Chat chat)` -> `boolean`
 - `isDialogNotificationsSoundEnabled(long dialogId, long topicId)` -> `boolean`
+- `isDialogSpam(long dialogId)` -> `boolean`
+- `isDialogUnreadForList(TLRPC.Dialog d)` -> `boolean`
 - `isDialogVisible(long dialogId, boolean scheduled)` -> `boolean`
 - `isDialogsEndReached(int folderId)` -> `boolean`
+- `isFilterUnreadOnly(DialogFilter filter)` -> `boolean`
 - `isForum(long dialogId)` -> `boolean`
 - `isForum(MessageObject msg)` -> `boolean`
 - `isForum(TLRPC.Message msg)` -> `boolean`
@@ -248,10 +257,12 @@
 - `isLoadingDialogs(int folderId)` -> `boolean`
 - `isMonoForum(long dialogId)` -> `boolean`
 - `isMonoForumWithManageRights(long dialogId)` -> `boolean`
+- `isNewsOnlyDialog(long dialogId)` -> `boolean`
 - `isOwner(long chatId, long uid)` -> `boolean`
 - `isPeerNoForwards(long dialogId)` -> `boolean`
 - `isPremiumUser(TLRPC.User currentUser)` -> `boolean`
 - `isPromoDialog(long did, boolean checkLeft)` -> `boolean`
+- `isReadDialogKept(long dialogId)` -> `boolean`
 - `isSendingSuggestedMessageApproval(long dialogId, int messageId, boolean isApprove)` -> `boolean`
 - `isSensitive(ArrayList<TLRPC.RestrictionReason> reasons)` -> `boolean`
 - `isServerDialogsEndReached(int folderId)` -> `boolean`
@@ -259,6 +270,7 @@
 - `static isStoryQualityFull()` -> `boolean`
 - `isStoryQualityFullOnAccount()` -> `boolean`
 - `static isSupportUser(TLRPC.User user)` -> `boolean`
+- `isSuspiciousPeer(long dialogId)` -> `boolean`
 - `isTranslationsAutoEnabled()` -> `boolean`
 - `isTranslationsManualEnabled()` -> `boolean`
 - `isUntrustedDialog(long dialogId)` -> `boolean`
@@ -319,6 +331,7 @@
 - `markReactionsAsRead(long dialogId, long topicId)` -> `void`
 - `markSponsoredAsRead(long dialog_id, MessageObject object)` -> `void`
 - `matchesAdminRights(TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_chatAdminRights rights)` -> `boolean`
+- `newsFeedAllowed()` -> `boolean`
 - `onFilterUpdate(DialogFilter filter)` -> `void`
 - `onFolderEmpty(int folderId)` -> `void`
 - `openApp(TLRPC.User bot, int classGuid)` -> `void`
@@ -364,6 +377,8 @@
 - `putUsers(ArrayList<TLRPC.User> users, boolean fromCache)` -> `void`
 - `registerForPush(@PushListenerController.PushType int pushType, String regid)` -> `void`
 - `rejectSuggestedMessage(long dialogId, int messageId, String reason)` -> `void`
+- `releaseReadDialog(long dialogId)` -> `void`
+- `reloadFullUserIfOutdated(TLRPC.User user, int classGuid, long maxAge)` -> `void`
 - `reloadMentionsCountForChannel(TLRPC.InputPeer peer, long taskId)` -> `void`
 - `reloadMentionsCountForChannels(final ArrayList<Long> arrayList)` -> `void`
 - `reloadReactionsNotifySettings()` -> `void`
@@ -379,11 +394,13 @@
 - `renameSavedReactionTag(ReactionsLayoutInBubble.VisibleReaction reaction, String name)` -> `void`
 - `reorderPinnedDialogs(int folderId, ArrayList<TLRPC.InputDialogPeer> order, long taskId)` -> `void`
 - `reportMessageDelivery(long dialogId, int messageId, boolean push)` -> `void`
+- `reportNotSpam(long dialogId, Utilities.Callback2<Boolean, TLRPC.TL_error> done)` -> `void`
 - `reportSpam(final long dialogId, TLRPC.User currentUser, TLRPC.Chat currentChat, TLRPC.EncryptedChat currentEncryptedChat, boolean geo)` -> `void`
 - `requestContactToken(Utilities.Callback<TLRPC.TL_exportedContactToken> callback)` -> `void`
 - `requestContactToken(long minDuration, Utilities.Callback<TLRPC.TL_exportedContactToken> callback)` -> `void`
 - `resolveCommunityAllJoinPendingRequests(long communityId, boolean reject, Utilities.Callback2<TLRPC.Bool, TLRPC.TL_error> callback)` -> `int`
 - `resolveCommunityJoinPendingRequest(long communityId, long dialogId, boolean reject, Utilities.Callback2<TLRPC.Bool, TLRPC.TL_error> callback)` -> `int`
+- `retainReadDialog(long dialogId)` -> `boolean`
 - `revertWelcomeEphemeralMessage(MessageObject ephemeralMessage)` -> `void`
 - `richEditorAllowed()` -> `boolean`
 - `richEditorAvailable()` -> `boolean`
@@ -406,6 +423,7 @@
 - `setDefaultSendAs(long chatId, long newPeer)` -> `void`
 - `setDialogHistoryTTL(long did, int ttl)` -> `void`
 - `setDialogsInTransaction(boolean transaction)` -> `void`
+- `setFilterUnreadOnly(DialogFilter filter, boolean unreadOnly)` -> `void`
 - `setFolderTags(boolean value)` -> `void`
 - `setForumLastTopicId(long chatId, long topicId)` -> `void`
 - `setLastCreatedDialogId(final long dialogId, boolean scheduled, boolean set)` -> `void`
@@ -414,6 +432,7 @@
 - `setParticipantBannedRole(long chatId, TLRPC.User user, TLRPC.Chat chat, TLRPC.TL_chatBannedRights rights, boolean isChannel, BaseFragment parentFragment, Runnable whenDone)` -> `void`
 - `setReferer(String referer)` -> `void`
 - `setSavedViewAs(boolean chats)` -> `void`
+- `setSkipPeerDialogOnLoad(int classGuid, boolean skip)` -> `void`
 - `setStoryQuality(boolean full)` -> `void`
 - `setUserAdminRole(long chatId, TLRPC.User user, TLRPC.TL_chatAdminRights rights, String rank, boolean isChannel, BaseFragment parentFragment, boolean addingNew, boolean forceAdmin, String botHash, Runnable onSuccess)` -> `void`
 - `setUserAdminRole(long chatId, TLRPC.User user, TLRPC.TL_chatAdminRights rights, String rank, boolean isChannel, BaseFragment parentFragment, boolean addingNew, boolean forceAdmin, String botHash, Runnable onSuccess, ErrorDelegate onError)` -> `void`
@@ -422,6 +441,7 @@
 - `showSensitiveContent()` -> `boolean`
 - `sortDialogs(LongSparseArray<TLRPC.Chat> chatsDict)` -> `void`
 - `sortDialogsList(ArrayList<TLRPC.Dialog> dialogs)` -> `void`
+- `speechToTextAllowed()` -> `boolean`
 - `starsPurchaseAvailable()` -> `boolean`
 - `startShortPoll(TLRPC.Chat chat, int guid, boolean stop)` -> `void`
 - `startShortPoll(TLRPC.Chat chat, int guid, boolean stop, Consumer<Boolean> needPollConsumer)` -> `void`
@@ -484,6 +504,7 @@
 - `alwaysShow(int currentAccount, TLRPC.Dialog dialog)` -> `boolean`
 - `includesDialog(AccountInstance accountInstance, long dialogId)` -> `boolean`
 - `includesDialog(AccountInstance accountInstance, long dialogId, TLRPC.Dialog d)` -> `boolean`
+- `includesDialog(AccountInstance accountInstance, long dialogId, TLRPC.Dialog d, boolean ignoreRead)` -> `boolean`
 - `isChatlist()` -> `boolean`
 - `isDefault()` -> `boolean`
 - `isMyChatlist()` -> `boolean`
@@ -560,6 +581,7 @@
 - `deleteDialogFilter(MessagesController.DialogFilter filter)` -> `void`
 - `deleteEphemeralMessages(long dialogId, int messageId)` -> `void`
 - `deleteEphemeralMessages(LongSparseArray<ArrayList<Integer>> messages, boolean withTransaction)` -> `void`
+- `deleteLocalVoiceTranscriptions(Utilities.Callback<Integer> done)` -> `void`
 - `deletePushMessages(long dialogId, ArrayList<Integer> messages)` -> `void`
 - `deleteSavedDialog(long did)` -> `void`
 - `deleteStoryPushMessage(long dialogId)` -> `void`
@@ -609,6 +631,7 @@
 - `getMessagesCount(long dialog_id, IntCallback callback)` -> `void`
 - `getMessagesInternal(long dialogId, long mergeDialogId, int count, int max_id, int offset_date, int minDate, int classGuid, int load_type, int mode, long threadMessageId, int loadIndex, boolean processMessages, boolean isTopic, Timer loaderLogger)` -> `Runnable`
 - `getNewTask(LongSparseArray<ArrayList<Integer>> oldTask, LongSparseArray<ArrayList<Integer>> oldTaskMedia)` -> `void`
+- `getOnchainOfferIntent(String slug, long amount, int duration, long ttlMs, long newRandomId, Utilities.Callback<Long> done)` -> `void`
 - `getSavedDialogMaxMessageId(long dialog_id, IntCallback callback)` -> `void`
 - `getSecretG()` -> `int`
 - `getSecretPBytes()` -> `byte[]`
@@ -693,6 +716,7 @@
 - `readAllDialogs(int folderId)` -> `void`
 - `removeAllTopics(long dialogId)` -> `void`
 - `removeFromDownloadQueue(long id, int type, boolean move)` -> `void`
+- `removeOnchainOfferIntents(String slug)` -> `void`
 - `removePendingTask(long id)` -> `void`
 - `removeTopic(long dialogId, long topicId)` -> `void`
 - `removeTopics(long dialogId, ArrayList<Long> topicIds)` -> `void`
@@ -2415,6 +2439,10 @@
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_channels_editChannelNews`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Updates`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_channels_editCreator`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2899,6 +2927,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_communityFull_layer233`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_composedMessageWithAI`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_composedMessageWithAI`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -3374,6 +3406,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_draftMessageEmpty_layer233`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_draftMessageEmpty_layer81`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -3390,6 +3426,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_draftMessage_layer226`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_draftMessage_layer233`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -4030,6 +4070,11 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_inputEncryptedFileUploaded`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_inputFeedEvent`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_inputFeedEvent`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -4680,6 +4725,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_messageActionBotInvite`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_messageActionChangeCommunity`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -4800,6 +4849,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_messageActionGramTransfer`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_messageActionGramTransfer_layer233`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -6147,6 +6200,14 @@
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_messages_getTranscriptionLangs`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_messages_getTranscriptionModels`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_messages_getUnreadMentions`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -6204,6 +6265,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_messages_initHistoryImport`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_messages_inviteUsersToBot`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -6347,8 +6412,16 @@
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_messages_reportFeedEvents`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_messages_reportMusicListen`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_messages_reportNotSpam`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_messages_reportReaction`
@@ -6915,6 +6988,10 @@
 ## `org.telegram.tgnet.TLRPC$TL_payments_validatedRequestedInfo`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_validatedRequestedInfo`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_payments_withdrawStarsRevenueToWallet`
+- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_peerBlocked`
@@ -7699,6 +7776,11 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_transcriptionModel`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_transcriptionModel`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_updateContactNote`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -7883,6 +7965,7 @@
 ## `org.telegram.tgnet.TLRPC$TL_userFull`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
+- `writeFields(OutputSerializedData stream, boolean withWidget)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_userFull_layer101`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -7982,6 +8065,9 @@
 
 ## `org.telegram.tgnet.TLRPC$TL_userFull_layer232`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.TLRPC$TL_userFull_layer234_old`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_userFull_layer98`
@@ -8498,6 +8584,7 @@
 - `static TLDeserialize(InputSerializedData stream, int constructor, boolean exception, TLDeserializer<T> deserializer)` -> `Vector<T>`
 - `static TLDeserializeInt(InputSerializedData stream, int constructor, boolean exception)` -> `Vector<Int>`
 - `static TLDeserializeLong(InputSerializedData stream, int constructor, boolean exception)` -> `Vector<Int>`
+- `static TLDeserializeString(InputSerializedData stream, int constructor, boolean exception)` -> `Strings`
 - `static deserialize(InputSerializedData stream, TLDeserializer<T> deserializer, boolean exception)` -> `ArrayList<T>`
 - `static deserializeByteArray(InputSerializedData stream, boolean exception)` -> `ArrayList<byte[]>`
 - `static deserializeInt(InputSerializedData stream, boolean exception)` -> `ArrayList<java.lang.Integer>`
@@ -8520,6 +8607,10 @@
 
 ## `org.telegram.tgnet.Vector$Long`
 - `static TLDeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `Long`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.Vector$Strings`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -9292,6 +9383,11 @@
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Tones`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_aicompose$inputAiComposeStyle`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `inputAiComposeStyle`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_aicompose$inputAiComposeToneDefault`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -9309,6 +9405,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_aicompose$saveTone`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_aicompose$setChatStyle`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -9699,6 +9799,83 @@
 ## `org.telegram.tgnet.tl.TL_ephemeral$WelcomeMessages`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WelcomeMessages`
 
+## `org.telegram.tgnet.tl.TL_feed$FeedItem`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedItem`
+
+## `org.telegram.tgnet.tl.TL_feed$FeedMessages`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedMessages`
+
+## `org.telegram.tgnet.tl.TL_feed$FeedPosition`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedPosition`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$ForYouFeed`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ForYouFeed`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$InterestCategories`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InterestCategories`
+
+## `org.telegram.tgnet.tl.TL_feed$InterestCategory`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InterestCategory`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feedItemInterestCategories`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feedItemMessage`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feedItemMessageGroup`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feedMessages`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feedMessagesNotModified`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_dislikePost`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_getFeed`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `FeedMessages`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_getForYou`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `ForYouFeed`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_getInterestCategories`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `InterestCategories`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_likePost`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_readFeed`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_setInterestCategories`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_interestCategories`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_interestCategoriesNotModified`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_forum$TL_messages_createForumTopic`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -9865,6 +10042,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_iv$pageBlockBlockquoteBlocks_layer233`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_iv$pageBlockBlockquote_layer228`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -9921,6 +10102,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_iv$pageBlockFooter`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_iv$pageBlockGroup`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -11693,6 +11878,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_update$TL_updateReadFeed`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_update$TL_updateReadHistoryInbox`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -11824,6 +12013,11 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_wallet$WalletStakingAction`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WalletStakingAction`
+- `equals(@Nullable Object obj)` -> `boolean`
+- `hashCode()` -> `int`
+
 ## `org.telegram.tgnet.tl.TL_wallet$WalletState`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WalletState`
 
@@ -11894,6 +12088,10 @@
 
 ## `org.telegram.tgnet.tl.TL_wallet$getProofChallenge`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `proofChallenge`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$getStakingInfo`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `walletStakingInfo`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_wallet$getState`
@@ -11974,6 +12172,10 @@
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_wallet$stake`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `walletStakingPrepared`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_wallet$tonConnectChallenge`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `tonConnectChallenge`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -12045,6 +12247,10 @@
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_wallet$unstake`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `walletStakingPrepared`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_wallet$userAddresses`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `userAddresses`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -12052,6 +12258,25 @@
 
 ## `org.telegram.tgnet.tl.TL_wallet$walletOwnershipProof`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `walletOwnershipProof`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletStakingActionDeposit`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletStakingActionWithdraw`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletStakingActionWithdrawPending`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletStakingInfo`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `walletStakingInfo`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletStakingPrepared`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `walletStakingPrepared`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -12071,6 +12296,10 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_wallet$walletTransactionPeerOnramp`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_wallet$walletTransactionPeerStaking`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 

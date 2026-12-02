@@ -1,8 +1,7 @@
-# visual / media (2810 методов)
+# visual / media (3102 методов)
 
 ## `org.telegram.messenger.MediaController`
 - `setTextureView(TextureView textureView, AspectRatioFrameLayout aspectRatioFrameLayout, FrameLayout container, boolean set)` -> `void`
-- `setTextureView(TextureView textureView, AspectRatioFrameLayout aspectRatioFrameLayout, FrameLayout container, boolean set, Runnable afterPip)` -> `void`
 
 ## `org.telegram.messenger.RichMessageLayout$RichAudioBlock`
 - `onDraw(Canvas canvas)` -> `void`
@@ -82,9 +81,6 @@
 
 ## `org.telegram.messenger.video.VideoPlayerRewinder`
 - `updateRewindProgressUi(long timeDiff, float progress, boolean rewindByBackSeek)` -> `void`
-
-## `org.telegram.messenger.wallpaper.WallpaperGiftBitmapDrawable`
-- `static create(Bitmap bitmap, List<WallpaperGiftPatternPosition> positions)` -> `BitmapDrawable`
 
 ## `org.telegram.ui.Adapters.StickersAdapter`
 - `clearSearch()` -> `void`
@@ -656,76 +652,6 @@
 - `setToPaint(Paint paint)` -> `void`
 - `update(long dt, float amplitude)` -> `void`
 
-## `org.telegram.ui.Components.InstantCameraVideoEncoderOverlayHelper`
-- `bind()` -> `void`
-- `destroy()` -> `void`
-- `render()` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraVideoEncoderOverlayHelper$Program`
-- `destroy()` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView`
-- `static allowBigSizeCameraDebug()` -> `boolean`
-- `changeVideoPreviewState(int state, float progress)` -> `void`
-- `destroy(boolean async)` -> `void`
-- `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `finishZoom()` -> `void`
-- `getButtonsLayout()` -> `View`
-- `getCameraContainer()` -> `InstantViewCameraContainer`
-- `getCameraRect()` -> `RectF`
-- `getMuteImageView()` -> `View`
-- `getPaint()` -> `Paint`
-- `getTextureView()` -> `TextureView`
-- `hideCamera(boolean async)` -> `void`
-- `isPaused()` -> `boolean`
-- `onAttachedToWindow()` -> `void`
-- `onDetachedFromWindow()` -> `void`
-- `onDraw(Canvas canvas)` -> `void`
-- `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`
-- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
-- `onTouchEvent(MotionEvent ev)` -> `boolean`
-- `resetCameraFile()` -> `void`
-- `setButtonsBackground(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundColorProvider colorProvider)` -> `void`
-- `setInternalPadding(int padding)` -> `void`
-- `setIsMessageTransition(boolean isMessageTransition)` -> `void`
-- `setVisibility(int visibility)` -> `void`
-- `showCamera(boolean fromPaused)` -> `void`
-- `startAnimation(boolean open, boolean fromPaused)` -> `void`
-- `togglePause()` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$CameraGLThread`
-- `finish()` -> `void`
-- `flipSurfaces()` -> `void`
-- `handleMessage(Message inputMessage)` -> `void`
-- `reinitForNewCamera()` -> `void`
-- `run()` -> `void`
-- `setCurrentSession(CameraSession session)` -> `void`
-- `setCurrentSession(Camera2Session session)` -> `void`
-- `shutdown(int send, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, long effectId)` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$EncoderHandler`
-- `exit()` -> `void`
-- `handleMessage(Message inputMessage)` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$InstantViewCameraContainer`
-- `dispatchDraw(Canvas canvas)` -> `void`
-- `setImageReceiver(ImageReceiver imageReceiver)` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$VideoRecorder`
-- `drainEncoder(boolean endOfStream)` -> `void`
-- `finalize()` -> `void`
-- `frameAvailable(SurfaceTexture st, Integer cameraId, long timestampInternal)` -> `void`
-- `getInputSurface()` -> `Surface`
-- `pause()` -> `void`
-- `resume()` -> `void`
-- `run()` -> `void`
-- `startRecording(File outputFile, android.opengl.EGLContext sharedContext)` -> `void`
-- `stopRecording(int send, SendOptions options)` -> `void`
-
-## `org.telegram.ui.Components.InstantCameraView$VideoRecorder$GenerateKeyframeThumbTask`
-- `run()` -> `void`
-
 ## `org.telegram.ui.Components.InstantCameraView2`
 - `changeVideoPreviewState(int state, float progress)` -> `void`
 - `destroy(boolean async)` -> `void`
@@ -756,12 +682,11 @@
 - `setImageReceiver(ImageReceiver imageReceiver)` -> `void`
 
 ## `org.telegram.ui.Components.InstantCameraViewBase`
-- `static create(Context context, InstantCameraView.Delegate delegate, Theme.ResourcesProvider resourcesProvider, boolean isNewDesign)` -> `InstantCameraViewBase`
+- `static create(Context context, Delegate delegate, Theme.ResourcesProvider resourcesProvider, boolean isNewDesign)` -> `InstantCameraViewBase`
 - `dispatchAnimationState(boolean open, boolean fromPaused)` -> `void`
 - `dispatchRecordingUiFrame(long durationMs)` -> `void`
 - `dispatchRecordingUiFrameClockActive(boolean active)` -> `void`
 - `dispatchTrimRange(float start, float end)` -> `void`
-- `static isCamera2Enabled(int account)` -> `boolean`
 - `setAnimationCallback(AnimationCallback animationCallback)` -> `void`
 - `setRecordingUiFrameCallback(RecordingUiFrameCallback callback)` -> `void`
 - `setTrimCallback(TrimCallback trimCallback)` -> `void`
@@ -975,19 +900,6 @@
 - `onPlayerNotifyCurrentPosition(int position)` -> `void`
 - `onPlayerNotifyDuration(int duration)` -> `void`
 - `onPlayerStateChange(String state)` -> `void`
-
-## `org.telegram.ui.Components.PipRoundVideoView`
-- `close(boolean animated)` -> `void`
-- `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `static getInstance()` -> `PipRoundVideoView`
-- `getTextureView()` -> `TextureView`
-- `getX()` -> `int`
-- `getY()` -> `int`
-- `onConfigurationChanged()` -> `void`
-- `setX(int value)` -> `void`
-- `setY(int value)` -> `void`
-- `show(Activity activity, Runnable closeRunnable)` -> `void`
-- `showTemporary(boolean show)` -> `void`
 
 ## `org.telegram.ui.Components.PopupAudioView`
 - `downloadAudioIfNeed()` -> `void`
@@ -1235,14 +1147,49 @@
 - `getAudioRightMs()` -> `long`
 - `getDuration()` -> `long`
 - `getNewDuration()` -> `double`
+- `getTrimBubbleText()` -> `String`
+- `getTrimHandleX()` -> `float`
+- `getTrimProgress()` -> `float`
+- `getTrimWindowCenterX()` -> `float`
+- `getTrimWindowTop()` -> `float`
 - `init(String audioPath, double duration, byte[] waveform, float left, float right)` -> `void`
+- `isNewStyle()` -> `boolean`
 - `isPlaying()` -> `boolean`
+- `isTrimming()` -> `boolean`
+- `isVacuuming()` -> `boolean`
 - `needsCut()` -> `boolean`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setAllowDraw(boolean allow)` -> `void`
+- `setMorph(RectF rect, float progress)` -> `void`
+- `setNewContentAlpha(float a)` -> `void`
+- `setNewStyle(boolean newStyle)` -> `void`
+- `setNewStyleDelegate(NewStyleDelegate delegate)` -> `void`
 - `setPlaying(boolean play)` -> `void`
+- `setVacuumTargetOffset(float dx, float dy)` -> `void`
+- `startVacuum(float tx, float ty, VacuumCallback callback)` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Components.RoundVideoPip`
+- `close()` -> `void`
+- `getBufferedProgress()` -> `float`
+- `getContentHeight()` -> `int`
+- `getContentWidth()` -> `int`
+- `getCurrentPosition()` -> `long`
+- `getDuration()` -> `long`
+- `getFloatingShape()` -> `int`
+- `getPrimaryVideoRect(@NonNull Rect outScreenRect)` -> `void`
+- `invalidate()` -> `void`
+- `needsPipOutsideApp()` -> `boolean`
+- `onDismissed()` -> `void`
+- `onExpandRequested()` -> `void`
+- `pause()` -> `void`
+- `pausesWhenAppHidden()` -> `boolean`
+- `play()` -> `void`
+- `releasePrimary(@NonNull PipTextureView target)` -> `void`
+- `restorePrimary(@NonNull SurfaceTexture surfaceTexture)` -> `void`
+- `seekTo(long positionMs)` -> `void`
+- `setHidden(boolean hidden)` -> `void`
 
 ## `org.telegram.ui.Components.SharedMediaLayout$GifAdapter`
 - `getItemCount()` -> `int`
@@ -1652,6 +1599,11 @@
 - `flush(int sampleRateHz, int channelCount, int encoding)` -> `void`
 - `handleBuffer(ByteBuffer buffer)` -> `void`
 
+## `org.telegram.ui.Components.VideoPlayerCaptions`
+- `destroy()` -> `void`
+- `setVideo(int account, StoryCaptions.Source source)` -> `void`
+- `toggle()` -> `void`
+
 ## `org.telegram.ui.Components.VideoPlayerSeekBar`
 - `clearTimestamps()` -> `void`
 - `draw(Canvas canvas, View view)` -> `void`
@@ -1703,6 +1655,37 @@
 
 ## `org.telegram.ui.Components.poll.attached.PollAttachedMediaSticker`
 - `draw(Canvas canvas, int w, int h)` -> `void`
+
+## `org.telegram.ui.Components.voice.VoiceRimWaves`
+- `draw(Canvas canvas, RectF island, float radius, float k, float level, long now)` -> `void`
+- `draw(Canvas canvas, RectF island, float radius, float k, float level, long now, float buttonShift)` -> `void`
+- `reset(long now)` -> `void`
+- `static supported()` -> `boolean`
+- `update(float level, long now)` -> `void`
+
+## `org.telegram.ui.Components.voice.VoiceTextPanel`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `getText()` -> `String`
+- `isReady()` -> `boolean`
+- `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(MotionEvent ev)` -> `boolean`
+- `setCollapsing(boolean collapsing)` -> `void`
+- `setDuration(int seconds, boolean animated)` -> `void`
+- `setModeProgress(float p)` -> `void`
+- `setTranscribing()` -> `void`
+- `setTranscript(String text, boolean animated)` -> `void`
+- `setVisibleHeight(float h)` -> `void`
+- `updateColors()` -> `void`
+- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Components.voice.VoiceTranscriber`
+- `static cached(String key)` -> `String`
+- `getKey()` -> `String`
+- `static key(String path, long startMs, long endMs)` -> `String`
+- `setCallback(Callback callback)` -> `void`
+- `start()` -> `void`
 
 ## `org.telegram.ui.Components.voip.CallPipActions`
 - `static build(@NonNull List<PipAction> out, int maxActions, boolean group)` -> `void`
@@ -1877,6 +1860,15 @@
 - `bind(TLRPC.StickerSetCovered cover)` -> `void`
 - `getCover()` -> `TLRPC.StickerSetCovered`
 
+## `org.telegram.ui.Dictation.DictationAudio`
+- `copy(int from, int to)` -> `byte[]`
+- `static external()` -> `DictationAudio`
+- `push(byte[] buf, int n)` -> `void`
+- `setLevelListener(LevelListener l)` -> `void`
+- `size()` -> `int`
+- `start(LevelListener levelListener)` -> `boolean`
+- `stop()` -> `void`
+
 ## `org.telegram.ui.FeaturedStickersActivity`
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -1954,6 +1946,30 @@
 - `getTitle()` -> `CharSequence`
 - `onThemeColorsChanged()` -> `void`
 
+## `org.telegram.ui.Gifts.GiftMarketMorphMenu`
+- `close(Runnable after)` -> `void`
+- `closePage()` -> `boolean`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `isClosing()` -> `boolean`
+- `isInPage()` -> `boolean`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `open()` -> `void`
+- `openPage(java.util.List<View> rows, java.util.List<Runnable> actions, int heightDp)` -> `GiftMarketMorphMenu`
+- `setAnchorContent(AnchorContent c)` -> `GiftMarketMorphMenu`
+- `setAnchorFill(int color)` -> `GiftMarketMorphMenu`
+- `setAnchorInset(float px)` -> `GiftMarketMorphMenu`
+- `setAnchorSync(Runnable r)` -> `GiftMarketMorphMenu`
+- `setExtraWidth(int dpWidth)` -> `GiftMarketMorphMenu`
+- `setGrowFromAnchor(boolean on)` -> `GiftMarketMorphMenu`
+- `setGrowUp(boolean growUp)` -> `GiftMarketMorphMenu`
+- `setKeepAnchorBackground(boolean keep)` -> `GiftMarketMorphMenu`
+- `setMaxHeight(int dpHeight)` -> `GiftMarketMorphMenu`
+- `setMinWidth(int dpWidth)` -> `GiftMarketMorphMenu`
+- `setMorphGlass(org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable glass)` -> `GiftMarketMorphMenu`
+- `setOnClosed(Runnable onClosed)` -> `GiftMarketMorphMenu`
+- `setOverlapRange(int top, int bottom)` -> `GiftMarketMorphMenu`
+- `setTintedGlass(int fill)` -> `GiftMarketMorphMenu`
+
 ## `org.telegram.ui.Gifts.GiftMessageBottomSheet`
 - `dismissInternal()` -> `void`
 - `getThemedPaint(String paintKey)` -> `Paint`
@@ -1992,6 +2008,51 @@
 - `setMessage(CharSequence text)` -> `void`
 - `setUser(TLObject user)` -> `void`
 
+## `org.telegram.ui.Gifts.GiftRecipientSheet`
+- `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
+- `static createTransfer(Context context, int currentAccount, BirthdayController.BirthdayState birthdays, Transfer transfer, Theme.ResourcesProvider resourcesProvider)` -> `GiftRecipientSheet`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `dismiss()` -> `void`
+- `dismissInternal()` -> `void`
+- `static formatAddressChips(String address, int textColor)` -> `CharSequence`
+- `getTitle()` -> `CharSequence`
+- `static handleIntent(Intent intent, Browser.Progress progress)` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onBackPressed()` -> `void`
+- `onConfigurationChanged(Configuration newConfig)` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onPreMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onThemeColorsChanged()` -> `void`
+- `static open()` -> `GiftRecipientSheet`
+- `static open(BirthdayController.BirthdayState birthdays)` -> `GiftRecipientSheet`
+- `static openMultiSelect(BaseFragment fragment, CharSequence title, CharSequence subtitle, CharSequence button, int maxCount, Utilities.Callback<ArrayList<TLRPC.User>> onDone)` -> `GiftRecipientSheet`
+- `static openStars(BirthdayController.BirthdayState birthdays)` -> `GiftRecipientSheet`
+- `preDrawInternal(Canvas canvas, View parent)` -> `void`
+
+## `org.telegram.ui.Gifts.GiftRecipientSheet$AddressChipSpan`
+- `draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint)` -> `void`
+- `getSize(@NonNull Paint paint, CharSequence text, int start, int end, @Nullable Paint.FontMetricsInt fm)` -> `int`
+
+## `org.telegram.ui.Gifts.GiftRecipientSheet$ChatFactory`
+- `static as(TLRPC.Chat chat)` -> `UItem`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `SelectorUserCell`
+
+## `org.telegram.ui.Gifts.GiftRecipientSheet$CheckUserFactory`
+- `static as(int sectionId, TLRPC.User user, boolean checked)` -> `UItem`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `SelectorUserCell`
+
+## `org.telegram.ui.Gifts.GiftRecipientSheet$OptionFactory`
+- `static as(long id, Drawable icon, CharSequence title, CharSequence subtitle)` -> `UItem`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `SelectorUserCell`
+
+## `org.telegram.ui.Gifts.GiftRecipientSheet$UserFactory`
+- `static as(int sectionId, TLRPC.User user, CharSequence subtitle, View.OnClickListener options)` -> `UItem`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `SelectorUserCell`
+
 ## `org.telegram.ui.Gifts.GiftSheet`
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -1999,6 +2060,7 @@
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 - `getStarGiftDocument(String emoji)` -> `TLRPC.Document`
 - `getTitle()` -> `CharSequence`
+- `onPreDraw(Canvas canvas, int top, float progressToFullView)` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `setBirthday()` -> `GiftSheet`
 - `setBirthday(boolean b)` -> `GiftSheet`
@@ -2006,6 +2068,7 @@
 - `setShowCollectiblesInfo(boolean show)` -> `void`
 - `static setStarGiftImage(View view, ImageReceiver imageReceiver, String emoji)` -> `Runnable`
 - `show()` -> `void`
+- `updateTitle()` -> `void`
 
 ## `org.telegram.ui.Gifts.GiftSheet$CardBackground`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -2121,6 +2184,74 @@
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `Tabs`
 - `equals(UItem a, UItem b)` -> `boolean`
 
+## `org.telegram.ui.Gifts.OnchainGiftConfirmSheet`
+- `dismiss()` -> `void`
+- `static estimateFee(int currentAccount, GramWallet.PreparedMessage message, Utilities.Callback<Long> done)` -> `void`
+- `getBulletinFactory()` -> `BulletinFactory`
+- `setBeforeSend(Utilities.Callback<Utilities.Callback<GramWallet.PreparedMessage>> beforeSend)` -> `OnchainGiftConfirmSheet`
+- `setCallbacks(Runnable onSent, Utilities.Callback<Boolean> onCompleted, Utilities.Callback<String> onError)` -> `OnchainGiftConfirmSheet`
+- `setConfirmText(CharSequence text)` -> `OnchainGiftConfirmSheet`
+- `setDeadline(int unixTime, Runnable onPassed)` -> `OnchainGiftConfirmSheet`
+- `setMessage(GramWallet.PreparedMessage message)` -> `OnchainGiftConfirmSheet`
+- `setNegativeAction(CharSequence text, Runnable action)` -> `OnchainGiftConfirmSheet`
+- `setNotEnoughText(int resId)` -> `OnchainGiftConfirmSheet`
+- `setNote(CharSequence note)` -> `OnchainGiftConfirmSheet`
+- `setOnBroadcast(Runnable onBroadcast)` -> `OnchainGiftConfirmSheet`
+- `setTexts(CharSequence title, CharSequence text)` -> `OnchainGiftConfirmSheet`
+- `showCloseButton()` -> `OnchainGiftConfirmSheet`
+
+## `org.telegram.ui.Gifts.OnchainGiftOffers`
+- `static accept(Context context, int currentAccount, int msgId, TLRPC.TL_messageActionStarGiftOnchainOffer action, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins)` -> `void`
+- `static cardStatus(int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `CharSequence`
+- `static cardText(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `CharSequence`
+- `static decline(Context context, int currentAccount, int msgId, TLRPC.TL_messageActionStarGiftOnchainOffer action, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins)` -> `void`
+- `static decline(Context context, int currentAccount, int msgId, TLRPC.TL_messageActionStarGiftOnchainOffer action, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, Runnable onDeclined)` -> `void`
+- `static forgetIntents(int currentAccount, String slug)` -> `void`
+- `static intentRandomId(int currentAccount, String slug, long amount, int duration, Utilities.Callback<Long> done)` -> `void`
+- `static maxAmount(TL_stars.TL_starGiftUnique gift)` -> `long`
+- `static minAmount(TL_stars.TL_starGiftUnique gift)` -> `long`
+- `static remainingSeconds(int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `int`
+- `static resolutionText(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `CharSequence`
+- `static summaryText(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `CharSequence`
+- `static withdraw(Context context, int currentAccount, int msgId, TLRPC.TL_messageActionStarGiftOnchainOffer action, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins)` -> `void`
+
+## `org.telegram.ui.Gifts.OnchainGiftSale`
+- `static buy(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, long recipientId, TLRPC.TL_textWithEntities caption, boolean showName, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent, Runnable onBought)` -> `void`
+- `static buyStarsLot(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, long recipientId, TLRPC.TL_textWithEntities caption, boolean showName, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent, Runnable onPaid)` -> `void`
+- `static changePrice(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, long amount, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent)` -> `void`
+- `static feeBps(TL_stars.TL_starGiftUnique gift)` -> `int`
+- `static feePercent(int feeBps)` -> `String`
+- `static giftName(TL_stars.StarGift gift)` -> `String`
+- `static gramPlain(long nano)` -> `CharSequence`
+- `static gramStruck(long nano)` -> `CharSequence`
+- `static gramText(long nano)` -> `String`
+- `static gramWithUsd(long nano)` -> `CharSequence`
+- `static list(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, long amount, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent)` -> `void`
+- `static platformFee(long price, int feeBps)` -> `long`
+- `static price(TL_stars.StarGift gift)` -> `long`
+- `static sellerAmount(long price, int feeBps)` -> `long`
+- `static showAlert(Context context, Theme.ResourcesProvider resourcesProvider, CharSequence text)` -> `void`
+- `static showAlert(Context context, Theme.ResourcesProvider resourcesProvider, CharSequence text, Boolean fixed)` -> `void`
+- `static showError(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, TLRPC.TL_error error)` -> `void`
+- `static showError(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, TLRPC.TL_error error, Boolean fixed)` -> `void`
+- `static showError(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, String error)` -> `void`
+- `static showError(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, String error, Boolean fixed)` -> `void`
+- `static showGlobalBulletin(TL_stars.StarGift gift, CharSequence text)` -> `void`
+- `static showNotEnough(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletins, CharSequence text)` -> `void`
+- `static syncGiftOwner(int currentAccount, String slug, boolean toWallet)` -> `void`
+- `static syncGiftState(int currentAccount, String slug, boolean onSale, long price)` -> `void`
+- `static usd(long nano)` -> `String`
+- `static usesOnchainMarket(TL_stars.StarGift gift)` -> `boolean`
+
+## `org.telegram.ui.Gifts.OnchainOfferSheet`
+- `static card(Context context, Theme.ResourcesProvider resourcesProvider)` -> `LinearLayout`
+- `show()` -> `void`
+
+## `org.telegram.ui.Gifts.OnchainSellPriceSheet`
+- `setChangePrice(long currentAmount)` -> `OnchainSellPriceSheet`
+- `setFixedSale(boolean fixedSale)` -> `OnchainSellPriceSheet`
+- `show()` -> `void`
+
 ## `org.telegram.ui.Gifts.ProfileGiftsContainer`
 - `capturePages(Canvas canvas, RectF position, ViewGroup root)` -> `void`
 - `createCollection()` -> `void`
@@ -2183,8 +2314,11 @@
 - `isLightStatusBar()` -> `boolean`
 - `isSupportEdgeToEdge()` -> `boolean`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
+- `onInsets(int left, int top, int right, int bottom)` -> `void`
+- `static onLotSynced(int account, TL_stars.TL_starGiftUnique fresh)` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `setCloseParentSheet(Utilities.Callback<Boolean> closeParentSheet)` -> `ResaleGiftsFragment`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$BackdropItem`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -2194,6 +2328,26 @@
 - `static asBackdrop(TL_stars.starGiftAttributeBackdrop backdrop, int counter, String query)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `BackdropItem`
+
+## `org.telegram.ui.Gifts.ResaleGiftsFragment$BalancePill`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `getContent()` -> `View`
+- `getSearchCloseGlassRect(RectF out)` -> `void`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `open(ItemOptions options, Utilities.Callback<BaseFragment> present, Runnable showMenu)` -> `void`
+- `setOnWidthChanged(Utilities.Callback<Integer> onWidthChanged)` -> `void`
+- `setSearchCloseMorph(float progress)` -> `void`
+
+## `org.telegram.ui.Gifts.ResaleGiftsFragment$CollectionItem`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `set(TL_stars.StarGift gift, String query, boolean checked)` -> `void`
+
+## `org.telegram.ui.Gifts.ResaleGiftsFragment$CollectionItem$Factory`
+- `static asCollection(TL_stars.StarGift gift, String query)` -> `UItem`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `CollectionItem`
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$EmptyView`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -2206,6 +2360,7 @@
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$Filter`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
 - `setSorting(ResaleGiftsList.Sorting sorting)` -> `void`
 - `setValue(CharSequence text)` -> `void`
 
@@ -2228,16 +2383,26 @@
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `PatternItem`
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$ResaleGiftsList`
+- `clearListingFilters()` -> `void`
+- `containsCollection(long giftId)` -> `boolean`
 - `findGiftToUpgrade(int from)` -> `int`
 - `forCraft()` -> `ResaleGiftsList`
+- `forRecipient(long dialogId)` -> `ResaleGiftsList`
 - `get(int index)` -> `Object`
+- `getCollections()` -> `ArrayList<Long>`
 - `getLoadedCount()` -> `int`
+- `getQuery()` -> `String`
 - `getSorting()` -> `Sorting`
 - `getTotalCount()` -> `int`
 - `indexOf(Object o)` -> `int`
 - `notifyUpdate()` -> `void`
+- `offchainOnly()` -> `ResaleGiftsList`
+- `pickAllListingFilters()` -> `void`
 - `reload()` -> `void`
 - `set(int index, Object obj)` -> `void`
+- `setCollections(ArrayList<Long> ids)` -> `void`
+- `setListingFilters(boolean starsOnly, boolean tonOnly, boolean fragmentOnly)` -> `void`
+- `setQuery(String query)` -> `void`
 - `setSorting(Sorting newSorting)` -> `void`
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$SelectGiftSheet`
@@ -2598,6 +2763,7 @@
 - `onPreOpen()` -> `default void`
 - `onReleasePlayerBeforeClose(int currentIndex)` -> `default void`
 - `updatedLivePhotos()` -> `default void`
+- `willShowInChat(ChatActivity chat)` -> `default void`
 
 ## `org.telegram.ui.PhotoViewer$PhotoViewerWindowView`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
@@ -2687,12 +2853,6 @@
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 
 ## `org.telegram.ui.Stars.GiftOfferSheet`
-- `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
-- `getTitle()` -> `CharSequence`
-- `isTouchOutside(float x, float y)` -> `boolean`
-- `onContainerTranslationYChanged(float translationY)` -> `void`
-- `onOpenAnimationEnd()` -> `void`
-- `onThemeColorsChanged()` -> `void`
 - `static openOfferAcceptAlert(BaseFragment fragment, Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, long dialogId, int msgId, TLRPC.TL_messageActionStarGiftPurchaseOffer offer)` -> `void`
 - `show()` -> `void`
 
@@ -2773,6 +2933,7 @@
 - `static getRarityName(TL_stars.StarGiftAttributeRarity rarity, Integer[] color)` -> `CharSequence`
 - `getTitle()` -> `CharSequence`
 - `getUniqueGift()` -> `TL_stars.TL_starGiftUnique`
+- `static isHiddenOnchainLot(int currentAccount, TL_stars.StarGift gift)` -> `boolean`
 - `static isMine(int currentAccount, long dialogId)` -> `boolean`
 - `static isMineWithActions(int currentAccount, long dialogId)` -> `boolean`
 - `isSaved()` -> `boolean`
@@ -2952,6 +3113,7 @@
 - `to(int page)` -> `boolean`
 
 ## `org.telegram.ui.Stars.StarGiftSheet$ResaleBuyTransferAlert`
+- `setPayFromWallet(Runnable payFromWallet)` -> `ResaleBuyTransferAlert`
 - `show()` -> `void`
 
 ## `org.telegram.ui.Stars.StarGiftSheet$Roller`
@@ -3029,11 +3191,13 @@
 - `onSwitchPage(PageTransition p)` -> `void`
 - `prepareSwitchPage(final PageTransition t)` -> `void`
 - `setGift(TL_stars.StarGift gift, boolean isOwner, boolean isHost, boolean worn, boolean hasLink, boolean rolling)` -> `void`
+- `setInWallet(boolean inWallet)` -> `void`
 - `setPattern(int p, TL_stars.starGiftAttributePattern pattern, boolean animated)` -> `void`
 - `setPreviewAttributes(StarGiftPreviewSheet.Attributes attributes)` -> `void`
 - `setPreviewingAttributes(ArrayList<TL_stars.StarGiftAttribute> sampleAttributes)` -> `void`
 - `setResellPrice(AmountUtils.Amount price)` -> `void`
 - `setShowOptions(boolean show)` -> `void`
+- `setStatusPill(CharSequence status)` -> `void`
 - `setText(int page, CharSequence title, CharSequence subtitle, CharSequence releasedSubtitle, CharSequence released)` -> `void`
 - `setText(int page, CharSequence title, CharSequence subtitle, CharSequence releasedSubtitle, CharSequence released, TLObject fromObject, CharSequence message)` -> `void`
 - `setWalletButtons(OnClickListener onTransferClick, OnClickListener onColorClick, OnClickListener onWearClick, boolean displayed)` -> `void`
@@ -3113,6 +3277,7 @@
 - `reorder(int fromPosition, int toPosition)` -> `void`
 - `reorderDone()` -> `void`
 - `reorderPinned(int fromPosition, int toPosition)` -> `void`
+- `replaceUniqueGiftLocally(TL_stars.TL_starGiftUnique gift)` -> `void`
 - `resetFilters()` -> `void`
 - `set(int index, Object obj)` -> `void`
 - `setCollectionId(int collection_id)` -> `void`
@@ -3177,6 +3342,14 @@
 
 ## `org.telegram.ui.Stories.LiveStoryPipContent$FrameTap`
 - `onFrame(VideoFrame frame)` -> `void`
+
+## `org.telegram.ui.Stories.LiveStreamPipOutput`
+- `getSurface()` -> `Surface`
+- `onSurfaceTextureAvailable(@NonNull SurfaceTexture texture, int width, int height)` -> `void`
+- `onSurfaceTextureDestroyed(@NonNull SurfaceTexture texture)` -> `boolean`
+- `onSurfaceTextureSizeChanged(@NonNull SurfaceTexture texture, int width, int height)` -> `void`
+- `onVideoSizeChanged(int width, int height, int unappliedRotationDegrees)` -> `void`
+- `release(@Nullable SurfaceTexture texture)` -> `void`
 
 ## `org.telegram.ui.Stories.PeerStoriesView$VideoPlayerSharedScope`
 - `invalidate()` -> `void`
@@ -3323,6 +3496,9 @@
 - `preDrawInternal(Canvas canvas, View parent)` -> `void`
 - `withoutSavedMusic()` -> `SelectAudioAlert`
 
+## `org.telegram.ui.Stories.recorder.TestCameraFragment`
+- `createView(Context context)` -> `View`
+
 ## `org.telegram.ui.Stories.recorder.TimelineView$AudioWaveformLoader`
 - `destroy()` -> `void`
 - `getBar(int index)` -> `short`
@@ -3330,9 +3506,173 @@
 - `getLoadedCount()` -> `int`
 - `getMaxBar()` -> `short`
 
+## `org.telegram.ui.VoiceLive.VoiceFieldOverlay`
+- `createLanguagePillContent()` -> `View`
+- `createPillContent()` -> `View`
+- `createSendPreviewSource()` -> `MessageSendPreviewSource`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `drawLanguagePillContent(Canvas canvas, float a)` -> `void`
+- `getFieldBottomInWindow()` -> `float`
+- `getLanguagePillRect(RectF out)` -> `void`
+- `getMaxTextHeight()` -> `float`
+- `getPillRect(RectF out)` -> `void`
+- `getShownText()` -> `String`
+- `hide()` -> `void`
+- `isShown2()` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `onTouchEvent(MotionEvent e)` -> `boolean`
+- `setBusy(boolean b)` -> `void`
+- `setDetected(String[] lines)` -> `void`
+- `setLanguage(CharSequence name)` -> `void`
+- `setLanguageMenuUp(boolean up)` -> `void`
+- `setLanguagePillAlpha(float alpha)` -> `void`
+- `setLanguagePillHidden(boolean hidden)` -> `void`
+- `setLevel(float l)` -> `void`
+- `setListening(boolean on)` -> `void`
+- `setPaused(boolean on)` -> `void`
+- `setPillAlpha(float a)` -> `void`
+- `setPillHidden(boolean hidden)` -> `void`
+- `setPlaceholder(String text)` -> `void`
+- `setRebuildNext(boolean on)` -> `void`
+- `setRevertShown(boolean b)` -> `void`
+- `setWords(List<String> words, boolean[] cut, boolean trimming)` -> `void`
+- `show()` -> `void`
+- `showNow()` -> `void`
+- `updateColors()` -> `void`
+- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.VoiceLive.VoiceFieldOverlay$Delegate`
+- `getEditContentHeight()` -> `default float`
+- `getEffectEmoji()` -> `default android.graphics.drawable.Drawable`
+- `getIconColor()` -> `default int`
+- `getScrimDim()` -> `default float`
+- `onLanguageClick()` -> `default void`
+- `onMicFade(float a)` -> `default void`
+- `onMicLine(float centerY, float k)` -> `default void`
+- `onRevert()` -> `default void`
+- `onSendLongPress()` -> `default void`
+- `onSpeechSettingsClick()` -> `default void`
+- `onStylesMenu()` -> `default void`
+- `onTextArea(float left, float top, float right, float bottom)` -> `default void`
+- `onTextDim(float dim)` -> `default void`
+
+## `org.telegram.ui.VoiceLive.VoiceFieldOverlay$DimSpan`
+- `updateDrawState(TextPaint tp)` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceFieldOverlay$FadeSpan`
+- `updateDrawState(TextPaint tp)` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceFieldOverlay$MessageSendPreviewSource`
+- `drawText(Canvas canvas)` -> `void`
+- `getCircleCenter(int[] out)` -> `void`
+- `getTextOrigin(float[] out)` -> `void`
+- `getTextSize()` -> `float`
+- `setHidden(boolean hidden)` -> `void`
+- `setTextHidden(boolean hidden)` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceLive`
+- `static setEnabled(boolean on)` -> `void`
+- `static setFieldMode(boolean on)` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveController`
+- `dispose(String reason)` -> `void`
+- `getFieldOverlay()` -> `VoiceFieldOverlay`
+- `getInputTop()` -> `float`
+- `getPauseCenterY()` -> `float`
+- `onDestroy()` -> `void`
+- `onEditClick()` -> `void`
+- `onEditMenuClick(android.graphics.RectF anchor)` -> `void`
+- `onHidden()` -> `void`
+- `onLanguage(String lang)` -> `void`
+- `onLanguageClick()` -> `void`
+- `onLevel(float level)` -> `void`
+- `onPcm(ByteBuffer buf, int len, int sampleRate, int source)` -> `void`
+- `onRevertClick()` -> `void`
+- `onSendClick()` -> `void`
+- `onSettingsClick()` -> `void`
+- `onStopped(String full, String error)` -> `void`
+- `onText(String full)` -> `void`
+- `onText(String full, int stable)` -> `void`
+- `sync()` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveController$Host`
+- `createGlass(View owner)` -> `default org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable`
+- `enhanceAllowed()` -> `default boolean`
+- `enhanceStyle()` -> `default Object`
+- `fieldIconColor()` -> `default int`
+- `fieldIconPlus()` -> `default boolean`
+- `getCaretColor()` -> `default int`
+- `getEffectEmoji()` -> `default android.graphics.drawable.Drawable`
+- `getFieldFrame(android.graphics.RectF out, boolean paused)` -> `default boolean`
+- `getPauseCenterYInRoot()` -> `default float`
+- `getScrimDim()` -> `default float`
+- `getTrim(float[] out)` -> `default boolean`
+- `setFieldMicFade(float a)` -> `default void`
+- `setFieldMicLine(float centerYInRoot, float k)` -> `default void`
+- `showFieldLanguageMenu(VoiceFieldOverlay f, java.util.List<CharSequence> names, int checked, java.util.List<LangVariants> variants, org.telegram.messenger.Utilities.Callback<Integer> onPick, Runnable onSettings)` -> `default void`
+- `showFieldStylesMenu(VoiceFieldOverlay field, org.telegram.messenger.Utilities.Callback<Object> onPick)` -> `default void`
+- `showSendPreview(String text, Runnable handOff, VoiceFieldOverlay field)` -> `default void`
+- `styleIcon(Object style)` -> `default android.graphics.drawable.Drawable`
+- `styleTitle(Object style)` -> `default String`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveOverlay`
+- `createEditPillContent()` -> `View`
+- `createLanguagePillContent()` -> `View`
+- `drawMenuBackdrop(Canvas canvas)` -> `void`
+- `flyTo(RectF field, float fieldTextSize)` -> `long`
+- `getEditPillRect(RectF out)` -> `void`
+- `getLanguagePillRect(RectF out)` -> `void`
+- `hide()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `onTouchEvent(MotionEvent e)` -> `boolean`
+- `rebuildTo(String newText)` -> `void`
+- `restartText()` -> `void`
+- `setAccent(int color)` -> `void`
+- `setBusy(boolean b)` -> `void`
+- `setDetected(String[] lines)` -> `void`
+- `setEditMenuProgress(float k)` -> `void`
+- `setEditPillHidden(boolean hidden)` -> `void`
+- `setLanguage(CharSequence name)` -> `void`
+- `setLanguagePillHidden(boolean hidden)` -> `void`
+- `setLevel(float l)` -> `void`
+- `setListening(boolean on)` -> `void`
+- `setPlaceholder(String text)` -> `void`
+- `setReview(boolean r)` -> `void`
+- `setStyleIcon(Drawable d)` -> `void`
+- `setStyleLabel(String title)` -> `void`
+- `setText(String full)` -> `void`
+- `setText(String full, int stable)` -> `void`
+- `show()` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveOverlay$Delegate`
+- `getPauseCenterY()` -> `default float`
+- `onLanguageClick()` -> `default void`
+- `onRevertClick()` -> `default void`
+- `onSettingsClick()` -> `default void`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveOverlay$FadeSpan`
+- `updateDrawState(TextPaint tp)` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveOverlay$InProgressSpan`
+- `updateDrawState(TextPaint tp)` -> `void`
+
+## `org.telegram.ui.VoiceLive.VoiceLiveResampler`
+- `factor()` -> `int`
+- `output()` -> `byte[]`
+- `static selfTest()` -> `String`
+
 ## `org.telegram.ui.VoiceMessageEnterTransition`
 - `onDraw(Canvas canvas)` -> `void`
 - `start()` -> `void`
+
+## `org.telegram.ui.Wallet.OnchainGiftTransaction`
+- `static counterpartyOf(TL_wallet.WalletOnchainGiftAction action)` -> `String`
+- `listStatus()` -> `CharSequence`
+- `static of(TL_wallet.walletTransaction t)` -> `OnchainGiftTransaction`
+- `sheetStatus()` -> `String`
 
 ## `org.telegram.ui.Wallet.WalletGiftCell`
 - `customDraw(View view, Canvas canvas, float width, float height, float progress)` -> `void`
@@ -3341,6 +3681,7 @@
 - `drawableStateChanged()` -> `void`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `releaseIntoDrawnScale(long duration)` -> `void`
 - `setHintDemo(boolean on)` -> `void`
 - `takeDrawnScale()` -> `void`
@@ -3444,8 +3785,17 @@
 ## `org.telegram.utils.pip.FloatingHost`
 - `invalidateState()` -> `void`
 
+## `org.telegram.utils.pip.FloatingHost$RoundProgressView`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+
 ## `org.telegram.utils.pip.FloatingHost$VideoProgressView`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
+
+## `org.telegram.utils.pip.FloatingHost$WindowRootView`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 
 ## `org.telegram.utils.pip.MosaicLayout`
 - `static layout(float[] aspects, float minAspect, float maxAspect, int[] previousRank, float previousAspect)` -> `Result`
@@ -3465,7 +3815,6 @@
 - `invalidate()` -> `void`
 
 ## `org.telegram.utils.pip.PipTextureView`
-- `adoptSurfaceTexture(@NonNull SurfaceTexture texture)` -> `void`
 - `onAttachedToWindow()` -> `void`
 - `onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height)` -> `void`
 - `onSurfaceTextureDestroyed(@NonNull SurfaceTexture surface)` -> `boolean`
@@ -3479,3 +3828,6 @@
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setTarget(@Nullable View target, @Nullable Rect sourceRect)` -> `void`
+
+## `org.telegram.utils.wallpaper.WallpaperGiftBitmapDrawable`
+- `static create(Bitmap bitmap, List<WallpaperGiftPatternPosition> positions)` -> `BitmapDrawable`

@@ -1,4 +1,53 @@
-# visual / call (894 методов)
+# visual / call (954 методов)
+
+## `org.telegram.messenger.voip.render.TextureViewRenderer`
+- `clearFirstFrame()` -> `void`
+- `clearImage()` -> `void`
+- `createBackgroundSurface(SurfaceTexture bluSurfaceTexturerRenderer)` -> `void`
+- `disableFpsReduction()` -> `void`
+- `getRenderBufferBitmap(VoIPGlGenericDrawer.TextureCallback callback)` -> `void`
+- `init(EglBase.Context sharedContext, RendererCommon.RendererEvents rendererEvents)` -> `void`
+- `init(final EglBase.Context sharedContext, RendererCommon.RendererEvents rendererEvents, final int[] configAttributes, VoIPGlDrawer drawer)` -> `void`
+- `isFirstFrameRendered()` -> `boolean`
+- `onFirstFrameRendered()` -> `void`
+- `onFrame(VideoFrame frame)` -> `void`
+- `onFrameResolutionChanged(int videoWidth, int videoHeight, int rotation)` -> `void`
+- `onMeasure(int widthSpec, int heightSpec)` -> `void`
+- `onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height)` -> `void`
+- `onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture)` -> `boolean`
+- `onSurfaceTextureSizeChanged(SurfaceTexture surface, final int width, final int height)` -> `void`
+- `pauseVideo()` -> `void`
+- `release()` -> `void`
+- `setBackgroundRenderer(@Nullable TextureView backgroundRenderer)` -> `void`
+- `setEnableHardwareScaler(boolean enabled)` -> `void`
+- `setFpsReduction(float fps)` -> `void`
+- `setIsCamera(boolean value)` -> `void`
+- `setMaxTextureSize(int maxTextureSize)` -> `void`
+- `setMirror(final boolean mirror)` -> `void`
+- `setParentSink(VideoSink parent)` -> `void`
+- `setRotateTextureWithScreen(boolean rotateTextureWithScreen)` -> `void`
+- `setRotation(float rotation)` -> `void`
+- `setRotationX(float rotation)` -> `void`
+- `setRotationY(float rotation)` -> `void`
+- `setScalingType(RendererCommon.ScalingType scalingType)` -> `void`
+- `setScalingType(RendererCommon.ScalingType scalingTypeMatchOrientation, RendererCommon.ScalingType scalingTypeMismatchOrientation)` -> `void`
+- `setScreenRotation(int screenRotation)` -> `void`
+- `setUseCameraRotation(boolean useCameraRotation)` -> `void`
+- `updateRotation()` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPGlGenericDrawer`
+- `drawOes(int oesTextureId, int originalWidth, int originalHeight, int rotatedWidth, int rotatedHeight, float[] texMatrix, int frameWidth, int frameHeight, int viewportX, int viewportY, int viewportWidth, int viewportHeight, boolean blur)` -> `void`
+- `drawRgb(int textureId, int originalWidth, int originalHeight, int rotatedWidth, int rotatedHeight, float[] texMatrix, int frameWidth, int frameHeight, int viewportX, int viewportY, int viewportWidth, int viewportHeight, boolean blur)` -> `void`
+- `drawYuv(int[] yuvTextures, int originalWidth, int originalHeight, int rotatedWidth, int rotatedHeight, float[] texMatrix, int frameWidth, int frameHeight, int viewportX, int viewportY, int viewportWidth, int viewportHeight, boolean blur)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPVideoFrameDrawer`
+- `drawFrame(VideoFrame frame, VoIPGlDrawer drawer)` -> `void`
+- `drawFrame(VideoFrame frame, VoIPGlDrawer drawer, Matrix additionalRenderMatrix)` -> `void`
+- `drawFrame(VideoFrame frame, VoIPGlDrawer drawer, @Nullable Matrix additionalRenderMatrix, int viewportX, int viewportY, int viewportWidth, int viewportHeight, boolean rotate, boolean blur)` -> `void`
+- `static drawTexture(VoIPGlDrawer drawer, VideoFrame.TextureBuffer buffer, Matrix renderMatrix, int rotatedWidth, int rotatedHeight, int frameWidth, int frameHeight, int viewportX, int viewportY, int viewportWidth, int viewportHeight, boolean blur)` -> `void`
+
+## `org.telegram.messenger.voip.render.VoIPVideoLayoutMeasure`
+- `measure(boolean applyRotation, int widthSpec, int heightSpec, int frameWidth, int frameHeight)` -> `Point`
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeCallback`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -150,6 +199,7 @@
 - `getMovementFlags(@NonNull RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder)` -> `int`
 - `onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive)` -> `void`
 - `onMove(@NonNull RecyclerView recyclerView, RecyclerView.ViewHolder source, RecyclerView.ViewHolder target)` -> `boolean`
+- `onMoved(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, int fromPos, @NonNull RecyclerView.ViewHolder target, int toPos, int x, int y)` -> `void`
 - `onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState)` -> `void`
 - `onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction)` -> `void`
 
@@ -510,7 +560,7 @@
 - `getName()` -> `String`
 - `static getOrCreate(ArrayList<GroupCallMiniTextureView> attachedRenderers, GroupCallRenderersContainer renderersContainer, GroupCallGridCell primaryView, GroupCallFullscreenAdapter.GroupCallUserCell secondaryView, GroupCallGridCell tabletGridView, ChatObject.VideoParticipant participant, ChatObject.Call call, GroupCallActivity activity)` -> `GroupCallMiniTextureView`
 - `getPrimaryView()` -> `GroupCallGridCell`
-- `getRenderBufferBitmap(GlGenericDrawer.TextureCallback callback)` -> `void`
+- `getRenderBufferBitmap(VoIPGlGenericDrawer.TextureCallback callback)` -> `void`
 - `invalidate()` -> `void`
 - `isAttached()` -> `boolean`
 - `isFullyVisible()` -> `boolean`
@@ -600,6 +650,35 @@
 - `setMuteToStatic(boolean mute, boolean isFast, View parentView)` -> `void`
 - `setShowWaves(boolean show, View parentView)` -> `void`
 - `update()` -> `void`
+
+## `org.telegram.ui.Components.voip.LiveCaptionsDrawable`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getIntrinsicHeight()` -> `int`
+- `getIntrinsicWidth()` -> `int`
+- `getOpacity()` -> `int`
+- `isOn()` -> `boolean`
+- `setAlpha(int alpha)` -> `void`
+- `setColorFilter(ColorFilter colorFilter)` -> `void`
+- `setOn(boolean on, boolean animated)` -> `void`
+
+## `org.telegram.ui.Components.voip.LiveCaptionsView`
+- `clear()` -> `void`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
+- `getContentHeight()` -> `int`
+- `onDetachedFromWindow()` -> `void`
+- `setCaption(int currentAccount, long peerId, long id, String text, boolean ended)` -> `void`
+- `setOnContentHeightChanged(Runnable r)` -> `void`
+- `setRenderNode(View blurRoot, RenderNode renderNode, float scale)` -> `void`
+
+## `org.telegram.ui.Components.voip.LiveCaptionsView$CaptionCell`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `setPeer(int currentAccount, long peerId)` -> `void`
+- `setText(String text)` -> `void`
 
 ## `org.telegram.ui.Components.voip.PrivateVideoPreviewDialog`
 - `dismiss(boolean screencast, boolean apply)` -> `void`
@@ -925,7 +1004,6 @@
 - `invalidateScrollOffsetY()` -> `void`
 - `isConference()` -> `boolean`
 - `static isGradientState(int state)` -> `boolean`
-- `isRtmpLandscapeMode()` -> `boolean`
 - `isRtmpStream()` -> `boolean`
 - `makeFocusable(BottomSheet bottomSheet, AlertDialog alertDialog, EditTextBoldCursor editText, boolean showKeyboard)` -> `void`
 - `onAudioSettingsChanged()` -> `void`
@@ -979,11 +1057,6 @@
 - `runPendingAnimations()` -> `void`
 - `updateBackgroundBeforeAnimation()` -> `void`
 
-## `org.telegram.ui.GroupCallActivity$LightningView`
-- `onDraw(@NonNull Canvas canvas)` -> `void`
-- `setNewColors(int[] colors)` -> `void`
-- `setShadowOffset(int offset)` -> `void`
-
 ## `org.telegram.ui.GroupCallActivity$ListAdapter`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
@@ -1033,9 +1106,6 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouch(MotionEvent ev)` -> `boolean`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-
-## `org.telegram.ui.GroupCallActivity$WatchersView`
-- `setWatchersCount(int count)` -> `void`
 
 ## `org.telegram.ui.GroupCallActivity$WeavingState`
 - `update(int top, int left, int size, long dt, float amplitude)` -> `void`

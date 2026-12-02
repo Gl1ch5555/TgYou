@@ -1,4 +1,4 @@
-# visual / dialogs (406 методов)
+# visual / dialogs (407 методов)
 
 ## `org.telegram.ui.ActionBar.AlertDialog$AlertDialogCell`
 - `getThemedColor(int key)` -> `int`
@@ -331,6 +331,7 @@
 - `static highlightFoundQuote(ChatActivity chatActivity, MessageObject message)` -> `ChatActivity`
 - `isArchive()` -> `boolean`
 - `isCommunity()` -> `boolean`
+- `isDialogsTypeUnreadOnly(int dialogsType)` -> `boolean`
 - `isLightStatusBar()` -> `boolean`
 - `isMainDialogList()` -> `boolean`
 - `isPremiumChristmasHintVisible()` -> `boolean`

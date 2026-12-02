@@ -1,4 +1,4 @@
-# visual / stories (2038 методов)
+# visual / stories (2130 методов)
 
 ## `org.telegram.ui.Adapters.MessagesSearchAdapter$StoriesView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -257,19 +257,26 @@
 - `areMessagesEnabled()` -> `boolean`
 - `commentsDisabled()` -> `boolean`
 - `continueStreaming()` -> `void`
+- `static create(Context context, int currentAccount, TL_stories.StoryItem storyItem, long dialogId, int storyId, boolean isRtmpStream, TLRPC.InputGroupCall inputCall)` -> `LivePlayer`
+- `static create(Context context, int currentAccount, TL_stories.StoryItem storyItem, long dialogId, int storyId, boolean isRtmpStream, TLRPC.InputGroupCall inputCall, boolean outgoing, boolean isFront)` -> `LivePlayer`
 - `destroy()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `end()` -> `void`
 - `equals(TLRPC.InputGroupCall call)` -> `boolean`
 - `getCallId()` -> `long`
+- `getCallStreamDatacenterId()` -> `int`
 - `getDefaultSendAs()` -> `TLRPC.Peer`
-- `getDisplaySink()` -> `VideoSink`
 - `getWatchersCount()` -> `int`
-- `onAudioFocusChange(int focusChange)` -> `void`
+- `joinCall(int ssrc, String json)` -> `void`
+- `onJoinCompleted()` -> `void`
+- `onJoinConfirmed()` -> `void`
+- `onJoinFailed(TLRPC.TL_error err)` -> `void`
+- `onNetworkClass(boolean wifi)` -> `void`
+- `setConnected(boolean connected)` -> `void`
 - `setDefaultSendAs(TLRPC.Peer peer)` -> `void`
-- `setDisplaySink(VideoSink sink)` -> `void`
 - `setEmptyStream(boolean isEmpty)` -> `void`
 - `setMuted(boolean muted)` -> `void`
+- `setPolling(boolean poll)` -> `void`
 - `setVolume(float volume)` -> `void`
 - `storyDeleted()` -> `void`
 - `switchCamera()` -> `void`
@@ -394,6 +401,42 @@
 
 ## `org.telegram.ui.Stories.RoundRectOutlineProvider`
 - `getOutline(View view, Outline outline)` -> `void`
+
+## `org.telegram.ui.Stories.RtcLivePlayer`
+- `applyVolume()` -> `void`
+- `clearDisplay()` -> `void`
+- `continueStreaming()` -> `void`
+- `getDisplaySink()` -> `VideoSink`
+- `init()` -> `void`
+- `onAudioFocusChange(int focusChange)` -> `void`
+- `onDestroy()` -> `void`
+- `onJoinCompleted()` -> `void`
+- `onJoinMissing()` -> `void`
+- `onJoined(TLRPC.TL_dataJSON params, boolean isRtmpStream)` -> `void`
+- `onNetworkClass(boolean wifi)` -> `void`
+- `setDisplaySink(VideoSink sink)` -> `void`
+- `setMuted(boolean muted)` -> `void`
+- `switchCamera()` -> `void`
+
+## `org.telegram.ui.Stories.RtmpLivePlayer`
+- `applyVolume()` -> `void`
+- `clearDisplay()` -> `void`
+- `getVideoHeight()` -> `int`
+- `getVideoWidth()` -> `int`
+- `init()` -> `void`
+- `onDestroy()` -> `void`
+- `onJoinConfirmed()` -> `void`
+- `onJoinFailed(TLRPC.TL_error err)` -> `void`
+- `onJoinMissing()` -> `void`
+- `onJoined(TLRPC.TL_dataJSON params, boolean isRtmpStream)` -> `void`
+- `onNetworkClass(boolean wifi)` -> `void`
+- `static onOutputSurfaceChanged(@NonNull RtmpStreamPlayer.VideoOutput output, @Nullable Runnable onOldSurfaceUnused)` -> `void`
+- `setOnVideoSizeChanged(@Nullable Runnable listener)` -> `void`
+- `setVideoOutput(@Nullable RtmpStreamPlayer.VideoOutput output)` -> `void`
+
+## `org.telegram.ui.Stories.RtmpLivePlayer$OutputTap`
+- `getSurface()` -> `Surface`
+- `onVideoSizeChanged(int width, int height, int unappliedRotationDegrees)` -> `void`
 
 ## `org.telegram.ui.Stories.SelfStoriesPreviewView`
 - `abortScroll()` -> `void`
@@ -1120,6 +1163,7 @@
 - `setNeutral()` -> `ButtonWithCounterView`
 - `setRound()` -> `ButtonWithCounterView`
 - `setRoundRadius(int radiusDp)` -> `void`
+- `setScaleLoading(boolean scaleLoading)` -> `void`
 - `setShowZero(boolean showZero)` -> `void`
 - `setSubText(CharSequence newText, boolean animated)` -> `void`
 - `setSubTextHacks(boolean splitByWords, boolean preserveIndex, boolean startFromEnd, boolean enforceByLetter)` -> `void`
@@ -1255,6 +1299,35 @@
 - `setAlpha(int alpha)` -> `void`
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 - `updateColors()` -> `void`
+
+## `org.telegram.ui.Stories.recorder.CaptionSwitcher`
+- `finishSwitch()` -> `void`
+- `isSwitching()` -> `boolean`
+- `onDraw(Canvas canvas)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
+- `setCaption(float x, float y, float top, float bottom, float rotation, float scale, TextPaint paint, int color, float textX, float textY, float textWidth, Layout.Alignment alignment)` -> `void`
+- `setOnClick(Utilities.Callback<Integer> listener)` -> `void`
+- `setOnSwitchProgress(Utilities.Callback<Float> listener)` -> `void`
+- `setTexts(CharSequence before, CharSequence after)` -> `void`
+- `startSwitch(int delta, CharSequence was, float wasTextX, float wasTextY, float wasTextWidth, CharSequence before, CharSequence after)` -> `void`
+
+## `org.telegram.ui.Stories.recorder.CaptionSwitcher$Pill`
+- `centerY()` -> `float`
+- `fullWidth(Text t)` -> `float`
+- `set(String s)` -> `void`
+
+## `org.telegram.ui.Stories.recorder.CaptionsController`
+- `attach(CaptionsView view)` -> `void`
+- `static create(int account, File video, Host host)` -> `CaptionsController`
+- `destroy()` -> `void`
+- `measure(int width, int height)` -> `void`
+- `onDetached()` -> `void`
+- `setOnAvailable(Runnable listener)` -> `void`
+
+## `org.telegram.ui.Stories.recorder.CaptionsDownloadToast`
+- `hide()` -> `void`
+- `update(boolean downloading, long read, long total)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.CollageLayout`
 - `equals(@Nullable Object obj)` -> `boolean`
@@ -1419,6 +1492,7 @@
 - `onThemeColorsChanged()` -> `void`
 - `setBlurDelegate(Utilities.Callback2<Bitmap, Float> drawBlurBitmap)` -> `void`
 - `showPremiumBulletin(String text)` -> `void`
+- `updateWidgets()` -> `void`
 - `whenDocumentSelected(Utilities.Callback3Return<Object, TLRPC.Document, Boolean, Boolean> listener)` -> `EmojiBottomSheet`
 - `whenPlusSelected(Runnable listener)` -> `EmojiBottomSheet`
 - `whenWidgetSelected(Utilities.CallbackReturn<Integer, Boolean> listener)` -> `EmojiBottomSheet`
@@ -1495,6 +1569,7 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `setOnButtonClickListener(Utilities.Callback<Integer> listener)` -> `void`
+- `updateCaptions()` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.EmojiBottomSheet$StoryWidgetsCell$BaseWidget`
 - `onAttachToWindow(boolean attached)` -> `void`
@@ -1612,6 +1687,7 @@
 - `useMinusNavbar()` -> `KeyboardNotifier`
 
 ## `org.telegram.ui.Stories.recorder.LivePlayerView`
+- `attachPlayer(LivePlayer player)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -1620,6 +1696,8 @@
 - `getPlaceholderView()` -> `View`
 - `getSink()` -> `VideoSink`
 - `getTextureView()` -> `View`
+- `getVideoTextureView()` -> `TextureView`
+- `isAttachedTo(LivePlayer player)` -> `boolean`
 - `isAvailable()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
@@ -1640,6 +1718,22 @@
 
 ## `org.telegram.ui.Stories.recorder.LivePlayerView$EmptyView`
 - `setVisibility(int visibility)` -> `void`
+
+## `org.telegram.ui.Stories.recorder.LiveStreamTextureView`
+- `getSurface()` -> `Surface`
+- `getVideoHeight()` -> `int`
+- `getVideoWidth()` -> `int`
+- `isWatched()` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onSurfaceTextureAvailable(@NonNull SurfaceTexture surfaceTexture, int width, int height)` -> `void`
+- `onSurfaceTextureDestroyed(@NonNull SurfaceTexture surfaceTexture)` -> `boolean`
+- `onSurfaceTextureSizeChanged(@NonNull SurfaceTexture surfaceTexture, int width, int height)` -> `void`
+- `onVideoSizeChanged(int width, int height, int unappliedRotationDegrees)` -> `void`
+- `onVisibilityChanged(@NonNull View changedView, int visibility)` -> `void`
+- `onWindowVisibilityChanged(int visibility)` -> `void`
+- `resetVideoSize()` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.MultipleStoriesSelector`
 - `customBlur()` -> `boolean`
@@ -1866,6 +1960,7 @@
 - `invalidateTextureViewHolder()` -> `void`
 - `isCollage()` -> `boolean`
 - `isPlaying()` -> `boolean`
+- `isSeekable()` -> `boolean`
 - `mute(boolean value)` -> `void`
 - `onAudioChanged()` -> `void`
 - `onEntityDragEnd(boolean delete)` -> `void`
@@ -2006,6 +2101,23 @@
 - `setOnValueChange(Utilities.Callback<Float> listener)` -> `SliderView`
 - `setValue(float volume)` -> `SliderView`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Stories.recorder.StoryCaptions`
+- `static build(ArrayList<Segment> out, String text, int[] words, long offset, Measurer measurer, float maxWidth)` -> `void`
+- `destroy()` -> `void`
+- `static fromFile(File file)` -> `Source`
+- `static fromStream(android.net.Uri uri)` -> `Source`
+- `languageName()` -> `String`
+- `static retime(CharSequence text, Segment segment)` -> `int[]`
+- `setLine(Measurer measurer, float maxWidth)` -> `void`
+- `setLookahead(int chunks)` -> `void`
+- `setPosition(Position position)` -> `void`
+- `start(long startMs, long endMs, Listener listener)` -> `void`
+- `stop()` -> `void`
+
+## `org.telegram.ui.Stories.recorder.StoryCaptions$StreamSource`
+- `close()` -> `void`
+- `getSize()` -> `long`
 
 ## `org.telegram.ui.Stories.recorder.StoryEntry`
 - `static asCollage(CollageLayout layout, ArrayList<StoryEntry> entries)` -> `StoryEntry`

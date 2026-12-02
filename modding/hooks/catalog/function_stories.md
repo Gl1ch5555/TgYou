@@ -1,4 +1,4 @@
-# function / stories (287 методов)
+# function / stories (302 методов)
 
 ## `org.telegram.messenger.SendMessagesHelper$ImportingHistory`
 - `getTotalCount()` -> `long`
@@ -75,6 +75,19 @@
 - `isLive()` -> `boolean`
 - `isThisCall(long callId)` -> `boolean`
 - `isVideo()` -> `boolean`
+
+## `org.telegram.ui.Stories.RtcLivePlayer`
+- `canContinueEmptyStream()` -> `boolean`
+- `canUseJoin()` -> `boolean`
+- `isEngineFree()` -> `boolean`
+- `isMuted()` -> `boolean`
+
+## `org.telegram.ui.Stories.RtmpLivePlayer`
+- `canUseJoin()` -> `boolean`
+- `isEngineFree()` -> `boolean`
+
+## `org.telegram.ui.Stories.RtmpLivePlayer$OutputTap`
+- `isWatched()` -> `boolean`
 
 ## `org.telegram.ui.Stories.SelfStoryViewsPage$FiltersState`
 - `hashCode()` -> `int`
@@ -301,6 +314,10 @@
 - `onUpdateShowKeyboard(float keyboardT)` -> `void`
 - `putRecorder(RoundVideoRecorder recorder)` -> `void`
 
+## `org.telegram.ui.Stories.recorder.CaptionsController`
+- `add()` -> `void`
+- `canAdd()` -> `boolean`
+
 ## `org.telegram.ui.Stories.recorder.CollageLayout`
 - `delete(int index)` -> `CollageLayout`
 
@@ -343,6 +360,9 @@
 ## `org.telegram.ui.Stories.recorder.LivePlayerView`
 - `requestLayout()` -> `void`
 
+## `org.telegram.ui.Stories.recorder.LiveStreamTextureView`
+- `onSurfaceTextureUpdated(@NonNull SurfaceTexture surfaceTexture)` -> `void`
+
 ## `org.telegram.ui.Stories.recorder.PaintView`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 - `checkAudioPermission(Runnable granted)` -> `boolean`
@@ -371,6 +391,15 @@
 
 ## `org.telegram.ui.Stories.recorder.ScannedLinkPreview`
 - `cancel()` -> `void`
+
+## `org.telegram.ui.Stories.recorder.StoryCaptions`
+- `isAvailable()` -> `boolean`
+- `isModelReady()` -> `boolean`
+- `isPendingAt(long ms)` -> `boolean`
+- `isStarted()` -> `boolean`
+
+## `org.telegram.ui.Stories.recorder.StoryCaptions$StreamSource`
+- `readAt(long at, byte[] buffer, int offset, int length)` -> `int`
 
 ## `org.telegram.ui.Stories.recorder.StoryEntry`
 - `static canRepostMessage(MessageObject messageObject)` -> `boolean`

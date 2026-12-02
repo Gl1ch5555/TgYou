@@ -1,4 +1,4 @@
-# function / emoji (167 методов)
+# function / emoji (168 методов)
 
 ## `org.telegram.messenger.AnimatedFileDrawableStream`
 - `cancel()` -> `void`
@@ -235,6 +235,9 @@
 
 ## `org.telegram.ui.Components.ReactionsContainerLayout$ReactionHolderView`
 - `checkPlayLoopImage()` -> `void`
+
+## `org.telegram.ui.Components.SuggestEmojiView$AnchorViewDelegate`
+- `isDictationListening()` -> `default boolean`
 
 ## `org.telegram.ui.Components.inset.WindowAnimatedInsetsProvider`
 - `hasActiveAnimations()` -> `boolean`

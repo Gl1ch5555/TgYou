@@ -1,4 +1,4 @@
-# function / chat (782 методов)
+# function / chat (783 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `addEntitiesToText(CharSequence text, boolean photoViewer, boolean useManualParse)` -> `boolean`
@@ -725,6 +725,7 @@
 - `hasOverlappingRendering()` -> `boolean`
 - `hasRecordVideo()` -> `boolean`
 - `hasText()` -> `boolean`
+- `hasVoiceLangMenu()` -> `boolean`
 - `onAdjustPanTransitionUpdate(float y, float progress, boolean keyboardVisible)` -> `void`
 - `processSendingText(CharSequence text, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars)` -> `boolean`
 - `saveRichDraft(TL_iv.RichMessage rich)` -> `void`

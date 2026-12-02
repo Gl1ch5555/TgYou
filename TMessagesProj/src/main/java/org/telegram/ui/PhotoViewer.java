@@ -23980,7 +23980,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 }
             }
             if (com.tgyou.core.TgYouHooks.pipStay()) {
-                AndroidUtilities.runOnUIThread(() -> switchToPip(false), 300);
+                AndroidUtilities.runOnUIThread(() -> switchToPip(), 300);
             }
         }
 

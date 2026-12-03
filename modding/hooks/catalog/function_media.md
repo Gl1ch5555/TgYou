@@ -1,4 +1,4 @@
-# function / media (1966 методов)
+# function / media (1968 методов)
 
 ## `org.telegram.messenger.AudioRecorderV2Controller`
 - `cancel()` -> `void`
@@ -2938,6 +2938,7 @@
 - `static sortedKeys(GalleryItem[] items)` -> `long[]`
 
 ## `org.telegram.utils.gallery.GallerySnapshot`
+- `static albumName(String bucketName, GalleryItem cover, Names names)` -> `String`
 - `static build(int version, GalleryItem[] photos, GalleryItem[] videos, Map<Integer, String> bucketNames, String cameraFolder, Names names)` -> `GallerySnapshot`
 - `static build(int version, GalleryItem[] photos, GalleryItem[] videos, Map<Integer, String> bucketNames, String cameraFolder, Names names, GallerySnapshot previous)` -> `GallerySnapshot`
 - `find(int id, boolean video)` -> `GalleryItem`
@@ -2975,6 +2976,9 @@
 
 ## `org.telegram.utils.gallery.GalleryStore$Listener`
 - `onPrepare(@Nullable GallerySnapshot previous, GallerySnapshot current)` -> `default Object`
+
+## `org.telegram.utils.gallery.GalleryStore$StorageVolumes`
+- `static description(File root)` -> `String`
 
 ## `org.telegram.utils.gallery.GalleryUpdater`
 - `isIncremental()` -> `boolean`

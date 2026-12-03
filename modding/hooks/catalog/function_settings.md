@@ -1,4 +1,4 @@
-# function / settings (338 методов)
+# function / settings (337 методов)
 
 ## `org.telegram.messenger.GoogleMapsProvider$GoogleUISettings`
 - `setCompassEnabled(boolean enabled)` -> `void`
@@ -102,7 +102,6 @@
 - `static toggleDebugWebView()` -> `void`
 - `static toggleDirectShare()` -> `void`
 - `static toggleDisableVoiceAudioEffects()` -> `void`
-- `static toggleFastWallpaperDisabled()` -> `void`
 - `static toggleForceDisableTabletMode()` -> `void`
 - `static toggleForceForumTabs()` -> `void`
 - `static toggleFrameMetricsEnabled()` -> `void`

@@ -1,4 +1,4 @@
-# function / emoji (168 методов)
+# function / emoji (171 методов)
 
 ## `org.telegram.messenger.AnimatedFileDrawableStream`
 - `cancel()` -> `void`
@@ -128,6 +128,12 @@
 ## `org.telegram.ui.Components.AnimatedLinearLayout$Holder`
 - `hashCode()` -> `int`
 
+## `org.telegram.ui.Components.AnimatedMultilineTextDrawable`
+- `cancelAnimation()` -> `void`
+
+## `org.telegram.ui.Components.AnimatedMultilineTextDrawable$Part`
+- `isAnimating(long now)` -> `boolean`
+
 ## `org.telegram.ui.Components.AnimatedTextView`
 - `cancelAnimation()` -> `void`
 
@@ -135,6 +141,7 @@
 - `cancelAnimation()` -> `void`
 
 ## `org.telegram.ui.Components.EditTextEmoji`
+- `hasKeyboardHost()` -> `boolean`
 - `onEmojiKeyboardUpdate()` -> `void`
 
 ## `org.telegram.ui.Components.EmojiPacksAlert`

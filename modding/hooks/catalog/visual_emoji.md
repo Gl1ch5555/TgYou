@@ -1,4 +1,4 @@
-# visual / emoji (1459 методов)
+# visual / emoji (1489 методов)
 
 ## `org.telegram.messenger.CompoundEmoji`
 - `static setPlaceholderColor(int color)` -> `void`
@@ -392,6 +392,39 @@
 - `getWidth()` -> `int`
 - `performDestroy()` -> `void`
 
+## `org.telegram.ui.Components.AnimatedMultilineTextDrawable`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getAlpha()` -> `int`
+- `getHeight()` -> `float`
+- `getLayout()` -> `StaticLayout`
+- `getOpacity()` -> `int`
+- `getPaint()` -> `TextPaint`
+- `getText()` -> `CharSequence`
+- `getWidth()` -> `float`
+- `isAnimating()` -> `boolean`
+- `reset()` -> `void`
+- `setAlpha(int alpha)` -> `void`
+- `setAnimationProperties(float moveAmplitude, long startDelay, long duration, TimeInterpolator interpolator)` -> `void`
+- `setCharWave(long charStaggerMs, long maxBatchWaveMs)` -> `void`
+- `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
+- `setLayout(@Nullable StaticLayout layout, float layoutXOffset, boolean animated)` -> `void`
+- `setMaxWidth(int maxWidth)` -> `void`
+- `setMoveDown(boolean moveDown)` -> `void`
+- `setScaleProperty(float scaleAmplitude)` -> `void`
+- `setText(CharSequence text, boolean animated)` -> `void`
+- `setText(CharSequence text, int width, boolean animated)` -> `void`
+- `setTextColor(int color)` -> `void`
+- `setTextPaint(TextPaint paint)` -> `void`
+- `setTextSize(float textSizePx)` -> `void`
+- `setTypeface(Typeface typeface)` -> `void`
+
+## `org.telegram.ui.Components.AnimatedMultilineTextDrawable$CharPart`
+- `rawProgress(long now)` -> `float`
+
+## `org.telegram.ui.Components.AnimatedMultilineTextDrawable$Part`
+- `matches(Part other)` -> `boolean`
+- `rawProgress(long now)` -> `float`
+
 ## `org.telegram.ui.Components.AnimatedNumberLayout`
 - `draw(Canvas canvas)` -> `void`
 - `getWidth()` -> `int`
@@ -570,6 +603,7 @@
 - `allowSearch()` -> `boolean`
 - `allowSearchAnimation()` -> `boolean`
 - `bottomPanelTranslationY(float translation)` -> `void`
+- `clearHostKeyboardWait()` -> `void`
 - `closeKeyboard()` -> `void`
 - `closeParent()` -> `void`
 - `collapseEmojiView()` -> `void`
@@ -598,6 +632,7 @@
 - `onAttachedToWindow()` -> `void`
 - `onDestroy()` -> `void`
 - `onDetachedFromWindow()` -> `void`
+- `onHostKeyboardChanged(boolean visible)` -> `void`
 - `onLineCountChanged(int oldLineCount, int newLineCount)` -> `void`
 - `onPause()` -> `void`
 - `onResume()` -> `void`
@@ -606,13 +641,13 @@
 - `onWaitingForKeyboard()` -> `void`
 - `openKeyboard()` -> `void`
 - `openKeyboardInternal()` -> `void`
-- `setAdjustPanLayoutHelper(AdjustPanLayoutHelper adjustPanLayoutHelper)` -> `void`
 - `setDelegate(EditTextEmojiDelegate editTextEmojiDelegate)` -> `void`
 - `setEmojiViewCacheType(int cacheType)` -> `void`
 - `setEnabled(boolean enabled)` -> `void`
 - `setFilters(InputFilter[] filters)` -> `void`
 - `setFocusable(boolean focusable)` -> `void`
 - `setHint(CharSequence hint)` -> `void`
+- `setKeyboardHost(@Nullable KeyboardHost host)` -> `void`
 - `setMaxLines(int value)` -> `void`
 - `setSelection(int selection)` -> `void`
 - `setSelection(int from, int to)` -> `void`
@@ -1369,6 +1404,7 @@
 - `static calculateWindowInsets(WindowInsetsCompat rootInsets, View view, View rootView)` -> `WindowInsetsCompat`
 - `onEnd(@NonNull WindowInsetsAnimationCompat animation)` -> `void`
 - `onProgress(@NonNull WindowInsetsCompat insets, @NonNull List<WindowInsetsAnimationCompat> runningAnimations)` -> `WindowInsetsCompat`
+- `resetActiveAnimations()` -> `void`
 - `subscribeToWindowInsetsAnimation(Listener listener)` -> `void`
 - `unsubscribeFromWindowInsetsAnimation(Listener listener)` -> `void`
 

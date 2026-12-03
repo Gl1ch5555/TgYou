@@ -1,4 +1,4 @@
-# function / theme (582 методов)
+# function / theme (601 методов)
 
 ## `org.telegram.messenger.ChatThemeController`
 - `clearCache()` -> `void`
@@ -539,8 +539,10 @@
 
 ## `org.telegram.ui.ActionBar.MenuOverlayHost`
 - `hasButtonGlass()` -> `default boolean`
+- `hasGlassUnderMenu(@Nullable ActionBarMenuItem item)` -> `default boolean`
 - `isMenuAlignedStart()` -> `default boolean`
 - `isMenuCentered()` -> `default boolean`
+- `isMenuCentered(@Nullable ActionBarMenuItem item)` -> `default boolean`
 - `isMenuContentFadeByShape()` -> `default boolean`
 - `isMenuFromPillBelow()` -> `default boolean`
 
@@ -550,8 +552,10 @@
 ## `org.telegram.ui.ActionBar.SimpleActionBar`
 - `canOpenMenu()` -> `boolean`
 - `hasBackAction()` -> `boolean`
+- `hasGlassUnderMenu(@Nullable ActionBarMenuItem item)` -> `boolean`
 - `hasMenuGlassStroke()` -> `boolean`
 - `removeDoneButton()` -> `void`
+- `removeSearchFilter(FiltersView.MediaFilterData filter)` -> `void`
 
 ## `org.telegram.ui.ActionBar.SimpleActionBarMenu`
 - `addItem(int id, int icon)` -> `SimpleActionBarMenuItem`
@@ -780,7 +784,10 @@
 
 ## `org.telegram.utils.glass.BaseFragmentSimpleGlass`
 - `createActionBarFadeDrawable(View view)` -> `Drawable`
+- `static createActionBarFadeDrawable(GlassEngine glassEngine, GlassSource blurredSource, GlassSourceColor overlayColorSource, View view)` -> `Drawable`
+- `static createBottomFadeDrawable(GlassEngine glassEngine, GlassSource blurredSource, GlassSourceColor overlayColorSource, View view, int mask, int overlay, int fallback)` -> `GlassFadeBlurredDrawable`
 - `createNavigationBarFadeDrawable(View view)` -> `Drawable`
+- `static createNavigationBarFadeDrawable(GlassEngine glassEngine, GlassSource blurredSource, GlassSourceColor overlayColorSource, View view)` -> `GlassFadeBlurredDrawable`
 - `getCaptureSourceCanvas()` -> `GlassCaptureSourceCanvas`
 - `getFrostedGlassSource()` -> `GlassSourceRenderNode`
 - `getGlassSource()` -> `GlassSourceRenderNode`
@@ -793,6 +800,14 @@
 - `setViews(FrameLayout contentView, SectionsScrollView listView, @Nullable View actionBar, Theme.ResourcesProvider resourceProvider)` -> `void`
 - `setViews(FrameLayout contentView, ViewPagerFixed viewPager, @Nullable View actionBar, Theme.ResourcesProvider resourceProvider)` -> `void`
 - `setViews(FrameLayout contentView, @Nullable View actionBar, Theme.ResourcesProvider resourceProvider)` -> `void`
+
+## `org.telegram.utils.glass.GlassCaptureSignature`
+- `add(float value)` -> `void`
+- `add(boolean value)` -> `void`
+- `add(@Nullable View view)` -> `void`
+- `begin()` -> `void`
+- `end()` -> `boolean`
+- `reset()` -> `void`
 
 ## `org.telegram.utils.glass.GlassCaptureSourceCanvas`
 - `createDebugView(Context context)` -> `View`
@@ -830,9 +845,11 @@
 - `static getGlassSettingsGenerationId()` -> `int`
 - `getScrollOffsetX()` -> `int`
 - `getScrollOffsetY()` -> `int`
+- `hasDrawableInside(@NonNull View view)` -> `boolean`
 - `hasScrollEdges()` -> `boolean`
 - `onScrolled(int dx, int dy)` -> `void`
 - `registerDrawable(@NonNull View view, @NonNull GlassDrawable drawable)` -> `void`
+- `setCaptureSignatureWriter(@Nullable CaptureSignatureWriter writer)` -> `void`
 - `setExternalCapturePosition(@Nullable RectF position)` -> `void`
 - `setGlassInvalidationListener(GlassInvalidationListener glassInvalidationListener)` -> `void`
 - `setPositionsMerger(GlassPositionsMerger positionsMerger)` -> `void`
@@ -879,6 +896,11 @@
 ## `org.telegram.utils.glass.positions.GlassPositionsMerger`
 - `merge(GlassPositionsArray positions, GlassPositionsArray output)` -> `void`
 
+## `org.telegram.utils.glass.positions.GlassPositionsMerger$Distance`
+- `static dp(float value)` -> `Distance`
+- `static px(float value)` -> `Distance`
+- `toPx()` -> `float`
+
 ## `org.telegram.utils.glass.source.GlassSource`
 - `getGenerationId()` -> `default long`
 
@@ -919,3 +941,6 @@
 - `static scheme(boolean dark)` -> `String`
 - `static signature(Theme.ResourcesProvider resourcesProvider, boolean out)` -> `int`
 - `static solidOutBubble(Theme.ResourcesProvider resourcesProvider, boolean selected)` -> `Integer`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$SolidColor`
+- `get(Bitmap gradient)` -> `int`

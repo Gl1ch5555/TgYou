@@ -1,4 +1,4 @@
-# visual / theme (3257 методов)
+# visual / theme (3282 методов)
 
 ## `org.telegram.messenger.MessagesController$PeerColor`
 - `getColor(int i, Theme.ResourcesProvider resourcesProvider)` -> `int`
@@ -52,6 +52,7 @@
 - `getOpenMenuOverlay()` -> `SimpleActionBarMenuOverlay`
 - `getSearchAvatarImageView()` -> `BackupImageView`
 - `getShadowAlpha()` -> `int`
+- `getStatusBarInset()` -> `int`
 - `getSubtitle()` -> `String`
 - `getSubtitleColorInternal()` -> `int`
 - `getSubtitleTextView()` -> `SimpleTextView`
@@ -138,6 +139,7 @@
 - `setSectionsBackground()` -> `void`
 - `setShadowAlpha(int alpha)` -> `void`
 - `setSkipDrawChild(boolean skip)` -> `void`
+- `setStatusBarInsetOverride(int inset)` -> `void`
 - `setSubtitle(CharSequence value)` -> `void`
 - `setSubtitleColor(int color)` -> `void`
 - `setSupportsHolidayImage(boolean value)` -> `void`
@@ -373,6 +375,7 @@
 - `lazilyAddSwipeBackItem(int icon, Drawable iconDrawable, String text, View viewToSwipeBack)` -> `Item`
 - `lazilyAddSwipeBackItem(int icon, Drawable iconDrawable, String text, Utilities.Callback0Return<View> viewFactory)` -> `Item`
 - `lazilyAddText(CharSequence text, int textSizeDp)` -> `Item`
+- `lendSubMenu(SimpleActionBarMenuOverlay overlay, ActionBarMenuItem item)` -> `void`
 - `onDismiss()` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
@@ -1472,6 +1475,7 @@
 - `getMenuHostView()` -> `default View`
 - `getMenuMaxHeight()` -> `default int`
 - `getMenuRise()` -> `default int`
+- `keepsButtonGlassUnderMenu()` -> `default boolean`
 
 ## `org.telegram.ui.ActionBar.MessageDrawable`
 - `applyMatrixScale()` -> `void`
@@ -1537,11 +1541,13 @@
 
 ## `org.telegram.ui.ActionBar.SimpleActionBar`
 - `actionModeIsExist()` -> `boolean`
+- `clearSearchFilters()` -> `void`
 - `closeMenuOverlay(boolean animated)` -> `void`
 - `closeSearchField()` -> `void`
 - `closeSearchField(boolean closeKeyboard)` -> `void`
 - `createActionMode()` -> `SimpleActionBarMenu`
 - `createDoneButton(int id, CharSequence text)` -> `SimpleActionBarDoneButton`
+- `createDoneButton(int id, CharSequence text, @Nullable SimpleActionBarDoneButton.Style style, @Nullable SimpleActionBarDoneButton.Shape shape)` -> `SimpleActionBarDoneButton`
 - `createMenu()` -> `SimpleActionBarMenu`
 - `createMenuGlass(View owner)` -> `BlurredBackgroundDrawable`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -1581,8 +1587,10 @@
 - `hideActionMode()` -> `void`
 - `isActionModeShowed()` -> `boolean`
 - `isAnimationsAllowed()` -> `boolean`
+- `isMenuCentered(@Nullable ActionBarMenuItem item)` -> `boolean`
 - `isMenuOverlayOpened()` -> `boolean`
 - `isSearchFieldVisible()` -> `boolean`
+- `keepsButtonGlassUnderMenu()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onBackPressed()` -> `boolean`
 - `onDetachedFromWindow()` -> `void`
@@ -1593,10 +1601,12 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onMenuButtonPressed()` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
+- `openMenu(SimpleActionBarMenuItem item, ActionBarMenuItem owner)` -> `void`
 - `openMenu(ActionBarMenuItem item, ActionBarPopupWindow.ActionBarPopupWindowLayout content)` -> `boolean`
 - `openSearchField(boolean animated)` -> `void`
 - `openSearchField(String text, boolean animated)` -> `void`
 - `openSearchField(boolean openKeyboard, boolean animated)` -> `boolean`
+- `openTitleMenu(ActionBarPopupWindow.ActionBarPopupWindowLayout content)` -> `void`
 - `setActionBarMenuOnItemClick(ActionBar.ActionBarMenuOnItemClick listener)` -> `void`
 - `setActionModeCount(int count, boolean animated)` -> `void`
 - `setActionModeSubtitle(CharSequence subtitle, boolean animated)` -> `void`
@@ -1607,30 +1617,40 @@
 - `setBackButtonImageAnimated(int resId)` -> `void`
 - `setButtonsGlass(@Nullable BlurredBackgroundDrawableViewFactory factory)` -> `void`
 - `setButtonsGlassColorProvider(@Nullable BlurredBackgroundColorProvider provider)` -> `void`
+- `setDoneButtonCompact(float progress, int height, int top)` -> `void`
 - `setEnabled(boolean enabled)` -> `void`
 - `setExtraHeight(int value)` -> `void`
 - `setForceSkipTouches(boolean value)` -> `void`
 - `setItemsBackgroundColor(int color, boolean isActionMode)` -> `void`
 - `setItemsColor(int color, boolean isActionMode)` -> `void`
 - `setMenuGlass(@Nullable BlurredBackgroundDrawableViewFactory factory, @Nullable GlassSourceCrossfade source)` -> `void`
+- `setMenuGlassColorProvider(@Nullable BlurredBackgroundColorProvider provider)` -> `void`
 - `setMenuGlassFrostedProgress(float progress)` -> `void`
 - `setMenuGlassStroke(boolean stroke)` -> `void`
 - `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
 - `setMenuOverlayProvider(Utilities.Callback0Return<SimpleActionBarMenuOverlay> provider)` -> `void`
 - `setMenuPillAlpha(float alpha)` -> `void`
 - `setOccupyStatusBar(boolean value)` -> `void`
+- `setRowHeight(int rowHeight)` -> `void`
 - `setSearchCloseAnchor(@Nullable View anchor)` -> `void`
 - `setSearchFieldCaption(CharSequence caption)` -> `void`
 - `setSearchFieldHint(CharSequence hint)` -> `void`
 - `setSearchFieldText(CharSequence text)` -> `void`
+- `setSearchFilter(FiltersView.MediaFilterData filter)` -> `void`
 - `setSearchItem(@Nullable SimpleActionBarMenuItem item)` -> `void`
+- `setStatusBarInset(int inset)` -> `void`
 - `setSubtitle(CharSequence value)` -> `void`
 - `setSubtitleAnimated(CharSequence value)` -> `void`
 - `setSubtitleColor(int color)` -> `void`
 - `setTitle(CharSequence value)` -> `void`
 - `setTitleAnimated(CharSequence title, boolean fromBottom, long duration)` -> `void`
 - `setTitleAnimated(CharSequence title, boolean fromBottom, long duration, Interpolator interpolator)` -> `void`
+- `setTitleAnimated(CharSequence title, boolean arrow, boolean fromBottom, long duration)` -> `void`
+- `setTitleAnimated(CharSequence title, int arrow, boolean fromBottom, long duration)` -> `void`
+- `setTitleClickListener(@Nullable Runnable onClick, boolean arrow)` -> `void`
+- `setTitleClickListener(@Nullable Runnable onClick, int arrow)` -> `void`
 - `setTitleColor(int color)` -> `void`
+- `setTitleGlass(boolean value)` -> `void`
 - `setTitleMinSideInset(int value)` -> `void`
 - `setTitlesAlpha(float alpha)` -> `void`
 - `setupGlass(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundColorProvider colorProvider)` -> `void`
@@ -1652,9 +1672,11 @@
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.ActionBar.SimpleActionBar$TitleLayout`
+- `applyArrow(int index)` -> `void`
 - `createTitleView(int i)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
 - `setSideInset(int value)` -> `void`
 - `setSubtitle(CharSequence value)` -> `void`
 - `setSubtitleAnimated(CharSequence value)` -> `void`
@@ -1728,6 +1750,7 @@
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `dispatchKeyEvent(KeyEvent event)` -> `boolean`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
+- `getGlassAlpha()` -> `float`
 - `getItem()` -> `ActionBarMenuItem`
 - `isOpened()` -> `boolean`
 - `isShown(ActionBarMenuItem item)` -> `boolean`
@@ -2667,6 +2690,7 @@
 
 ## `org.telegram.ui.Components.MapGlassSnapshot`
 - `draw(Canvas canvas, RectF rect, float alpha)` -> `void`
+- `static findChild(@Nullable View view, Class<T> type)` -> `T`
 - `hasSurface()` -> `boolean`
 - `poke()` -> `void`
 - `release()` -> `void`
@@ -2681,9 +2705,6 @@
 - `setTitle(CharSequence text, boolean animated)` -> `void`
 - `updateColors()` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint$ShaderImpl$ColorShaderState`
-- `setup(int color)` -> `boolean`
 
 ## `org.telegram.ui.Components.OverlayActionBarLayoutDialog`
 - `needAddFragmentToStack(BaseFragment fragment, INavigationLayout layout)` -> `boolean`
@@ -3230,6 +3251,7 @@
 ## `org.telegram.ui.Components.blur3.utils.Blur3Utils`
 - `static captureRelativeParent(IBlur3Capture capture, Canvas canvas, RectF position, View view, ViewGroup parent)` -> `void`
 - `static captureRelativeParent(IBlur3Capture capture, Canvas canvas, RectF position, View view, ViewGroup parent, int alpha)` -> `void`
+- `static captureTransformed(@NonNull Canvas canvas, @NonNull RectF position, @NonNull View view, @NonNull LocalCapture content)` -> `void`
 - `static wrapCenteredDrawable(Drawable drawable, int w, int h)` -> `Drawable`
 
 ## `org.telegram.ui.Components.blur3.utils.NinePatchBuilder`
@@ -3816,3 +3838,6 @@
 - `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
 - `getSource()` -> `GlassSource`
 - `setSource(GlassSource sourceInternal)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.PlainRenderers$Color`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`

@@ -1,4 +1,4 @@
-# function / chat (784 методов)
+# function / chat (787 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `addEntitiesToText(CharSequence text, boolean photoViewer, boolean useManualParse)` -> `boolean`
@@ -435,7 +435,7 @@
 - `static isWelcomeMessage(TLRPC.Message message)` -> `boolean`
 - `isYouTubeVideo()` -> `boolean`
 - `loadAnimatedEmojiDocument()` -> `void`
-- `static makeStaticLayout(CharSequence text_, TextPaint paint, int width, float lineSpacingMult, float lineSpacingAdd, boolean dontIncludePad, Layout.Alignment alignment)` -> `StaticLayout`
+- `static makeStaticLayout(CharSequence text_, TextPaint paint, int width, float lineSpacingMult, float lineSpacingAdd, boolean dontIncludePad, Layout.Alignment alignment, boolean simpleBreak)` -> `StaticLayout`
 - `markPollVotesAsRead()` -> `void`
 - `markReactionsAsRead()` -> `void`
 - `mediaExists()` -> `boolean`
@@ -758,8 +758,8 @@
 
 ## `org.telegram.ui.Components.ChatAttachAlert`
 - `canDismiss()` -> `boolean`
-- `canDismissWithSwipe()` -> `boolean`
 - `canDismissWithTouchOutside()` -> `boolean`
+- `canSheetContentTakeDragDown(@NonNull View target)` -> `boolean`
 - `cancelSheetAnimation()` -> `void`
 - `checkCanRemoveRestrictionsByBoosts()` -> `boolean`
 - `checkCaption(CharSequence text)` -> `boolean`
@@ -767,7 +767,6 @@
 - `checkEditingCaptionLimit()` -> `boolean`
 - `checkUi_moveCaptionButtonVisibility()` -> `void`
 - `hasCaption()` -> `boolean`
-- `shouldOverlayCameraViewOverNavBar()` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$AttachAlertLayout`
 - `canDismissWithSwipe()` -> `boolean`
@@ -777,9 +776,9 @@
 - `hasCustomActionBarBackground()` -> `boolean`
 - `hasCustomBackground()` -> `boolean`
 - `hasDoneItem()` -> `boolean`
+- `hasOwnEmojiPanel()` -> `boolean`
 - `onButtonsTranslationYUpdated()` -> `void`
-- `onContainerTranslationUpdated(float currentPanTranslationY)` -> `void`
-- `onContainerTranslationUpdated(float currentPanTranslationY, float progress, boolean keyboardVisible)` -> `void`
+- `onContainerTranslationUpdated()` -> `void`
 - `sendSelectedItems(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia)` -> `boolean`
 - `shouldHideBottomButtons()` -> `boolean`
 - `shouldRestoreKeyboardOnDismiss()` -> `boolean`
@@ -791,7 +790,7 @@
 - `sendAudio(ArrayList<MessageObject> audios, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia, long payStars)` -> `default void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertAudioLayout`
-- `onContainerTranslationUpdated(float currentPanTranslationY)` -> `void`
+- `onContainerTranslationUpdated()` -> `void`
 - `sendSelectedItems(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia)` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlertAudioLayout$EmptyView`
@@ -818,15 +817,23 @@
 - `checkColors()` -> `void`
 - `hasCustomBackground()` -> `boolean`
 - `hasQueuedSend()` -> `boolean`
-- `onContainerTranslationUpdated(float currentPanTranslationY, float progress, boolean keyboardVisible)` -> `void`
 - `shouldRestoreKeyboardOnDismiss()` -> `boolean`
+
+## `org.telegram.ui.Components.ChatAttachAlertHeader`
+- `isAvailable()` -> `boolean`
+- `isPinned()` -> `boolean`
+- `isSimple()` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlertLocationLayout`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 - `shouldHideBottomButtons()` -> `boolean`
 
+## `org.telegram.ui.Components.ChatAttachAlertLocationLayout$MapTextureListener`
+- `onSurfaceTextureUpdated(@NonNull SurfaceTexture surface)` -> `void`
+
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout`
 - `canDismissWithTouchOutside()` -> `boolean`
+- `canGridDrawBackground()` -> `boolean`
 - `canScheduleMessages()` -> `boolean`
 - `checkCamera(boolean request)` -> `void`
 - `checkCameraViewPosition()` -> `void`
@@ -835,7 +842,7 @@
 - `hasLivePhotos()` -> `boolean`
 - `loadGalleryPhotos()` -> `void`
 - `onButtonsTranslationYUpdated()` -> `void`
-- `onContainerTranslationUpdated(float currentPanTranslationY)` -> `void`
+- `onContainerTranslationUpdated()` -> `void`
 - `requestLayout()` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GalleryListener`
@@ -853,6 +860,7 @@
 ## `org.telegram.ui.Components.ChatAttachAlertPollLayout`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 - `hasDoneItem()` -> `boolean`
+- `hasOwnEmojiPanel()` -> `boolean`
 - `requestLayout()` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPollLayout$ToggleRow`
@@ -896,7 +904,6 @@
 - `requestDisallowInterceptTouchEvent(boolean disallowIntercept)` -> `void`
 
 ## `org.telegram.ui.iv.ChatAttachAlertRichLayout`
-- `onContainerTranslationUpdated(float currentPanTranslationY)` -> `void`
 - `requestLayout()` -> `void`
 - `sendSelectedItems(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia)` -> `boolean`
 - `shouldHideBottomButtons()` -> `boolean`

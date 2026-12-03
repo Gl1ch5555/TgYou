@@ -1,4 +1,4 @@
-# visual / other (16437 методов)
+# visual / other (16594 методов)
 
 ## `org.telegram.SQLite.SQLitePreparedStatement`
 - `bindByteBuffer(int index, ByteBuffer value)` -> `void`
@@ -2724,8 +2724,10 @@
 ## `org.telegram.ui.Cells.PhotoAttachPhotoCell`
 - `callDelegate()` -> `void`
 - `clearAnimation()` -> `void`
+- `coversOpaquely()` -> `boolean`
 - `getCheckBox()` -> `CheckBox2`
 - `getCheckFrame()` -> `FrameLayout`
+- `getGridSquareColor()` -> `int`
 - `getImageView()` -> `BackupImageView`
 - `getPhotoEntry()` -> `MediaController.PhotoEntry`
 - `getScale()` -> `float`
@@ -2752,7 +2754,9 @@
 - `setOnCheckClickListener(OnClickListener onCheckClickListener)` -> `void`
 - `setPhotoEntry(MediaController.PhotoEntry entry, boolean selectedMultiple, boolean needCheckShow, boolean last, boolean allowLivePhotos)` -> `void`
 - `setPhotoEntry(MediaController.SearchImage searchImage, boolean needCheckShow, boolean last)` -> `void`
+- `setSquareFilledByGrid(boolean filled)` -> `void`
 - `setStarsPrice(long stars, boolean multiple)` -> `void`
+- `setUnderColor(int color)` -> `void`
 - `showCheck(boolean show)` -> `void`
 - `showImage()` -> `void`
 - `startRevealMedia(float x, float y)` -> `void`
@@ -4453,6 +4457,135 @@
 - `setBackgroundColor(int color)` -> `void`
 - `setColor(int color)` -> `void`
 
+## `org.telegram.ui.Components.AttachSheetChrome`
+- `clipToBody(@NonNull Canvas canvas, @NonNull AttachSheetMetrics m)` -> `void`
+- `drawBehind(@NonNull Canvas canvas, @NonNull AttachSheetMetrics m, int width, float handleAlpha, int handleColor, @Nullable RectF hole)` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetDialog`
+- `allowsImePrediction()` -> `boolean`
+- `beginDismissNow()` -> `void`
+- `clearInputFocus(@Nullable View view)` -> `void`
+- `dismiss()` -> `void`
+- `dismissInternal()` -> `void`
+- `dismissWithButtonClick(int item)` -> `void`
+- `dispatchTouchEvent(@NonNull MotionEvent ev)` -> `boolean`
+- `drawDim(@NonNull Canvas canvas, float l, float t, float r, float b)` -> `void`
+- `getBackDrawable()` -> `Drawable`
+- `getBackgroundPaddingLeft()` -> `int`
+- `getBackgroundPaddingTop()` -> `int`
+- `getContainer()` -> `RootView`
+- `getContainerView()` -> `ViewGroup`
+- `getContainerViewHeight()` -> `int`
+- `getCurrentAccount()` -> `int`
+- `getDragVelocityY()` -> `float`
+- `getImeInsetBottom()` -> `int`
+- `getKeyboardObstruction()` -> `float`
+- `getLastKeyboardObstruction()` -> `float`
+- `getObstructionImeInset()` -> `int`
+- `getResourcesProvider()` -> `Theme.ResourcesProvider`
+- `getSafeInsetBottom()` -> `int`
+- `getSafeInsetLeft()` -> `int`
+- `getSafeInsetRight()` -> `int`
+- `getSafeInsetTop()` -> `int`
+- `getSheetAnchor(@NonNull Rect out)` -> `boolean`
+- `getSheetAnimationType()` -> `int`
+- `getSheetContainer()` -> `ViewGroup`
+- `getSheetInsets()` -> `SheetInsets`
+- `getSheetVisibleTop()` -> `float`
+- `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
+- `getThemedColor(int key)` -> `int`
+- `getWindowHeight()` -> `int`
+- `getWindowWidth()` -> `int`
+- `hideSoftInput(@Nullable View view)` -> `void`
+- `isDismissed()` -> `boolean`
+- `isFocusable()` -> `boolean`
+- `isImeChangePredicted()` -> `boolean`
+- `isKeyboardAnimating()` -> `boolean`
+- `isKeyboardVisible()` -> `boolean`
+- `isLandscapeSheet()` -> `boolean`
+- `isLargeScreen()` -> `boolean`
+- `isOpening()` -> `boolean`
+- `isTouchOutsideSheet(float x, float y)` -> `boolean`
+- `isWindowLandscape()` -> `boolean`
+- `obtainWindowVisibilityController()` -> `WindowVisibilityManager.Controller`
+- `onContainerTouchEvent(MotionEvent event)` -> `boolean`
+- `onCreate(Bundle savedInstanceState)` -> `void`
+- `onCustomCloseAnimation()` -> `boolean`
+- `onCustomLayout(View view, int left, int top, int right, int bottom)` -> `boolean`
+- `onCustomMeasure(View view, int width, int height)` -> `boolean`
+- `onCustomOpenAnimation()` -> `boolean`
+- `onDimAlphaChanged()` -> `void`
+- `onDismissAnimationStart()` -> `void`
+- `onDismissWithTouchOutside()` -> `void`
+- `onImePredictionChanged(boolean visible)` -> `void`
+- `onImeShowRequested()` -> `void`
+- `onKeyboardFrame()` -> `void`
+- `onKeyboardStateReset()` -> `void`
+- `onSheetContentDragStart(@NonNull View target)` -> `void`
+- `onSheetContentDraggedDown(@NonNull View target, int distance)` -> `int`
+- `onSheetContentPreFling(@NonNull View target, float velocityY)` -> `boolean`
+- `onSheetContentPreScroll(@NonNull View target, int dy)` -> `int`
+- `onSheetDragged()` -> `void`
+- `onThemeColorsChanged()` -> `void`
+- `onWindowInsetsChanged(@NonNull SheetInsets old, @NonNull SheetInsets insets)` -> `void`
+- `onWindowSizeChanged()` -> `void`
+- `setAllowNestedScroll(boolean value)` -> `void`
+- `setCanDismissWithTouchOutside(boolean value)` -> `void`
+- `setDelegate(BottomSheet.BottomSheetDelegateInterface delegate)` -> `void`
+- `setFocusable(boolean value)` -> `void`
+- `setFocusable(boolean value, boolean showKeyboard)` -> `void`
+- `setOnHideListener(OnDismissListener listener)` -> `void`
+- `show()` -> `void`
+- `showSoftInput(@Nullable View view)` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetDialog$DimDrawable`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getAlpha()` -> `int`
+- `getOpacity()` -> `int`
+- `setAlpha(int alpha)` -> `void`
+- `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetDialog$ImeHideResult`
+- `onReceiveResult(int resultCode, Bundle resultData)` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetDialog$RootView`
+- `dispatchDraw(Canvas canvas)` -> `void`
+- `dispatchKeyEventPreIme(KeyEvent event)` -> `boolean`
+- `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
+- `getNestedScrollAxes()` -> `int`
+- `hasOverlappingRendering()` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onConfigurationChanged(Configuration newConfig)` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onDraw(Canvas canvas)` -> `void`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onNestedFling(@NonNull View target, float velocityX, float velocityY, boolean consumed)` -> `boolean`
+- `onNestedPreFling(@NonNull View target, float velocityX, float velocityY)` -> `boolean`
+- `onNestedPreScroll(@NonNull View target, int dx, int dy, @NonNull int[] consumed)` -> `void`
+- `onNestedScroll(@NonNull View target, int dxConsumed, int dyConsumed, int dxUnconsumed, int dyUnconsumed)` -> `void`
+- `onNestedScrollAccepted(@NonNull View child, @NonNull View target, int nestedScrollAxes)` -> `void`
+- `onStartNestedScroll(@NonNull View child, @NonNull View target, int nestedScrollAxes)` -> `boolean`
+- `onStopNestedScroll(@NonNull View target)` -> `void`
+- `onTouchEvent(MotionEvent ev)` -> `boolean`
+- `onWindowFocusChanged(boolean hasWindowFocus)` -> `void`
+- `updateColors()` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetDialog$SheetInsets`
+- `static of(@NonNull WindowInsetsCompat insets, boolean withIme)` -> `SheetInsets`
+- `sameAs(@NonNull SheetInsets other)` -> `boolean`
+- `sameSafeArea(@NonNull SheetInsets other)` -> `boolean`
+- `toString()` -> `String`
+
+## `org.telegram.ui.Components.AttachSheetDialog$SheetInsets$RoundedCorners`
+- `static bottomLeftRadius(@NonNull android.view.WindowInsets insets)` -> `int`
+- `static bottomRightRadius(@NonNull android.view.WindowInsets insets)` -> `int`
+
+## `org.telegram.ui.Components.AttachSheetMetrics`
+- `begin()` -> `void`
+- `commit(Object current, Object next)` -> `boolean`
+- `static lerp(float a, float b, float f)` -> `float`
+
 ## `org.telegram.ui.Components.AttachableDrawable`
 - `setParent(View view)` -> `default void`
 
@@ -6037,6 +6170,7 @@
 - `getDistance(@EdgeDirection int direction)` -> `float`
 
 ## `org.telegram.ui.Components.EdgeEffectTrackerFactory$TrackingEdgeEffect`
+- `detach()` -> `void`
 - `draw(Canvas canvas)` -> `boolean`
 - `finish()` -> `void`
 - `onAbsorb(int velocity)` -> `void`
@@ -7683,86 +7817,6 @@
 
 ## `org.telegram.ui.Components.MessageSeenCheckDrawable`
 - `getSpanned(Context context, Theme.ResourcesProvider resourcesProvider)` -> `CharSequence`
-
-## `org.telegram.ui.Components.MotionBackgroundDrawable`
-- `draw(Canvas canvas)` -> `void`
-- `generateNextGradient()` -> `void`
-- `getBitmap()` -> `Bitmap`
-- `getBitmapShader()` -> `BitmapShader`
-- `getColors()` -> `int[]`
-- `getIndeterminateSpeedScale()` -> `float`
-- `getIntensity()` -> `int`
-- `getIntrinsicHeight()` -> `int`
-- `getIntrinsicWidth()` -> `int`
-- `getOpacity()` -> `int`
-- `getPatternBitmap()` -> `Bitmap`
-- `static getPatternColor(int color1, int color2, int color3, int color4)` -> `int`
-- `getPatternColor()` -> `int`
-- `getPhase()` -> `int`
-- `getPosAnimationProgress()` -> `float`
-- `static isDark(int color1, int color2, int color3, int color4)` -> `boolean`
-- `isIndeterminateAnimation()` -> `boolean`
-- `isOneColor()` -> `boolean`
-- `onAttachedToWindow()` -> `void`
-- `onDetachedFromWindow()` -> `void`
-- `rotatePreview(boolean back)` -> `void`
-- `setAlpha(int alpha)` -> `void`
-- `setAnimationProgressProvider(GenericProvider<MotionBackgroundDrawable, Float> animationProgressProvider)` -> `void`
-- `setBackgroundAlpha(float alpha)` -> `void`
-- `setColorFilter(ColorFilter colorFilter)` -> `void`
-- `setColors(int c1, int c2, int c3, int c4)` -> `void`
-- `setColors(int c1, int c2, int c3, int c4, Bitmap bitmap)` -> `void`
-- `setColors(int c1, int c2, int c3, int c4, int rotation, boolean invalidate)` -> `void`
-- `setFastRenderAllowed()` -> `void`
-- `setGiftDrawable(TLRPC.Document document)` -> `void`
-- `setGiftPatternBitmap(Bitmap bitmap)` -> `void`
-- `setGiftPatternRandomSeed(long seed)` -> `void`
-- `setIndeterminateAnimation(boolean isIndeterminateAnimation)` -> `void`
-- `setIndeterminateSpeedScale(float indeterminateSpeedScale)` -> `void`
-- `setParentView(View view)` -> `void`
-- `setPatternAlpha(float alpha)` -> `void`
-- `setPatternBitmap(int intensity)` -> `void`
-- `setPatternBitmap(int intensity, Bitmap bitmap)` -> `void`
-- `setPatternBitmap(int intensity, Bitmap bitmap, boolean doNotScale)` -> `void`
-- `setPatternColorFilter(int color)` -> `void`
-- `setPatternGiftPositions(List<WallpaperGiftPatternPosition> giftPositions)` -> `void`
-- `setPhase(int value)` -> `void`
-- `setPosAnimationProgress(float posAnimationProgress)` -> `void`
-- `setPostInvalidateParent(boolean value)` -> `void`
-- `setRoundRadius(int rad)` -> `void`
-- `setTranslationY(int y)` -> `void`
-- `switchToNextPosition()` -> `void`
-- `switchToNextPosition(boolean fast)` -> `void`
-- `switchToPrevPosition(boolean fast)` -> `void`
-- `updateAnimation()` -> `void`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint`
-- `applyGradientMatrix(RectF bounds)` -> `void`
-- `applyPatternMatrix(RectF bounds)` -> `void`
-- `applyPatternMatrix(Matrix matrix)` -> `void`
-- `getPaint(@NonNull Bitmap gradient, @NonNull Bitmap pattern, final int patternColor, int patternAlpha, int intensity, boolean isHardwareAccelerated)` -> `Paint`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint$AgslImpl`
-- `applyGradientMatrix(Matrix matrix)` -> `void`
-- `applyPatternMatrix(Matrix matrix)` -> `void`
-- `getPaint(@NonNull Bitmap gradient, @NonNull Bitmap patternAlphaBitmap, @Nullable Bitmap gradientSoftLight, int patternAlpha, int intensity)` -> `Paint`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint$AgslImpl$RuntimeShaderState`
-- `setMiniMatrixGradient(float[] miniMatrix)` -> `void`
-- `setMiniMatrixPattern(float[] miniMatrix)` -> `void`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint$BitmapMemoizedSoftLight`
-- `get(@NonNull Bitmap bitmap, int color)` -> `Bitmap`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint$BitmapShaderState`
-- `setLocalMatrix(Matrix m)` -> `void`
-- `setUseNearestInterpolation(boolean useNearestInterpolation)` -> `void`
-- `setup(Bitmap b)` -> `boolean`
-
-## `org.telegram.ui.Components.MotionBackgroundPaint$ShaderImpl`
-- `applyGradientMatrix(Matrix matrix)` -> `void`
-- `applyPatternMatrix(Matrix matrix)` -> `void`
-- `getPaint(@NonNull Bitmap gradient, @NonNull Bitmap patternAlphaBitmap, @Nullable Bitmap gradientSoftLight, int patternAlpha, int intensity)` -> `Paint`
 
 ## `org.telegram.ui.Components.MotionPhotoDrawable`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -10567,6 +10621,7 @@
 - `onMeasure(int widthSpec, int heightSpec)` -> `void`
 - `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
 - `onTouchEvent(MotionEvent e)` -> `boolean`
+- `relayoutFastScroll()` -> `void`
 - `relayoutPinnedHeader()` -> `void`
 - `removeEdgeEffectListener(EdgeEffectTrackerFactory.OnEdgeEffectListener listener)` -> `void`
 - `setAccessibilityEnabled(boolean accessibilityEnabled)` -> `void`
@@ -11802,6 +11857,7 @@
 - `invalidateBlurredViews()` -> `void`
 - `invalidateOptimized()` -> `boolean`
 - `isActionBarVisible()` -> `boolean`
+- `isBackgroundChild(View child)` -> `boolean`
 - `isStatusBarVisible()` -> `boolean`
 - `measureKeyboardHeight()` -> `int`
 - `notifyHeightChanged()` -> `void`
@@ -11828,6 +11884,7 @@
 ## `org.telegram.ui.Components.SizeNotifierFrameLayout$BackgroundView`
 - `invalidate()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
+- `setVisibility(int visibility)` -> `void`
 
 ## `org.telegram.ui.Components.SizeNotifierFrameLayout$SimplerCanvas`
 - `clipPath(@NonNull Path path)` -> `boolean`
@@ -12624,6 +12681,7 @@
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 
 ## `org.telegram.ui.Components.TranscribeButton$LoadingPointsSpan`
+- `getSize(@NonNull Paint paint, CharSequence text, int start, int end, @Nullable Paint.FontMetricsInt fm)` -> `int`
 - `updateDrawState(TextPaint textPaint)` -> `void`
 
 ## `org.telegram.ui.Components.TransitionExt`
@@ -13540,15 +13598,20 @@
 - `getAnimatedMaxBottomInset()` -> `float`
 - `getCurrentMaxBottomInset()` -> `int`
 - `getCurrentNavigationBarInset()` -> `int`
+- `getHolderAnimatedImeBottomInset()` -> `float`
 - `getInAppKeyboardHeight()` -> `int`
 - `getInAppKeyboardRecommendedViewHeight()` -> `int`
 - `getInsets(int type)` -> `Insets`
+- `getSystemAnimatedImeBottomInset()` -> `float`
 - `inAppViewIsVisible()` -> `boolean`
 - `onAnimatedInsetsChanged(View view, WindowInsetsCompat insets)` -> `void`
 - `onAnimatedInsetsFinished()` -> `void`
 - `onAnimatedInsetsStarted()` -> `void`
+- `reset()` -> `void`
 - `resetInAppKeyboardHeight(boolean waitKeyboardOpen)` -> `void`
 - `setInsets(@Nullable WindowInsetsCompat insets)` -> `void`
+- `setInsetsWithoutAnimation(@Nullable WindowInsetsCompat insets)` -> `void`
+- `setUseLastInsetsOnAnimationEnd(boolean value)` -> `void`
 - `setupAnimatedInsetsProvider(WindowAnimatedInsetsProvider provider, View target)` -> `void`
 
 ## `org.telegram.ui.Components.poll.FileState`
@@ -14219,12 +14282,15 @@
 - `static translate(String lang)` -> `Style`
 
 ## `org.telegram.ui.Dictation.DictationAsr`
+- `static allSupportedLidLanguages()` -> `String`
 - `static anyDownloaded()` -> `boolean`
+- `static anyManualDownloaded()` -> `boolean`
 - `static base(String tag)` -> `String`
 - `static beam()` -> `int`
 - `static concat(String text, String more, boolean join)` -> `String`
 - `static detectRoute(float[] pcm)` -> `Route`
 - `static download(Model m)` -> `void`
+- `static download(Model m, String lang)` -> `void`
 - `static ensure(Route route)` -> `void`
 - `static fitsLocalTranscription(double durationSeconds)` -> `boolean`
 - `static languageProgress(String lang)` -> `float`
@@ -14255,6 +14321,7 @@
 - `static transcribeFile(String path, Route route, FileListener listener)` -> `Runnable`
 - `static updatableModel(String lang)` -> `Model`
 - `static update(Model m)` -> `void`
+- `static userLanguageProgress(String lang)` -> `float`
 - `static variant(Model m, String lang)` -> `String`
 - `static version()` -> `int`
 - `static whenReady(Model m, Ready ready)` -> `void`
@@ -14263,6 +14330,7 @@
 ## `org.telegram.ui.Dictation.DictationAsr$FileListener`
 - `onDownload(String language, boolean downloading, long read, long total)` -> `default void`
 - `onModelMissing()` -> `default void`
+- `onModelMissing(String language)` -> `default void`
 - `onUnknownLanguage()` -> `default void`
 
 ## `org.telegram.ui.Dictation.DictationAsr$Model`
@@ -14281,6 +14349,7 @@
 - `finish(Runnable done)` -> `void`
 - `heardLanguage()` -> `String`
 - `position()` -> `int`
+- `snapshot()` -> `Snapshot`
 - `start(int from)` -> `void`
 
 ## `org.telegram.ui.Dictation.DictationAsr$Stream`
@@ -14427,6 +14496,8 @@
 - `static awaitLoad(long timeoutMs)` -> `boolean`
 - `static ensureForAsr(Context context)` -> `void`
 - `static ensureForFile(Context context)` -> `void`
+- `static ensureManual(Context context)` -> `void`
+- `static ensureOnStartup(Context context)` -> `void`
 - `static forgetLanguage()` -> `void`
 - `static languages()` -> `String[]`
 - `static lastLanguage()` -> `String`
@@ -14500,6 +14571,7 @@
 ## `org.telegram.ui.Dictation.DictationRecognizer`
 - `feedPosition()` -> `int`
 - `prepareCapture()` -> `void`
+- `setForceDownload(boolean force)` -> `void`
 - `setLanguage(String lang)` -> `void`
 - `start()` -> `void`
 - `stop()` -> `void`
@@ -19479,6 +19551,7 @@
 - `setSendEnabled(boolean enabled)` -> `void`
 - `setSendLoading(boolean loading)` -> `void`
 - `setTopButtonsOffset(int px)` -> `void`
+- `setTopButtonsTranslationY(float ty)` -> `void`
 - `setTopGradientVisible(boolean visible)` -> `void`
 - `setTopPanelVisible(boolean visible)` -> `void`
 - `showFormattingPanel(boolean formatting, boolean animated)` -> `void`
@@ -20316,3 +20389,133 @@
 - `getSelectionPath(int start, int end, Path dest)` -> `void`
 - `getTopPadding()` -> `int`
 - `isRtlCharAt(int offset)` -> `boolean`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers`
+- `main(float2 p)` -> `half4`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$Base`
+- `drawShader(Canvas canvas, WallpaperFrame f)` -> `void`
+- `setupChild(String name, ShaderCache child, Bitmap bitmap, Matrix matrix, boolean matrixChanged)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$Dark`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$DarkSolid`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$Light`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$LightSolid`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers`
+- `static dark()` -> `WallpaperRenderer`
+- `static darkSolid()` -> `WallpaperRenderer`
+- `static lightSolid()` -> `WallpaperRenderer`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers$Base`
+- `drawShader(Canvas canvas, WallpaperFrame f)` -> `void`
+- `setupPattern(Bitmap mask, WallpaperFrame f)` -> `boolean`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers$Dark`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers$DarkSolid`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers$Light`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers$LightSolid`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers$Solid`
+- `drawMask(Canvas canvas, WallpaperFrame f, int paintColor, int filterColor)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `drawGift(Canvas canvas, float width, float height)` -> `void`
+- `generateNextGradient()` -> `void`
+- `getAlpha()` -> `int`
+- `getBitmap()` -> `Bitmap`
+- `getBitmapShader()` -> `BitmapShader`
+- `getColors()` -> `int[]`
+- `getGiftPlacement(GiftPlacement out)` -> `boolean`
+- `getIndeterminateSpeedScale()` -> `float`
+- `getIntensity()` -> `int`
+- `getIntrinsicHeight()` -> `int`
+- `getIntrinsicWidth()` -> `int`
+- `getOpacity()` -> `int`
+- `getPatternBitmap()` -> `Bitmap`
+- `static getPatternColor(int color1, int color2, int color3, int color4)` -> `int`
+- `getPatternColor()` -> `int`
+- `getPhase()` -> `int`
+- `getPosAnimationProgress()` -> `float`
+- `static getPreviewPatternColor(int color1, int color2, int color3, int color4)` -> `int`
+- `static isDark(int color1, int color2, int color3, int color4)` -> `boolean`
+- `isIndeterminateAnimation()` -> `boolean`
+- `isOneColor()` -> `boolean`
+- `isStatic()` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `rotatePreview(boolean back)` -> `void`
+- `setAlpha(int alpha)` -> `void`
+- `setAnimationProgressProvider(GenericProvider<MotionBackgroundDrawable, Float> animationProgressProvider)` -> `void`
+- `setColorFilter(ColorFilter colorFilter)` -> `void`
+- `setColors(int c1, int c2, int c3, int c4)` -> `void`
+- `setColors(int c1, int c2, int c3, int c4, Bitmap bitmap)` -> `void`
+- `setColors(int c1, int c2, int c3, int c4, int rotation, boolean invalidate)` -> `void`
+- `setGiftDrawable(TLRPC.Document document)` -> `void`
+- `setGiftPatternBitmap(Bitmap bitmap)` -> `void`
+- `setGiftPatternRandomSeed(long seed)` -> `void`
+- `setGiftView(View view)` -> `void`
+- `setIndeterminateAnimation(boolean isIndeterminateAnimation)` -> `void`
+- `setIndeterminateSpeedScale(float indeterminateSpeedScale)` -> `void`
+- `setOnStaticChangedListener(Runnable listener)` -> `void`
+- `setParentView(View view)` -> `void`
+- `setPatternAlpha(float alpha)` -> `void`
+- `setPatternBitmap(int intensity)` -> `void`
+- `setPatternBitmap(int intensity, Bitmap bitmap)` -> `void`
+- `setPatternBitmap(int intensity, Bitmap bitmap, boolean doNotScale)` -> `void`
+- `setPatternColorFilter(int color)` -> `void`
+- `setPatternGiftPositions(List<WallpaperGiftPatternPosition> giftPositions)` -> `void`
+- `setPhase(int value)` -> `void`
+- `setPosAnimationProgress(float posAnimationProgress)` -> `void`
+- `setPostInvalidateParent(boolean value)` -> `void`
+- `setRoundRadius(int radius)` -> `void`
+- `switchToNextPosition()` -> `void`
+- `switchToNextPosition(boolean fast)` -> `void`
+- `switchToPrevPosition(boolean fast)` -> `void`
+- `updateAnimation()` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.PlainRenderers`
+- `static color()` -> `WallpaperRenderer`
+- `static gradient()` -> `WallpaperRenderer`
+
+## `org.telegram.utils.wallpaper.drawable.PlainRenderers$Gradient`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.TwoPassRenderers`
+- `static dark()` -> `WallpaperRenderer`
+- `static darkSolid()` -> `WallpaperRenderer`
+- `static light()` -> `WallpaperRenderer`
+- `static lightSolid()` -> `WallpaperRenderer`
+
+## `org.telegram.utils.wallpaper.drawable.TwoPassRenderers$Base`
+- `drawColor(Canvas canvas, int color, WallpaperFrame f)` -> `void`
+- `drawGradient(Canvas canvas, Bitmap gradient, WallpaperFrame f)` -> `void`
+- `drawMask(Canvas canvas, Bitmap mask, WallpaperFrame f)` -> `void`
+- `drawMaskTiled(Canvas canvas, Bitmap mask, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.TwoPassRenderers$Dark`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.TwoPassRenderers$DarkSolid`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.TwoPassRenderers$Light`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.TwoPassRenderers$LightSolid`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`

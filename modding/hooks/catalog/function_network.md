@@ -1,4 +1,4 @@
-# function / network (6600 методов)
+# function / network (6603 методов)
 
 ## `org.telegram.messenger.MessagesController`
 - `addDialogAction(long did, boolean clean)` -> `void`
@@ -632,6 +632,7 @@
 - `getMessagesCount(long dialog_id, IntCallback callback)` -> `void`
 - `getMessagesInternal(long dialogId, long mergeDialogId, int count, int max_id, int offset_date, int minDate, int classGuid, int load_type, int mode, long threadMessageId, int loadIndex, boolean processMessages, boolean isTopic, Timer loaderLogger)` -> `Runnable`
 - `getNewTask(LongSparseArray<ArrayList<Integer>> oldTask, LongSparseArray<ArrayList<Integer>> oldTaskMedia)` -> `void`
+- `getNewsFeedCache(int feedType, Utilities.Callback<NewsFeedCache> callback)` -> `void`
 - `getOnchainOfferIntent(String slug, long amount, int duration, long ttlMs, long newRandomId, Utilities.Callback<Long> done)` -> `void`
 - `getSavedDialogMaxMessageId(long dialog_id, IntCallback callback)` -> `void`
 - `getSecretG()` -> `int`
@@ -706,6 +707,7 @@
 - `putMessages(ArrayList<TLRPC.Message> messages, boolean withTransaction, boolean useQueue, boolean doNotUpdateDialogDate, int downloadMask, int mode, long threadMessageId)` -> `void`
 - `putMessages(ArrayList<TLRPC.Message> messages, boolean withTransaction, boolean useQueue, boolean doNotUpdateDialogDate, int downloadMask, boolean ifNoLastMessage, int mode, long threadMessageId)` -> `void`
 - `putMessages(TLRPC.messages_Messages messages, long dialogId, int load_type, int max_id, boolean createDialog, int mode, long threadMessageId)` -> `void`
+- `putNewsFeedCache(int feedType, ArrayList<TLRPC.Message> messages, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition)` -> `void`
 - `putPushMessage(MessageObject message)` -> `void`
 - `putSentFile(String path, TLObject file, int type, String parent)` -> `void`
 - `putStoryPushMessage(NotificationsController.StoryNotification push)` -> `void`
@@ -782,6 +784,7 @@
 - `updateMessageVoiceTranscriptionOpen(long dialogId, int msgId, TLRPC.Message saveFromMessage)` -> `void`
 - `updateMessageWidgetData(long dialogId, int msgId, String publicData, long publicDataHash, String chatData)` -> `void`
 - `updateMutedDialogsFiltersCounters()` -> `void`
+- `updateNewsFeedState(int feedType, TL_feed.FeedPosition offset, TL_feed.FeedPosition readPosition)` -> `void`
 - `updatePinnedMessages(long dialogId, ArrayList<Integer> ids, boolean pin, int totalCount, int maxId, boolean end, HashMap<Integer, MessageObject> messages)` -> `void`
 - `updateRanksInLastMessages(long dialogId, long userId, String rank)` -> `void`
 - `updateRepliesCount(long chatId, int mid, ArrayList<TLRPC.Peer> repliers, int maxId, int count)` -> `void`

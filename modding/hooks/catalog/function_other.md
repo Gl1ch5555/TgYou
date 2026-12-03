@@ -1,4 +1,4 @@
-# function / other (6352 методов)
+# function / other (6393 методов)
 
 ## `org.telegram.DispatchQueuePriority`
 - `cancelRunnable(Runnable runnable)` -> `void`
@@ -1780,8 +1780,10 @@
 - `static hasAutoplayFilter(String s)` -> `boolean`
 - `hasLottieMemCache(String key)` -> `boolean`
 - `incrementUseCount(String key)` -> `void`
+- `static isHttpUrl(String url)` -> `boolean`
 - `isInMemCache(String key, boolean animated)` -> `boolean`
 - `isLoadingHttpFile(String url)` -> `boolean`
+- `static isSafeHttpUrl(URL url)` -> `boolean`
 - `static isSdCardPath(File videoFile)` -> `boolean`
 - `static loadBitmap(String path, Uri uri, float maxWidth, float maxHeight, boolean useMaxScale)` -> `Bitmap`
 - `loadHttpFile(String url, String defaultExt, int currentAccount)` -> `void`
@@ -5331,6 +5333,7 @@
 
 ## `org.telegram.ui.Cells.FeedItemCell`
 - `canShowMore()` -> `boolean`
+- `checkFontSize()` -> `void`
 
 ## `org.telegram.ui.Cells.GroupMedia`
 - `checkBlurBitmap()` -> `void`
@@ -5506,6 +5509,17 @@
 - `static checkScheduleDate(TextView button, TextView infoText, long minDateSeconds, long maxDate, int type, NumberPicker dayPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `boolean`
 - `static checkSlowMode(Context context, int currentAccount, long did, boolean few)` -> `boolean`
 - `static processError(int currentAccount, TLRPC.TL_error error, BaseFragment fragment, TLObject request, Object... args)` -> `Dialog`
+
+## `org.telegram.ui.Components.AttachSheetDialog`
+- `canDismissWithTouchOutside()` -> `boolean`
+- `canSheetContentTakeDragDown(@NonNull View target)` -> `boolean`
+- `cancelSheetAnimation()` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetDialog$RootView`
+- `requestDisallowInterceptTouchEvent(boolean disallowIntercept)` -> `void`
+
+## `org.telegram.ui.Components.AttachSheetMetrics`
+- `put(float value)` -> `void`
 
 ## `org.telegram.ui.Components.AvatarConstructorFragment`
 - `cancelExpandAnimator()` -> `void`
@@ -5948,9 +5962,6 @@
 
 ## `org.telegram.ui.Components.MessagePreviewView$ToggleButton`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
-
-## `org.telegram.ui.Components.MotionBackgroundDrawable`
-- `hasPattern()` -> `boolean`
 
 ## `org.telegram.ui.Components.NoClipCanvas`
 - `isOpaque()` -> `boolean`
@@ -6622,6 +6633,8 @@
 - `requestInAppKeyboardHeightIncludeNavbar(int inAppKeyboardHeight)` -> `default void`
 
 ## `org.telegram.ui.Components.inset.WindowInsetsStateHolder`
+- `isAnimating()` -> `boolean`
+- `isSystemImeAnimating()` -> `boolean`
 - `requestInAppKeyboardHeight(int inAppKeyboardHeight)` -> `void`
 
 ## `org.telegram.ui.Components.poll.FileState`
@@ -6759,9 +6772,12 @@
 - `static isAutoDetect()` -> `boolean`
 - `static isDownloaded(Model m)` -> `boolean`
 - `static isDownloading(Model m)` -> `boolean`
+- `static isHighPerformance()` -> `boolean`
 - `static isLanguageDownloaded(String lang)` -> `boolean`
 - `static isLanguageDownloading(String lang)` -> `boolean`
 - `static isLanguageEnabled(String lang)` -> `boolean`
+- `static isLanguageUserDownloaded(String lang)` -> `boolean`
+- `static isLanguageUserDownloading(String lang)` -> `boolean`
 - `static isLoaded(Model m)` -> `boolean`
 - `static isLocalTranscription(int account)` -> `boolean`
 - `static isLocalTranscriptionAvailable(int account)` -> `boolean`
@@ -6769,6 +6785,7 @@
 - `static isShowDetected()` -> `boolean`
 - `static isSupported()` -> `boolean`
 - `static isUsable()` -> `boolean`
+- `static markLanguageDownloaded(String lang)` -> `void`
 - `static pinToFastCores()` -> `void`
 - `static removeListener(Runnable r)` -> `void`
 
@@ -8709,3 +8726,55 @@
 - `static of(String slug)` -> `Key`
 - `static of(String slug, int width)` -> `Key`
 - `static ofBundled()` -> `Key`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers`
+- `static dark()` -> `WallpaperRenderer`
+- `static darkSolid()` -> `WallpaperRenderer`
+- `static light()` -> `WallpaperRenderer`
+- `static lightSolid()` -> `WallpaperRenderer`
+- `main(float2 p)` -> `half4`
+- `main(float2 p)` -> `half4`
+- `main(float2 p)` -> `half4`
+
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$Base`
+- `gradientMatrixChanged(WallpaperFrame f)` -> `boolean`
+- `setupPattern(WallpaperFrame f)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.ComposeRenderers`
+- `static light()` -> `WallpaperRenderer`
+
+## `org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable`
+- `hasPattern()` -> `boolean`
+
+## `org.telegram.utils.wallpaper.drawable.ShaderCache`
+- `static isOne(float x)` -> `boolean`
+- `setNearest(boolean nearest)` -> `void`
+- `setup(Bitmap b)` -> `boolean`
+- `static toBitmapSpace(Matrix bitmapToCanvas, float[] out)` -> `void`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperFrame`
+- `darkenedGradient()` -> `Bitmap`
+- `darkenedSolid()` -> `int`
+- `invertedMask()` -> `Bitmap`
+- `softLight()` -> `Bitmap`
+- `softLightSolid()` -> `int`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$Darkened`
+- `static darken(int c, float k)` -> `int`
+- `get(Bitmap gradient, float k)` -> `Bitmap`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$InvertedMask`
+- `get(Bitmap mask)` -> `Bitmap`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$PatternMask`
+- `get(Bitmap patternBitmap, @Nullable Bitmap giftBitmap, @Nullable List<WallpaperGiftPatternPosition> positions, int giftIndex)` -> `Bitmap`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$SoftLight`
+- `get(Bitmap gradient, int color)` -> `Bitmap`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$SoftLightSolid`
+- `get(int base, int color)` -> `int`
+
+## `org.telegram.utils.wallpaper.drawable.WallpaperMemos$Source`
+- `changed(@Nullable Bitmap b)` -> `boolean`
+- `set(@Nullable Bitmap b)` -> `void`

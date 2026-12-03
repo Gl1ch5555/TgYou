@@ -1,4 +1,4 @@
-# visual / media (3103 методов)
+# visual / media (3109 методов)
 
 ## `org.telegram.messenger.MediaController`
 - `setTextureView(TextureView textureView, AspectRatioFrameLayout aspectRatioFrameLayout, FrameLayout container, boolean set)` -> `void`
@@ -1203,6 +1203,15 @@
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 - `onViewAttachedToWindow(RecyclerView.ViewHolder holder)` -> `void`
 
+## `org.telegram.ui.Components.SizeNotifierFrameLayout$GiftContainer`
+- `hide()` -> `void`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `place(MotionBackgroundDrawable.GiftPlacement p)` -> `void`
+- `updateVisibility()` -> `void`
+
+## `org.telegram.ui.Components.SizeNotifierFrameLayout$GiftView`
+- `onDraw(Canvas canvas)` -> `void`
+
 ## `org.telegram.ui.Components.StickerCategoriesListView`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `draw(Canvas canvas)` -> `void`
@@ -1568,6 +1577,7 @@
 - `setWorkerQueue(DispatchQueue dispatchQueue)` -> `void`
 - `static supportsHardwareDecoder(String codec)` -> `boolean`
 - `static toMime(String codec)` -> `String`
+- `static withSteadyPositionUpdates(ExoPlayer.Builder builder)` -> `ExoPlayer.Builder`
 
 ## `org.telegram.ui.Components.VideoPlayer$AudioVisualizerRenderersFactory`
 - `buildAudioSink(@NonNull Context context, boolean enableFloatOutput, boolean enableAudioTrackPlaybackParams)` -> `AudioSink`

@@ -1,4 +1,4 @@
-# visual / chat (2265 методов)
+# visual / chat (2416 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text)` -> `CharSequence`
@@ -6,6 +6,7 @@
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text, boolean out, TextPaint paint)` -> `CharSequence`
 - `getMaxMessageTextWidth()` -> `int`
 - `static makeStaticLayout(CharSequence text_, TextPaint paint, int width, float lineSpacingMult, float lineSpacingAdd, boolean dontIncludePad)` -> `StaticLayout`
+- `static makeStaticLayout(CharSequence text_, TextPaint paint, int width, float lineSpacingMult, float lineSpacingAdd, boolean dontIncludePad, Layout.Alignment alignment)` -> `StaticLayout`
 - `measureInlineBotButtons()` -> `void`
 - `measureVoiceTranscriptionHeight()` -> `float`
 
@@ -20,12 +21,14 @@
 - `bounceFrom(TextLayoutBlocks from)` -> `void`
 
 ## `org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
 - `getListTopPadding()` -> `int`
 - `getSelectedItemsCount()` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
+- `onBackPressed()` -> `boolean`
 - `onDestroy()` -> `void`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
@@ -34,6 +37,7 @@
 - `scrollToTop()` -> `void`
 - `setTranslationY(float translationY)` -> `void`
 - `setupBlurredSearchField(BlurredBackgroundDrawableViewFactory factory)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout$ShareAdapter`
@@ -163,6 +167,7 @@
 - `getBoundsLeft()` -> `int`
 - `getBoundsRight()` -> `int`
 - `getCaptionLayout()` -> `MessageObject.TextLayoutBlocks`
+- `static getCaptionRtlOffset(MessageObject.TextLayoutBlocks blocks)` -> `float`
 - `getCaptionX()` -> `float`
 - `getCaptionY()` -> `float`
 - `getCheckBoxTranslation()` -> `float`
@@ -289,6 +294,7 @@
 - `isSeekBarDragAllowed()` -> `boolean`
 - `isSideMenuLeftMargin()` -> `boolean`
 - `isSmallImage()` -> `float`
+- `isTranscriptionAnimating()` -> `boolean`
 - `isUpdating()` -> `boolean`
 - `isWidgetPress()` -> `boolean`
 - `isWidthAdaptive()` -> `boolean`
@@ -1532,19 +1538,25 @@
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlert`
+- `allowsImePrediction()` -> `boolean`
 - `applyCaption()` -> `void`
 - `avatarFor(ImageUpdater.AvatarFor avatarFor)` -> `void`
+- `closeHeaderMenu()` -> `void`
+- `computeSheetMetrics()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dismiss(boolean passConfirmationAlert)` -> `void`
 - `dismiss()` -> `void`
+- `dismissForHostRecreation()` -> `void`
 - `dismissInternal()` -> `void`
 - `dismissWithButtonClick(int item)` -> `void`
 - `enableDefaultMode()` -> `void`
 - `enablePollAttachMode(int allowedLayouts)` -> `void`
 - `enableStickerMode(Utilities.Callback2<String, TLRPC.InputDocument> customStickerHandler)` -> `void`
+- `fillPhotoHeaderSpec(HeaderSpec spec, boolean preview)` -> `void`
 - `getAdditionalMessagesCount()` -> `int`
 - `getAvatarFor()` -> `ImageUpdater.AvatarFor`
 - `getBaseFragment()` -> `BaseFragment`
+- `getBottomPanelShift()` -> `int`
 - `getChat()` -> `TLRPC.Chat`
 - `getClipLayoutBottom()` -> `float`
 - `getCommentTextView()` -> `EditTextEmoji`
@@ -1554,16 +1566,34 @@
 - `getDialogId()` -> `long`
 - `getDocumentLayout()` -> `ChatAttachAlertDocumentLayout`
 - `getEditingMessageObject()` -> `MessageObject`
+- `getGalleryRestTop()` -> `int`
+- `getGlassCaptureGeneration()` -> `int`
 - `getGramSendExitTranslationY()` -> `float`
+- `getGridBackgroundTop()` -> `float`
+- `getHeaderAlpha()` -> `float`
+- `getHeaderMenu()` -> `SimpleActionBarMenu`
+- `getHeaderRowHeight()` -> `int`
+- `getKeyboardTransitionLag()` -> `int`
+- `getLegacyHeaderRowHeight()` -> `int`
+- `getListKeyboardRoom()` -> `int`
 - `getLocationLayout()` -> `ChatAttachAlertLocationLayout`
+- `getNextAttachLayout()` -> `AttachAlertLayout`
 - `getPhotoLayout()` -> `ChatAttachAlertPhotoLayout`
 - `getPhotoPreviewLayout()` -> `ChatAttachAlertPhotoLayoutPreview`
 - `getSelectedTextView()` -> `TextView`
+- `getSheetAnchor(@NonNull Rect out)` -> `boolean`
+- `getSheetBackgroundColor()` -> `int`
+- `getSheetHeaderOffset()` -> `int`
+- `getSheetMetrics()` -> `AttachSheetMetrics`
+- `getSheetVisibleTop()` -> `float`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `getTypeButtonsHeight()` -> `int`
 - `init()` -> `void`
+- `invalidateHeaderSpec()` -> `void`
 - `isCaptionAbove()` -> `boolean`
 - `isGramSendDismissalInProgress()` -> `boolean`
+- `isImeTargetVisible()` -> `boolean`
+- `isKeyboardTransitionPending()` -> `boolean`
 - `makeFocusable(EditTextBoldCursor editText, boolean showKeyboard)` -> `void`
 - `onActivityResultFragment(int requestCode, Intent data, String currentPicturePath)` -> `void`
 - `onBackPressed()` -> `void`
@@ -1574,9 +1604,14 @@
 - `onCustomMeasure(View view, int width, int height)` -> `boolean`
 - `onCustomOpenAnimation()` -> `boolean`
 - `onDestroy()` -> `void`
+- `onDismissPromptCancelled()` -> `void`
 - `onDismissWithTouchOutside()` -> `void`
+- `onFactorChangeFinished(int id, float finalFactor, FactorAnimator callee)` -> `void`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
+- `onImePredictionChanged(boolean visible)` -> `void`
 - `onKeyDown(int keyCode, KeyEvent event)` -> `boolean`
+- `onKeyboardFrame()` -> `void`
+- `onKeyboardStateReset()` -> `void`
 - `onLongClickBotButton(TLRPC.TL_attachMenuBot attachMenuBot, TLRPC.User currentUser)` -> `void`
 - `onOpenAnimationEnd()` -> `void`
 - `onOpenAnimationStart()` -> `void`
@@ -1584,9 +1619,16 @@
 - `onPollAttachFilePicker(Intent data)` -> `void`
 - `onRequestPermissionsResultFragment(int requestCode, String[] permissions, int[] grantResults)` -> `void`
 - `onResume()` -> `void`
+- `onSheetContentDragStart(@NonNull View target)` -> `void`
+- `onSheetContentDraggedDown(@NonNull View target, int distance)` -> `int`
+- `onSheetContentPreFling(@NonNull View target, float velocityY)` -> `boolean`
+- `onSheetContentPreScroll(@NonNull View target, int dy)` -> `int`
+- `onSheetDragged()` -> `void`
 - `onStart()` -> `void`
 - `onStop()` -> `void`
 - `onThemeColorsChanged()` -> `void`
+- `onWindowInsetsChanged(@NonNull SheetInsets old, @NonNull SheetInsets insets)` -> `void`
+- `onWindowSizeChanged()` -> `void`
 - `openAttachLayoutForType(int layoutType)` -> `void`
 - `openColorsLayout()` -> `void`
 - `presentFragment(PhotoPickerActivity fragment)` -> `void`
@@ -1634,7 +1676,13 @@
 - `updatePhotoPreview(boolean show)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$AttachAlertLayout`
+- `addCaptureScrolledView(@Nullable RecyclerListView list)` -> `void`
+- `allowsImePrediction()` -> `boolean`
 - `applyCaption(CharSequence text)` -> `void`
+- `captureContent(@NonNull Canvas canvas, @NonNull RectF position)` -> `void`
+- `captureListRows(Canvas canvas, RectF position, @Nullable RecyclerListView list)` -> `void`
+- `captureView(Canvas canvas, RectF position, @Nullable View view)` -> `void`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `disableBottomFade()` -> `boolean`
 - `disableTopFade()` -> `boolean`
 - `getButtonsHideOffset()` -> `int`
@@ -1642,11 +1690,24 @@
 - `getCustomActionBarBackground()` -> `int`
 - `getCustomBackground()` -> `int`
 - `getFirstOffset()` -> `int`
+- `getHeaderSpec()` -> `HeaderSpec`
+- `getHeaderTitle()` -> `CharSequence`
+- `getImeMode()` -> `int`
+- `getKeyboardList()` -> `RecyclerView`
 - `getListTopPadding()` -> `int`
+- `getOwnEmojiPadding()` -> `int`
+- `getOwnEmojiPanelView()` -> `View`
+- `getOwnEmojiSearchPadding()` -> `int`
 - `getSelectedItemsCount()` -> `int`
+- `getSheetTopMoveDelta()` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `getThemedColor(int key)` -> `int`
+- `hasGlassCapture()` -> `boolean`
+- `hideOwnEmojiPanel()` -> `boolean`
+- `hideOwnEmojiPanelIfIdle()` -> `void`
+- `invalidateGlass()` -> `void`
 - `isDoneItemEnabled()` -> `boolean`
+- `isOwnEmojiPanelVisible()` -> `boolean`
 - `needsActionBar()` -> `int`
 - `onBackPressed()` -> `boolean`
 - `onContainerViewTouchEvent(MotionEvent event)` -> `boolean`
@@ -1656,24 +1717,33 @@
 - `onDismiss()` -> `boolean`
 - `onDismissWithButtonClick(int item)` -> `void`
 - `onDismissWithTouchOutside()` -> `boolean`
+- `onHeaderOwned(boolean owned)` -> `void`
 - `onHidden()` -> `void`
 - `onHide()` -> `void`
 - `onHideShowProgress(float progress)` -> `void`
 - `onInit(boolean hasVideo, boolean hasPhoto, boolean hasDocuments)` -> `void`
+- `onKeyboardReset()` -> `void`
+- `onKeyboardTransition(float visibility, float lag)` -> `void`
+- `onKeyboardTransitionEnd()` -> `void`
+- `onKeyboardTransitionStart(boolean visible)` -> `void`
 - `onMenuItemClick(int id)` -> `void`
 - `onOpenAnimationEnd()` -> `void`
-- `onPanTransitionEnd()` -> `void`
-- `onPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
 - `onPause()` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
 - `onResume()` -> `void`
 - `onSelectedItemsCountChanged(int count)` -> `void`
-- `onSheetBackground(float top, float round)` -> `void`
 - `onSheetKeyDown(int keyCode, KeyEvent event)` -> `boolean`
+- `onSheetMetricsChanged(@NonNull AttachSheetMetrics metrics)` -> `void`
+- `onSheetWindowSizeChanged()` -> `void`
 - `onShow(AttachAlertLayout previousLayout)` -> `void`
 - `onShown()` -> `void`
 - `scrollToTop()` -> `void`
-- `setBlur3Capture(RecyclerListView iBlur3Capture)` -> `void`
+- `setBlur3Capture(RecyclerListView list)` -> `void`
+- `setHeaderBackIcon(int icon)` -> `void`
+- `setHeaderTitle(CharSequence title)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
+- `usesSimpleHeader()` -> `boolean`
+- `writeCaptureSignature(GlassCaptureSignature out)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$AttachBotButton`
 - `onAttachedToWindow()` -> `void`
@@ -1687,17 +1757,21 @@
 - `updateCheckedState(boolean animate)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$AttachSearchField`
+- `leaveSearch()` -> `boolean`
 - `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$ButtonsAdapter`
+- `getAdditionalWidth(int position)` -> `int`
 - `getButtonsCount()` -> `int`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
+- `getNaturalWidth(int position)` -> `int`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
 - `notifyDataSetChanged()` -> `void`
 - `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 - `onViewAttachedToWindow(RecyclerView.ViewHolder holder)` -> `void`
+- `spreadWidth(int targetWidth)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$ChatAttachViewDelegate`
 - `didSelectBot(TLRPC.User user)` -> `default void`
@@ -1708,6 +1782,15 @@
 - `onWallpaperSelected(Object object)` -> `default void`
 - `openAvatarsSearch()` -> `default void`
 - `selectItemOnClicking()` -> `default boolean`
+
+## `org.telegram.ui.Components.ChatAttachAlert$KeyboardMetrics`
+- `reset()` -> `void`
+
+## `org.telegram.ui.Components.ChatAttachAlert$LayoutTopFadeView`
+- `hasOverlappingRendering()` -> `boolean`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `setFadeAlpha(float alpha)` -> `void`
+- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$SearchFadeView`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
@@ -1721,6 +1804,7 @@
 - `getSelected()` -> `ArrayList<MessageObject>`
 - `getSelectedItemsCount()` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
+- `onBackPressed()` -> `boolean`
 - `onDestroy()` -> `void`
 - `onDismiss()` -> `boolean`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
@@ -1733,6 +1817,7 @@
 - `setMaxSelectedFiles(int value)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
 - `setupBlurredSearchField(BlurredBackgroundDrawableViewFactory factory)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlertAudioLayout$EmptyView`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -1747,6 +1832,7 @@
 - `isShadow()` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlertColorsLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
 - `getListTopPadding()` -> `int`
@@ -1766,6 +1852,7 @@
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 
 ## `org.telegram.ui.Components.ChatAttachAlertContactsLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
@@ -1773,6 +1860,7 @@
 - `getSelected()` -> `ArrayList<TLRPC.User>`
 - `getSelectedItemsCount()` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
+- `onBackPressed()` -> `boolean`
 - `onDestroy()` -> `void`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
@@ -1783,6 +1871,7 @@
 - `setMultipleSelectionAllowed(boolean multipleSelectionAllowed)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
 - `setupBlurredSearchField(BlurredBackgroundDrawableViewFactory factory)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertContactsLayout$ListItemID`
@@ -1830,6 +1919,7 @@
 - `update(int mask)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertDocumentLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `getButtonsHideOffset()` -> `int`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
@@ -1840,7 +1930,7 @@
 - `needsActionBar()` -> `int`
 - `onBackPressed()` -> `boolean`
 - `onDestroy()` -> `void`
-- `onHide()` -> `void`
+- `onHeaderOwned(boolean owned)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMenuItemClick(int id)` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
@@ -1851,6 +1941,7 @@
 - `setDelegate(DocumentSelectActivityDelegate documentSelectActivityDelegate)` -> `void`
 - `setMaxSelectedFiles(int value)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
 
 ## `org.telegram.ui.Components.ChatAttachAlertDocumentLayout$DocumentSelectActivityDelegate`
 - `didSelectPhotos(ArrayList<SendMessagesHelper.SendingMediaInfo> photos, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars)` -> `default void`
@@ -1882,6 +1973,7 @@
 - `search(final String query, boolean reset)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertEmojiLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
 - `getListTopPadding()` -> `int`
@@ -1894,6 +1986,7 @@
 - `setTranslationY(float translationY)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertGramLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `createSendTransition(Runnable completion)` -> `AnimatorSet`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `disableBottomFade()` -> `boolean`
@@ -1903,16 +1996,18 @@
 - `getCurrentItemTop()` -> `int`
 - `getCustomBackground()` -> `int`
 - `getFirstOffset()` -> `int`
+- `getImeMode()` -> `int`
 - `getListTopPadding()` -> `int`
 - `getPublicKey()` -> `byte[]`
 - `needsActionBar()` -> `int`
 - `onBackPressed()` -> `boolean`
 - `onDestroy()` -> `void`
 - `onHide()` -> `void`
+- `onKeyboardTransition(float visibility, float lag)` -> `void`
+- `onKeyboardTransitionEnd()` -> `void`
+- `onKeyboardTransitionStart(boolean visible)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMenuItemClick(int id)` -> `void`
-- `onPanTransitionEnd()` -> `void`
-- `onPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
 - `onPause()` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
 - `onShow(ChatAttachAlert.AttachAlertLayout previousLayout)` -> `void`
@@ -1920,8 +2015,22 @@
 - `onWindowFocusChanged(boolean hasWindowFocus)` -> `void`
 - `setSendTransitionProgress(float progress)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
+- `usesSimpleHeader()` -> `boolean`
+
+## `org.telegram.ui.Components.ChatAttachAlertHeader`
+- `getAlpha()` -> `float`
+- `getSimpleAlpha()` -> `float`
+- `getTranslationY()` -> `float`
+- `setAlpha(float alpha)` -> `void`
+- `setAvailable(boolean available)` -> `void`
+- `setHalfShown(float halfShown)` -> `void`
+- `setPinned(boolean pinned)` -> `void`
+- `setSimple(boolean simple)` -> `void`
+- `setTranslationY(float translationY)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertLocationLayout`
+- `captureContent(Canvas canvas, RectF position)` -> `void`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `disableBottomFade()` -> `boolean`
 - `disableTopFade()` -> `boolean`
@@ -1929,39 +2038,51 @@
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
 - `getListTopPadding()` -> `int`
+- `getSheetTopMoveDelta()` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `needsActionBar()` -> `int`
 - `onAttachedToWindow()` -> `void`
 - `onDestroy()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onDismiss()` -> `boolean`
-- `onHide()` -> `void`
+- `onHeaderOwned(boolean owned)` -> `void`
+- `onHidden()` -> `void`
+- `onKeyboardTransitionEnd()` -> `void`
+- `onKeyboardTransitionStart(boolean visible)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
-- `onPanTransitionEnd()` -> `void`
-- `onPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
 - `onPause()` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
 - `onResume()` -> `void`
-- `onSheetBackground(float top, float round)` -> `void`
+- `onSheetMetricsChanged(@NonNull AttachSheetMetrics metrics)` -> `void`
 - `onShow(ChatAttachAlert.AttachAlertLayout previousLayout)` -> `void`
 - `openShareLiveLocation()` -> `void`
 - `scrollToTop()` -> `void`
 - `setDelegate(LocationActivityDelegate delegate)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
 - `updateColors()` -> `void`
+- `writeCaptureSignature(GlassCaptureSignature out)` -> `void`
+
+## `org.telegram.ui.Components.ChatAttachAlertLocationLayout$MapTextureListener`
+- `onSurfaceTextureAvailable(@NonNull SurfaceTexture surface, int width, int height)` -> `void`
+- `onSurfaceTextureDestroyed(@NonNull SurfaceTexture surface)` -> `boolean`
+- `onSurfaceTextureSizeChanged(@NonNull SurfaceTexture surface, int width, int height)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout`
 - `applyCaption(CharSequence text)` -> `void`
 - `areLivePhotosEnabled()` -> `boolean`
 - `captionForAllMedia()` -> `boolean`
+- `captureContent(@NonNull Canvas canvas, @NonNull RectF position)` -> `void`
 - `clearSelectedPhotos()` -> `void`
 - `closeCamera(boolean animated)` -> `void`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `getAllPhotosArray()` -> `List<Object>`
 - `getButtonsHideOffset()` -> `int`
 - `getCameraOpenProgress()` -> `float`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
+- `getHeaderSpec()` -> `ChatAttachAlert.HeaderSpec`
 - `getListTopPadding()` -> `int`
 - `getSelectedItemsCount()` -> `int`
 - `getSelectedPhotos()` -> `HashMap<Object, Object>`
@@ -1982,10 +2103,10 @@
 - `onHide()` -> `void`
 - `onHideShowProgress(float progress)` -> `void`
 - `onInit(boolean hasVideo, boolean hasPhoto, boolean hasDocuments)` -> `void`
+- `onKeyboardTransitionStart(boolean visible)` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMenuItemClick(int id)` -> `void`
 - `onOpenAnimationEnd()` -> `void`
-- `onPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
 - `onPause()` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
 - `onResume()` -> `void`
@@ -2010,6 +2131,7 @@
 - `updateCheckedPhotos()` -> `void`
 - `updatePhotosCounter(boolean added)` -> `void`
 - `updateSelected(HashMap<Object, Object> newSelectedPhotos, ArrayList<Object> newPhotosOrder, boolean updateLayout)` -> `void`
+- `writeCaptureSignature(GlassCaptureSignature out)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$BasePhotoProvider`
 - `allowLivePhotos()` -> `boolean`
@@ -2032,8 +2154,14 @@
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$CameraViewItemDecoration`
 - `capture(Canvas canvas, RectF position)` -> `void`
 - `captureCalculateHash(IBlur3Hash builder, RectF position)` -> `void`
+- `forgetCameraGlassFrame()` -> `void`
+- `onCameraFrame()` -> `void`
 - `onDraw(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state)` -> `void`
+- `releaseCameraGlassFrames()` -> `void`
 - `updateBitmap()` -> `void`
+
+## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GridBackgroundDecoration`
+- `onDraw(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$PhotoAttachAdapter`
 - `createCache()` -> `void`
@@ -2056,9 +2184,13 @@
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview`
 - `applyCaption(CharSequence text)` -> `void`
+- `captureContent(Canvas canvas, RectF position)` -> `void`
+- `disableBottomFade()` -> `boolean`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
+- `getHeaderSpec()` -> `ChatAttachAlert.HeaderSpec`
+- `getKeyboardList()` -> `RecyclerView`
 - `getListTopPadding()` -> `int`
 - `getPreviewScale()` -> `float`
 - `getSelectedItemsCount()` -> `int`
@@ -2074,8 +2206,10 @@
 - `onSelectedItemsCountChanged(int count)` -> `void`
 - `onShow(ChatAttachAlert.AttachAlertLayout previousLayout)` -> `void`
 - `requestLayout()` -> `void`
+- `resetForOpen()` -> `void`
 - `scrollToTop()` -> `void`
 - `startMediaCrossfade()` -> `void`
+- `writeCaptureSignature(GlassCaptureSignature out)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview$GroupCalculator`
 - `calculate(ArrayList<MediaController.PhotoEntry> photos)` -> `void`
@@ -2099,6 +2233,7 @@
 - `onScroll()` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `remeasure()` -> `void`
+- `resetForOpen()` -> `void`
 - `startDragging(PreviewGroupCell.MediaCell cell)` -> `void`
 - `stopDragging()` -> `void`
 - `toPhotoLayout(ChatAttachAlertPhotoLayout photoLayout, boolean updateLayout)` -> `void`
@@ -2138,18 +2273,27 @@
 
 ## `org.telegram.ui.Components.ChatAttachAlertPollLayout`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `dismissForHostRecreation()` -> `void`
 - `static getAllowedLayoutsForIndex(int index)` -> `int`
 - `getButtonsHideOffset()` -> `int`
 - `getCurrentItemTop()` -> `int`
 - `getEmojiPadding()` -> `int`
 - `getFirstOffset()` -> `int`
 - `static getFixedString(CharSequence text)` -> `CharSequence`
+- `getHeaderSpec()` -> `ChatAttachAlert.HeaderSpec`
 - `getListTopPadding()` -> `int`
+- `getOwnEmojiPadding()` -> `int`
+- `getOwnEmojiPanelView()` -> `View`
+- `getOwnEmojiSearchPadding()` -> `int`
+- `getSheetTopMoveDelta()` -> `int`
 - `static getStartLayoutForMedia(PollAttachedMedia attachedMedia)` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `hideEmojiView()` -> `void`
+- `hideOwnEmojiPanel()` -> `boolean`
+- `hideOwnEmojiPanelIfIdle()` -> `void`
 - `isAnimatePopupClosing()` -> `boolean`
 - `isDoneItemEnabled()` -> `boolean`
+- `isOwnEmojiPanelVisible()` -> `boolean`
 - `isPopupShowing()` -> `boolean`
 - `isPopupVisible()` -> `boolean`
 - `isWaitingForKeyboardOpen()` -> `boolean`
@@ -2159,6 +2303,7 @@
 - `onDismissWithTouchOutside()` -> `boolean`
 - `onHidden()` -> `void`
 - `onHideShowProgress(float progress)` -> `void`
+- `onKeyboardTransitionStart(boolean visible)` -> `void`
 - `onMenuItemClick(int id)` -> `void`
 - `onPause()` -> `void`
 - `onPollAttachFilePicker(Intent data)` -> `void`
@@ -2169,6 +2314,7 @@
 - `scrollToTop()` -> `void`
 - `setDelegate(PollCreateActivityDelegate pollCreateActivityDelegate)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
+- `tabsFollowKeyboard()` -> `boolean`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPollLayout$ListAdapter`
@@ -2193,6 +2339,7 @@
 - `onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachRestrictedLayout`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
 - `getListTopPadding()` -> `int`
@@ -2352,41 +2499,48 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout`
+- `captureContent(Canvas canvas, RectF position)` -> `void`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `disallowSwipeOffsetAnimation()` -> `void`
 - `getButtonsHideOffset()` -> `int`
 - `getCurrentItemTop()` -> `int`
 - `getCustomActionBarBackground()` -> `int`
+- `getCustomActionBarColorKey()` -> `int`
 - `getCustomBackground()` -> `int`
 - `getFirstOffset()` -> `int`
+- `getImeMode()` -> `int`
 - `getListTopPadding()` -> `int`
 - `getStartCommand()` -> `String`
 - `getWebViewContainer()` -> `BotWebViewContainer`
 - `isBotButtonAvailable()` -> `boolean`
+- `isCustomActionBarColorsOverride()` -> `boolean`
 - `needReload()` -> `boolean`
 - `needsActionBar()` -> `int`
 - `onBackPressed()` -> `boolean`
 - `onCheckDismissByUser()` -> `boolean`
 - `onDestroy()` -> `void`
 - `onDismissWithTouchOutside()` -> `boolean`
+- `onHeaderOwned(boolean owned)` -> `void`
 - `onHidden()` -> `void`
 - `onHide()` -> `void`
-- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onKeyboardTransitionStart(boolean visible)` -> `void`
 - `onMenuItemClick(int id)` -> `void`
-- `onPanTransitionEnd()` -> `void`
-- `onPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
 - `onShow(ChatAttachAlert.AttachAlertLayout previousLayout)` -> `void`
 - `onShown()` -> `void`
 - `scrollToTop()` -> `void`
 - `setAllowSwipes(boolean allowSwipes)` -> `void`
 - `setCustomActionBarBackground(int customActionBarBackground)` -> `void`
+- `setCustomActionBarColorKey(int colorKey)` -> `void`
+- `setCustomActionBarColorsOverride(boolean override)` -> `void`
 - `setCustomBackground(int customBackground)` -> `void`
 - `setDelegate(BotWebViewContainer.Delegate delegate)` -> `void`
 - `setMeasureOffsetY(int measureOffsetY)` -> `void`
 - `setNeedCloseConfirmation(boolean needCloseConfirmation)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
 - `showJustAddedBulletin()` -> `void`
+- `writeCaptureSignature(GlassCaptureSignature out)` -> `void`
 
 ## `org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout$WebProgressView`
 - `draw(Canvas canvas)` -> `void`
@@ -2431,12 +2585,15 @@
 - `stickTo(float offset, boolean force, Runnable callback)` -> `void`
 
 ## `org.telegram.ui.iv.ChatAttachAlertRichLayout`
+- `allowsImePrediction()` -> `boolean`
+- `collectCaptureViews(ArrayList<View> out)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `disableBottomFade()` -> `boolean`
 - `dispatchKeyEvent(KeyEvent ev)` -> `boolean`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
+- `getImeMode()` -> `int`
 - `getListTopPadding()` -> `int`
 - `getTextSelectionHelper()` -> `TextSelectionHelper.ArticleTextSelectionHelper`
 - `needsActionBar()` -> `int`
@@ -2450,13 +2607,17 @@
 - `onExternalMediaPicked(Intent data)` -> `void`
 - `onHidden()` -> `void`
 - `onHide()` -> `void`
-- `onPanTransitionEnd()` -> `void`
-- `onPanTransitionStart(boolean keyboardVisible, int contentHeight)` -> `void`
+- `onKeyboardReset()` -> `void`
+- `onKeyboardTransition(float visibility, float lag)` -> `void`
+- `onKeyboardTransitionEnd()` -> `void`
+- `onKeyboardTransitionStart(boolean keyboardVisible)` -> `void`
 - `onPreMeasure(int availableWidth, int availableHeight)` -> `void`
+- `onSheetWindowSizeChanged()` -> `void`
 - `onShow(ChatAttachAlert.AttachAlertLayout previousLayout)` -> `void`
 - `scrollToTop()` -> `void`
 - `setTranslationY(float translationY)` -> `void`
 - `static showEditLatexSheet(Context context, String initialSource, Utilities.Callback<String> whenDone, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `usesSimpleHeader()` -> `boolean`
 
 ## `org.telegram.ui.recyclerview.ChatListItemAnimator`
 - `animateAdd(RecyclerView.ViewHolder holder)` -> `boolean`

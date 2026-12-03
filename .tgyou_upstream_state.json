@@ -1,7 +1,7 @@
 {
-  "current_base_sha": "f816ca5b",
-  "current_base_version": "13.4.1",
-  "current_base_code": "7382",
+  "current_base_sha": "ac44f6f2",
+  "current_base_version": "13.4.3",
+  "current_base_code": "7403",
   "repo_dir": "/opt/nanobot/workspace/tg_agent/workspaces/TgYou",
   "upstream_repo": "DrKLO/Telegram",
   "ci_repo": "Gl1ch5555/TgYou"

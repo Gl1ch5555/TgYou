@@ -1,4 +1,4 @@
-# function / chat (783 методов)
+# function / chat (784 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `addEntitiesToText(CharSequence text, boolean photoViewer, boolean useManualParse)` -> `boolean`
@@ -837,6 +837,9 @@
 - `onButtonsTranslationYUpdated()` -> `void`
 - `onContainerTranslationUpdated(float currentPanTranslationY)` -> `void`
 - `requestLayout()` -> `void`
+
+## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GalleryListener`
+- `onGalleryUpdate(GallerySnapshot previous, GallerySnapshot current, Object prepared, int[] guids)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview`
 - `shouldHideBottomButtons()` -> `boolean`

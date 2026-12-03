@@ -1,4 +1,4 @@
-# function / network (6593 методов)
+# function / network (6600 методов)
 
 ## `org.telegram.messenger.MessagesController`
 - `addDialogAction(long did, boolean clean)` -> `void`
@@ -573,6 +573,7 @@
 - `static createTables(SQLiteDatabase database)` -> `void`
 - `createTaskForMid(long dialogId, int messageId, int time, int readTime, int ttl, boolean inner)` -> `void`
 - `createTaskForSecretChat(int chatId, int time, int readTime, int isOut, ArrayList<Long> random_ids)` -> `void`
+- `debugShowMigrationHint(long durationMs)` -> `void`
 - `deleteAllReactionsFromChat(long dialogId, long fromId, int msgId)` -> `void`
 - `deleteAllStoryPushMessages()` -> `void`
 - `deleteAllStoryReactionPushMessages()` -> `void`
@@ -684,6 +685,7 @@
 - `markMessagesContentAsRead(long dialogId, ArrayList<Integer> mids, int currentDate, int readDate)` -> `void`
 - `markVoiceMessageContentAsRead(long dialogId, ArrayList<Integer> mids)` -> `void`
 - `moveWidgetState(long dialogId, int oldId, int newId)` -> `void`
+- `onDatabaseMigrationEnabled()` -> `void`
 - `onDeleteQueryComplete(long did)` -> `void`
 - `openDatabase(int openTries)` -> `void`
 - `overwriteChannel(long channelId, TLRPC.TL_updates_channelDifferenceTooLong difference, int newDialogType, Runnable onDone)` -> `void`
@@ -6655,6 +6657,10 @@
 ## `org.telegram.tgnet.TLRPC$TL_messages_sponsoredMessagesEmpty`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.TLRPC$TL_messages_sponsoredMessages_layer235`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.TLRPC$TL_messages_startBot`
 - `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -9857,6 +9863,10 @@
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `InterestCategories`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_getSponsoredMessages`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.messages_SponsoredMessages`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_feed$TL_feed_likePost`
 - `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -10108,6 +10118,7 @@
 ## `org.telegram.tgnet.tl.TL_iv$pageBlockGroup`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
+- `static unwrap(ArrayList<PageBlock> blocks)` -> `ArrayList<PageBlock>`
 
 ## `org.telegram.tgnet.tl.TL_iv$pageBlockHeader`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`

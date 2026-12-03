@@ -1,4 +1,4 @@
-# function / other (6332 методов)
+# function / other (6352 методов)
 
 ## `org.telegram.DispatchQueuePriority`
 - `cancelRunnable(Runnable runnable)` -> `void`
@@ -65,8 +65,11 @@
 - `explainQuery(String sql, Object... args)` -> `void`
 - `finalize()` -> `void`
 - `getSQLiteHandle()` -> `long`
+- `interrupt()` -> `void`
 - `queryFinalized(String sql, Object... args)` -> `SQLiteCursor`
+- `setInterruptOnBusy(SQLiteDatabase other)` -> `void`
 - `tableExists(String tableName)` -> `boolean`
+- `tryTransactionState()` -> `int`
 
 ## `org.telegram.SQLite.SQLitePreparedStatement`
 - `checkFinalized()` -> `void`
@@ -6985,6 +6988,9 @@
 - `isFinished()` -> `boolean`
 - `isRunning()` -> `boolean`
 
+## `org.telegram.ui.MultiLayoutTypingAnimator$Block`
+- `isTypingDisabled()` -> `default boolean`
+
 ## `org.telegram.ui.NewContactBottomSheet`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 - `static saveContact(Context context, String phone, String firstName, String lastName, String notes, AccountInfo into)` -> `boolean`
@@ -6992,6 +6998,16 @@
 ## `org.telegram.ui.NewsActivity$MorphValue`
 - `cancel()` -> `void`
 - `isRunning()` -> `boolean`
+
+## `org.telegram.ui.NewsAds`
+- `static hasLabelDots()` -> `boolean`
+- `static isLabelBold()` -> `boolean`
+
+## `org.telegram.ui.NewsAds$Queue`
+- `isLoading()` -> `boolean`
+- `load(int classGuid, Runnable onLoaded)` -> `void`
+- `markClicked(Ad ad, boolean media)` -> `void`
+- `markViewed(Ad ad)` -> `void`
 
 ## `org.telegram.ui.OrientationController`
 - `requestPortrait()` -> `Request`
@@ -7254,6 +7270,8 @@
 - `canExportPhrase()` -> `boolean`
 - `canSend()` -> `boolean`
 - `cantAccessWallet()` -> `boolean`
+- `hasPendingOutgoing()` -> `boolean`
+- `hasPendingStaking()` -> `boolean`
 - `hasWaltBalance()` -> `boolean`
 - `isBackupEnabled()` -> `boolean`
 - `static isCancelled(String error)` -> `boolean`
@@ -7303,6 +7321,15 @@
 
 ## `org.telegram.ui.Wallet.GramWalletPolling`
 - `isRunning()` -> `boolean`
+
+## `org.telegram.ui.Wallet.GramWalletStaking`
+- `hasPendingPayout()` -> `boolean`
+- `hasPosition()` -> `boolean`
+- `isAwaitingPayout(TL_wallet.walletTransaction t)` -> `boolean`
+- `isEnabled()` -> `boolean`
+- `isUpdating()` -> `boolean`
+- `load(boolean force)` -> `void`
+- `loadedSince(long elapsedRealtime)` -> `boolean`
 
 ## `org.telegram.ui.Wallet.GramWalletStorage`
 - `static addChangeListener(Runnable listener)` -> `void`
@@ -7400,6 +7427,9 @@
 
 ## `org.telegram.ui.Wallet.WalletSendTransition`
 - `cancel()` -> `void`
+
+## `org.telegram.ui.Wallet.WalletStakeFragment`
+- `isSupportEdgeToEdge()` -> `boolean`
 
 ## `org.telegram.ui.Wallet.WalletTonConnectSessionsFragment`
 - `isSupportEdgeToEdge()` -> `boolean`

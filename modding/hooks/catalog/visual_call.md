@@ -1,4 +1,4 @@
-# visual / call (954 методов)
+# visual / call (955 методов)
 
 ## `org.telegram.messenger.voip.render.TextureViewRenderer`
 - `clearFirstFrame()` -> `void`
@@ -976,6 +976,7 @@
 - `getMovementFlags(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder)` -> `int`
 - `onChildDraw(Canvas c, RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive)` -> `void`
 - `onMove(RecyclerView recyclerView, RecyclerView.ViewHolder source, RecyclerView.ViewHolder target)` -> `boolean`
+- `onMoved(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, int fromPos, RecyclerView.ViewHolder target, int toPos, int x, int y)` -> `void`
 - `onSelectedChanged(RecyclerView.ViewHolder viewHolder, int actionState)` -> `void`
 - `onSwiped(RecyclerView.ViewHolder viewHolder, int direction)` -> `void`
 

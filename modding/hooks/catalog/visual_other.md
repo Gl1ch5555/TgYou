@@ -1,4 +1,4 @@
-# visual / other (16328 методов)
+# visual / other (16437 методов)
 
 ## `org.telegram.SQLite.SQLitePreparedStatement`
 - `bindByteBuffer(int index, ByteBuffer value)` -> `void`
@@ -2416,6 +2416,34 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setHeight(int height)` -> `void`
 
+## `org.telegram.ui.Cells.FeedAdCell`
+- `drawScrim(Canvas canvas, float progress)` -> `void`
+- `getAd()` -> `NewsAds.Ad`
+- `getBounds(RectF bounds)` -> `void`
+- `getHeightAt(float progress)` -> `float`
+- `getMorphHeight()` -> `int`
+- `getPartAt(float x, float y)` -> `int`
+- `getProgress()` -> `float`
+- `getStyle()` -> `Style`
+- `isScrimHidden()` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onDraw(Canvas canvas)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `set(NewsAds.Ad ad, Style style)` -> `void`
+- `setCollapse(float value)` -> `void`
+- `setHost(Host host)` -> `void`
+- `setProgress(float value)` -> `void`
+- `setScrimHidden(boolean hidden)` -> `void`
+- `syncProgress()` -> `void`
+
+## `org.telegram.ui.Cells.FeedAdCell$Factory`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `contentsEquals(UItem a, UItem b)` -> `boolean`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `FeedAdCell`
+- `equals(UItem a, UItem b)` -> `boolean`
+- `static of(NewsAds.Ad ad, Style style)` -> `UItem`
+
 ## `org.telegram.ui.Cells.FeedCategoriesCell`
 - `onDraw(Canvas canvas)` -> `void`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
@@ -2440,6 +2468,7 @@
 - `getBounds(android.graphics.RectF bounds)` -> `void`
 - `getGalleryImage(int index)` -> `BackupImageView`
 - `getGalleryIndexAt(float x, float y)` -> `int`
+- `getHeightAt(float progress)` -> `float`
 - `getMedia()` -> `ArrayList<MessageObject>`
 - `getMessage()` -> `MessageObject`
 - `getMorphHeight()` -> `int`
@@ -2449,6 +2478,7 @@
 - `isScrimHidden()` -> `boolean`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `static preview(MessageObject message, boolean expanded)` -> `Preview`
 - `setHost(Host host)` -> `void`
 - `setMessage(MessageObject message)` -> `void`
 - `setMessage(MessageObject message, ArrayList<MessageObject> album)` -> `void`
@@ -2456,6 +2486,10 @@
 - `setScrimHidden(boolean hidden)` -> `void`
 - `setSwipe(float offset, boolean expands)` -> `void`
 - `syncProgress()` -> `void`
+
+## `org.telegram.ui.Cells.FeedItemCell$DurationLabel`
+- `reset()` -> `void`
+- `setRemaining(String text)` -> `void`
 
 ## `org.telegram.ui.Cells.FeedItemCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
@@ -2467,6 +2501,20 @@
 
 ## `org.telegram.ui.Cells.FeedItemCell$LineSpacingSpan`
 - `chooseHeight(CharSequence text, int start, int end, int spanstartv, int lineTop, Paint.FontMetricsInt fm)` -> `void`
+
+## `org.telegram.ui.Cells.FeedPostTextView`
+- `onDraw(Canvas canvas)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `onTextChanged(CharSequence text, int start, int lengthBefore, int lengthAfter)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
+- `setAccentColor(int color)` -> `void`
+- `setMonoCopier(MonoCopier copier)` -> `void`
+- `setPostText(CharSequence text, boolean noforwards)` -> `void`
+
+## `org.telegram.ui.Cells.FeedPostTextView$CodeBlockSpan`
+- `padBottom()` -> `int`
+- `padTop()` -> `int`
 
 ## `org.telegram.ui.Cells.FixedHeightEmptyCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -2689,6 +2737,7 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onParentFastScrollFinished()` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `performAccessibilityAction(int action, Bundle arguments)` -> `boolean`
 - `setChecked(int num, boolean checked, boolean animated)` -> `void`
@@ -7084,6 +7133,7 @@
 - `static getPointOnScreen(View v, ViewGroup finalContainer, float[] point)` -> `void`
 - `hideScrimUnder()` -> `ItemOptions`
 - `ignoreX()` -> `ItemOptions`
+- `leaveScrimInPlace()` -> `ItemOptions`
 - `makeMultiline(boolean changeSize)` -> `ItemOptions`
 - `static makeOptions(@NonNull BaseFragment fragment, @NonNull View scrimView)` -> `ItemOptions`
 - `static makeOptions(@NonNull BaseFragment fragment, @NonNull View scrimView, boolean swipeback)` -> `ItemOptions`
@@ -7095,6 +7145,8 @@
 - `static makeOptions(@NonNull ViewGroup container, @Nullable Theme.ResourcesProvider resourcesProvider, @NonNull View scrimView, boolean swipeback, boolean shownFromBottom)` -> `ItemOptions`
 - `static makeOptions(@NonNull ViewGroup container, @Nullable Theme.ResourcesProvider resourcesProvider, @NonNull View scrimView, boolean swipeback, boolean shownFromBottom, boolean useScrollView)` -> `ItemOptions`
 - `makeSwipeback()` -> `ItemOptions`
+- `menuFollowsMovingScrim()` -> `ItemOptions`
+- `moveScrimNearPlace()` -> `ItemOptions`
 - `needsFocus()` -> `ItemOptions`
 - `offsetByContainer()` -> `ItemOptions`
 - `openSwipeback(ItemOptions options)` -> `void`
@@ -7115,6 +7167,8 @@
 - `setGravity(int gravity)` -> `ItemOptions`
 - `setLongPressSelectionEnabled(boolean enabled)` -> `ItemOptions`
 - `setMaxHeight(int px)` -> `ItemOptions`
+- `setMenuGlassRadius(int radius)` -> `ItemOptions`
+- `setMenuGlassShadowAlpha(float alpha)` -> `ItemOptions`
 - `setMenuOverlay(org.telegram.ui.ActionBar.SimpleActionBarMenuOverlay overlay, org.telegram.ui.ActionBar.MenuOverlayHost host)` -> `ItemOptions`
 - `setMinWidth(int minWidthDp)` -> `ItemOptions`
 - `setMoveScrimInsets(int top, int bottom)` -> `ItemOptions`
@@ -10848,6 +10902,7 @@
 - `setOptionsAtCenter()` -> `void`
 - `setScrim(ChatMessageCell cell)` -> `void`
 - `setScrim(ChatMessageCell cell, CharacterStyle link, CharSequence replaceText)` -> `void`
+- `setScrim(android.widget.TextView textView, CharacterStyle link, CharSequence replaceText, int backgroundColor)` -> `void`
 - `setScrim(ChatMessageCell cell, CharacterStyle link, CharSequence replaceText, boolean explanation)` -> `void`
 - `setScrimDrawable(Drawable drawable, int width, int height)` -> `void`
 - `show()` -> `void`
@@ -14206,6 +14261,7 @@
 - `static whenReady(Model m, boolean force, Ready ready)` -> `void`
 
 ## `org.telegram.ui.Dictation.DictationAsr$FileListener`
+- `onDownload(String language, boolean downloading, long read, long total)` -> `default void`
 - `onModelMissing()` -> `default void`
 - `onUnknownLanguage()` -> `default void`
 
@@ -15397,6 +15453,7 @@
 - `prepareFragmentToSlide(boolean topFragment, boolean beginSlide)` -> `void`
 - `selectTab(int position, boolean animated)` -> `void`
 - `setGestureSelectedOverride(float animatedPosition, boolean allow)` -> `void`
+- `setTabsVisibleByTab(boolean visible)` -> `void`
 - `updateLayout()` -> `void`
 
 ## `org.telegram.ui.MainTabsActivity$FolderCounterSpan`
@@ -15575,6 +15632,9 @@
 - `start()` -> `void`
 - `stop()` -> `void`
 
+## `org.telegram.ui.MultiLayoutTypingAnimator$Block`
+- `getTypingSegment()` -> `default String`
+
 ## `org.telegram.ui.NewContactBottomSheet`
 - `createView(Context context)` -> `View`
 - `dismiss()` -> `void`
@@ -15597,10 +15657,36 @@
 - `onThemeColorsChanged()` -> `void`
 
 ## `org.telegram.ui.NewsActivity$FeedList`
+- `holdGesture()` -> `void`
 - `isSwipeCandidate()` -> `boolean`
 
 ## `org.telegram.ui.NewsActivity$MorphValue`
 - `animateTo(float to)` -> `void`
+
+## `org.telegram.ui.NewsAds`
+- `static blurred(Bitmap source)` -> `Bitmap`
+- `static getButton()` -> `int`
+- `static getDesign()` -> `int`
+- `static getLabel()` -> `int`
+- `static setButton(int button)` -> `void`
+- `static setDesign(int design)` -> `void`
+- `static setLabel(int label)` -> `void`
+- `static setLabelBold(boolean bold)` -> `void`
+- `static setLabelDots(boolean dots)` -> `void`
+
+## `org.telegram.ui.NewsAds$Ad`
+- `displayUrl()` -> `String`
+- `domain()` -> `String`
+
+## `org.telegram.ui.NewsAds$Queue`
+- `clearPlacements()` -> `void`
+- `lastPlaced()` -> `Ad`
+- `newSession()` -> `void`
+
+## `org.telegram.ui.NewsLinks`
+- `copyMono(MessageObject message, URLSpanMono span)` -> `void`
+- `onClick(LinkSpanDrawable.LinksTextView view, MessageObject message, ArrayList<MessageObject> album, CharacterStyle span)` -> `void`
+- `onLongClick(LinkSpanDrawable.LinksTextView view, MessageObject message, ArrayList<MessageObject> album, CharacterStyle span)` -> `void`
 
 ## `org.telegram.ui.OrientationController`
 - `static of(@Nullable Activity activity)` -> `OrientationController`
@@ -17351,6 +17437,7 @@
 - `onViewPagerScrollEnd()` -> `void`
 - `setTitleOverlayText(String title, int titleId, Runnable action)` -> `void`
 - `setTitleOverlayTextIfActionBarAttached(String title, int titleId, Runnable action)` -> `void`
+- `swapFragmentPositions(int a, int b)` -> `void`
 
 ## `org.telegram.ui.ViewPagerActivity$FragmentState`
 - `setVisibility(float visibilityByViewPage, float visibilityByParent, boolean parentIsFullyVisible, boolean parentIsResumed)` -> `void`
@@ -17505,6 +17592,7 @@
 - `static of(TL_stars.TL_payments_starGiftOnchainOfferTxMessage message)` -> `PreparedMessage`
 - `withGasless(PreparedMessage gasless)` -> `PreparedMessage`
 - `withPending(TL_wallet.WalletOnchainGiftAction action, TL_stars.StarGift gift)` -> `PreparedMessage`
+- `withPendingStaking(TL_wallet.WalletStakingAction action, long amount)` -> `PreparedMessage`
 
 ## `org.telegram.ui.Wallet.GramWallet$SecretPhrase`
 - `byteCount()` -> `int`
@@ -17532,6 +17620,18 @@
 ## `org.telegram.ui.Wallet.GramWalletPolling`
 - `start()` -> `void`
 - `stop()` -> `void`
+
+## `org.telegram.ui.Wallet.GramWalletStaking`
+- `static cleanup(int account)` -> `void`
+- `static errorText(String error)` -> `CharSequence`
+- `static formatCountdown(int seconds)` -> `String`
+- `getInfo()` -> `TL_wallet.walletStakingInfo`
+- `static getInstance(int account)` -> `GramWalletStaking`
+- `pendingPayoutTransaction()` -> `TL_wallet.walletTransaction`
+- `pollAfterSend(TL_wallet.walletStakingInfo base)` -> `void`
+- `secondsToRoundClose()` -> `int`
+- `stake(long amount, boolean all, Utilities.Callback<String> whenSent)` -> `void`
+- `unstake(long amount, boolean all, Utilities.Callback<String> whenSent)` -> `void`
 
 ## `org.telegram.ui.Wallet.GramWalletStorage`
 - `containsSecretPhrase(byte[] publicKey)` -> `boolean`
@@ -18159,6 +18259,47 @@
 - `animator()` -> `AnimatorSet`
 - `static bounds(View view, ViewGroup root)` -> `RectF`
 - `static updateSourceBounds(View source, View outgoing, ViewGroup root, RectF result)` -> `void`
+
+## `org.telegram.ui.Wallet.WalletStakeFragment`
+- `createView(Context context)` -> `View`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getTitle()` -> `CharSequence`
+- `onClick(UItem item, View view, int position, float x, float y)` -> `void`
+- `onFragmentCreate()` -> `boolean`
+- `onFragmentDestroy()` -> `void`
+- `onInsets(int left, int top, int right, int bottom)` -> `void`
+- `onInsetsInternal(@NonNull View view, @NonNull WindowInsetsCompat windowInsets)` -> `WindowInsetsCompat`
+- `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
+- `onPause()` -> `void`
+- `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
+
+## `org.telegram.ui.Wallet.WalletStakeFragment$CircledNumberSpan`
+- `draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint)` -> `void`
+- `getSize(@NonNull Paint paint, CharSequence text, int start, int end, Paint.FontMetricsInt fm)` -> `int`
+
+## `org.telegram.ui.Wallet.WalletStakingUI`
+- `static formatApr(double apr)` -> `String`
+- `static formatEstimate(long nanos)` -> `CharSequence`
+- `static formatGrouped(long nanos)` -> `String`
+- `static formatIn(int seconds)` -> `String`
+- `static gramAmount(CharSequence amount, boolean recolor)` -> `CharSequence`
+- `static growthIcon(Context context, int sizeDp)` -> `ImageView`
+- `static maxStake(long balance)` -> `long`
+- `static showIntro(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, Runnable onStake)` -> `void`
+- `static showPosition(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider, Runnable onUnstake, Runnable onStakeMore)` -> `void`
+- `static yearly(long amount, double apr)` -> `long`
+
+## `org.telegram.ui.Wallet.WalletStakingUI$Card`
+- `set(TL_wallet.walletStakingInfo info, long balance, boolean updating)` -> `void`
+
+## `org.telegram.ui.Wallet.WalletStakingUI$SignDrawable`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getIntrinsicHeight()` -> `int`
+- `getIntrinsicWidth()` -> `int`
+- `getOpacity()` -> `int`
+- `setAlpha(int alpha)` -> `void`
+- `setColorFilter(ColorFilter colorFilter)` -> `void`
 
 ## `org.telegram.ui.Wallet.WalletTestPhraseFragment`
 - `createView(Context context)` -> `View`

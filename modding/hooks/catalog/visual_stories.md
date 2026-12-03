@@ -1,4 +1,4 @@
-# visual / stories (2130 методов)
+# visual / stories (2131 методов)
 
 ## `org.telegram.ui.Adapters.MessagesSearchAdapter$StoriesView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -2104,6 +2104,7 @@
 
 ## `org.telegram.ui.Stories.recorder.StoryCaptions`
 - `static build(ArrayList<Segment> out, String text, int[] words, long offset, Measurer measurer, float maxWidth)` -> `void`
+- `static decodeAudio(File file)` -> `float[]`
 - `destroy()` -> `void`
 - `static fromFile(File file)` -> `Source`
 - `static fromStream(android.net.Uri uri)` -> `Source`

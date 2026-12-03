@@ -1,4 +1,4 @@
-# visual / chat (2263 методов)
+# visual / chat (2265 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text)` -> `CharSequence`
@@ -1957,7 +1957,7 @@
 - `clearSelectedPhotos()` -> `void`
 - `closeCamera(boolean animated)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `getAllPhotosArray()` -> `ArrayList<Object>`
+- `getAllPhotosArray()` -> `List<Object>`
 - `getButtonsHideOffset()` -> `int`
 - `getCameraOpenProgress()` -> `float`
 - `getCurrentItemTop()` -> `int`
@@ -2024,6 +2024,7 @@
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$CameraViewInternal`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `onAttachedToWindow()` -> `void`
+- `onDescendantInvalidated(@NonNull View child, @NonNull View target)` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `setVisibility(int visibility)` -> `void`
 - `showTexture(boolean show, boolean animated)` -> `void`
@@ -2045,6 +2046,7 @@
 - `getScrollProgress(RecyclerListView listView)` -> `float`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
 - `isInFastScroll()` -> `boolean`
+- `itemKeys()` -> `Object[]`
 - `notifyDataSetChanged()` -> `void`
 - `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`

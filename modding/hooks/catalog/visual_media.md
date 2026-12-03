@@ -1,4 +1,4 @@
-# visual / media (3102 методов)
+# visual / media (3103 методов)
 
 ## `org.telegram.messenger.MediaController`
 - `setTextureView(TextureView textureView, AspectRatioFrameLayout aspectRatioFrameLayout, FrameLayout container, boolean set)` -> `void`
@@ -299,6 +299,9 @@
 
 ## `org.telegram.ui.Cells.FeaturedStickerSetInfoCell$UnderlineColorSpanThemable`
 - `updateDrawState(TextPaint textPaint)` -> `void`
+
+## `org.telegram.ui.Cells.FeedItemCell$GalleryImage`
+- `setVideo(boolean video)` -> `void`
 
 ## `org.telegram.ui.Cells.PhotoAttachCameraCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -2559,9 +2562,9 @@
 - `openPhoto(final ArrayList<MessageObject> messages, final int index, long dialogId, long mergeDialogId, long topicId, final PhotoViewerProvider provider)` -> `boolean`
 - `openPhoto(final ArrayList<SecureDocument> documents, final int index, final PhotoViewerProvider provider)` -> `boolean`
 - `openPhoto(int index, PageBlocksAdapter pageBlocksAdapter, PhotoViewerProvider provider)` -> `boolean`
-- `openPhoto(final MessageObject messageObject, final TLRPC.FileLocation fileLocation, final ImageLocation imageLocation, final ImageLocation videoLocation, final ArrayList<MessageObject> messages, final ArrayList<SecureDocument> documents, final ArrayList<Object> photos, final int index, final PhotoViewerProvider provider, ChatActivity chatActivity, long dialogId, long mDialogId, long topicId, boolean fullScreenVideo, PageBlocksAdapter pageBlocksAdapter, Integer embedSeekTime)` -> `boolean`
-- `openPhotoForSelect(final ArrayList<Object> photos, final int index, int type, boolean documentsPicker, final PhotoViewerProvider provider, ChatActivity chatActivity)` -> `boolean`
-- `openPhotoForSelect(final TLRPC.FileLocation fileLocation, final ImageLocation imageLocation, final ArrayList<Object> photos, final int index, int type, boolean documentsPicker, final PhotoViewerProvider provider, ChatActivity chatActivity)` -> `boolean`
+- `openPhoto(final MessageObject messageObject, final TLRPC.FileLocation fileLocation, final ImageLocation imageLocation, final ImageLocation videoLocation, final ArrayList<MessageObject> messages, final ArrayList<SecureDocument> documents, final List<Object> photos, final int index, final PhotoViewerProvider provider, ChatActivity chatActivity, long dialogId, long mDialogId, long topicId, boolean fullScreenVideo, PageBlocksAdapter pageBlocksAdapter, Integer embedSeekTime)` -> `boolean`
+- `openPhotoForSelect(final List<Object> photos, final int index, int type, boolean documentsPicker, final PhotoViewerProvider provider, ChatActivity chatActivity)` -> `boolean`
+- `openPhotoForSelect(final TLRPC.FileLocation fileLocation, final ImageLocation imageLocation, final List<Object> photos, final int index, int type, boolean documentsPicker, final PhotoViewerProvider provider, ChatActivity chatActivity)` -> `boolean`
 - `openPhotoWithVideo(final TLRPC.FileLocation fileLocation, ImageLocation videoLocation, final PhotoViewerProvider provider)` -> `boolean`
 - `openPhotoWithVideo(final TLRPC.FileLocation fileLocation, ImageLocation imageLocation, ImageLocation videoLocation, final PhotoViewerProvider provider)` -> `boolean`
 - `prepareSegmentImage()` -> `void`

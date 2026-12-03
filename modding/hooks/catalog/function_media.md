@@ -1,4 +1,4 @@
-# function / media (1878 методов)
+# function / media (1966 методов)
 
 ## `org.telegram.messenger.AudioRecorderV2Controller`
 - `cancel()` -> `void`
@@ -9,6 +9,37 @@
 - `setTrimRange(long startMs, long endMs)` -> `boolean`
 - `start()` -> `boolean`
 - `togglePause()` -> `boolean`
+
+## `org.telegram.messenger.GalleryAlbums`
+- `findMedia(@Nullable MediaController.AlbumEntry album)` -> `MediaController.AlbumEntry`
+- `findPhoto(@Nullable MediaController.AlbumEntry album)` -> `MediaController.AlbumEntry`
+- `isLoaded()` -> `boolean`
+- `snapshot()` -> `GallerySnapshot`
+- `update(@Nullable GallerySnapshot current, GalleryPhotoPool.Keep keep)` -> `boolean`
+
+## `org.telegram.messenger.GalleryPhotoList`
+- `contains(Object o)` -> `boolean`
+- `get(int index)` -> `Object`
+- `indexOf(Object o)` -> `int`
+- `lastIndexOf(Object o)` -> `int`
+- `size()` -> `int`
+- `toString()` -> `String`
+
+## `org.telegram.messenger.GalleryPhotoPool`
+- `clear()` -> `void`
+- `get(GalleryItem item)` -> `MediaController.PhotoEntry`
+- `itemOf(MediaController.PhotoEntry entry)` -> `GalleryItem`
+- `listOf(GalleryItem[] items)` -> `List<MediaController.PhotoEntry>`
+- `static newEntry(GalleryItem item)` -> `MediaController.PhotoEntry`
+- `size()` -> `int`
+- `sync(GallerySnapshot snapshot, Keep keep)` -> `void`
+
+## `org.telegram.messenger.GalleryPhotoPool$Entries`
+- `contains(Object o)` -> `boolean`
+- `get(int index)` -> `MediaController.PhotoEntry`
+- `indexOf(Object o)` -> `int`
+- `lastIndexOf(Object o)` -> `int`
+- `size()` -> `int`
 
 ## `org.telegram.messenger.GiftAuctionController`
 - `static filterAttributes(ArrayList<TL_stars.StarGiftAttribute> attrs, boolean crafting)` -> `ArrayList<TL_stars.StarGiftAttribute>`
@@ -169,7 +200,7 @@
 - `updateSilent(boolean value)` -> `void`
 
 ## `org.telegram.messenger.MediaController$AlbumEntry`
-- `addPhoto(PhotoEntry photoEntry)` -> `void`
+- `photosForViewer()` -> `List<Object>`
 
 ## `org.telegram.messenger.MediaController$CropState`
 - `clone()` -> `CropState`
@@ -178,12 +209,6 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.messenger.MediaController$ExternalObserver`
-- `onChange(boolean selfChange)` -> `void`
-
-## `org.telegram.messenger.MediaController$GalleryObserverExternal`
-- `onChange(boolean selfChange)` -> `void`
-
-## `org.telegram.messenger.MediaController$GalleryObserverInternal`
 - `onChange(boolean selfChange)` -> `void`
 
 ## `org.telegram.messenger.MediaController$InternalObserver`
@@ -207,6 +232,7 @@
 - `setup(TLRPC.InputDocument document)` -> `void`
 
 ## `org.telegram.messenger.MediaController$PhotoEntry`
+- `cancelLoadLivePhoto(Runnable onLoaded)` -> `void`
 - `clone()` -> `PhotoEntry`
 - `copyFrom(MediaEditState state)` -> `void`
 - `deleteAll()` -> `void`
@@ -215,10 +241,12 @@
 - `isLivePhotoLoaded()` -> `boolean`
 - `isUnalivePhoto()` -> `boolean`
 - `loadLivePhoto(Runnable onLoaded)` -> `boolean`
+- `loadLivePhoto(Runnable onLoaded, boolean urgent)` -> `boolean`
 - `rebuildPhoto(boolean highQuality)` -> `void`
 - `reset()` -> `void`
 - `setOrientation(Pair<Integer, Integer> rotationAndInvert)` -> `PhotoEntry`
 - `setOrientation(int rotation, int invert)` -> `PhotoEntry`
+- `updateFromGallery(org.telegram.utils.gallery.GalleryItem item)` -> `void`
 
 ## `org.telegram.messenger.MediaController$SavedFilterState`
 - `isEmpty()` -> `boolean`
@@ -788,13 +816,13 @@
 ## `org.telegram.messenger.voip.CallAudioDevice`
 - `static createJavaModule(long webrtcEnvRef)` -> `long`
 - `static getDebugOverride()` -> `String`
+- `static getMediaMode()` -> `int`
 - `static getMode(int account)` -> `int`
 - `static getModeName(int account)` -> `String`
 - `static isSpeakerMuted()` -> `boolean`
 - `static modeToString(int mode)` -> `String`
 - `static setDebugOverride(String value)` -> `void`
 - `static setOnRecordedSamples(SamplesCallback callback)` -> `void`
-- `static setPlayoutStreamType(int streamType)` -> `void`
 - `static setPlayoutUsage(int usage)` -> `void`
 - `static setSpeakerMute(boolean mute)` -> `void`
 
@@ -2869,6 +2897,98 @@
 
 ## `org.telegram.ui.iv.RichAudioCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
+
+## `org.telegram.utils.gallery.GalleryAlbum`
+- `sameAlbum(GalleryAlbum other)` -> `boolean`
+- `size()` -> `int`
+- `videoOnly()` -> `boolean`
+
+## `org.telegram.utils.gallery.GalleryChangeScheduler`
+- `cancel()` -> `void`
+- `isScheduled()` -> `boolean`
+- `onChange(long now, boolean cheapUpdates)` -> `long`
+- `onRun(long now)` -> `void`
+
+## `org.telegram.utils.gallery.GalleryDiff`
+- `applyTo(java.util.List<T> from, java.util.List<T> to)` -> `ArrayList<T>`
+- `static compute(GalleryItem[] from, GalleryItem[] to)` -> `GalleryDiff`
+- `count(int index)` -> `int`
+- `dispatch(Receiver receiver)` -> `void`
+- `dispatch(Receiver receiver, int offset)` -> `void`
+- `isEmpty()` -> `boolean`
+- `position(int index)` -> `int`
+- `size()` -> `int`
+- `toString()` -> `String`
+- `type(int index)` -> `int`
+
+## `org.telegram.utils.gallery.GalleryDiff$Builder`
+- `add(int type, int position, int n)` -> `void`
+- `build()` -> `GalleryDiff`
+
+## `org.telegram.utils.gallery.GalleryItem`
+- `static compareOrder(GalleryItem a, GalleryItem b)` -> `int`
+- `key()` -> `long`
+- `static key(int id, boolean video)` -> `long`
+- `sameContent(GalleryItem other)` -> `boolean`
+- `sameRow(GalleryItem other)` -> `boolean`
+- `toString()` -> `String`
+
+## `org.telegram.utils.gallery.GalleryMerge`
+- `static apply(GalleryItem[] previous, GalleryItem[] upserts, long[] presentKeys)` -> `GalleryItem[]`
+- `static sortedKeys(GalleryItem[] items)` -> `long[]`
+
+## `org.telegram.utils.gallery.GallerySnapshot`
+- `static build(int version, GalleryItem[] photos, GalleryItem[] videos, Map<Integer, String> bucketNames, String cameraFolder, Names names)` -> `GallerySnapshot`
+- `static build(int version, GalleryItem[] photos, GalleryItem[] videos, Map<Integer, String> bucketNames, String cameraFolder, Names names, GallerySnapshot previous)` -> `GallerySnapshot`
+- `find(int id, boolean video)` -> `GalleryItem`
+- `findAlbum(GalleryAlbum album)` -> `GalleryAlbum`
+- `indexOfKey(long key)` -> `int`
+- `isEmpty()` -> `boolean`
+- `itemAtKeyIndex(int index)` -> `GalleryItem`
+- `keyAt(int index)` -> `long`
+- `keyCount()` -> `int`
+- `static merge(GalleryItem[] a, int aFrom, int aTo, GalleryItem[] b, int bFrom, int bTo)` -> `GalleryItem[]`
+- `size()` -> `int`
+
+## `org.telegram.utils.gallery.GallerySnapshot$AlbumBuilder`
+- `add(GalleryItem item)` -> `void`
+- `build(boolean mergeVideos)` -> `GalleryAlbum`
+
+## `org.telegram.utils.gallery.GallerySnapshot$Names`
+- `equals(Object o)` -> `boolean`
+- `hashCode()` -> `int`
+
+## `org.telegram.utils.gallery.GallerySource$SyncState`
+- `sameDatabase(SyncState other)` -> `boolean`
+
+## `org.telegram.utils.gallery.GalleryStore`
+- `addListener(Listener listener)` -> `void`
+- `static getInstance()` -> `GalleryStore`
+- `isLoading()` -> `boolean`
+- `load(int guid)` -> `void`
+- `onResume()` -> `void`
+- `static peek()` -> `GalleryStore`
+- `reload(int guid)` -> `void`
+- `removeListener(Listener listener)` -> `void`
+- `snapshot()` -> `GallerySnapshot`
+- `static weakListener(T owner, Handler<T> handler)` -> `Listener`
+
+## `org.telegram.utils.gallery.GalleryStore$Listener`
+- `onPrepare(@Nullable GallerySnapshot previous, GallerySnapshot current)` -> `default Object`
+
+## `org.telegram.utils.gallery.GalleryUpdater`
+- `isIncremental()` -> `boolean`
+- `setNames(GallerySnapshot.Names names)` -> `void`
+- `snapshot()` -> `GallerySnapshot`
+- `update(int mode)` -> `Result`
+
+## `org.telegram.utils.gallery.MediaStoreGallerySource`
+- `canRead()` -> `boolean`
+- `queryAll()` -> `Rows`
+- `queryByKeys(long[] keys)` -> `Rows`
+- `queryKeys()` -> `long[]`
+- `queryModifiedSince(long generation)` -> `Rows`
+- `syncState()` -> `SyncState`
 
 ## `org.telegram.utils.pip.FloatingHost`
 - `attachAfterSystem(@NonNull PipTextureView target)` -> `void`

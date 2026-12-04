@@ -1,4 +1,4 @@
-# function / other (6393 методов)
+# function / other (6405 методов)
 
 ## `org.telegram.DispatchQueuePriority`
 - `cancelRunnable(Runnable runnable)` -> `void`
@@ -511,6 +511,7 @@
 - `dispatchChanges()` -> `void`
 - `static getInstance(int num)` -> `AppGlobalConfig`
 - `load(SharedPreferences preferences)` -> `void`
+- `static mtprotoEngineAtStart(int account)` -> `boolean`
 - `static resaleFilterMode(ConfigString key)` -> `String`
 
 ## `org.telegram.messenger.AppStartReceiver`
@@ -1508,6 +1509,7 @@
 - `clear()` -> `void`
 - `createDatabase(int tryCount, boolean fromBackup)` -> `void`
 - `ensureDatabaseCreated()` -> `void`
+- `static fileExists(File file)` -> `boolean`
 - `getFileDialogId(File file, FileMeta metaTmp)` -> `FileMeta`
 - `getPath(long documentId, int dc, int type, boolean useQueue)` -> `String`
 - `getQueue()` -> `DispatchQueue2`
@@ -6373,6 +6375,7 @@
 - `checkPinchToZoom(MotionEvent ev)` -> `boolean`
 - `checkTabsAnimationInProgress()` -> `boolean`
 - `hasInternet()` -> `boolean`
+- `hasReorderChanges()` -> `boolean`
 - `hasSectionContentAboveTop()` -> `boolean`
 - `hasSimpleOptions()` -> `boolean`
 - `onActionModeSelectedUpdate(SparseArray<MessageObject> messageObjects)` -> `void`
@@ -6669,7 +6672,7 @@
 - `onAnimationUpdate(@NonNull ValueAnimator animation)` -> `void`
 
 ## `org.telegram.ui.Components.spoilers.SpoilerEffect`
-- `addPoints(SpoilerEffectBitmapFactory.PointsBuffer[] buffers, Rect clipRegion)` -> `void`
+- `addPoints(SpoilerEffectBitmapFactory.PointsBuffer[] buffers)` -> `void`
 - `static addSpoilers(TextView tv, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers)` -> `void`
 - `static addSpoilers(TextView tv, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers, ArrayList<QuoteSpan.Block> quoteBlocks)` -> `void`
 - `static addSpoilers(@Nullable View v, Layout textLayout, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers)` -> `void`
@@ -6681,7 +6684,7 @@
 - `shouldInvalidateColor()` -> `boolean`
 
 ## `org.telegram.ui.Components.spoilers.SpoilerEffectBitmapFactory`
-- `checkUpdate(Rect region)` -> `void`
+- `checkUpdate()` -> `void`
 
 ## `org.telegram.ui.ComposeDrawable`
 - `addView(View view)` -> `void`
@@ -8586,6 +8589,7 @@
 
 ## `org.telegram.utils.twidget.WidgetSandboxNative`
 - `static available()` -> `boolean`
+- `static loadError()` -> `String`
 
 ## `org.telegram.utils.twidget.WidgetSandboxPainter`
 - `beginFrame(int width, int height)` -> `void`
@@ -8731,7 +8735,15 @@
 - `static dark()` -> `WallpaperRenderer`
 - `static darkSolid()` -> `WallpaperRenderer`
 - `static light()` -> `WallpaperRenderer`
+- `static lightBlack()` -> `WallpaperRenderer`
 - `static lightSolid()` -> `WallpaperRenderer`
+- `static lightWhiteHigh()` -> `WallpaperRenderer`
+- `static lightWhiteLow()` -> `WallpaperRenderer`
+- `static lightWhiteMixed()` -> `WallpaperRenderer`
+- `main(float2 p)` -> `half4`
+- `main(float2 p)` -> `half4`
+- `main(float2 p)` -> `half4`
+- `main(float2 p)` -> `half4`
 - `main(float2 p)` -> `half4`
 - `main(float2 p)` -> `half4`
 - `main(float2 p)` -> `half4`

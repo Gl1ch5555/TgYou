@@ -1,4 +1,4 @@
-# function / media (1968 методов)
+# function / media (1972 методов)
 
 ## `org.telegram.messenger.AudioRecorderV2Controller`
 - `cancel()` -> `void`
@@ -2683,7 +2683,11 @@
 - `canReorder()` -> `boolean`
 - `canScroll(boolean forward)` -> `boolean`
 - `canSwitchNotify()` -> `boolean`
+- `hasReorderChanges()` -> `boolean`
 - `processColor(int color)` -> `int`
+
+## `org.telegram.ui.Gifts.ProfileGiftsContainer$Page`
+- `hasReorderChanges()` -> `boolean`
 
 ## `org.telegram.ui.Gifts.ResaleGiftsFragment$ResaleGiftsList`
 - `canFilterFragment()` -> `boolean`
@@ -2838,10 +2842,12 @@
 - `isInclude_unique()` -> `boolean`
 - `isInclude_unlimited()` -> `boolean`
 - `isInclude_upgradable()` -> `boolean`
+- `isOrderChanged(ArrayList<TL_stars.SavedStarGift> snapshot)` -> `boolean`
 - `load()` -> `void`
 - `processCrafting(ArrayList<TL_stars.StarGift> giftsToRemove, TL_stars.StarGift giftToAdd)` -> `void`
 - `removeGiftLocally(TL_stars.SavedStarGift gift)` -> `boolean`
 - `sendPinnedOrder()` -> `void`
+- `sendReorder(ArrayList<TL_stars.SavedStarGift> snapshot)` -> `void`
 
 ## `org.telegram.ui.StickersActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`

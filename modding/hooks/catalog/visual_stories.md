@@ -1,4 +1,4 @@
-# visual / stories (2131 методов)
+# visual / stories (2132 методов)
 
 ## `org.telegram.ui.Adapters.MessagesSearchAdapter$StoriesView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -45,6 +45,7 @@
 - `getItemViewType(int i)` -> `int`
 - `getLetter(int position)` -> `String`
 - `getPositionForIndex(int i)` -> `int`
+- `getStoryIds()` -> `ArrayList<Integer>`
 - `getTopOffset()` -> `int`
 - `getTotalItemsCount()` -> `int`
 - `makeSupporting()` -> `StoriesAdapter`

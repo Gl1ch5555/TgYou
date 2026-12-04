@@ -1,4 +1,4 @@
-# visual / settings (410 методов)
+# visual / settings (411 методов)
 
 ## `org.telegram.messenger.SharedConfig`
 - `static measureDevicePerformanceClass()` -> `int`
@@ -159,6 +159,7 @@
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
 - `onFragmentDestroy()` -> `void`
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
+- `scrollToItemId(int itemId)` -> `SpeechSettingsActivity`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Dictation.SpeechSettingsActivity$Row`

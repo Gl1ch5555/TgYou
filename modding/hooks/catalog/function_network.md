@@ -1,4 +1,4 @@
-# function / network (6603 методов)
+# function / network (6605 методов)
 
 ## `org.telegram.messenger.MessagesController`
 - `addDialogAction(long did, boolean clean)` -> `void`
@@ -662,6 +662,7 @@
 - `loadChatInfo(long chatId, boolean isChannel, CountDownLatch countDownLatch, boolean force, boolean byChannelUsers)` -> `TLRPC.ChatFull`
 - `loadChatInfo(long chatId, boolean isChannel, CountDownLatch countDownLatch, boolean force, boolean byChannelUsers, int fromMessageId)` -> `TLRPC.ChatFull`
 - `loadChatInfoInQueue(long chatId, boolean isChannel, boolean force, boolean byChannelUsers, int fromMessageId)` -> `TLRPC.ChatFull`
+- `loadFilterCachedDialogs(HashSet<Long> excludeDialogIds)` -> `void`
 - `loadGiftChatTheme(Utilities.Callback<List<TLRPC.TL_chatThemeUniqueGift>> callback)` -> `void`
 - `loadGroupedMessagesForTopicUpdates(ArrayList<TopicsController.TopicUpdate> topics)` -> `void`
 - `loadGroupedMessagesForTopics(long dialogId, ArrayList<TLRPC.TL_forumTopic> topics)` -> `void`
@@ -734,6 +735,7 @@
 - `saveChatInviter(long chatId, long inviterId)` -> `void`
 - `saveChatLinksCount(long chatId, int linksCount)` -> `void`
 - `saveDialogFilter(MessagesController.DialogFilter filter, boolean atBegin, boolean peers)` -> `void`
+- `saveDialogFilterCache(int filterId, ArrayList<Pair<Long, Integer>> dialogDates)` -> `void`
 - `saveDialogFiltersOrder()` -> `void`
 - `saveDialogFiltersOrderInternal()` -> `void`
 - `saveDiffParams(int seq, int pts, int date, int qts)` -> `void`

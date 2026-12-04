@@ -1,4 +1,4 @@
-# visual / media (3109 методов)
+# visual / media (3114 методов)
 
 ## `org.telegram.messenger.MediaController`
 - `setTextureView(TextureView textureView, AspectRatioFrameLayout aspectRatioFrameLayout, FrameLayout container, boolean set)` -> `void`
@@ -1606,6 +1606,7 @@
 - `getMediaItem()` -> `MediaItem`
 - `static getUri(int currentAccount, TLRPC.Document document, int reference)` -> `Uri`
 - `static of(int currentAccount, TLRPC.Document document, TLRPC.Document manifest, int reference, boolean useFileDatabaseQueue)` -> `VideoUri`
+- `static of(int currentAccount, TLRPC.Document document, TLRPC.Document manifest, int reference, boolean useFileDatabaseQueue, boolean checkCached)` -> `VideoUri`
 - `updateCached(boolean useFileDatabaseQueue)` -> `void`
 
 ## `org.telegram.ui.Components.VideoPlayer$VisualizerBufferSink`
@@ -2269,6 +2270,7 @@
 - `capturePages(Canvas canvas, RectF position, ViewGroup root)` -> `void`
 - `createCollection()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `discardReordering()` -> `void`
 - `getBottomOffset()` -> `int`
 - `getButtonBulletinOffset(View root)` -> `int`
 - `getCurrentList()` -> `StarsController.GiftsList`
@@ -2301,6 +2303,7 @@
 ## `org.telegram.ui.Gifts.ProfileGiftsContainer$Page`
 - `bind(boolean isCollection, StarsController.GiftsList list)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `discardReordering()` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 - `getTabsHeight()` -> `float`
 - `isReordering()` -> `boolean`
@@ -3282,6 +3285,7 @@
 - `getCount()` -> `int`
 - `getInput(TL_stars.SavedStarGift gift)` -> `TL_stars.InputSavedStarGift`
 - `getLoadedCount()` -> `int`
+- `getOrderSnapshot()` -> `ArrayList<TL_stars.SavedStarGift>`
 - `getPinned()` -> `ArrayList<TL_stars.SavedStarGift>`
 - `getTotalCount()` -> `int`
 - `indexOf(Object object)` -> `int`
@@ -3292,6 +3296,7 @@
 - `reorderPinned(int fromPosition, int toPosition)` -> `void`
 - `replaceUniqueGiftLocally(TL_stars.TL_starGiftUnique gift)` -> `void`
 - `resetFilters()` -> `void`
+- `restoreOrder(ArrayList<TL_stars.SavedStarGift> snapshot)` -> `void`
 - `set(int index, Object obj)` -> `void`
 - `setCollectionId(int collection_id)` -> `void`
 - `setFilters(int flags)` -> `void`

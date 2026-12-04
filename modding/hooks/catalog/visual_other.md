@@ -1,4 +1,4 @@
-# visual / other (16594 методов)
+# visual / other (16600 методов)
 
 ## `org.telegram.SQLite.SQLitePreparedStatement`
 - `bindByteBuffer(int index, ByteBuffer value)` -> `void`
@@ -101,6 +101,9 @@
 
 ## `org.telegram.messenger.FeedWidgetService`
 - `onGetViewFactory(Intent intent)` -> `RemoteViewsFactory`
+
+## `org.telegram.messenger.FilePathDatabase`
+- `static invalidateDirCache(String filePath)` -> `void`
 
 ## `org.telegram.messenger.FilesMigrationService$FilesMigrationBottomSheet`
 - `dismiss()` -> `void`
@@ -11455,6 +11458,7 @@
 - `customTabs()` -> `boolean`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `disableScroll(boolean disable)` -> `void`
+- `discardReorder()` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `dispatchFastScrollEvent(MotionEvent ev)` -> `boolean`
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
@@ -11495,6 +11499,7 @@
 - `isBot()` -> `boolean`
 - `isCalendarItemVisible()` -> `boolean`
 - `isCurrentTabFirst()` -> `boolean`
+- `isDragMode()` -> `boolean`
 - `isInFastScroll()` -> `boolean`
 - `isOptionsItemVisible()` -> `boolean`
 - `isPinnedToTop()` -> `boolean`
@@ -11519,6 +11524,7 @@
 - `onMemberClick(TLRPC.ChatParticipant participant, boolean isLong, View view)` -> `boolean`
 - `onPageMediaProgress(float progress)` -> `void`
 - `onPause()` -> `void`
+- `onReorderSavePressed()` -> `void`
 - `onReorderingChanged()` -> `void`
 - `onResume()` -> `void`
 - `onSearchStateChanged(boolean expanded)` -> `void`
@@ -20406,6 +20412,9 @@
 ## `org.telegram.utils.wallpaper.drawable.AgslRenderers$Light`
 - `draw(Canvas canvas, WallpaperFrame f)` -> `void`
 
+## `org.telegram.utils.wallpaper.drawable.AgslRenderers$LightComputed`
+- `draw(Canvas canvas, WallpaperFrame f)` -> `void`
+
 ## `org.telegram.utils.wallpaper.drawable.AgslRenderers$LightSolid`
 - `draw(Canvas canvas, WallpaperFrame f)` -> `void`
 
@@ -20466,6 +20475,7 @@
 - `setColors(int c1, int c2, int c3, int c4)` -> `void`
 - `setColors(int c1, int c2, int c3, int c4, Bitmap bitmap)` -> `void`
 - `setColors(int c1, int c2, int c3, int c4, int rotation, boolean invalidate)` -> `void`
+- `setDrawOutsideBounds(boolean drawOutsideBounds)` -> `void`
 - `setGiftDrawable(TLRPC.Document document)` -> `void`
 - `setGiftPatternBitmap(Bitmap bitmap)` -> `void`
 - `setGiftPatternRandomSeed(long seed)` -> `void`

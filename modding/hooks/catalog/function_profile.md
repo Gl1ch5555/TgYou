@@ -1,4 +1,4 @@
-# function / profile (125 методов)
+# function / profile (126 методов)
 
 ## `org.telegram.tgnet.TLRPC$ProfileTab`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ProfileTab`
@@ -265,6 +265,9 @@
 
 ## `org.telegram.ui.ProfileNotificationsActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
+
+## `org.telegram.ui.ProfileStoriesCollectionTabs`
+- `hasReorderChanges()` -> `boolean`
 
 ## `org.telegram.ui.ProfileStoriesCollectionTabs$Adapter`
 - `canReorder(int position)` -> `boolean`

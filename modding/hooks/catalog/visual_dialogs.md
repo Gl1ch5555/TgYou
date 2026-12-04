@@ -1,4 +1,4 @@
-# visual / dialogs (407 методов)
+# visual / dialogs (408 методов)
 
 ## `org.telegram.ui.ActionBar.AlertDialog$AlertDialogCell`
 - `getThemedColor(int key)` -> `int`
@@ -374,6 +374,7 @@
 - `setOpenedDialogId(long dialogId, long topicId)` -> `void`
 - `setPanTranslationOffset(float y)` -> `void`
 - `setScrollDisabled(boolean disable)` -> `void`
+- `setSearchPagesHeaderHeight(int height)` -> `void`
 - `setSearchString(String string)` -> `void`
 - `setSharedLink(String url, CharSequence initialCaption)` -> `void`
 - `setSharedMedia(ArrayList<MediaController.PhotoEntry> entries, CharSequence initialCaption)` -> `void`

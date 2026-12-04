@@ -1,4 +1,4 @@
-# visual / theme (3282 методов)
+# visual / theme (3285 методов)
 
 ## `org.telegram.messenger.MessagesController$PeerColor`
 - `getColor(int i, Theme.ResourcesProvider resourcesProvider)` -> `int`
@@ -1689,16 +1689,19 @@
 - `getButtonId()` -> `int`
 - `getButtonWidth()` -> `int`
 - `getShape()` -> `Shape`
+- `getShownFactor()` -> `float`
 - `getStyle()` -> `Style`
 - `getTargetVisibleFactor()` -> `float`
 - `getVisibleFactor()` -> `float`
 - `isActive()` -> `boolean`
 - `isLoading()` -> `boolean`
+- `isShown()` -> `boolean`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setActive(boolean active, boolean animated)` -> `void`
 - `setLoading(boolean loading, boolean animated)` -> `void`
+- `setShown(boolean shown, boolean animated)` -> `void`
 - `setText(CharSequence text)` -> `void`
 - `setTranslationX(float translationX)` -> `void`
 - `updateColors()` -> `void`

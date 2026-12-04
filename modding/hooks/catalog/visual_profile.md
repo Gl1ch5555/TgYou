@@ -1,4 +1,4 @@
-# visual / profile (710 методов)
+# visual / profile (711 методов)
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeUserProfile`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -790,6 +790,7 @@
 
 ## `org.telegram.ui.ProfileStoriesCollectionTabs`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `discardReordering()` -> `void`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `getCurrentAlbumId()` -> `int`
 - `getNextAlbumId(boolean forward)` -> `int`

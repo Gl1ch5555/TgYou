@@ -1,4 +1,4 @@
-# visual / stories (2132 методов)
+# visual / stories (2135 методов)
 
 ## `org.telegram.ui.Adapters.MessagesSearchAdapter$StoriesView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -1643,6 +1643,8 @@
 - `setDirection(int direction)` -> `HintView2`
 - `setDuration(long duration)` -> `HintView2`
 - `setFlicker(float lineWidthDp, int color)` -> `HintView2`
+- `setFrostedBackdrop(View source)` -> `HintView2`
+- `setFrostedTail(float tipRadiusDp, float filletRadiusDp)` -> `HintView2`
 - `setGlass(BlurredBackgroundDrawableViewFactory factory)` -> `HintView2`
 - `setGlass(BlurredBackgroundDrawableViewFactory factory, @Nullable BlurredBackgroundProvider style)` -> `HintView2`
 - `setHideByTouch(boolean enable)` -> `HintView2`
@@ -1653,6 +1655,7 @@
 - `setInnerPadding(float leftDp, float topDp, float rightDp, float bottomDp)` -> `HintView2`
 - `setJoint(float joint, float jointTranslateDp)` -> `HintView2`
 - `setJointPx(float joint, float jointTranslatePx)` -> `HintView2`
+- `setLineHeight(float dp)` -> `HintView2`
 - `setMaxWidth(float widthDp)` -> `HintView2`
 - `setMaxWidthPx(int widthPx)` -> `HintView2`
 - `setMultilineText(boolean enable)` -> `HintView2`

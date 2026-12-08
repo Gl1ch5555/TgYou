@@ -1,4 +1,4 @@
-# function / dialogs (29 методов)
+# function / dialogs (30 методов)
 
 ## `org.telegram.ui.Adapters.DialogsAdapter`
 - `canClickButtonInside()` -> `boolean`
@@ -44,6 +44,7 @@
 
 ## `org.telegram.ui.DialogsActivity$ContentView`
 - `checkTabsAnimationInProgress()` -> `boolean`
+- `hasOverlappingRendering()` -> `boolean`
 - `requestDisallowInterceptTouchEvent(boolean disallowIntercept)` -> `void`
 
 ## `org.telegram.ui.DialogsActivity$DialogsActivityDelegate`

@@ -1,4 +1,4 @@
-# visual / dialogs (408 методов)
+# visual / dialogs (405 методов)
 
 ## `org.telegram.ui.ActionBar.AlertDialog$AlertDialogCell`
 - `getThemedColor(int key)` -> `int`
@@ -329,6 +329,7 @@
 - `getType()` -> `int`
 - `getUndoView()` -> `UndoView`
 - `static highlightFoundQuote(ChatActivity chatActivity, MessageObject message)` -> `ChatActivity`
+- `invalidateGlass()` -> `void`
 - `isArchive()` -> `boolean`
 - `isCommunity()` -> `boolean`
 - `isDialogsTypeUnreadOnly(int dialogsType)` -> `boolean`
@@ -391,14 +392,10 @@
 ## `org.telegram.ui.DialogsActivity$ContentView`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
-- `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint, boolean top)` -> `void`
+- `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint)` -> `void`
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
-- `drawList(Canvas blurCanvas, boolean top, ArrayList<IViewWithInvalidateCallback> views)` -> `void`
 - `getActionBarFullHeight()` -> `int`
 - `getActionBarTop()` -> `int`
-- `hasOverlappingRendering()` -> `boolean`
-- `invalidateBlur()` -> `void`
-- `invalidateOptimized()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`

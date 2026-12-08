@@ -1,4 +1,4 @@
-# visual / theme (3285 методов)
+# visual / theme (3291 методов)
 
 ## `org.telegram.messenger.MessagesController$PeerColor`
 - `getColor(int i, Theme.ResourcesProvider resourcesProvider)` -> `int`
@@ -105,7 +105,7 @@
 - `setChatAvatarContainer(ChatAvatarContainer chatAvatarContainer)` -> `void`
 - `setClipContent(boolean value)` -> `void`
 - `setDrawBackButton(boolean b)` -> `void`
-- `setDrawBlurBackground(SizeNotifierFrameLayout contentView)` -> `void`
+- `setDrawBlurBackground(BlurredBackgroundDrawer drawer)` -> `void`
 - `setDrawGlassTitle(boolean draw)` -> `void`
 - `setEnabled(boolean enabled)` -> `void`
 - `setExtraHeight(int value)` -> `void`
@@ -529,6 +529,7 @@
 - `setChecked(boolean checked)` -> `void`
 - `setColorKeys(int textKey, int iconKey)` -> `ActionBarMenuSubItem`
 - `setColors(int textColor, int iconColor)` -> `ActionBarMenuSubItem`
+- `setEdgeInsets(int top, int bottom)` -> `void`
 - `setEmojiCacheType(int cacheType)` -> `void`
 - `setEnabledByColor(boolean enabled, int colorDisabled, int colorEnabled)` -> `void`
 - `setEnabledByColor(boolean enabled, int textColorDisabled, int iconColorDisabled, int colorEnabled)` -> `void`
@@ -541,6 +542,7 @@
 - `setItemHeight(int itemHeight)` -> `void`
 - `setMultiline()` -> `void`
 - `setMultiline(boolean changeSize)` -> `void`
+- `setPadding(int left, int top, int right, int bottom)` -> `void`
 - `setRightIcon(int icon)` -> `void`
 - `setSelectorColor(int selectorColor)` -> `void`
 - `setSelectorColorKey(int key, float alpha)` -> `void`
@@ -561,6 +563,7 @@
 - `dimBehind(float amount)` -> `void`
 - `dismiss()` -> `void`
 - `dismiss(boolean animated)` -> `void`
+- `getTouchInterceptor()` -> `View.OnTouchListener`
 - `setAnimationEnabled(boolean value)` -> `void`
 - `setDismissAnimationDuration(int value)` -> `void`
 - `setEmptyOutAnimation(long time)` -> `void`
@@ -568,6 +571,7 @@
 - `setLayoutInScreen(boolean value)` -> `void`
 - `setPauseNotifications(boolean value)` -> `void`
 - `setScaleOut(boolean b)` -> `void`
+- `setTouchInterceptor(View.OnTouchListener l)` -> `void`
 - `showAsDropDown(View anchor, int xoff, int yoff)` -> `void`
 - `showAtLocation(View parent, int gravity, int x, int y)` -> `void`
 - `static startAnimation(ActionBarPopupWindowLayout content)` -> `AnimatorSet`
@@ -600,6 +604,7 @@
 - `setBackgroundColor(int color)` -> `void`
 - `setBackgroundDrawable(Drawable drawable)` -> `void`
 - `setDispatchKeyEventListener(OnDispatchKeyEventListener listener)` -> `void`
+- `setEdgeRowsInset(int inset)` -> `void`
 - `setFitItems(boolean value)` -> `void`
 - `setOnSizeChangedListener(ActionBarPopupWindow.onSizeChangedListener onSizeChangedListener)` -> `void`
 - `setParentWindow(ActionBarPopupWindow popupWindow)` -> `void`
@@ -646,6 +651,8 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dismiss()` -> `void`
 - `dismissUnless(long minDuration)` -> `void`
+- `dispatchKeyEvent(@NonNull KeyEvent event)` -> `boolean`
+- `dispatchTouchEvent(@NonNull MotionEvent ev)` -> `boolean`
 - `getButton(int type)` -> `View`
 - `getButtonsLayout()` -> `ViewGroup`
 - `getContainerView()` -> `AlertDialogView`
@@ -658,11 +665,13 @@
 - `inflateContent(boolean setContent)` -> `View`
 - `invalidateDrawable(Drawable who)` -> `void`
 - `isDismissed()` -> `boolean`
+- `isShowing()` -> `boolean`
 - `makeButtonLoading(int type)` -> `Browser.Progress`
 - `makeButtonLoading(int type, boolean dismissWhenEnd, boolean clearDismissDialogByButtons)` -> `Browser.Progress`
 - `makeRed(int btn)` -> `void`
 - `onBackPressed()` -> `void`
 - `onCreate(Bundle savedInstanceState)` -> `void`
+- `onWindowFocusChanged(boolean hasFocus)` -> `void`
 - `redPositive()` -> `void`
 - `scheduleDrawable(Drawable who, Runnable what, long when)` -> `void`
 - `setBackgroundColor(int color)` -> `void`
@@ -704,6 +713,8 @@
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `draw(Canvas canvas)` -> `void`
 - `hasOverlappingRendering()` -> `boolean`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
 - `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -756,6 +767,9 @@
 - `setWidth(int width)` -> `Builder`
 - `show()` -> `AlertDialog`
 - `twoRowsButtonsWhenNeeded()` -> `Builder`
+
+## `org.telegram.ui.ActionBar.AlertDialog$KeyboardHide`
+- `static start(View decor, Runnable onHidden)` -> `boolean`
 
 ## `org.telegram.ui.ActionBar.AlertDialog$ThemedColors`
 - `getColor(int key)` -> `int`
@@ -841,6 +855,7 @@
 - `getFragmentView()` -> `View`
 - `getGiftAuctionsController()` -> `GiftAuctionController`
 - `getInPassivePreviewMode()` -> `boolean`
+- `getItemOptionsGlassColors()` -> `BlurredBackgroundColorProvider`
 - `getLastSheet()` -> `AttachedSheet`
 - `getLastStoryViewer()` -> `StoryViewer`
 - `getLayoutContainer()` -> `FrameLayout`
@@ -1966,6 +1981,7 @@
 - `static getBaseThemeKey(TLRPC.ThemeSettings settings)` -> `String`
 - `static getCachedWallpaper()` -> `Drawable`
 - `static getCachedWallpaperNonBlocking()` -> `Drawable`
+- `static getCardColor(ResourcesProvider resourcesProvider)` -> `int`
 - `static getColor(int key, ResourcesProvider provider)` -> `int`
 - `static getColor(int key)` -> `int`
 - `static getColor(int key, boolean[] isDefault)` -> `int`
@@ -2021,6 +2037,7 @@
 - `static getThemedDrawableByKey(Context context, int resId, int key)` -> `Drawable`
 - `static getThemedWallpaper(boolean thumb, View ownerView)` -> `Drawable`
 - `static getWallpaperColor(int color)` -> `int`
+- `static getWindowsProvider(ResourcesProvider resourcesProvider)` -> `ResourcesProvider`
 - `static invalidateTheme()` -> `void`
 - `static multAlpha(int color, float multiply)` -> `int`
 - `static percentSV(int color1, int color2, float satT, float valT)` -> `int`
@@ -2107,6 +2124,7 @@
 - `getCurrentColor(int key)` -> `default int`
 - `getDrawable(String drawableKey)` -> `default Drawable`
 - `getPaint(String paintKey)` -> `default Paint`
+- `getWindowsProvider()` -> `default ResourcesProvider`
 - `setAnimatedColor(int key, int color)` -> `default void`
 
 ## `org.telegram.ui.ActionBar.Theme$RippleRadMaskDrawable`
@@ -2497,19 +2515,6 @@
 - `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
 - `update()` -> `void`
 
-## `org.telegram.ui.Components.BlurredFrameLayout`
-- `dispatchDraw(Canvas canvas)` -> `void`
-- `onAttachedToWindow()` -> `void`
-- `onDetachedFromWindow()` -> `void`
-- `setBackgroundColor(int color)` -> `void`
-- `setTranslationY(float translationY)` -> `void`
-
-## `org.telegram.ui.Components.BlurredLinearLayout`
-- `dispatchDraw(Canvas canvas)` -> `void`
-- `onAttachedToWindow()` -> `void`
-- `onDetachedFromWindow()` -> `void`
-- `setBackgroundColor(int color)` -> `void`
-
 ## `org.telegram.ui.Components.BlurredRecyclerView`
 - `capture(Canvas canvas, RectF position)` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -2884,12 +2889,6 @@
 ## `org.telegram.ui.Components.SimpleThemeDescription`
 - `static createThemeDescription(ThemeDescription.ThemeDescriptionDelegate del, int key)` -> `ThemeDescription`
 - `static createThemeDescriptions(ThemeDescription.ThemeDescriptionDelegate del, int... keys)` -> `ArrayList<ThemeDescription>`
-
-## `org.telegram.ui.Components.SizeNotifierFrameLayout$BlurBackgroundTask`
-- `run()` -> `void`
-
-## `org.telegram.ui.Components.SizeNotifierFrameLayout$BlurBitmap`
-- `recycle()` -> `void`
 
 ## `org.telegram.ui.Components.StarRatingView$Colors`
 - `reset()` -> `void`
@@ -3801,6 +3800,7 @@
 ## `org.telegram.utils.glass.source.GlassSourceBitmap`
 - `beginRecording(int width, int height)` -> `Canvas`
 - `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
+- `drawRoundRect(@NonNull Canvas canvas, @NonNull RectF rect, float topRadius, float bottomRadius, float alpha)` -> `void`
 - `getMatrix()` -> `Matrix`
 - `setMatrix(Matrix matrix)` -> `void`
 

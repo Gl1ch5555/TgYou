@@ -1,4 +1,4 @@
-# function / other (6405 методов)
+# function / other (6446 методов)
 
 ## `org.telegram.DispatchQueuePriority`
 - `cancelRunnable(Runnable runnable)` -> `void`
@@ -2088,6 +2088,7 @@
 - `static getPowerSaverLevel()` -> `int`
 - `static getValue()` -> `int`
 - `static getValue(boolean ignorePowerSaving)` -> `int`
+- `static isBlurSupported()` -> `boolean`
 - `static isEnabled(int flag)` -> `boolean`
 - `static isEnabledSetting(int flag)` -> `boolean`
 - `static isPowerSaverApplied()` -> `boolean`
@@ -3564,6 +3565,7 @@
 
 ## `org.telegram.messenger.TranslateController`
 - `static analyzeSuggestedLanguageCodes()` -> `void`
+- `applyNewsTranslation(TLRPC.Message m)` -> `boolean`
 - `canTranslatePhoto(MessageObject messageObject, String detectedLanguage)` -> `boolean`
 - `canTranslateStory(TL_stories.StoryItem storyItem)` -> `boolean`
 - `cancelAllTranslations()` -> `void`
@@ -3594,7 +3596,9 @@
 - `isTranslating(MessageObject messageObject, MessageObject.GroupedMessages group)` -> `boolean`
 - `isTranslatingDialog(long dialogId)` -> `boolean`
 - `isTranslatingStory(TL_stories.StoryItem storyItem)` -> `boolean`
+- `newsTranslationText(TLRPC.Message m)` -> `TLRPC.TL_textWithEntities`
 - `static normalizeLanguage(String lng)` -> `String`
+- `openedNewsTranslation(MessageObject post, String from, String to)` -> `void`
 - `reset()` -> `void`
 - `setChatTranslateEnabled(boolean enable)` -> `void`
 - `setContextTranslateEnabled(boolean enable)` -> `void`
@@ -4092,6 +4096,40 @@
 ## `org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory`
 - `createDataSource()` -> `ExtendedDefaultDataSource`
 - `putDocumentUri(long docId, Uri uri)` -> `void`
+
+## `org.telegram.messenger.simbinding.SimBindController`
+- `beforeLogout(Runnable sendLogOut)` -> `void`
+- `cleanup()` -> `void`
+- `static getInstance(int num)` -> `SimBindController`
+- `getState()` -> `TL_account.simBindState`
+- `static onAppBackground()` -> `void`
+- `onAppConfig()` -> `void`
+- `static onAppForeground()` -> `void`
+- `onLogin()` -> `void`
+- `onTimerTick()` -> `void`
+- `processUpdate(TL_account.updateSimBindState update)` -> `void`
+
+## `org.telegram.messenger.simbinding.SimBindDiagnostics`
+- `add(TL_account.inputSimBindDiagnosticEvent event)` -> `void`
+- `beforeLogout(boolean enabled, TL_account.inputSimBindDiagnosticEvent event, Runnable proceed)` -> `void`
+- `cleanup()` -> `void`
+- `isEnabled()` -> `boolean`
+- `static newId()` -> `String`
+- `onConfigChanged()` -> `void`
+- `onTick()` -> `void`
+- `static outcomeOf(TLRPC.TL_error error)` -> `String`
+- `setPendingLogin(TL_account.inputSimBindDiagnosticEvent event)` -> `void`
+
+## `org.telegram.messenger.simbinding.SimInfoReader`
+- `static hasPhoneStatePermission(Context context)` -> `boolean`
+- `static hasTelephony(Context context)` -> `boolean`
+- `static read(Context context)` -> `Snapshot`
+- `static readSubscriptions(Context context, int[] outReady)` -> `ArrayList<TL_account.inputSimBindDiagnosticSubscription>`
+
+## `org.telegram.messenger.simbinding.SimInfoReader$Snapshot`
+- `carrierOf(int subId)` -> `String`
+- `hasSubId(int subId)` -> `boolean`
+- `toString()` -> `String`
 
 ## `org.telegram.messenger.support.ArrayUtils`
 - `static appendElement(Class<T> kind, T[] array, T element)` -> `T[]`
@@ -5337,6 +5375,10 @@
 - `canShowMore()` -> `boolean`
 - `checkFontSize()` -> `void`
 
+## `org.telegram.ui.Cells.FeedPromptCell`
+- `addButton(CharSequence text, boolean primary)` -> `PromptButton`
+- `addChip(CharSequence text, Drawable icon)` -> `Chip`
+
 ## `org.telegram.ui.Cells.GroupMedia`
 - `checkBlurBitmap()` -> `void`
 - `setMessageObject(MessageObject messageObject, boolean pinnedBottom, boolean pinnedTop)` -> `void`
@@ -6266,7 +6308,6 @@
 - `checkSection(boolean force)` -> `void`
 - `hasActiveEdgeEffects()` -> `boolean`
 - `hasOverlappingRendering()` -> `boolean`
-- `static hasSectionContentAboveTop(View child)` -> `boolean`
 - `hasSections()` -> `boolean`
 - `removeHighlightRow()` -> `void`
 - `removeOverlayView(View view)` -> `void`
@@ -6376,7 +6417,6 @@
 - `checkTabsAnimationInProgress()` -> `boolean`
 - `hasInternet()` -> `boolean`
 - `hasReorderChanges()` -> `boolean`
-- `hasSectionContentAboveTop()` -> `boolean`
 - `hasSimpleOptions()` -> `boolean`
 - `onActionModeSelectedUpdate(SparseArray<MessageObject> messageObjects)` -> `void`
 - `processColor(int color)` -> `int`
@@ -6414,7 +6454,6 @@
 - `canStartPageSwipe()` -> `boolean`
 
 ## `org.telegram.ui.Components.SizeNotifierFrameLayout`
-- `addColorKeys(HashSet<Integer> colors)` -> `void`
 - `addDelegate(SizeNotifierFrameLayoutDelegate delegate)` -> `void`
 - `onUpdateBackgroundDrawable(Drawable drawable)` -> `void`
 - `removeDelegate(SizeNotifierFrameLayoutDelegate delegate)` -> `void`
@@ -6785,6 +6824,7 @@
 - `static isLocalTranscription(int account)` -> `boolean`
 - `static isLocalTranscriptionAvailable(int account)` -> `boolean`
 - `static isManual(Model m)` -> `boolean`
+- `static isParagraphs()` -> `boolean`
 - `static isShowDetected()` -> `boolean`
 - `static isSupported()` -> `boolean`
 - `static isUsable()` -> `boolean`
@@ -6826,6 +6866,7 @@
 - `static canAutoDownload()` -> `boolean`
 - `static hasModels()` -> `boolean`
 - `static hasUpdate(TLRPC.TL_transcriptionModel m, File f)` -> `boolean`
+- `static isModel(TLRPC.TL_transcriptionModel m)` -> `boolean`
 
 ## `org.telegram.ui.Dictation.DictationOverlay`
 - `addMenu(org.telegram.ui.Gifts.GiftMarketMorphMenu menu)` -> `void`
@@ -7015,6 +7056,9 @@
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 - `static saveContact(Context context, String phone, String firstName, String lastName, String notes, AccountInfo into)` -> `boolean`
 
+## `org.telegram.ui.NewsActivity`
+- `static addDontTranslateChips(FeedPromptCell.Prompt block, int account, java.util.Set<String> picked)` -> `void`
+
 ## `org.telegram.ui.NewsActivity$MorphValue`
 - `cancel()` -> `void`
 - `isRunning()` -> `boolean`
@@ -7028,6 +7072,23 @@
 - `load(int classGuid, Runnable onLoaded)` -> `void`
 - `markClicked(Ad ad, boolean media)` -> `void`
 - `markViewed(Ad ad)` -> `void`
+
+## `org.telegram.ui.NewsHiddenChannelsActivity`
+- `isSupportEdgeToEdge()` -> `boolean`
+
+## `org.telegram.ui.NewsHints`
+- `static isArchiveAnswered(int account)` -> `boolean`
+- `static isFoldersAnswered(int account)` -> `boolean`
+- `static isPinchHintDone(int account)` -> `boolean`
+- `static isTranslateAnswered(int account)` -> `boolean`
+
+## `org.telegram.ui.NewsTranslator`
+- `check(TLRPC.Message m)` -> `void`
+- `static isActive(int account)` -> `boolean`
+
+## `org.telegram.ui.NewsTranslator$Cache`
+- `load(Runnable then)` -> `void`
+- `put(String key, String from, TLRPC.TL_textWithEntities text)` -> `void`
 
 ## `org.telegram.ui.OrientationController`
 - `requestPortrait()` -> `Request`

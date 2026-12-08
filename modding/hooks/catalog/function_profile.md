@@ -1,4 +1,4 @@
-# function / profile (126 методов)
+# function / profile (128 методов)
 
 ## `org.telegram.tgnet.TLRPC$ProfileTab`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ProfileTab`
@@ -212,6 +212,9 @@
 ## `org.telegram.ui.Components.ProfileActionsView$Action`
 - `delete()` -> `void`
 
+## `org.telegram.ui.Components.ProfileBackdrop`
+- `isReady()` -> `boolean`
+
 ## `org.telegram.ui.Components.ProfileButtonsGlass$SettingsSource`
 - `isDownsampledSourceSupported()` -> `boolean`
 
@@ -244,6 +247,10 @@
 - `saveSelfArgs(Bundle args)` -> `void`
 - `static sendLogs(Activity activity, boolean last)` -> `void`
 
+## `org.telegram.ui.ProfileActivity$ContentResourcesProvider`
+- `hasGradientService()` -> `boolean`
+- `isDark()` -> `boolean`
+
 ## `org.telegram.ui.ProfileActivity$OverlaysView`
 - `saveCurrentPageProgress()` -> `void`
 
@@ -253,9 +260,6 @@
 
 ## `org.telegram.ui.ProfileActivity$TextView2`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
-
-## `org.telegram.ui.ProfileActivity2`
-- `canSearchMembers()` -> `boolean`
 
 ## `org.telegram.ui.ProfileBirthdayEffect$BirthdayEffectFetcher`
 - `addView(ProfileBirthdayEffect effect)` -> `void`

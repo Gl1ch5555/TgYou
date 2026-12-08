@@ -1,4 +1,4 @@
-# visual / settings (411 методов)
+# visual / settings (443 методов)
 
 ## `org.telegram.messenger.SharedConfig`
 - `static measureDevicePerformanceClass()` -> `int`
@@ -21,10 +21,6 @@
 - `getItemViewType(int position)` -> `int`
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
-
-## `org.telegram.ui.BlurSettingsBottomSheet`
-- `static onThemeApplyed()` -> `void`
-- `static show(BaseFragment fragment)` -> `void`
 
 ## `org.telegram.ui.Cells.EditTextSettingsCell`
 - `getText()` -> `String`
@@ -225,6 +221,46 @@
 - `set(Item item, boolean divider)` -> `void`
 - `setDisabled(boolean disabled, boolean animated)` -> `void`
 - `update(Item item)` -> `void`
+
+## `org.telegram.ui.NewsSettings`
+- `static apply(int account, TL_feed.FeedSettings settings)` -> `void`
+- `static countArchivedChannels(int account)` -> `int`
+- `static defaultSkippedLanguages(int account)` -> `HashSet<String>`
+- `static foldersWithChannels(int account)` -> `ArrayList<MessagesController.DialogFilter>`
+- `static getHiddenChannels(int account)` -> `ArrayList<Long>`
+- `static getInterests(int account)` -> `TL_feed.TL_interestCategories`
+- `static getShownFolders(int account)` -> `HashSet<Integer>`
+- `static getSkippedLanguages(int account)` -> `HashSet<String>`
+- `static getTranslateTarget(int account)` -> `String`
+- `static includesArchive(int account)` -> `boolean`
+- `static orderInterests(List<TL_feed.InterestCategory> categories)` -> `ArrayList<TL_feed.InterestCategory>`
+- `static setChannelHidden(int account, long chatId, boolean hide, Utilities.Callback<TLRPC.TL_error> done)` -> `void`
+- `static setFolders(int account, Set<Integer> offered, Set<Integer> shown)` -> `void`
+- `static setHiddenChannels(int account, List<Long> chatIds)` -> `void`
+- `static setIncludesArchive(int account, boolean include)` -> `void`
+- `static setInterests(int account, TL_feed.TL_interestCategories interests)` -> `void`
+- `static setSelectedInterests(int account, List<Integer> selected)` -> `void`
+- `static setSelectedTab(int account, boolean added)` -> `void`
+- `static setSkippedLanguages(int account, Set<String> codes)` -> `void`
+- `static setTranslate(int account, boolean answered, boolean enabled)` -> `void`
+- `static setTranslateTarget(int account, String code)` -> `void`
+- `static settingsOf(TL_feed.FeedMessages response)` -> `TL_feed.FeedSettings`
+
+## `org.telegram.ui.NewsSettingsActivity`
+- `createView(Context context)` -> `View`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
+- `getTitle()` -> `CharSequence`
+- `onClick(UItem item, View view, int position, float x, float y)` -> `void`
+- `onFragmentCreate()` -> `boolean`
+- `onFragmentDestroy()` -> `void`
+- `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
+- `onResume()` -> `void`
+- `useSimpleActionBar()` -> `boolean`
+
+## `org.telegram.ui.NewsSettingsActivity$Delegate`
+- `onNewsSettingsSaved(boolean sources)` -> `default void`
 
 ## `org.telegram.ui.NotificationsCustomSettingsActivity`
 - `static areStoriesNotMuted(int currentAccount, long did)` -> `boolean`

@@ -1,4 +1,4 @@
-# visual / media (3114 методов)
+# visual / media (3131 методов)
 
 ## `org.telegram.messenger.MediaController`
 - `setTextureView(TextureView textureView, AspectRatioFrameLayout aspectRatioFrameLayout, FrameLayout container, boolean set)` -> `void`
@@ -301,6 +301,7 @@
 - `updateDrawState(TextPaint textPaint)` -> `void`
 
 ## `org.telegram.ui.Cells.FeedItemCell$GalleryImage`
+- `setPlayProgress(float progress)` -> `void`
 - `setVideo(boolean video)` -> `void`
 
 ## `org.telegram.ui.Cells.PhotoAttachCameraCell`
@@ -1673,7 +1674,10 @@
 ## `org.telegram.ui.Components.voice.VoiceRimWaves`
 - `draw(Canvas canvas, RectF island, float radius, float k, float level, long now)` -> `void`
 - `draw(Canvas canvas, RectF island, float radius, float k, float level, long now, float buttonShift)` -> `void`
+- `main(float2 fc)` -> `half4`
+- `pal(float x)` -> `float3`
 - `reset(long now)` -> `void`
+- `sdRound(float2 p, float2 b, float r)` -> `float`
 - `static supported()` -> `boolean`
 - `update(float level, long now)` -> `void`
 
@@ -2093,6 +2097,7 @@
 - `setAlpha(int alpha)` -> `void`
 - `setBackdrop(TL_stars.starGiftAttributeBackdrop backdrop)` -> `void`
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
+- `setLifted(int color, float progress)` -> `void`
 - `setPadding(boolean pad)` -> `void`
 - `setPattern(TL_stars.starGiftAttributePattern pattern)` -> `void`
 - `setRoundRadius(float r)` -> `void`
@@ -2102,6 +2107,7 @@
 ## `org.telegram.ui.Gifts.GiftSheet$GiftCell`
 - `customDraw(View view, Canvas canvas, float width, float height, float progress)` -> `void`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `static getCardRect(RectF rect, float width, float height)` -> `void`
 - `getGift()` -> `TL_stars.StarGift`
 - `getGiftId()` -> `long`
 - `getPremiumTier()` -> `GiftPremiumBottomSheet.GiftTier`
@@ -2112,6 +2118,7 @@
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setImageLayer(int l)` -> `void`
 - `setImageSize(int size)` -> `void`
+- `setLiftedOnGlass(boolean onGlass)` -> `void`
 - `setPinned(boolean pin, boolean animated)` -> `void`
 - `setPremiumGift(GiftPremiumBottomSheet.GiftTier tier)` -> `boolean`
 - `setPriorityAuction()` -> `void`
@@ -2286,6 +2293,7 @@
 - `onDetachedFromWindow()` -> `void`
 - `resetReordering()` -> `void`
 - `scrollToCollectionId(int collectionId)` -> `void`
+- `setButtonGlass(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundProvider colors)` -> `void`
 - `setButtonOffset(int offset)` -> `void`
 - `static setGiftFilterOptionsClickListeners(View view, StarsController.GiftsList list, Runnable update, int flag)` -> `void`
 - `setGlassEngine(GlassEngine engine)` -> `void`
@@ -2868,6 +2876,9 @@
 - `setAlpha(int alpha)` -> `void`
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 
+## `org.telegram.ui.Stars.GiftBubbleShader`
+- `static createPaint(int centerColor, int edgeColor, float radius, float glow)` -> `Paint`
+
 ## `org.telegram.ui.Stars.GiftOfferSheet`
 - `static openOfferAcceptAlert(BaseFragment fragment, Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, long dialogId, int msgId, TLRPC.TL_messageActionStarGiftPurchaseOffer offer)` -> `void`
 - `show()` -> `void`
@@ -2875,14 +2886,21 @@
 ## `org.telegram.ui.Stars.ProfileGiftsView`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `getFrontLayer()` -> `View`
 - `getGiftUnder(float x, float y)` -> `Gift`
+- `invalidate()` -> `void`
+- `isInSpinArea(float x, float y)` -> `boolean`
+- `isSpinning()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onGiftClick(Gift gift)` -> `void`
+- `onSpinTouchEvent(MotionEvent e, float x, float y)` -> `boolean`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `setActionBarActionMode(float progress)` -> `void`
 - `setActive(boolean f)` -> `void`
+- `setAlpha(float alpha)` -> `void`
 - `setBounds(float left, float right, float cy, boolean animated, int maxExpandY)` -> `void`
+- `setBubbles(boolean enabled)` -> `void`
 - `setCollapseProgress(float progress, boolean isOpening)` -> `void`
 - `setExpandCoords(float y)` -> `void`
 - `setExpandProgress(float progress)` -> `void`
@@ -2892,6 +2910,7 @@
 ## `org.telegram.ui.Stars.ProfileGiftsView$Gift`
 - `copy(Gift b)` -> `void`
 - `draw(Canvas canvas, float cx, float cy, float ascale, float rotate, float alpha, float gradientAlpha)` -> `void`
+- `drawBubble(Canvas canvas)` -> `void`
 - `equals(Gift b)` -> `boolean`
 
 ## `org.telegram.ui.Stars.SellGiftEnterPriceSheet`

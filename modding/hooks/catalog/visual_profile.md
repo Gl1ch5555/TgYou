@@ -1,4 +1,4 @@
-# visual / profile (711 методов)
+# visual / profile (687 методов)
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeUserProfile`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -380,6 +380,13 @@
 - `updateDrawable(@RawRes int animatedRes, @DrawableRes int filledRes, @DrawableRes int outlineRes)` -> `void`
 - `updatePosition()` -> `void`
 
+## `org.telegram.ui.Components.ProfileBackdrop`
+- `draw(@NonNull Canvas canvas, float alpha)` -> `void`
+- `drawSection(@NonNull Canvas canvas, @NonNull RectF rect, float topRadius, float bottomRadius, float alpha, float offsetX, float offsetY)` -> `void`
+- `getSectionsSource()` -> `GlassSource`
+- `getTopColor()` -> `int`
+- `update(int width, int height, int centerColor, int edgeColor, boolean dark)` -> `boolean`
+
 ## `org.telegram.ui.Components.ProfileBalanceView`
 - `drawContent(Canvas canvas, float alpha)` -> `void`
 - `getContentWidth(float maxWidth)` -> `float`
@@ -388,7 +395,10 @@
 
 ## `org.telegram.ui.Components.ProfileButtonsGlass`
 - `getButtonColor()` -> `int`
+- `invalidateColoredSource()` -> `void`
 - `setButtonColor(int color, boolean hasColorById)` -> `void`
+- `setColoredProgress(float progress)` -> `void`
+- `setColoredSource(@Nullable GlassSource source)` -> `void`
 - `setPhotoProgress(float progress)` -> `void`
 - `setSimpleProgress(float progress)` -> `void`
 
@@ -406,6 +416,9 @@
 - `getDownsample()` -> `int`
 - `getDownsampleOffsetX()` -> `int`
 - `getDownsampleOffsetY()` -> `int`
+
+## `org.telegram.ui.Components.ProfileButtonsGlass$TabsSource`
+- `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
 
 ## `org.telegram.ui.Components.ProfileGooeyView`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -520,6 +533,7 @@
 - `getGlassSource()` -> `GlassSourceRenderNode`
 - `getInternalTranslationX()` -> `float`
 - `getInternalVisibility()` -> `float`
+- `getItemOptionsGlassColors()` -> `BlurredBackgroundColorProvider`
 - `getLink(String username, int topicId)` -> `String`
 - `getListView()` -> `RecyclerListView`
 - `getResourceProvider()` -> `Theme.ResourcesProvider`
@@ -611,6 +625,15 @@
 ## `org.telegram.ui.ProfileActivity$ClippedListView`
 - `updateClip(int[] clip)` -> `void`
 
+## `org.telegram.ui.ProfileActivity$ContentResourcesProvider`
+- `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `void`
+- `getAnimatedEmojiColorFilter()` -> `ColorFilter`
+- `getCardColor()` -> `int`
+- `getColor(int key)` -> `int`
+- `getDrawable(String drawableKey)` -> `Drawable`
+- `getPaint(String paintKey)` -> `Paint`
+- `getWindowsProvider()` -> `Theme.ResourcesProvider`
+
 ## `org.telegram.ui.ProfileActivity$ListAdapter`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
@@ -696,53 +719,6 @@
 - `setBackgroundColor(int color)` -> `void`
 - `setBackgroundColorId(MessagesController.PeerColor peerColor, boolean animated)` -> `void`
 - `setBackgroundEmojiId(long emojiId, boolean isCollectible, boolean animated)` -> `void`
-
-## `org.telegram.ui.ProfileActivity2`
-- `createView(Context context)` -> `View`
-- `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `drawBackground(Canvas canvas)` -> `void`
-- `drawBackgroundRect(Canvas canvas, RectF rect, float r, float alpha)` -> `void`
-- `drawEdgeNavigationBar()` -> `boolean`
-- `getCurrentChat()` -> `TLRPC.Chat`
-- `getDialogId()` -> `long`
-- `getListView()` -> `RecyclerListView`
-- `getTopicId()` -> `long`
-- `isFragmentOpened()` -> `boolean`
-- `isSelf()` -> `boolean`
-- `isSupportEdgeToEdge()` -> `boolean`
-- `makeUsernameLinkSpan(TLRPC.TL_username usernameObj)` -> `ClickableSpan`
-- `mediaCountUpdated()` -> `void`
-- `static of(long dialogId)` -> `ProfileActivity2`
-- `onFragmentCreate()` -> `boolean`
-- `onFragmentDestroy()` -> `void`
-- `onMemberClick(TLRPC.ChatParticipant participant, boolean b, boolean resultOnly, View view)` -> `boolean`
-- `onThemeColorsChanged()` -> `void`
-- `onTransitionAnimationStart(boolean isOpen, boolean backward)` -> `void`
-- `scrollToSharedMedia()` -> `void`
-- `setLoadingSpan(CharacterStyle span)` -> `void`
-- `updateAvatar()` -> `void`
-- `updateAvatar(boolean reload)` -> `void`
-- `updateColors()` -> `void`
-- `updateInfo()` -> `void`
-- `updateSelectedMediaTabText()` -> `void`
-
-## `org.telegram.ui.ProfileActivity2$AvatarImage`
-- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
-- `onAttachedToWindow()` -> `void`
-- `onDetachedFromWindow()` -> `void`
-- `setExpandedHeight(float expandedHeight)` -> `void`
-- `setRelativeScrollTop(float relativeTop)` -> `void`
-
-## `org.telegram.ui.ProfileActivity2$ContainerView`
-- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
-- `onNestedPreFling(View target, float velocityX, float velocityY)` -> `boolean`
-- `onNestedPreScroll(View target, int dx, int dy, int[] consumed, int type)` -> `void`
-- `onNestedScroll(View target, int dxConsumed, int dyConsumed, int dxUnconsumed, int dyUnconsumed, int type, int[] consumed)` -> `void`
-- `onNestedScroll(View target, int dxConsumed, int dyConsumed, int dxUnconsumed, int dyUnconsumed, int type)` -> `void`
-- `onNestedScrollAccepted(View child, View target, int axes, int type)` -> `void`
-- `onStartNestedScroll(View child, View target, int axes, int type)` -> `boolean`
-- `onStopNestedScroll(View target, int type)` -> `void`
-- `onStopNestedScroll(View child)` -> `void`
 
 ## `org.telegram.ui.ProfileBirthdayEffect`
 - `hide()` -> `void`

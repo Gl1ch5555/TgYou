@@ -1,4 +1,4 @@
-# function / settings (337 методов)
+# function / settings (358 методов)
 
 ## `org.telegram.messenger.GoogleMapsProvider$GoogleUISettings`
 - `setCompassEnabled(boolean enabled)` -> `void`
@@ -96,7 +96,6 @@
 - `static toggleAutoplayVideo()` -> `void`
 - `static toggleBigEmoji()` -> `void`
 - `static toggleBrowserAdaptableColors()` -> `void`
-- `static toggleChatBlur()` -> `void`
 - `static toggleCompactMode()` -> `void`
 - `static toggleDebugVideoQualities()` -> `void`
 - `static toggleDebugWebView()` -> `void`
@@ -114,6 +113,7 @@
 - `static togglePauseMusicOnRecord()` -> `void`
 - `static togglePaymentByInvoice()` -> `void`
 - `static togglePhotoViewerBlur()` -> `void`
+- `static toggleProfileNewDesign()` -> `void`
 - `static toggleRaiseToListen()` -> `void`
 - `static toggleRaiseToSpeak()` -> `void`
 - `static toggleSaveStreamMedia()` -> `void`
@@ -125,7 +125,6 @@
 - `static toggleSuggestAnimatedEmoji()` -> `void`
 - `static toggleSurfaceInStories()` -> `void`
 - `static toggleUpdateStickersOrderOnSend()` -> `void`
-- `static toggleUseNewBlur()` -> `void`
 - `static toggleUseSystemBoldFont()` -> `void`
 - `static toggleWidgetStaticLayers()` -> `void`
 - `static updateChatListSwipeSetting(int newAction)` -> `void`
@@ -395,6 +394,28 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_feed$FeedSettings`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSettings`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$FeedSourcesSettings`
+- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSourcesSettings`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_getSettings`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSettings`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_feed$TL_feed_setForYouSettings`
+- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSettings`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
+## `org.telegram.tgnet.tl.TL_update$TL_updateForYouSettings`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_update$TL_updateNotifySettings`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -430,6 +451,20 @@
 
 ## `org.telegram.ui.LiteModeSettingsActivity$PowerSaverSlider`
 - `addColorKeys(java.util.HashSet<Integer> colors)` -> `void`
+
+## `org.telegram.ui.NewsSettings`
+- `static addHiddenChannel(int account, long chatId)` -> `void`
+- `static isExcludedFromAdded(int account, long dialogId)` -> `boolean`
+- `static isOpenAdded(int account)` -> `boolean`
+- `static isSourceFolder(MessagesController.DialogFilter filter)` -> `boolean`
+- `static isTranslateEnabled(int account)` -> `boolean`
+- `static load(int account)` -> `void`
+- `static removeHiddenChannel(int account, long chatId)` -> `void`
+- `static saveForYou(int account, Utilities.Callback<Boolean> done)` -> `void`
+- `static saveSources(int account, Utilities.Callback<Boolean> done)` -> `void`
+
+## `org.telegram.ui.NewsSettingsActivity`
+- `isSupportEdgeToEdge()` -> `boolean`
 
 ## `org.telegram.ui.NotificationsCustomSettingsActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`

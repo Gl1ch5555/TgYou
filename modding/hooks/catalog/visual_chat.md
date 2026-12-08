@@ -1,4 +1,4 @@
-# visual / chat (2416 методов)
+# visual / chat (2407 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text)` -> `CharSequence`
@@ -482,7 +482,6 @@
 - `getProgressLoadingBotButtonUrl(ChatMessageCell cell)` -> `default String`
 - `getProgressLoadingLink(ChatMessageCell cell)` -> `default CharacterStyle`
 - `getTextSelectionHelper()` -> `default TextSelectionHelper.ChatListTextSelectionHelper`
-- `invalidateBlur()` -> `default void`
 - `keyboardIsOpened()` -> `default boolean`
 - `needOpenWebView(MessageObject message, String url, String title, String description, String originalUrl, int w, int h)` -> `default void`
 - `needPlayMessage(ChatMessageCell cell, MessageObject messageObject, boolean muted)` -> `default boolean`
@@ -864,19 +863,13 @@
 - `dispatchGenericMotionEvent(MotionEvent event)` -> `boolean`
 - `dispatchKeyEvent(KeyEvent event)` -> `boolean`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
-- `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint, boolean top)` -> `void`
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
 - `drawList(Canvas blurCanvas, RectF position)` -> `void`
-- `getBottomOffset()` -> `float`
 - `getChatActivity()` -> `ChatActivity`
 - `getCompactBackground()` -> `Drawable`
 - `getKeyboardHeight()` -> `int`
-- `getListTranslationY()` -> `float`
 - `getNewDrawable()` -> `Drawable`
 - `getNewDrawableMotion()` -> `boolean`
-- `getScrollOffset()` -> `int`
-- `invalidateBlur()` -> `void`
-- `invalidateOptimized()` -> `boolean`
 - `isActionBarVisible()` -> `boolean`
 - `isStatusBarVisible()` -> `boolean`
 - `measureKeyboardHeight()` -> `int`
@@ -887,7 +880,6 @@
 - `onMeasure(int origWidthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
 - `setPadding(int left, int top, int right, int bottom)` -> `void`
-- `updateBlurContent()` -> `void`
 
 ## `org.telegram.ui.ChatActivity$ChatActivityTextSelectionHelper`
 - `getParentBottomPadding()` -> `int`
@@ -990,7 +982,6 @@
 - `getProgressLoadingBotButtonUrl(ChatMessageCell cell)` -> `String`
 - `getProgressLoadingLink(ChatMessageCell cell)` -> `CharacterStyle`
 - `getTextSelectionHelper()` -> `TextSelectionHelper.ChatListTextSelectionHelper`
-- `invalidateBlur()` -> `void`
 - `keyboardIsOpened()` -> `boolean`
 - `needOpenWebView(MessageObject message, String url, String title, String description, String originalUrl, int w, int h)` -> `void`
 - `needPlayMessage(ChatMessageCell cell, MessageObject messageObject, boolean muted)` -> `boolean`

@@ -1,4 +1,4 @@
-# visual / other (16600 методов)
+# visual / other (16656 методов)
 
 ## `org.telegram.SQLite.SQLitePreparedStatement`
 - `bindByteBuffer(int index, ByteBuffer value)` -> `void`
@@ -1981,9 +1981,7 @@
 ## `org.telegram.ui.Cells.BaseCell`
 - `getBoundsLeft()` -> `int`
 - `getBoundsRight()` -> `int`
-- `invalidate()` -> `void`
 - `invalidateLite()` -> `void`
-- `listenInvalidate(Runnable callback)` -> `void`
 - `onLongPress()` -> `boolean`
 - `static setDrawableBounds(Drawable drawable, int x, int y)` -> `void`
 - `static setDrawableBounds(Drawable drawable, float x, float y)` -> `void`
@@ -2447,11 +2445,6 @@
 - `equals(UItem a, UItem b)` -> `boolean`
 - `static of(NewsAds.Ad ad, Style style)` -> `UItem`
 
-## `org.telegram.ui.Cells.FeedCategoriesCell`
-- `onDraw(Canvas canvas)` -> `void`
-- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
-- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-
 ## `org.telegram.ui.Cells.FeedCategoriesCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `contentsEquals(UItem a, UItem b)` -> `boolean`
@@ -2459,10 +2452,6 @@
 - `equals(UItem a, UItem b)` -> `boolean`
 - `isClickable()` -> `boolean`
 - `static of(ArrayList<TL_feed.InterestCategory> categories, HashSet<Integer> selected, Utilities.Callback<Integer> onSelect)` -> `UItem`
-
-## `org.telegram.ui.Cells.FeedCategoriesCell$TopicChip`
-- `setChecked(boolean checked, boolean animated)` -> `void`
-- `updateColors()` -> `void`
 
 ## `org.telegram.ui.Cells.FeedItemCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -2476,6 +2465,7 @@
 - `getMessage()` -> `MessageObject`
 - `getMorphHeight()` -> `int`
 - `getProgress()` -> `float`
+- `getShowMoreBottom()` -> `float`
 - `isCut()` -> `boolean`
 - `isInGallery(float x, float y)` -> `boolean`
 - `isScrimHidden()` -> `boolean`
@@ -2489,9 +2479,12 @@
 - `setScrimHidden(boolean hidden)` -> `void`
 - `setSwipe(float offset, boolean expands)` -> `void`
 - `syncProgress()` -> `void`
+- `updateTranslation(boolean animated)` -> `void`
 
 ## `org.telegram.ui.Cells.FeedItemCell$DurationLabel`
+- `copyFrom(DurationLabel other)` -> `void`
 - `reset()` -> `void`
+- `setLive(boolean live, boolean animated)` -> `void`
 - `setRemaining(String text)` -> `void`
 
 ## `org.telegram.ui.Cells.FeedItemCell$Factory`
@@ -2502,8 +2495,26 @@
 - `static of(MessageObject message)` -> `UItem`
 - `static of(MessageObject message, ArrayList<MessageObject> album)` -> `UItem`
 
+## `org.telegram.ui.Cells.FeedItemCell$Ghost`
+- `draw(Canvas canvas)` -> `void`
+- `static of(View view)` -> `Ghost`
+- `recycle()` -> `void`
+
+## `org.telegram.ui.Cells.FeedItemCell$Host`
+- `getTranslateFrom(MessageObject message)` -> `default String`
+- `getTranslateState(MessageObject message)` -> `default int`
+- `toggleTranslation(MessageObject message)` -> `default void`
+
 ## `org.telegram.ui.Cells.FeedItemCell$LineSpacingSpan`
 - `chooseHeight(CharSequence text, int start, int end, int spanstartv, int lineTop, Paint.FontMetricsInt fm)` -> `void`
+
+## `org.telegram.ui.Cells.FeedItemCell$TranslateLabel`
+- `setAccent(float accent)` -> `void`
+- `setLoading(boolean loading)` -> `void`
+
+## `org.telegram.ui.Cells.FeedPinchArt`
+- `onDraw(Canvas canvas)` -> `void`
+- `setPinchOut(boolean out, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Cells.FeedPostTextView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -2518,6 +2529,34 @@
 ## `org.telegram.ui.Cells.FeedPostTextView$CodeBlockSpan`
 - `padBottom()` -> `int`
 - `padTop()` -> `int`
+
+## `org.telegram.ui.Cells.FeedPromptCell`
+- `clearChipsAndButtons()` -> `void`
+- `dispatchDraw(Canvas canvas)` -> `void`
+- `foldAway(Runnable done)` -> `void`
+- `morphTo(Runnable rebuild)` -> `void`
+- `onDraw(Canvas canvas)` -> `void`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `resetFold()` -> `void`
+- `setArt(View view)` -> `void`
+- `setClose(Runnable onClose)` -> `void`
+- `setSubtitle(CharSequence text)` -> `void`
+
+## `org.telegram.ui.Cells.FeedPromptCell$Chip`
+- `setChecked(boolean checked, boolean animated)` -> `void`
+- `updateColors()` -> `void`
+
+## `org.telegram.ui.Cells.FeedPromptCell$Factory`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `contentsEquals(UItem a, UItem b)` -> `boolean`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `FeedPromptCell`
+- `equals(UItem a, UItem b)` -> `boolean`
+- `isClickable()` -> `boolean`
+- `static of(Prompt prompt)` -> `UItem`
+
+## `org.telegram.ui.Cells.FeedPromptCell$Prompt`
+- `signature()` -> `String`
 
 ## `org.telegram.ui.Cells.FixedHeightEmptyCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -7256,6 +7295,7 @@
 - `dontDismiss()` -> `void`
 - `dontFocus()` -> `ItemOptions`
 - `followScrimView()` -> `ItemOptions`
+- `forceBelow(boolean force)` -> `ItemOptions`
 - `forceBottom(boolean force)` -> `ItemOptions`
 - `forceTop(boolean force)` -> `ItemOptions`
 - `getContext()` -> `Context`
@@ -7304,6 +7344,7 @@
 - `setGravity(int gravity)` -> `ItemOptions`
 - `setLongPressSelectionEnabled(boolean enabled)` -> `ItemOptions`
 - `setMaxHeight(int px)` -> `ItemOptions`
+- `setMenuGlassLook(BlurredBackgroundColorProvider colors)` -> `ItemOptions`
 - `setMenuGlassRadius(int radius)` -> `ItemOptions`
 - `setMenuGlassShadowAlpha(float alpha)` -> `ItemOptions`
 - `setMenuOverlay(org.telegram.ui.ActionBar.SimpleActionBarMenuOverlay overlay, org.telegram.ui.ActionBar.MenuOverlayHost host)` -> `ItemOptions`
@@ -7311,6 +7352,7 @@
 - `setMoveScrimInsets(int top, int bottom)` -> `ItemOptions`
 - `setMoveScrimOpaque()` -> `ItemOptions`
 - `setMoveScrimScale(float scale)` -> `ItemOptions`
+- `setMoveScrimScrollable()` -> `ItemOptions`
 - `setOnDismiss(Runnable dismissListener)` -> `ItemOptions`
 - `setOnTopOfScrim()` -> `ItemOptions`
 - `setRoundRadius(int r)` -> `ItemOptions`
@@ -9179,6 +9221,9 @@
 ## `org.telegram.ui.Components.PickerBottomLayoutViewer`
 - `updateSelectedCount(int count, boolean disable)` -> `void`
 
+## `org.telegram.ui.Components.PillBulletinLayout`
+- `setHugContent(boolean hug)` -> `PillBulletinLayout`
+
 ## `org.telegram.ui.Components.PillMenu`
 - `createMenuGlass(View owner)` -> `BlurredBackgroundDrawable`
 - `dismiss()` -> `void`
@@ -10594,6 +10639,7 @@
 - `getPressedChildView()` -> `View`
 - `getResourceDeclareStyleableIntArray(String packageName, String name)` -> `int[]`
 - `getSectionColorForDecoration()` -> `int`
+- `static getSectionContentAboveTop(View child)` -> `int`
 - `getSectionsBackgroundColorForDecoration()` -> `int`
 - `getSectionsDrawBackground()` -> `boolean`
 - `getSectionsOverscanTop()` -> `int`
@@ -10605,6 +10651,7 @@
 - `getThemedDrawable(String key)` -> `Drawable`
 - `getThemedPaint(String paintKey)` -> `Paint`
 - `getTouchParent()` -> `ViewParent`
+- `static hasSectionContentAboveTop(View child)` -> `boolean`
 - `hide()` -> `void`
 - `hideSelector(boolean animated)` -> `void`
 - `highlightRow(RecyclerListView.IntReturnCallback callback)` -> `void`
@@ -10668,6 +10715,7 @@
 - `setSections(int padding, float roundRadius, boolean topPadding)` -> `void`
 - `setSections(Utilities.CallbackReturn<View, Boolean> isSectionView, int padding, float roundRadius, boolean topPadding)` -> `void`
 - `setSections(Utilities.CallbackReturn<View, Boolean> isSectionView, Utilities.CallbackReturn<Integer, Boolean> isViewTypeSection, int padding, float roundRadius, boolean topPadding)` -> `void`
+- `setSectionsBackgroundDrawer(@Nullable Utilities.Callback5<Canvas, RectF, Float, Float, Float> drawer)` -> `void`
 - `setSectionsDrawBackground(boolean drawBackground)` -> `void`
 - `setSectionsDrawingMode(@NonNull SectionsDrawingMode drawingMode)` -> `void`
 - `setSectionsOverscanTop(int overscanTop)` -> `void`
@@ -11477,6 +11525,7 @@
 - `getSearchAlpha(float progress)` -> `float`
 - `getSearchItem()` -> `ActionBarMenuItem`
 - `getSearchOptionsItem()` -> `RLottieImageView`
+- `getSectionContentAboveTop()` -> `int`
 - `getSelectedTab()` -> `int`
 - `getStoriesArea()` -> `TL_stories.MediaArea`
 - `getStoriesCount(int tab)` -> `int`
@@ -11492,6 +11541,7 @@
 - `getTopPanelShift()` -> `int`
 - `includeSavedDialogs()` -> `boolean`
 - `includeStories()` -> `boolean`
+- `invalidatePagesBackground()` -> `void`
 - `isActionModeShown()` -> `boolean`
 - `isAnimatingForward()` -> `boolean`
 - `static isAnyStoryPageType(int type)` -> `boolean`
@@ -11548,6 +11598,7 @@
 - `setNewMediaCounts(int[] mediaCounts)` -> `void`
 - `setOnTopPanelShiftChanged(Runnable listener)` -> `void`
 - `setPadding(int left, int top, int right, int bottom)` -> `void`
+- `setPagesBackground(PagesBackground background)` -> `void`
 - `setPagesGlassEngine(GlassEngine engine)` -> `void`
 - `setPagesInsets(int tabsTop, int overscanTop, int overscanBottom, int paddingBottom)` -> `void`
 - `setPagesPaddingBottom(int pagesPaddingBottom)` -> `void`
@@ -11556,6 +11607,7 @@
 - `setSimpleMenuItemsAllowed(boolean allowed, boolean animated)` -> `void`
 - `setSimpleMenuItemsAllowed(boolean allowed, boolean animated, boolean optionsAnimated)` -> `void`
 - `setStoriesFilter(boolean photos, boolean videos)` -> `void`
+- `setTabsGlass(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundProvider colors)` -> `void`
 - `setUserInfo(TLRPC.UserFull userInfo)` -> `void`
 - `setVisibleHeight(int height)` -> `void`
 - `showActionMode(boolean show)` -> `void`
@@ -11571,6 +11623,7 @@
 - `updateSearchItemIconAnimated()` -> `void`
 - `updateStoriesList(StoriesController.StoriesList list)` -> `void`
 - `updateTabs(boolean animated)` -> `void`
+- `updateTabsColors()` -> `void`
 - `zoomIn()` -> `Boolean`
 - `zoomIn(View mediaZoomInItem, View mediaZoomOutItem)` -> `Boolean`
 - `zoomOut()` -> `Boolean`
@@ -11833,35 +11886,16 @@
 - `setValue(T object, float value)` -> `void`
 
 ## `org.telegram.ui.Components.SizeNotifierFrameLayout`
-- `DRAW_USING_RENDERNODE()` -> `boolean`
-- `blurWasDrawn()` -> `boolean`
 - `createAdjustPanLayoutHelper()` -> `AdjustPanLayoutHelper`
-- `dispatchDraw(Canvas canvas)` -> `void`
-- `drawBlurCircle(Canvas canvas, float viewY, float cx, float cy, float radius, Paint blurScrimPaint, boolean top)` -> `void`
-- `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint, boolean top)` -> `void`
-- `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint, boolean top, float alpha)` -> `void`
-- `drawBlurRect(Canvas canvas, float y, Rect rectTmp, Paint blurScrimPaint, boolean top, int blurAlpha)` -> `void`
-- `drawList(Canvas blurCanvas, boolean top, ArrayList<IViewWithInvalidateCallback> views)` -> `void`
 - `getBackgroundImage()` -> `Drawable`
 - `getBackgroundSizeY()` -> `int`
 - `getBackgroundTranslationY()` -> `int`
-- `static getBlurRadius()` -> `float`
-- `getBlurRadiusInternal()` -> `float`
-- `getBottomOffset()` -> `float`
 - `getBottomPadding()` -> `int`
-- `getBottomTranslation()` -> `float`
 - `getHeightWithKeyboard()` -> `int`
 - `getKeyboardHeight()` -> `int`
-- `getListTranslationY()` -> `float`
 - `getNewDrawable()` -> `Drawable`
 - `getNewDrawableMotion()` -> `boolean`
-- `static getRenderNodeScale()` -> `float`
-- `getResourceProvider()` -> `Theme.ResourcesProvider`
-- `getScrollOffset()` -> `int`
 - `invalidateBackground()` -> `void`
-- `invalidateBlur()` -> `void`
-- `invalidateBlurredViews()` -> `void`
-- `invalidateOptimized()` -> `boolean`
 - `isActionBarVisible()` -> `boolean`
 - `isBackgroundChild(View child)` -> `boolean`
 - `isStatusBarVisible()` -> `boolean`
@@ -11881,8 +11915,6 @@
 - `setEmojiOffset(boolean animInProgress, float offset)` -> `void`
 - `setOccupyStatusBar(boolean value)` -> `void`
 - `setSkipBackgroundDrawing(boolean skipBackgroundDrawing)` -> `void`
-- `startBlur()` -> `void`
-- `updateBlurContent()` -> `void`
 - `updateColors()` -> `void`
 - `useRootView()` -> `boolean`
 - `verifyDrawable(Drawable who)` -> `boolean`
@@ -11891,19 +11923,6 @@
 - `invalidate()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
 - `setVisibility(int visibility)` -> `void`
-
-## `org.telegram.ui.Components.SizeNotifierFrameLayout$SimplerCanvas`
-- `clipPath(@NonNull Path path)` -> `boolean`
-- `clipPath(@NonNull Path path, @NonNull Region.Op op)` -> `boolean`
-- `drawText(@NonNull char[] text, int index, int count, float x, float y, @NonNull Paint paint)` -> `void`
-- `drawText(@NonNull String text, int start, int end, float x, float y, @NonNull Paint paint)` -> `void`
-- `drawText(@NonNull String text, float x, float y, @NonNull Paint paint)` -> `void`
-- `drawText(@NonNull CharSequence text, int start, int end, float x, float y, @NonNull Paint paint)` -> `void`
-- `drawTextOnPath(@NonNull char[] text, int index, int count, @NonNull Path path, float hOffset, float vOffset, @NonNull Paint paint)` -> `void`
-- `drawTextOnPath(@NonNull String text, @NonNull Path path, float hOffset, float vOffset, @NonNull Paint paint)` -> `void`
-- `drawTextRun(@NonNull CharSequence text, int start, int end, int contextStart, int contextEnd, float x, float y, boolean isRtl, @NonNull Paint paint)` -> `void`
-- `drawTextRun(@NonNull MeasuredText text, int start, int end, int contextStart, int contextEnd, float x, float y, boolean isRtl, @NonNull Paint paint)` -> `void`
-- `drawTextRun(@NonNull char[] text, int index, int count, int contextIndex, int contextCount, float x, float y, boolean isRtl, @NonNull Paint paint)` -> `void`
 
 ## `org.telegram.ui.Components.SizeNotifierFrameLayoutPhoto`
 - `getKeyboardHeight()` -> `int`
@@ -12695,6 +12714,10 @@
 
 ## `org.telegram.ui.Components.TranslateAlert2`
 - `static alternativeTranslate(String text, String fromLng, String toLng, Utilities.Callback2<String, Boolean> done)` -> `void`
+- `static appLanguageName(String locale)` -> `String`
+- `static appLanguageName(String locale, boolean[] accusative)` -> `String`
+- `static appLanguageName(String locale, boolean[] accusative, boolean[] genitive)` -> `String`
+- `static appLanguageNameCapital(String locale)` -> `String`
 - `static capitalFirst(String text)` -> `String`
 - `static capitalFirst(CharSequence text)` -> `CharSequence`
 - `static cut(String encodedText, int maxLength)` -> `ArrayList<String>`
@@ -13078,6 +13101,9 @@
 - `jumpDrawablesToCurrentState()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
 - `setCounter(int newCount)` -> `void`
+- `setReplaceAnimation(long duration, android.animation.TimeInterpolator interpolator, float distanceDp)` -> `void`
+- `setReplaceOutEnd(float end)` -> `void`
+- `setRollChangedWords(boolean roll)` -> `void`
 - `setText(CharSequence text, boolean animatedFromBottom)` -> `void`
 - `setText(CharSequence text)` -> `void`
 - `setTextColorKey(int textColorKey)` -> `void`
@@ -13281,7 +13307,6 @@
 - `clearViews()` -> `void`
 - `createTabsView(boolean hasStableIds, int selectorType)` -> `TabsView`
 - `static distanceInfluenceForSnapDuration(float f)` -> `float`
-- `drawForBlur(Canvas blurCanvas)` -> `void`
 - `fillTabs(boolean animated)` -> `void`
 - `getAvailableTranslationX()` -> `float`
 - `getCurrentPosition()` -> `int`
@@ -13899,7 +13924,6 @@
 - `getRipplePath(Path path)` -> `void`
 - `getRippleProgress()` -> `float`
 - `invalidateSelf()` -> `void`
-- `static layoutDrawMaybe(Layout layout, Canvas canvas)` -> `void`
 - `onBoundsChange(@NonNull Rect bounds)` -> `void`
 - `static renderWithRipple(View v, boolean invalidateSpoilersParent, int spoilersColor, int verticalOffset, AtomicReference<Layout> patchedLayoutRef, int patchedLayoutType, Layout textLayout, List<SpoilerEffect> spoilers, Canvas canvas, boolean useParentWidth)` -> `void`
 - `static renderWithRipple(View v, boolean invalidateSpoilersParent, int spoilersColor, int verticalOffset, AtomicReference<CachedStaticLayout> patchedLayoutRef, CachedStaticLayout textLayout, List<SpoilerEffect> spoilers, Canvas canvas, boolean useParentWidth)` -> `void`
@@ -14320,6 +14344,7 @@
 - `static setAutoDetect(boolean on)` -> `void`
 - `static setLanguageEnabled(String lang, boolean on)` -> `void`
 - `static setLocalTranscription(int account, boolean on)` -> `void`
+- `static setParagraphs(boolean on)` -> `void`
 - `static setShowDetected(boolean on)` -> `void`
 - `static setVariant(String lang, String tag)` -> `void`
 - `static singleLanguage()` -> `String`
@@ -14463,11 +14488,15 @@
 - `draw(Canvas canvas, RectF bubble, float radius, float intensity, float sweep, float level)` -> `void`
 - `emitWord(float left, float top, float right, float bottom, float level)` -> `void`
 - `getDayPalette()` -> `int[]`
+- `hotAt(float a, float t)` -> `float`
+- `hueShift(float3 c, float h)` -> `float3`
 - `static hueTo(int color, int accent)` -> `int`
+- `main(float2 fc)` -> `half4`
 - `static nightHueKey()` -> `float`
 - `static nightHued(int color)` -> `int`
 - `static nightTint(int color)` -> `int`
 - `resetParticles()` -> `void`
+- `sdRound(float2 p, float2 b, float r)` -> `float`
 - `setDark(boolean dark)` -> `void`
 - `setDayPalette(int wallpaperAvg, int accent)` -> `void`
 - `setLightAccent(int accent)` -> `void`
@@ -15731,8 +15760,12 @@
 - `toString()` -> `String`
 
 ## `org.telegram.ui.NewsActivity`
+- `applyTranslationSetting()` -> `void`
 - `createView(Context context)` -> `View`
 - `onThemeColorsChanged()` -> `void`
+- `openNewsSettings()` -> `void`
+- `static systemLanguage()` -> `String`
+- `static translateLanguages(int account)` -> `ArrayList<String>`
 
 ## `org.telegram.ui.NewsActivity$FeedList`
 - `holdGesture()` -> `void`
@@ -15740,6 +15773,11 @@
 
 ## `org.telegram.ui.NewsActivity$MorphValue`
 - `animateTo(float to)` -> `void`
+- `release(float to, float velocity)` -> `void`
+- `track(float to)` -> `void`
+
+## `org.telegram.ui.NewsActivity$NewPostsPill`
+- `getScrimOcclusions(Utilities.Callback<Path> shapes)` -> `void`
 
 ## `org.telegram.ui.NewsAds`
 - `static blurred(Bitmap source)` -> `Bitmap`
@@ -15761,10 +15799,54 @@
 - `lastPlaced()` -> `Ad`
 - `newSession()` -> `void`
 
+## `org.telegram.ui.NewsHiddenChannelsActivity`
+- `createView(Context context)` -> `View`
+- `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
+- `getTitle()` -> `CharSequence`
+- `onClick(UItem item, View view, int position, float x, float y)` -> `void`
+- `onFragmentCreate()` -> `boolean`
+- `onFragmentDestroy()` -> `void`
+- `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
+- `useSimpleActionBar()` -> `boolean`
+
+## `org.telegram.ui.NewsHiddenChannelsActivity$ChannelRow`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `contentsEquals(UItem a, UItem b)` -> `boolean`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `ManageChatUserCell`
+- `equals(UItem a, UItem b)` -> `boolean`
+- `isClickable()` -> `boolean`
+- `static of(long chatId, org.telegram.messenger.Utilities.Callback2<Long, View> menu)` -> `UItem`
+
+## `org.telegram.ui.NewsHints`
+- `static resetAll()` -> `void`
+- `static setArchiveAnswered(int account)` -> `void`
+- `static setFoldersAnswered(int account)` -> `void`
+- `static setPinchHintDone(int account)` -> `void`
+- `static setTranslateAnswered(int account)` -> `void`
+
+## `org.telegram.ui.NewsLanguageMenu`
+- `static showMulti(BaseFragment fragment, View anchor, String exclude, Set<String> checked, Utilities.Callback<HashSet<String>> onClose)` -> `void`
+- `static showSingle(BaseFragment fragment, View anchor, String current, Utilities.Callback<String> onPick)` -> `void`
+
 ## `org.telegram.ui.NewsLinks`
 - `copyMono(MessageObject message, URLSpanMono span)` -> `void`
 - `onClick(LinkSpanDrawable.LinksTextView view, MessageObject message, ArrayList<MessageObject> album, CharacterStyle span)` -> `void`
 - `onLongClick(LinkSpanDrawable.LinksTextView view, MessageObject message, ArrayList<MessageObject> album, CharacterStyle span)` -> `void`
+
+## `org.telegram.ui.NewsTranslator`
+- `detectAhead(TLRPC.Message m)` -> `void`
+- `static key(TLRPC.Message m)` -> `String`
+- `static normalize(String lang)` -> `String`
+- `retain(java.util.Set<String> present)` -> `void`
+- `sourceLanguage(TLRPC.Message m)` -> `String`
+- `state(TLRPC.Message m)` -> `int`
+- `static target(int account)` -> `String`
+- `toggleOriginal(TLRPC.Message m)` -> `void`
+
+## `org.telegram.ui.NewsTranslator$Cache`
+- `static get(int account)` -> `Cache`
+- `get(String key)` -> `Translation`
 
 ## `org.telegram.ui.OrientationController`
 - `static of(@Nullable Activity activity)` -> `OrientationController`

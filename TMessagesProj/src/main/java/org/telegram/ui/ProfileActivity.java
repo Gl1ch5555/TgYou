@@ -14208,7 +14208,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             detailCell.setTextAndValue(location.address, LocaleController.getString(R.string.AttachLocation), false);
                         }
                     } else if (position == tgyouIdRow) {
-                        TLRPC.User tgyouUser = getMessagesController().getUser(userId);
+                        TLGen_User tgyouUser = getMessagesController().getUser(userId);
                         if (userId == 0 && currentChat != null) {
                             detailCell.setTextAndValue(com.tgyou.ui.TgYouProfile.chatIdValue(currentChat), com.tgyou.ui.TgYouProfile.chatDcValue(currentChat) + " · нажмите, чтобы скопировать ID", true);
                         } else if (tgyouUser != null) {

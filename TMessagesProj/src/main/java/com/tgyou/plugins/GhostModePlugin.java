@@ -170,7 +170,7 @@ public final class GhostModePlugin implements Plugin {
         int account = UserConfig.selectedAccount;
         MessagesController controller = MessagesController.getInstance(account);
         long dialogId;
-        TLObject read;
+        org.telegram.tgnet.TLMethod<?> read;
         if (peer instanceof TLGen_InputPeer_inputPeerChannel) {
             dialogId = -peer.channel_id;
             TLMethod_channels_readHistory r = new TLMethod_channels_readHistory();

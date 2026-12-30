@@ -521,7 +521,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public String mapKey;
     public int maxMessageLength;
     public int getMaxMessageLength() {
-        org.telegram.tgnet.TLRPC.User me = getUserConfig().getCurrentUser();
+        TLGen_User me = getUserConfig().getCurrentUser();
         return (me != null && me.premium) ? config.messageLengthLimitPremium.get() : config.messageLengthLimitDefault.get();
     }
     public int maxCaptionLength;

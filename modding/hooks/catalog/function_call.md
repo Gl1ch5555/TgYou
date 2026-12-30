@@ -1,4 +1,4 @@
-# function / call (802 методов)
+# function / call (574 методов)
 
 ## `org.telegram.PhoneFormat.CallingCodeInfo`
 - `format(String orig)` -> `String`
@@ -19,30 +19,30 @@
 - `canRecordVideo()` -> `boolean`
 - `clearVideFramesInfo()` -> `void`
 - `createNoVideoParticipant()` -> `void`
-- `createRtmpStreamParticipant(List<TL_phone.TL_groupCallStreamChannel> channels)` -> `void`
-- `getInputGroupCall()` -> `TLRPC.InputGroupCall`
-- `getInputGroupCall(boolean bySlug)` -> `TLRPC.InputGroupCall`
+- `createRtmpStreamParticipant(List<TLGen_GroupCallStreamChannel> channels)` -> `void`
+- `getInputGroupCall()` -> `TLGen_InputGroupCall`
+- `getInputGroupCall(boolean bySlug)` -> `TLGen_InputGroupCall`
 - `isScheduled()` -> `boolean`
 - `loadMembers(boolean fromBegin)` -> `void`
-- `migrateToChat(TLRPC.Chat chat)` -> `void`
-- `processGroupCallUpdate(TL_update.TL_updateGroupCall update)` -> `void`
-- `processGroupCallUpdate(TLRPC.GroupCall update)` -> `void`
-- `processParticipantsUpdate(TL_update.TL_updateGroupCallParticipants update, boolean fromQueue)` -> `void`
+- `migrateToChat(TLGen_Chat chat)` -> `void`
+- `processGroupCallUpdate(TLGen_Update_updateGroupCall update)` -> `void`
+- `processGroupCallUpdate(TLGen_GroupCall update)` -> `void`
+- `processParticipantsUpdate(TLGen_Update_updateGroupCallParticipants update, boolean fromQueue)` -> `void`
 - `processTypingsUpdate(AccountInstance accountInstance, ArrayList<Long> uids, int date)` -> `void`
 - `processUnknownVideoParticipants(int[] ssrc, OnParticipantsLoad onLoad)` -> `void`
 - `processVoiceLevelsUpdate(int[] ssrc, float[] levels, boolean[] voice)` -> `void`
 - `reloadGroupCall()` -> `void`
 - `removeInvitedUser(long uid)` -> `void`
 - `saveActiveDates()` -> `void`
-- `setCall(AccountInstance account, long chatId, TLRPC.GroupCall call)` -> `void`
-- `setCall(AccountInstance account, long chatId, TL_phone.groupCall groupCall)` -> `void`
-- `setSelfPeer(TLRPC.InputPeer peer)` -> `void`
+- `setCall(AccountInstance account, long chatId, TLGen_GroupCall call)` -> `void`
+- `setCall(AccountInstance account, long chatId, TLGen_phone_GroupCall groupCall)` -> `void`
+- `setSelfPeer(TLGen_InputPeer peer)` -> `void`
 - `setTitle(String title)` -> `void`
 - `shouldShowPanel()` -> `boolean`
 - `sortParticipants()` -> `void`
 - `toggleRecord(String title, @RecordType int type)` -> `void`
 - `updateVisibleParticipants()` -> `void`
-- `static videoIsActive(TLRPC.GroupCallParticipant participant, boolean presentation, ChatObject.Call call)` -> `boolean`
+- `static videoIsActive(TLGen_GroupCallParticipant participant, boolean presentation, ChatObject.Call call)` -> `boolean`
 
 ## `org.telegram.messenger.NotificationCallbackReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -119,7 +119,7 @@
 - `update(@NonNull Uri uri, @Nullable ContentValues values, @Nullable String selection, @Nullable String[] selectionArgs)` -> `int`
 
 ## `org.telegram.messenger.voip.ConferenceCall`
-- `applyUpdate(Integer requested_offset, TL_update.TL_updateGroupCallChainBlocks update, boolean allowForcePoll, Long requestTime)` -> `boolean`
+- `applyUpdate(Integer requested_offset, TLGen_Update_updateGroupCallChainBlocks update, boolean allowForcePoll, Long requestTime)` -> `boolean`
 - `destroy()` -> `void`
 - `forcePoll()` -> `void`
 - `generateAddSelfBlock()` -> `byte[]`
@@ -128,8 +128,8 @@
 - `getEmojis()` -> `String[]`
 - `getLastBlock()` -> `byte[]`
 - `getMyPublicKey()` -> `byte[]`
-- `getShadyJoiningParticipants(final ArrayList<TLRPC.GroupCallParticipant> participants)` -> `HashSet<Long>`
-- `getShadyLeftParticipants(final ArrayList<TLRPC.GroupCallParticipant> participants)` -> `HashSet<Long>`
+- `getShadyJoiningParticipants(final ArrayList<TLGen_GroupCallParticipant> participants)` -> `HashSet<Long>`
+- `getShadyLeftParticipants(final ArrayList<TLGen_GroupCallParticipant> participants)` -> `HashSet<Long>`
 - `getVerificationState()` -> `CallVerificationState`
 - `getVerificationWords()` -> `CallVerificationWords`
 - `gotCallId(long call_id)` -> `void`
@@ -137,7 +137,7 @@
 - `kick(long userId)` -> `void`
 - `requestLastBlock(Runnable done)` -> `void`
 - `reset()` -> `void`
-- `updateParticipants(ArrayList<TLRPC.GroupCallParticipant> participants, boolean forcePoll)` -> `void`
+- `updateParticipants(ArrayList<TLGen_GroupCallParticipant> participants, boolean forcePoll)` -> `void`
 
 ## `org.telegram.messenger.voip.ConferenceCall$CallParticipant`
 - `toString()` -> `String`
@@ -178,9 +178,9 @@
 ## `org.telegram.messenger.voip.GroupCallMessagesController`
 - `getCallMessages(long callId)` -> `List<GroupCallMessage>`
 - `static getInstance(int num)` -> `GroupCallMessagesController`
-- `processUpdate(TL_update.TL_updateGroupCallMessage update)` -> `void`
-- `processUpdate(TL_update.TL_updateGroupCallEncryptedMessage update)` -> `void`
-- `sendCallMessage(long sendAsPeerId, TLRPC.TL_textWithEntities message, long callId, TLRPC.InputGroupCall inputGroupCall)` -> `boolean`
+- `processUpdate(TLGen_Update_updateGroupCallMessage update)` -> `void`
+- `processUpdate(TLGen_Update_updateGroupCallEncryptedMessage update)` -> `void`
+- `sendCallMessage(long sendAsPeerId, TLRPC.TL_textWithEntities message, long callId, TLGen_InputGroupCall inputGroupCall)` -> `boolean`
 - `subscribeToCallMessages(long callId, CallMessageListener listener)` -> `void`
 - `unsubscribeFromCallMessages(long callId, CallMessageListener listener)` -> `void`
 
@@ -293,10 +293,10 @@
 - `declineIncomingCall()` -> `void`
 - `destroy()` -> `void`
 - `getCallState()` -> `int`
-- `getGroupCall()` -> `TLRPC.GroupCall`
-- `getGroupParticipants()` -> `ArrayList<TLRPC.GroupCallParticipant>`
-- `getPrivateCall()` -> `TL_phone.PhoneCall`
-- `getUser()` -> `TLRPC.User`
+- `getGroupCall()` -> `TLGen_GroupCall`
+- `getGroupParticipants()` -> `ArrayList<TLGen_GroupCallParticipant>`
+- `getPrivateCall()` -> `TLGen_PhoneCall`
+- `getUser()` -> `TLGen_User`
 - `isCallingVideo()` -> `boolean`
 - `isConference()` -> `boolean`
 - `isOutgoing()` -> `boolean`
@@ -316,7 +316,7 @@
 - `static getState()` -> `State`
 - `static isVideo()` -> `boolean`
 - `static open(Context context)` -> `boolean`
-- `static show(Context context, Intent intent, TL_phone.PhoneCall call)` -> `void`
+- `static show(Context context, Intent intent, TLGen_PhoneCall call)` -> `void`
 - `static startRinging(Context context, int account, long user_id)` -> `void`
 - `static stopRinging()` -> `void`
 
@@ -325,10 +325,10 @@
 - `declineIncomingCall()` -> `void`
 - `destroy()` -> `void`
 - `getCallState()` -> `int`
-- `getGroupCall()` -> `TLRPC.GroupCall`
-- `getGroupParticipants()` -> `ArrayList<TLRPC.GroupCallParticipant>`
-- `getPrivateCall()` -> `TL_phone.PhoneCall`
-- `getUser()` -> `TLRPC.User`
+- `getGroupCall()` -> `TLGen_GroupCall`
+- `getGroupParticipants()` -> `ArrayList<TLGen_GroupCallParticipant>`
+- `getPrivateCall()` -> `TLGen_PhoneCall`
+- `getUser()` -> `TLGen_User`
 - `isCallingVideo()` -> `boolean`
 - `isConference()` -> `boolean`
 - `isOutgoing()` -> `boolean`
@@ -337,10 +337,10 @@
 ## `org.telegram.messenger.voip.VoIPService`
 - `acceptIncomingCall()` -> `void`
 - `addExtraLocalSink(VideoSink sink)` -> `void`
-- `addExtraRemoteSink(TLRPC.GroupCallParticipant participant, boolean presentation, VideoSink sink)` -> `boolean`
-- `addRemoteSink(TLRPC.GroupCallParticipant participant, boolean screencast, VideoSink remote, VideoSink background)` -> `ProxyVideoSink`
+- `addExtraRemoteSink(TLGen_GroupCallParticipant participant, boolean presentation, VideoSink sink)` -> `boolean`
+- `addRemoteSink(TLGen_GroupCallParticipant participant, boolean screencast, VideoSink remote, VideoSink background)` -> `ProxyVideoSink`
 - `callFailedFromConnectionService()` -> `void`
-- `checkVideoFrame(TLRPC.GroupCallParticipant participant, boolean screencast)` -> `void`
+- `checkVideoFrame(TLGen_GroupCallParticipant participant, boolean screencast)` -> `void`
 - `clearCamera()` -> `void`
 - `clearRemoteSinks()` -> `void`
 - `static compareLibraryVersions(String a, String b)` -> `int`
@@ -357,19 +357,19 @@
 - `getCallID()` -> `long`
 - `getCallState()` -> `int`
 - `getCallerId()` -> `long`
-- `getChat()` -> `TLRPC.Chat`
+- `getChat()` -> `TLGen_Chat`
 - `getConnectionAndStartCall()` -> `CallConnection`
 - `getCurrentAudioRoute()` -> `int`
 - `getDebugString()` -> `String`
 - `getEncryptionKey()` -> `byte[]`
 - `getGA()` -> `byte[]`
-- `getGroupCall()` -> `TLRPC.GroupCall`
+- `getGroupCall()` -> `TLGen_GroupCall`
 - `getGroupCallBottomSheetLatch()` -> `CountDownLatch`
 - `getGroupCallID()` -> `long`
-- `getGroupCallPeer()` -> `TLRPC.InputPeer`
-- `getGroupParticipants()` -> `ArrayList<TLRPC.GroupCallParticipant>`
+- `getGroupCallPeer()` -> `TLGen_InputPeer`
+- `getGroupParticipants()` -> `ArrayList<TLGen_GroupCallParticipant>`
 - `getLastError()` -> `String`
-- `getPrivateCall()` -> `TL_phone.PhoneCall`
+- `getPrivateCall()` -> `TLGen_PhoneCall`
 - `getRemoteAudioState()` -> `int`
 - `getRemoteVideoState()` -> `int`
 - `static getRoundAvatarBitmap(Context context, int currentAccount, TLObject userOrChat)` -> `Bitmap`
@@ -378,7 +378,7 @@
 - `static getSharedState()` -> `VoIPServiceState`
 - `static getStringFromFile(String filePath)` -> `String`
 - `getTitle()` -> `String`
-- `getUser()` -> `TLRPC.User`
+- `getUser()` -> `TLGen_User`
 - `getVideoState(boolean screencast)` -> `int`
 - `handleNotificationAction(Intent intent)` -> `void`
 - `hangUp(int discard, Runnable onDone)` -> `void`
@@ -397,7 +397,7 @@
 - `isConference()` -> `boolean`
 - `isConverting()` -> `boolean`
 - `isFrontFaceCamera()` -> `boolean`
-- `isFullscreen(TLRPC.GroupCallParticipant participant, boolean screencast)` -> `boolean`
+- `isFullscreen(TLGen_GroupCallParticipant participant, boolean screencast)` -> `boolean`
 - `isHangingUp()` -> `boolean`
 - `isHeadsetPlugged()` -> `boolean`
 - `isJoined()` -> `boolean`
@@ -408,22 +408,22 @@
 - `isSwitchingCamera()` -> `boolean`
 - `isSwitchingStream()` -> `boolean`
 - `isVideoAvailable()` -> `boolean`
-- `migrateToChat(TLRPC.Chat newChat)` -> `void`
+- `migrateToChat(TLGen_Chat newChat)` -> `void`
 - `mutedByAdmin()` -> `boolean`
 - `onAccuracyChanged(Sensor sensor, int accuracy)` -> `void`
 - `onAudioFocusChange(int focusChange)` -> `void`
 - `onBind(Intent intent)` -> `IBinder`
-- `onCallUpdated(TL_phone.PhoneCall phoneCall)` -> `void`
+- `onCallUpdated(TLGen_PhoneCall phoneCall)` -> `void`
 - `onCameraFirstFrameAvailable()` -> `void`
 - `onConnectionStateChanged(int newState, boolean inTransition)` -> `void`
 - `onCreate()` -> `void`
 - `onDestroy()` -> `void`
-- `onGroupCallParticipantsUpdate(TL_update.TL_updateGroupCallParticipants update)` -> `void`
-- `onGroupCallUpdated(TLRPC.GroupCall call)` -> `void`
+- `onGroupCallParticipantsUpdate(TLGen_Update_updateGroupCallParticipants update)` -> `void`
+- `onGroupCallUpdated(TLGen_GroupCall call)` -> `void`
 - `onMediaButtonEvent(KeyEvent ev)` -> `void`
 - `onSensorChanged(SensorEvent event)` -> `void`
 - `onSignalBarCountChanged(int newCount)` -> `void`
-- `onSignalingData(TL_update.TL_updatePhoneCallSignalingData data)` -> `void`
+- `onSignalingData(TLGen_Update_updatePhoneCallSignalingData data)` -> `void`
 - `onSignalingData(byte[] data)` -> `void`
 - `onStartCommand(Intent intent, int flags, int startId)` -> `int`
 - `playAllowTalkSound()` -> `void`
@@ -432,20 +432,20 @@
 - `processMessageUpdate(MessageObject messageObject)` -> `void`
 - `registerStateListener(StateListener l)` -> `void`
 - `removeExtraLocalSink(VideoSink sink)` -> `void`
-- `removeExtraRemoteSink(TLRPC.GroupCallParticipant participant, boolean presentation, VideoSink sink)` -> `void`
-- `removeRemoteSink(TLRPC.GroupCallParticipant participant, boolean presentation)` -> `void`
-- `requestFullScreen(TLRPC.GroupCallParticipant participant, boolean full, boolean screencast)` -> `void`
+- `removeExtraRemoteSink(TLGen_GroupCallParticipant participant, boolean presentation, VideoSink sink)` -> `void`
+- `removeRemoteSink(TLGen_GroupCallParticipant participant, boolean presentation)` -> `void`
+- `requestFullScreen(TLGen_GroupCallParticipant participant, boolean full, boolean screencast)` -> `void`
 - `requestVideoCall(boolean screencast)` -> `void`
 - `sendCallRating(int rating)` -> `void`
 - `setAudioOutput(int which)` -> `void`
 - `setAudioRoute(int route)` -> `void`
 - `setBackgroundSinks(VideoSink local, VideoSink remote)` -> `void`
 - `setGroupCallHash(String hash)` -> `void`
-- `setGroupCallPeer(TLRPC.InputPeer peer)` -> `void`
+- `setGroupCallPeer(TLGen_InputPeer peer)` -> `void`
 - `setLocalSink(VideoSink local, boolean screencast)` -> `void`
 - `setMicMute(boolean mute, boolean hold, boolean send)` -> `void`
 - `setNoiseSupressionEnabled(boolean enabled)` -> `void`
-- `setParticipantVolume(TLRPC.GroupCallParticipant participant, int volume)` -> `void`
+- `setParticipantVolume(TLGen_GroupCallParticipant participant, int volume)` -> `void`
 - `setParticipantsVolume()` -> `void`
 - `setRemoteSink(VideoSink remote, boolean screencast)` -> `void`
 - `setRtmpStreamVideoOutput(RtmpStreamPlayer.VideoOutput output, Runnable onDetached)` -> `void`
@@ -650,82 +650,8 @@
 - `onError(TLRPC.TL_error error)` -> `default void`
 - `onError(Throwable throwable)` -> `default void`
 
-## `org.telegram.tgnet.TLRPC$GroupCall`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `GroupCall`
-
-## `org.telegram.tgnet.TLRPC$GroupCallMessage`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `GroupCallMessage`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$GroupCallParticipant`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `GroupCallParticipant`
-
-## `org.telegram.tgnet.TLRPC$InputGroupCall`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputGroupCall`
-
-## `org.telegram.tgnet.TLRPC$PhoneCallDiscardReason`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `PhoneCallDiscardReason`
-
-## `org.telegram.tgnet.TLRPC$TL_auth_codeTypeCall`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_auth_codeTypeFlashCall`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_auth_codeTypeMissedCall`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_auth_sentCodeTypeCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_auth_sentCodeTypeFlashCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_auth_sentCodeTypeMissedCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionDiscardGroupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionStartGroupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionToggleGroupCallSetting`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCallDiscarded`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCallMessage`
-- `static TLJsonDeserialize(TLJsonParser parser)` -> `TL_groupCallMessage`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCallParticipant`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCallParticipantVideo`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_groupCallParticipantVideo`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCallParticipantVideoSourceGroup`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_groupCallParticipantVideoSourceGroup`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCallParticipant_layer216`
+## `org.telegram.tgnet.TLRPC$TL_groupCallMessage_layer216`
+- `static TLJsonDeserialize(TLJsonParser parser)` -> `TL_groupCallMessage_layer216`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -735,117 +661,6 @@
 
 ## `org.telegram.tgnet.TLRPC$TL_groupCall_layer201_2`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_groupCall_layer216`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputGroupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputGroupCallInviteMessage`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputGroupCallSlug`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputGroupCallStream`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputMessagesFilterPhoneCalls`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputPhoneCall`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_inputPhoneCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputPrivacyKeyPhoneCall`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionConferenceCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionGroupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionGroupCallScheduled`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionInviteToGroupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionInviteToGroupCall_layer131`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionPhoneCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_botCallbackAnswer`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_botCallbackAnswer`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_deletePhoneCallHistory`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getBotCallbackAnswer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_botCallbackAnswer`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getVoipModels`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_setBotCallbackAnswer`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_phoneCallDiscardReasonBusy`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_phoneCallDiscardReasonDisconnect`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_phoneCallDiscardReasonHangup`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_phoneCallDiscardReasonMigrateConferenceCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_phoneCallDiscardReasonMissed`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_privacyKeyPhoneCall`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_speakingInGroupCallAction`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_topPeerCategoryPhoneCalls`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_voipModel`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_voipModel`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_ephemeral$TL_getCallbackAnswer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.TL_messages_botCallbackAnswer`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeCallback`
@@ -860,289 +675,12 @@
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_keyboardButtonCallback_layer228`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 
-## `org.telegram.tgnet.tl.TL_phone$PhoneCall`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `PhoneCall`
-
-## `org.telegram.tgnet.tl.TL_phone$PhoneCallProtocol`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `PhoneCallProtocol`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_groupCallStreamChannel`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_groupCallStreamChannel`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCallAccepted`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCallDiscarded`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCallEmpty`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCallProtocol`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.tl.TL_phone$TL_phoneCallProtocol_layer110`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCallWaiting`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phoneCall_layer176`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$TL_phone_phoneCall`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_phone_phoneCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$acceptCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$checkGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$confirmCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$createConferenceCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$createGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$declineConferenceCallInvite`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$deleteConferenceCallParticipants`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$deleteGroupCallMessages`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$deleteGroupCallParticipantMessages`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$discardCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$discardGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$editGroupCallParticipant`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$editGroupCallTitle`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$exportGroupCallInvite`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$exportedGroupCallInvite`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `exportedGroupCallInvite`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getCallConfig`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getGroupCallChainBlocks`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getGroupCallJoinAs`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getGroupCallStars`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `groupCallStars`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getGroupCallStreamChannels`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$getGroupCallStreamRtmpUrl`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$groupCall`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `groupCall`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_phone$groupCallDonor`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `groupCallDonor`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$groupCallStars`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `groupCallStars`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$groupCallStreamChannels`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `groupCallStreamChannels`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$groupCallStreamRtmpUrl`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `groupCallStreamRtmpUrl`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$inviteConferenceCallParticipant`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$inviteToGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$joinGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$joinGroupCallPresentation`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$leaveGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$leaveGroupCallPresentation`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$phoneCallRequested`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$receivedCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$requestCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$saveCallDebug`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$saveCallLog`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$saveDefaultGroupCallJoinAs`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$sendConferenceCallBroadcast`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$sendGroupCallEncryptedMessage`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$sendGroupCallMessage`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$setCallRating`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$startScheduledGroupCall`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$toggleGroupCallRecord`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$toggleGroupCallSettings`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_phone$toggleGroupCallStartSubscription`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateDeleteGroupCallMessages`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateEphemeralBotCallbackQuery`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCallChainBlocks`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCallConnection`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCallEncryptedMessage`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCallMessage`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCallParticipants`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateGroupCall_layer216`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updatePhoneCall`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updatePhoneCallSignalingData`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1220,7 +758,7 @@
 - `saveRelativePosition()` -> `void`
 
 ## `org.telegram.ui.Components.voip.VoIPHelper`
-- `static canRateCall(TLRPC.TL_messageActionPhoneCall call)` -> `boolean`
+- `static canRateCall(TLGen_MessageAction_messageActionPhoneCall call)` -> `boolean`
 - `static sendCallRating(final long callID, final long accessHash, final int account, int rating)` -> `void`
 
 ## `org.telegram.ui.Components.voip.VoIPNotificationsLayout`

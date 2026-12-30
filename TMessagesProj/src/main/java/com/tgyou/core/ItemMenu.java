@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.BaseFragment;
 
@@ -27,11 +29,11 @@ public final class ItemMenu {
     public final String type;
     public final BaseFragment fragment;
     public final long dialogId;
-    public final TLRPC.User user;
-    public final TLRPC.Chat chat;
+    public final TLGen_User user;
+    public final TLGen_Chat chat;
     final List<Entry> entries = new ArrayList<>();
 
-    ItemMenu(String type, BaseFragment fragment, long dialogId, TLRPC.User user, TLRPC.Chat chat) {
+    ItemMenu(String type, BaseFragment fragment, long dialogId, TLGen_User user, TLGen_Chat chat) {
         this.type = type;
         this.fragment = fragment;
         this.dialogId = dialogId;

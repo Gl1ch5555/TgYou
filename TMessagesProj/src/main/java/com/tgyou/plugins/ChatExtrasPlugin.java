@@ -1,5 +1,7 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.Hooks;
 import com.tgyou.core.Plugin;
 import com.tgyou.core.PluginContext;
@@ -73,10 +75,10 @@ public final class ChatExtrasPlugin implements Plugin {
 
     private static String pageText(MessageObject m) {
         TLRPC.MessageMedia media = MessageObject.getMedia(m.messageOwner);
-        if (!(media instanceof TLRPC.TL_messageMediaWebPage) || !(media.webpage instanceof TLRPC.TL_webPage)) {
+        if (!(media instanceof TLRPC.TL_messageMediaWebPage) || !(media.webpage instanceof TLGen_WebPage_webPage)) {
             return null;
         }
-        TLRPC.TL_webPage page = (TLRPC.TL_webPage) media.webpage;
+        TLGen_WebPage_webPage page = (TLGen_WebPage_webPage) media.webpage;
         if (page.cached_page == null) {
             return null;
         }
@@ -102,8 +104,8 @@ public final class ChatExtrasPlugin implements Plugin {
         }
         int account = m.currentAccount;
         MessagesController controller = MessagesController.getInstance(account);
-        TLRPC.Chat chat = controller.getChat(-dialogId);
-        TLRPC.User user = controller.getUser(m.messageOwner.from_id.user_id);
+        TLGen_Chat chat = controller.getChat(-dialogId);
+        TLGen_User user = controller.getUser(m.messageOwner.from_id.user_id);
         if (chat == null || user == null || user.id == UserConfig.getInstance(account).getClientUserId() || !ChatObject.canBlockUsers(chat)) {
             return;
         }

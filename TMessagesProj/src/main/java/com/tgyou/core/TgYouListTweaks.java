@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import android.os.Bundle;
 
 import org.telegram.messenger.DialogObject;
@@ -65,7 +67,7 @@ public final class TgYouListTweaks {
     private TgYouListTweaks() {
     }
 
-    public static ArrayList<TLRPC.Dialog> dialogList(ArrayList<TLRPC.Dialog> dialogs, int folderId) {
+    public static ArrayList<TLGen_Dialog> dialogList(ArrayList<TLGen_Dialog> dialogs, int folderId) {
         if (dialogs == null || folderId != 0 || !TgYouPrefs.bool(HIDE_ARCHIVE, false)) {
             return dialogs;
         }
@@ -79,8 +81,8 @@ public final class TgYouListTweaks {
         if (!has) {
             return dialogs;
         }
-        ArrayList<TLRPC.Dialog> copy = new ArrayList<>(dialogs.size());
-        for (TLRPC.Dialog d : dialogs) {
+        ArrayList<TLGen_Dialog> copy = new ArrayList<>(dialogs.size());
+        for (TLGen_Dialog d : dialogs) {
             if (!DialogObject.isFolderDialogId(d.id)) {
                 copy.add(d);
             }

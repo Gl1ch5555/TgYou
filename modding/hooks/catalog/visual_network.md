@@ -1,4 +1,4 @@
-# visual / network (100 методов)
+# visual / network (72 методов)
 
 ## `org.telegram.messenger.MessagesController`
 - `invalidateChatlistFolderUpdate(int filterId)` -> `void`
@@ -14,81 +14,22 @@
 ## `org.telegram.tgnet.ConnectionsManager`
 - `bindRequestToGuid(int requestToken, int guid)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_dialog`
+## `org.telegram.tgnet.TLRPC$TL_dialogFilterChatlist_layer175`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_dialogCommunity`
+## `org.telegram.tgnet.TLRPC$TL_dialogFilterChatlist_layer195`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_dialogFilter`
+## `org.telegram.tgnet.TLRPC$TL_dialogFilter_layer175`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_dialogFilterChatlist`
+## `org.telegram.tgnet.TLRPC$TL_dialogFilter_layer195`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_dialogFilterDefault`
+## `org.telegram.tgnet.TLRPC$TL_dialog_layer149`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_dialogFolder`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_dialogPeer`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_dialogPeerCommunity`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_dialogPeerFolder`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputDialogPeer`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputDialogPeerCommunity`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputDialogPeerFolder`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_dialogs`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_dialogsNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_dialogsSlice`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_requestChatJoinWebView`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_webViewResultUrl`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_savedDialogs`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_savedDialogsNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_savedDialogsSlice`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_monoForumDialog`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_savedDialog`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_bots$TL_botMenuButton`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_bots$TL_botMenuButtonCommands`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_bots$TL_botMenuButtonDefault`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_bots$getRequestedWebViewButton`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_keyboard.KeyboardButton`
+## `org.telegram.tgnet.TLRPC$TL_dialog_layer223`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_keyboard$ButtonType`
@@ -260,26 +201,5 @@
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_keyboardInlineButton_legacy`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.tl.TL_stories$TL_storyView`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_storyViewPublicForward`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_storyViewPublicRepost`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_storyViews`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_storyViewsList`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.tl.TL_stories$TL_storyViewsList_layer167`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_storyViews_layer160`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_storyViews_layer161`
 - `serializeToStream(OutputSerializedData stream)` -> `void`

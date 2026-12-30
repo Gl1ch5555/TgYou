@@ -1,4 +1,4 @@
-# visual / other (16656 методов)
+# visual / other (17199 методов)
 
 ## `org.telegram.SQLite.SQLitePreparedStatement`
 - `bindByteBuffer(int index, ByteBuffer value)` -> `void`
@@ -123,10 +123,10 @@
 
 ## `org.telegram.messenger.ImageReceiver`
 - `draw(Canvas canvas)` -> `boolean`
-- `draw(Canvas canvas, BackgroundThreadDrawHolder backgroundThreadDrawHolder)` -> `boolean`
-- `drawDrawable(Canvas canvas, Drawable drawable, int alpha, BitmapShader shader, int orientation, int invert, int isPressed, BackgroundThreadDrawHolder backgroundThreadDrawHolder)` -> `void`
+- `drawDrawable(Canvas canvas, Drawable drawable, int alpha, BitmapShader shader, int orientation, int invert, int isPressed)` -> `void`
 - `invalidate()` -> `void`
 - `setAlpha(float value)` -> `void`
+- `setBitmapPainter(BitmapPainter painter)` -> `void`
 - `setColorFilter(ColorFilter filter)` -> `void`
 - `setCrossfadeAlpha(byte value)` -> `void`
 - `setCurrentAlpha(float value)` -> `void`
@@ -153,7 +153,7 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `set(TL_iv.RichMessage rich_message)` -> `void`
+- `set(TLGen_RichMessage rich_message)` -> `void`
 - `setAllowActions(boolean allow)` -> `void`
 - `setMaxHeight(int maxHeight)` -> `void`
 - `setMinHeight(int minHeight)` -> `void`
@@ -168,7 +168,7 @@
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `PreviewView`
 - `equals(UItem a, UItem b)` -> `boolean`
 - `isClickable()` -> `boolean`
-- `static of(TL_iv.RichMessage richMessage)` -> `UItem`
+- `static of(TLGen_RichMessage richMessage)` -> `UItem`
 
 ## `org.telegram.messenger.RichMessageLayout$RichBlock`
 - `collectAnimatorBlocks(List<MultiLayoutTypingAnimator.Block> out)` -> `void`
@@ -277,7 +277,6 @@
 - `clone()` -> `SvgDrawable`
 - `copyCommandFromPosition(int position)` -> `void`
 - `draw(Canvas canvas)` -> `void`
-- `drawInternal(Canvas canvas, boolean drawInBackground, int threadIndex, long time, float x, float y, float w, float h)` -> `void`
 - `getIntrinsicHeight()` -> `int`
 - `getIntrinsicWidth()` -> `int`
 - `getOpacity()` -> `int`
@@ -293,8 +292,8 @@
 - `setPaint(Paint paint)` -> `void`
 - `setPaint(Paint paint, int position)` -> `void`
 - `setParent(ImageReceiver imageReceiver)` -> `void`
-- `setupGradient(int colorKey, float alpha, boolean drawInBackground)` -> `void`
-- `setupGradient(int colorKey, Theme.ResourcesProvider resourcesProvider, float alpha, boolean drawInBackground)` -> `void`
+- `setupGradient(int colorKey, float alpha)` -> `void`
+- `setupGradient(int colorKey, Theme.ResourcesProvider resourcesProvider, float alpha)` -> `void`
 - `static updateLiteValues()` -> `void`
 
 ## `org.telegram.messenger.TelegramQRCodeWriter`
@@ -303,7 +302,7 @@
 - `setCenterDrawable(Drawable drawable)` -> `void`
 
 ## `org.telegram.messenger.TopicsController`
-- `getTopicIconName(TLRPC.Chat chat, MessageObject message, TextPaint paint)` -> `CharSequence`
+- `getTopicIconName(TLGen_Chat chat, MessageObject message, TextPaint paint)` -> `CharSequence`
 - `updateTopicInUi(long dialogId, TLRPC.TL_forumTopic forumTopic, int flags)` -> `void`
 
 ## `org.telegram.messenger.TranslateController`
@@ -322,6 +321,21 @@
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
+
+## `org.telegram.messenger.simbinding.SimBindActivity`
+- `createActionBar(Context context)` -> `ActionBar`
+- `createView(Context context)` -> `View`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `isSwipeBackEnabled(android.view.MotionEvent event)` -> `boolean`
+- `onFragmentCreate()` -> `boolean`
+- `onFragmentDestroy()` -> `void`
+- `onResume()` -> `void`
+- `static showLimitedAlert(BaseFragment fragment)` -> `Dialog`
+- `static startBind(BaseFragment fragment, Runnable done)` -> `void`
+- `static verifyOrBind(BaseFragment fragment)` -> `void`
+
+## `org.telegram.messenger.simbinding.SimBindController`
+- `bindNative(Utilities.Callback<String> done)` -> `void`
 
 ## `org.telegram.messenger.support.customtabs.CustomTabsClient`
 - `static bindCustomTabsService(Context context, String packageName, CustomTabsServiceConnection connection)` -> `boolean`
@@ -500,7 +514,7 @@
 - `clearRecentHashtags()` -> `void`
 - `static clearRecentSearch(int currentAccount)` -> `void`
 - `clearRecentSearch()` -> `void`
-- `clickedSponsoredPeer(TLRPC.TL_sponsoredPeer sponsoredPeer)` -> `void`
+- `clickedSponsoredPeer(TLGen_SponsoredPeer sponsoredPeer)` -> `void`
 - `filterRecent(String query)` -> `void`
 - `getCurrentItemCount()` -> `int`
 - `getInnerListView()` -> `RecyclerListView`
@@ -520,12 +534,12 @@
 - `isSearching()` -> `boolean`
 - `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
-- `openBotApp(TLRPC.User bot)` -> `void`
+- `openBotApp(TLGen_User bot)` -> `void`
 - `openPublicPosts()` -> `void`
-- `openSponsoredOptions(ProfileSearchCell cell, TLRPC.TL_sponsoredPeer sponsoredPeer)` -> `void`
+- `openSponsoredOptions(ProfileSearchCell cell, TLGen_SponsoredPeer sponsoredPeer)` -> `void`
 - `resetFilter()` -> `void`
 - `searchDialogs(String text, int folderId, boolean allowPublicPosts)` -> `void`
-- `seenSponsoredPeer(TLRPC.TL_sponsoredPeer sponsoredPeer)` -> `void`
+- `seenSponsoredPeer(TLGen_SponsoredPeer sponsoredPeer)` -> `void`
 - `setDelegate(DialogsSearchAdapterDelegate delegate)` -> `void`
 - `setFilterDialogIds(ArrayList<Long> filterDialogIds)` -> `void`
 - `setFiltersDelegate(FilteredSearchView.Delegate filtersDelegate, boolean update)` -> `void`
@@ -576,12 +590,12 @@
 - `didReceivedNotification(int id, int account, final Object... args)` -> `void`
 - `doSomeStickersAction()` -> `void`
 - `getBotCaption()` -> `String`
-- `getBotContextSwitch()` -> `TLRPC.TL_inlineBotSwitchPM`
-- `getBotWebViewSwitch()` -> `TLRPC.TL_inlineBotWebView`
+- `getBotContextSwitch()` -> `TLGen_InlineBotSwitchPM`
+- `getBotWebViewSwitch()` -> `TLGen_InlineBotWebView`
 - `getContextBotId()` -> `long`
 - `getContextBotName()` -> `String`
-- `getContextBotUser()` -> `TLRPC.User`
-- `getFoundContextBot()` -> `TLRPC.User`
+- `getContextBotUser()` -> `TLGen_User`
+- `getFoundContextBot()` -> `TLGen_User`
 - `getHashtagHint()` -> `String`
 - `getItem(int i)` -> `Object`
 - `getItemCount()` -> `int`
@@ -592,7 +606,7 @@
 - `getLastItemCount()` -> `int`
 - `getResultLength()` -> `int`
 - `getResultStartPosition()` -> `int`
-- `getSearchResultBotContext()` -> `ArrayList<TLRPC.BotInlineResult>`
+- `getSearchResultBotContext()` -> `ArrayList<TLGen_BotInlineResult>`
 - `isBannedInline()` -> `boolean`
 - `isBotCommands()` -> `boolean`
 - `isBotContext()` -> `boolean`
@@ -612,9 +626,9 @@
 - `setAllowBots(boolean allowBots)` -> `void`
 - `setAllowChats(boolean allowChats)` -> `void`
 - `setAllowStickers(boolean allowStickers)` -> `void`
-- `setBotInfo(LongSparseArray<TL_bots.BotInfo> info)` -> `void`
+- `setBotInfo(LongSparseArray<TLGen_BotInfo> info)` -> `void`
 - `setBotsCount(int count)` -> `void`
-- `setChatInfo(TLRPC.ChatFull chatInfo)` -> `void`
+- `setChatInfo(TLGen_ChatFull chatInfo)` -> `void`
 - `setDialogId(long dialogId)` -> `void`
 - `setIsReversed(boolean isReversed)` -> `void`
 - `setNeedBotContext(boolean value)` -> `void`
@@ -622,11 +636,11 @@
 - `setParentFragment(ChatActivity fragment)` -> `void`
 - `setSearchInDialogs(boolean searchInDailogs)` -> `void`
 - `setSearchingMentions(boolean value)` -> `void`
-- `setUserOrChat(TLRPC.User user, TLRPC.Chat chat)` -> `void`
+- `setUserOrChat(TLGen_User user, TLGen_Chat chat)` -> `void`
 
 ## `org.telegram.ui.Adapters.MentionsAdapter$HashtagHint`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(int type, String hashtag, TLRPC.Chat chat)` -> `void`
+- `set(int type, String hashtag, TLGen_Chat chat)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Adapters.MessagesSearchAdapter`
@@ -693,7 +707,7 @@
 - `unloadRecentHashtags()` -> `void`
 
 ## `org.telegram.ui.Adapters.SearchAdapterHelper$SearchAdapterHelperDelegate`
-- `getExcludeCallParticipants()` -> `default LongSparseArray<TLRPC.GroupCallParticipant>`
+- `getExcludeCallParticipants()` -> `default LongSparseArray<TLGen_GroupCallParticipant>`
 - `onSetHashtags(ArrayList<HashtagObject> arrayList, HashMap<String, HashtagObject> hashMap)` -> `default void`
 
 ## `org.telegram.ui.ArticleViewer`
@@ -722,7 +736,7 @@
 - `getResources()` -> `Resources`
 - `getResourcesProvider()` -> `Theme.ResourcesProvider`
 - `static getText(IArticleViewer parent, WebpageAdapter adapter, View parentView, TL_iv.RichText parentRichText, TL_iv.RichText richText, TL_iv.PageBlock parentBlock, int maxWidth)` -> `CharSequence`
-- `static getText(IArticleViewer parent, TLRPC.WebPage page, View parentView, TL_iv.RichText parentRichText, TL_iv.RichText richText, TL_iv.PageBlock parentBlock, int maxWidth)` -> `CharSequence`
+- `static getText(IArticleViewer parent, TLGen_WebPage page, View parentView, TL_iv.RichText parentRichText, TL_iv.RichText richText, TL_iv.PageBlock parentBlock, int maxWidth)` -> `CharSequence`
 - `getTextColor()` -> `int`
 - `static getTextFlags(TL_iv.RichText richText)` -> `int`
 - `static getTextPaint(IArticleViewer parent, TL_iv.RichText parentRichText, TL_iv.RichText richText, TL_iv.PageBlock parentBlock)` -> `TextPaint`
@@ -735,11 +749,11 @@
 - `isLastArticle()` -> `boolean`
 - `static isListItemBlock(TL_iv.PageBlock block)` -> `boolean`
 - `isVisible()` -> `boolean`
-- `static joinChannel(int currentAccount, final BlockChannelCell cell, final TLRPC.Chat channel)` -> `void`
+- `static joinChannel(int currentAccount, final BlockChannelCell cell, final TLGen_Chat channel)` -> `void`
 - `static makeSheet(BaseFragment fragment)` -> `ArticleViewer`
 - `open(MessageObject messageObject)` -> `boolean`
-- `open(MessageObject messageObject, TLRPC.WebPage webpage)` -> `boolean`
-- `open(TLRPC.TL_webPage webpage, String url)` -> `boolean`
+- `open(MessageObject messageObject, TLGen_WebPage webpage)` -> `boolean`
+- `open(TLGen_WebPage_webPage webpage, String url)` -> `boolean`
 - `open(String url)` -> `boolean`
 - `open(String url, Browser.Progress progress)` -> `boolean`
 - `openBookmark(String link)` -> `void`
@@ -1061,7 +1075,7 @@
 - `setBlock(TL_iv.pageBlockSubtitle block)` -> `void`
 
 ## `org.telegram.ui.ArticleViewer$BlockTableCell`
-- `createTextLayout(TL_iv.pageTableCell cell, int maxWidth)` -> `DrawingText`
+- `createTextLayout(TLGen_PageTableCell cell, int maxWidth)` -> `DrawingText`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `fillTextLayoutBlocks(ArrayList<TextSelectionHelper.TextLayoutBlock> blocks)` -> `void`
 - `getHalfLinePaint()` -> `Paint`
@@ -1287,18 +1301,18 @@
 
 ## `org.telegram.ui.ArticleViewer$WebPageUtils`
 - `static getDocumentWithId(TLObject page, long id)` -> `TLRPC.Document`
-- `static getDocumentWithId(TL_iv.RichMessage richMessage, long id)` -> `TLRPC.Document`
-- `static getDocumentWithId(TLRPC.WebPage page, long id)` -> `TLRPC.Document`
+- `static getDocumentWithId(TLGen_RichMessage richMessage, long id)` -> `TLRPC.Document`
+- `static getDocumentWithId(TLGen_WebPage page, long id)` -> `TLRPC.Document`
 - `static getMedia(TLObject page, TL_iv.PageBlock block)` -> `TLObject`
-- `static getMedia(TL_iv.RichMessage page, TL_iv.PageBlock block)` -> `TLObject`
-- `static getMedia(TLRPC.WebPage page, TL_iv.PageBlock block)` -> `TLObject`
+- `static getMedia(TLGen_RichMessage page, TL_iv.PageBlock block)` -> `TLObject`
+- `static getMedia(TLGen_WebPage page, TL_iv.PageBlock block)` -> `TLObject`
 - `static getMediaFile(TLObject page, TL_iv.PageBlock block)` -> `File`
-- `static getMediaFile(TLRPC.WebPage page, TL_iv.PageBlock block)` -> `File`
-- `static getMediaFile(TL_iv.RichMessage page, TL_iv.PageBlock block)` -> `File`
+- `static getMediaFile(TLGen_WebPage page, TL_iv.PageBlock block)` -> `File`
+- `static getMediaFile(TLGen_RichMessage page, TL_iv.PageBlock block)` -> `File`
 - `static getPhotoWithId(TLObject page, long id)` -> `TLRPC.Photo`
-- `static getPhotoWithId(TL_iv.RichMessage page, long id)` -> `TLRPC.Photo`
-- `static getPhotoWithId(TL_iv.Page page, long id)` -> `TLRPC.Photo`
-- `static getPhotoWithId(TLRPC.WebPage page, long id)` -> `TLRPC.Photo`
+- `static getPhotoWithId(TLGen_RichMessage page, long id)` -> `TLRPC.Photo`
+- `static getPhotoWithId(TLGen_Page page, long id)` -> `TLRPC.Photo`
+- `static getPhotoWithId(TLGen_WebPage page, long id)` -> `TLRPC.Photo`
 
 ## `org.telegram.ui.ArticleViewer$WebpageAdapter`
 - `calculateContentHeight()` -> `void`
@@ -1402,10 +1416,10 @@
 - `onReceiveNotification(Object... args)` -> `void`
 
 ## `org.telegram.ui.AvatarPreviewer$Data`
-- `static of(TLRPC.User user, int classGuid, MenuItem... menuItems)` -> `Data`
-- `static of(TLRPC.User user, TLRPC.UserFull userFull, MenuItem... menuItems)` -> `Data`
-- `static of(TLRPC.Chat chat, int classGuid, MenuItem... menuItems)` -> `Data`
-- `static of(TLRPC.Chat chat, TLRPC.ChatFull chatFull, MenuItem... menuItems)` -> `Data`
+- `static of(TLGen_User user, int classGuid, MenuItem... menuItems)` -> `Data`
+- `static of(TLGen_User user, TLGen_UserFull userFull, MenuItem... menuItems)` -> `Data`
+- `static of(TLGen_Chat chat, int classGuid, MenuItem... menuItems)` -> `Data`
+- `static of(TLGen_Chat chat, TLGen_ChatFull chatFull, MenuItem... menuItems)` -> `Data`
 
 ## `org.telegram.ui.AvatarPreviewer$InfoLoadTask`
 - `onResult(B result)` -> `void`
@@ -1446,7 +1460,7 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
-- `setBoostsStatus(TL_stories.TL_premium_boostsStatus boostsStatus)` -> `void`
+- `setBoostsStatus(TLGen_premium_BoostsStatus boostsStatus)` -> `void`
 - `updateRows(boolean animated)` -> `void`
 
 ## `org.telegram.ui.BoostsActivity$HeaderButtonView`
@@ -1487,7 +1501,7 @@
 
 ## `org.telegram.ui.Business.BusinessChatbotController`
 - `static getInstance(int num)` -> `BusinessChatbotController`
-- `getValue()` -> `TL_account.connectedBots`
+- `getValue()` -> `TLGen_account_ConnectedBots`
 - `invalidate(boolean reload)` -> `void`
 - `notifyUpdate()` -> `void`
 
@@ -1516,7 +1530,7 @@
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
-- `static openRenameAlert(Context context, int currentAccount, TL_account.TL_businessChatLink link, Theme.ResourcesProvider resourcesProvider, boolean forceNotAdaptive)` -> `void`
+- `static openRenameAlert(Context context, int currentAccount, TLGen_BusinessChatLink link, Theme.ResourcesProvider resourcesProvider, boolean forceNotAdaptive)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Business.BusinessLinksActivity$BusinessLinkView`
@@ -1530,7 +1544,7 @@
 
 ## `org.telegram.ui.Business.BusinessLinksController`
 - `createEmptyLink()` -> `void`
-- `findLink(String slug)` -> `TL_account.TL_businessChatLink`
+- `findLink(String slug)` -> `TLGen_BusinessChatLink`
 - `static getInstance(int num)` -> `BusinessLinksController`
 - `static stripHttps(String link)` -> `String`
 
@@ -1538,15 +1552,15 @@
 - `doNotExcludeNewChats()` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter, boolean enabled)` -> `void`
-- `getBotInputValue()` -> `TL_account.TL_inputBusinessBotRecipients`
-- `getBotValue()` -> `TL_account.TL_businessBotRecipients`
+- `getBotInputValue()` -> `TLGen_InputBusinessBotRecipients`
+- `getBotValue()` -> `TLGen_BusinessBotRecipients`
 - `getFlags()` -> `int`
-- `getInputValue()` -> `TL_account.TL_inputBusinessRecipients`
-- `getValue()` -> `TL_account.TL_businessRecipients`
+- `getInputValue()` -> `TLGen_InputBusinessRecipients`
+- `getValue()` -> `TLGen_BusinessRecipients`
 - `onClick(UItem item)` -> `boolean`
 - `setExclude(boolean value)` -> `void`
-- `setValue(TL_account.TL_businessRecipients recipients)` -> `void`
-- `setValue(TL_account.TL_businessBotRecipients recipients)` -> `void`
+- `setValue(TLGen_BusinessRecipients recipients)` -> `void`
+- `setValue(TLGen_BusinessBotRecipients recipients)` -> `void`
 - `validate(UniversalRecyclerView listView)` -> `boolean`
 
 ## `org.telegram.ui.Business.ChatbotSheet`
@@ -1587,18 +1601,18 @@
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Business.OpeningHoursActivity`
-- `static adaptWeeklyOpen(ArrayList<TL_account.TL_businessWeeklyOpen> hours, int utc_offset)` -> `ArrayList<TL_account.TL_businessWeeklyOpen>`
+- `static adaptWeeklyOpen(ArrayList<TLGen_BusinessWeeklyOpen> hours, int utc_offset)` -> `ArrayList<TLGen_BusinessWeeklyOpen>`
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `static fromDaysHours(ArrayList<Period>[] days)` -> `ArrayList<TL_account.TL_businessWeeklyOpen>`
-- `static getDaysHours(ArrayList<TL_account.TL_businessWeeklyOpen> hours)` -> `ArrayList<Period>[]`
+- `static fromDaysHours(ArrayList<Period>[] days)` -> `ArrayList<TLGen_BusinessWeeklyOpen>`
+- `static getDaysHours(ArrayList<TLGen_BusinessWeeklyOpen> hours)` -> `ArrayList<Period>[]`
 - `getListViewForSimpleGlass()` -> `RecyclerListView`
-- `static is24x7(TL_account.TL_businessWorkHours hours)` -> `boolean`
+- `static is24x7(TLGen_BusinessWorkHours hours)` -> `boolean`
 - `static isFull(ArrayList<Period> periods)` -> `boolean`
 - `isSupportEdgeToEdge()` -> `boolean`
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
-- `static toString(int currentAccount, TLRPC.User user, TL_account.TL_businessWorkHours business_work_hours)` -> `String`
+- `static toString(int currentAccount, TLGen_User user, TLGen_BusinessWorkHours business_work_hours)` -> `String`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Business.OpeningHoursActivity$Period`
@@ -1678,13 +1692,13 @@
 - `whenSelected(Utilities.Callback<String> selected)` -> `TimezoneSelector`
 
 ## `org.telegram.ui.Business.TimezonesController`
-- `findTimezone(String id)` -> `TLRPC.TL_timezone`
+- `findTimezone(String id)` -> `TLGen_Timezone`
 - `static getInstance(int num)` -> `TimezonesController`
 - `getSystemTimezoneId()` -> `String`
-- `getTimezoneName(TLRPC.TL_timezone timezone, boolean withOffset)` -> `String`
+- `getTimezoneName(TLGen_Timezone timezone, boolean withOffset)` -> `String`
 - `getTimezoneName(String id, boolean withOffset)` -> `String`
-- `getTimezoneOffsetName(TLRPC.TL_timezone timezone)` -> `String`
-- `getTimezones()` -> `ArrayList<TLRPC.TL_timezone>`
+- `getTimezoneOffsetName(TLGen_Timezone timezone)` -> `String`
+- `getTimezones()` -> `ArrayList<TLGen_Timezone>`
 
 ## `org.telegram.ui.CacheChatsExceptionsFragment`
 - `createView(Context context)` -> `View`
@@ -1936,12 +1950,12 @@
 - `setObject(TLObject object)` -> `void`
 
 ## `org.telegram.ui.Cells.AdminedChannelCell`
-- `getCurrentChannel()` -> `TLRPC.Chat`
+- `getCurrentChannel()` -> `TLGen_Chat`
 - `getDeleteButton()` -> `ImageView`
 - `getNameTextView()` -> `SimpleTextView`
 - `getStatusTextView()` -> `SimpleTextView`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setChannel(TLRPC.Chat channel, boolean last)` -> `void`
+- `setChannel(TLGen_Chat channel, boolean last)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `update()` -> `void`
 - `updateColors()` -> `void`
@@ -1981,7 +1995,6 @@
 ## `org.telegram.ui.Cells.BaseCell`
 - `getBoundsLeft()` -> `int`
 - `getBoundsRight()` -> `int`
-- `invalidateLite()` -> `void`
 - `onLongPress()` -> `boolean`
 - `static setDrawableBounds(Drawable drawable, int x, int y)` -> `void`
 - `static setDrawableBounds(Drawable drawable, float x, float y)` -> `void`
@@ -1995,9 +2008,6 @@
 
 ## `org.telegram.ui.Cells.BaseCell$CheckForTap`
 - `run()` -> `void`
-
-## `org.telegram.ui.Cells.BaseCell$RippleDrawableSafe`
-- `draw(@NonNull Canvas canvas)` -> `void`
 
 ## `org.telegram.ui.Cells.BotAskCell`
 - `getSideMenuWidth()` -> `int`
@@ -2017,7 +2027,7 @@
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 
 ## `org.telegram.ui.Cells.BotButton`
-- `draw(Canvas canvas, RectF rect, boolean drawProgress, boolean drawBuyCard, boolean compact, Theme.ResourcesProvider resourcesProvider)` -> `boolean`
+- `draw(Canvas canvas, RectF rect, boolean drawProgress, boolean drawBuyCard, boolean compact, Theme.ResourcesProvider resourcesProvider, ServiceFill serviceFill)` -> `boolean`
 - `getPressScale()` -> `float`
 - `setPressed(boolean pressed)` -> `void`
 
@@ -2034,7 +2044,7 @@
 - `setAnimating(boolean animating)` -> `void`
 - `setDelegate(BotHelpCellDelegate botHelpCellDelegate)` -> `void`
 - `setText(boolean bot, String text)` -> `void`
-- `setText(boolean bot, long botId, String text, TLObject imageOrAnimation, TL_bots.BotInfo botInfo, String managerBotName)` -> `void`
+- `setText(boolean bot, long botId, String text, TLObject imageOrAnimation, TLGen_BotInfo botInfo, String managerBotName)` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Cells.BotHelpCell$BotIntroDrawable`
@@ -2077,54 +2087,76 @@
 - `static height()` -> `int`
 
 ## `org.telegram.ui.Cells.ChatActionCell`
-- `animateWalletActionHighlight()` -> `void`
+- `areSpoilersSuppressed()` -> `boolean`
+- `bindCard(@NonNull MessageObject messageObject, boolean ownKind, boolean messageIdChanged)` -> `void`
+- `buildCard(@Nullable CharSequence text)` -> `void`
+- `cardReplacesText()` -> `boolean`
+- `static create(@NonNull Context context, @NonNull ChatItemType type, boolean canDrawInParent, @Nullable Theme.ResourcesProvider resourcesProvider)` -> `ChatActionCell`
+- `createTextLayout(@NonNull CharSequence text, @NonNull TextPaint paint, int maxWidth)` -> `StaticLayout`
 - `didPressReactionFromLayout(TLRPC.ReactionCount reaction, boolean longpress, float x, float y)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `drawBackground(Canvas canvas, boolean fromParent)` -> `void`
-- `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
+- `drawCard(@NonNull Canvas canvas)` -> `void`
+- `drawCardBackground(@NonNull Canvas canvas, @NonNull Paint background, boolean fromParent)` -> `void`
+- `drawCardOutbounds(@NonNull Canvas canvas)` -> `void`
 - `drawOutboundsContent(Canvas canvas)` -> `void`
 - `drawReactions(Canvas canvas, boolean fromParent, Integer only)` -> `void`
 - `drawReactionsLayout(Canvas canvas, boolean fromParent, Integer only)` -> `void`
 - `drawReactionsLayoutOverlay(Canvas canvas, boolean fromParent)` -> `void`
 - `drawScrimReaction(Canvas canvas, Integer scrimViewReaction, float progress, boolean direction)` -> `void`
 - `drawScrimReactionPreview(View view, Canvas canvas, int offset, Integer scrimViewReaction, float progress)` -> `void`
+- `getAdaptiveEmojiColorFilter(int color)` -> `ColorFilter`
+- `getBackgroundBox(int top)` -> `RectF`
 - `getBoundsLeft()` -> `int`
 - `getBoundsRight()` -> `int`
+- `getCardExtraHeight()` -> `int`
+- `getCardText(@NonNull MessageObject messageObject)` -> `CharSequence`
+- `getCurrentAccount()` -> `int`
 - `getCustomDate()` -> `int`
 - `getDelegate()` -> `ChatActionCellDelegate`
 - `getDeltaBottom()` -> `float`
 - `getDeltaLeft()` -> `float`
 - `getDeltaRight()` -> `float`
 - `getDeltaTop()` -> `float`
+- `getItemType()` -> `ChatItemType`
+- `getLayoutWidth()` -> `int`
 - `getMessageObject()` -> `MessageObject`
-- `getObserverTag()` -> `int`
 - `getPhotoImage()` -> `ImageReceiver`
+- `getPillLeft()` -> `int`
+- `getPillRight()` -> `int`
 - `getReactionButton(ReactionsLayoutInBubble.VisibleReaction visibleReaction)` -> `ReactionsLayoutInBubble.ReactionButton`
 - `getReactionsLayout()` -> `ReactionsLayoutInBubble`
+- `getResourcesProvider()` -> `Theme.ResourcesProvider`
+- `getServicePaint(ServiceType type, float alpha)` -> `Paint`
+- `getTextBottom()` -> `int`
+- `getTextHeight()` -> `int`
+- `getTextLayoutPaint()` -> `TextPaint`
+- `getTextMaxWidth(int maxWidth)` -> `int`
+- `getTextTopOffset()` -> `int`
+- `getTextWidth()` -> `int`
+- `getTextY()` -> `int`
 - `getThemedPaint(String paintKey)` -> `Paint`
 - `getTransitionParams()` -> `TransitionParams`
-- `getWalletSlidingOffset()` -> `float`
-- `hasGradientService()` -> `boolean`
 - `invalidate()` -> `void`
 - `invalidate(Rect dirty)` -> `void`
 - `invalidate(int l, int t, int r, int b)` -> `void`
 - `invalidateOutbounds()` -> `void`
+- `invalidateTextLayout()` -> `void`
 - `isCellAttachedToWindow()` -> `boolean`
 - `isFloating()` -> `boolean`
-- `measuredWidth()` -> `int`
+- `isVisiblePart(float visibleTop, float tx, int parentH)` -> `boolean`
+- `measureCard()` -> `int`
 - `onAttachedToWindow()` -> `void`
+- `onCardTouchEvent(@NonNull MotionEvent event, boolean afterReactions)` -> `boolean`
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
-- `onFailedDownload(String fileName, boolean canceled)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onLongPress()` -> `boolean`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `onProgressDownload(String fileName, long downloadSize, long totalSize)` -> `void`
-- `onProgressUpload(String fileName, long downloadSize, long totalSize, boolean isEncrypted)` -> `void`
-- `onSuccessDownload(String fileName)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `playWalletReceiveAnimation(float visibleTop, float visibleBottom, Runnable onEnd)` -> `boolean`
+- `prepareCardMeasure()` -> `void`
+- `setAlwaysVisibleToUser(boolean alwaysVisibleToUser)` -> `void`
 - `setCustomDate(int date, boolean scheduled, boolean inLayout)` -> `void`
 - `setCustomText(CharSequence text)` -> `void`
 - `setDelegate(ChatActionCellDelegate delegate)` -> `void`
@@ -2135,16 +2167,17 @@
 - `setMessageObject(MessageObject messageObject)` -> `void`
 - `setMessageObject(MessageObject messageObject, boolean force)` -> `void`
 - `setOnActionClickListener(@Nullable OnClickListener l)` -> `void`
-- `setOverrideColor(int background, int text)` -> `void`
+- `setOverrideBackgroundColor(int colorKey)` -> `void`
 - `setOverrideTextMaxWidth(int width)` -> `void`
+- `setPaintsOverride(@Nullable PaintsOverride paintsOverride)` -> `void`
 - `setScrimReaction(Integer scrimViewReaction)` -> `void`
+- `setServiceFillOrigin(float dx, float dy)` -> `void`
 - `setShowTopic(boolean show)` -> `void`
 - `setSpoilersSuppressed(boolean s)` -> `void`
 - `setVisiblePart(float visibleTop, int parentH)` -> `void`
 - `setVisiblePart(float visibleTop, float tx, int parentH, float dimAmount)` -> `void`
-- `setWalletSlidingOffset(float offset)` -> `void`
 - `showingCancelButton()` -> `boolean`
-- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+- `showsOwnKind()` -> `boolean`
 
 ## `org.telegram.ui.Cells.ChatActionCell$ChatActionCellDelegate`
 - `didClickButton(ChatActionCell cell)` -> `default void`
@@ -2159,15 +2192,11 @@
 - `forceUpdate(ChatActionCell cell, boolean anchorScroll)` -> `default void`
 - `getBaseFragment()` -> `default BaseFragment`
 - `getTopicId()` -> `default long`
-- `needOpenInviteLink(TLRPC.TL_chatInviteExported invite)` -> `default void`
+- `needOpenInviteLink(TLGen_ExportedChatInvite invite)` -> `default void`
 - `needOpenUserProfile(long uid)` -> `default void`
 - `needShowEffectOverlay(ChatActionCell cell, TLRPC.Document document, TLRPC.VideoSize videoSize)` -> `default void`
 - `onTopicClick(ChatActionCell cell)` -> `default void`
-
-## `org.telegram.ui.Cells.ChatActionCell$TextLayout`
-- `attach()` -> `void`
-- `detach()` -> `void`
-- `setText(CharSequence text, TextPaint textPaint, int width)` -> `void`
+- `rebindCell(ChatActionCell cell)` -> `default void`
 
 ## `org.telegram.ui.Cells.ChatActionCell$TransitionParams`
 - `animateChange()` -> `boolean`
@@ -2175,6 +2204,10 @@
 - `recordDrawingState()` -> `void`
 - `resetAnimation()` -> `void`
 - `supportChangeAnimation()` -> `boolean`
+
+## `org.telegram.ui.Cells.ChatCells`
+- `static getReactionsLayout(View view)` -> `ReactionsLayoutInBubble`
+- `static setShowTopic(View view, boolean show)` -> `void`
 
 ## `org.telegram.ui.Cells.ChatListCell`
 - `didSelectChatType(boolean threeLines)` -> `void`
@@ -2186,9 +2219,9 @@
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 
 ## `org.telegram.ui.Cells.ChatLoadingCell`
-- `applyServiceShaderMatrix()` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setProgressVisible(boolean value)` -> `void`
+- `setServicePosition()` -> `void`
 - `setVisiblePart(float viewTop, int backgroundHeight)` -> `void`
 - `updateColors()` -> `void`
 
@@ -2294,15 +2327,15 @@
 
 ## `org.telegram.ui.Cells.ContextLinkCell`
 - `allowButtonBounce(boolean allow)` -> `void`
-- `getBotInlineResult()` -> `TLRPC.BotInlineResult`
+- `getBotInlineResult()` -> `TLGen_BotInlineResult`
 - `getDate()` -> `int`
 - `getDocument()` -> `TLRPC.Document`
-- `getInlineBot()` -> `TLRPC.User`
+- `getInlineBot()` -> `TLGen_User`
 - `getMessageObject()` -> `MessageObject`
 - `getObserverTag()` -> `int`
 - `getParentObject()` -> `Object`
 - `getPhotoImage()` -> `ImageReceiver`
-- `getResult()` -> `TLRPC.BotInlineResult`
+- `getResult()` -> `TLGen_BotInlineResult`
 - `isCanPreviewGif()` -> `boolean`
 - `isGif()` -> `boolean`
 - `isSticker()` -> `boolean`
@@ -2323,8 +2356,8 @@
 - `setGif(TLRPC.Document document, boolean divider)` -> `void`
 - `setGif(TLRPC.Document document, Object parent, int date, boolean divider)` -> `void`
 - `setIsKeyboard(boolean value)` -> `void`
-- `setLink(TLRPC.BotInlineResult contextResult, TLRPC.User bot, boolean media, boolean divider, boolean shadow)` -> `void`
-- `setLink(TLRPC.BotInlineResult contextResult, TLRPC.User bot, boolean media, boolean divider, boolean shadow, boolean forceGif)` -> `void`
+- `setLink(TLGen_BotInlineResult contextResult, TLGen_User bot, boolean media, boolean divider, boolean shadow)` -> `void`
+- `setLink(TLGen_BotInlineResult contextResult, TLGen_User bot, boolean media, boolean divider, boolean shadow, boolean forceGif)` -> `void`
 - `setPressed(boolean pressed)` -> `void`
 - `setScaled(boolean value)` -> `void`
 - `showingBitmap()` -> `boolean`
@@ -2344,7 +2377,7 @@
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setDialogSelected(boolean value)` -> `void`
-- `setRecentMeUrl(TLRPC.RecentMeUrl url)` -> `void`
+- `setRecentMeUrl(TLGen_RecentMeUrl url)` -> `void`
 
 ## `org.telegram.ui.Cells.DialogRadioCell`
 - `isChecked()` -> `boolean`
@@ -2374,7 +2407,7 @@
 - `clear()` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `setAvatars(int currentAccount, ArrayList<TLRPC.User> users)` -> `void`
+- `setAvatars(int currentAccount, ArrayList<TLGen_User> users)` -> `void`
 - `setCompact(boolean compact)` -> `void`
 - `setOnClickListener(@Nullable OnClickListener l)` -> `void`
 - `setOnCloseListener(OnClickListener closeListener)` -> `void`
@@ -2451,7 +2484,7 @@
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `FeedCategoriesCell`
 - `equals(UItem a, UItem b)` -> `boolean`
 - `isClickable()` -> `boolean`
-- `static of(ArrayList<TL_feed.InterestCategory> categories, HashSet<Integer> selected, Utilities.Callback<Integer> onSelect)` -> `UItem`
+- `static of(ArrayList<TLGen_feed_InterestCategory> categories, HashSet<Integer> selected, Utilities.Callback<Integer> onSelect)` -> `UItem`
 
 ## `org.telegram.ui.Cells.FeedItemCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -2601,9 +2634,9 @@
 
 ## `org.telegram.ui.Cells.GroupMedia$GroupedMessages`
 - `calculate()` -> `void`
-- `findMediaWithFlags(int flags)` -> `TLRPC.MessageExtendedMedia`
+- `findMediaWithFlags(int flags)` -> `TLGen_MessageExtendedMedia`
 - `getHeight()` -> `float`
-- `getPosition(TLRPC.MessageExtendedMedia media)` -> `GroupedMessagePosition`
+- `getPosition(TLGen_MessageExtendedMedia media)` -> `GroupedMessagePosition`
 - `getWidth()` -> `int`
 
 ## `org.telegram.ui.Cells.GroupMedia$GroupedMessages$TransitionParams`
@@ -2619,7 +2652,7 @@
 - `onSuccessDownload(String fileName)` -> `void`
 - `setIcon(int icon)` -> `void`
 - `setTime(int time)` -> `void`
-- `updateMedia(TLRPC.MessageExtendedMedia media, MessageObject msg)` -> `void`
+- `updateMedia(TLGen_MessageExtendedMedia media, MessageObject msg)` -> `void`
 
 ## `org.telegram.ui.Cells.HashtagSearchCell`
 - `onDraw(Canvas canvas)` -> `void`
@@ -2716,11 +2749,11 @@
 
 ## `org.telegram.ui.Cells.MemberRequestCell`
 - `getAvatarImageView()` -> `BackupImageView`
-- `getImporter()` -> `TLRPC.TL_chatInviteImporter`
+- `getImporter()` -> `TLGen_ChatInviteImporter`
 - `getStatus()` -> `String`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setData(LongSparseArray<TLRPC.User> users, TLRPC.TL_chatInviteImporter importer, boolean isNeedDivider)` -> `void`
+- `setData(LongSparseArray<TLGen_User> users, TLGen_ChatInviteImporter importer, boolean isNeedDivider)` -> `void`
 
 ## `org.telegram.ui.Cells.MentionCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -2731,13 +2764,240 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `resetEmojiSuggestion()` -> `void`
-- `setBotCommand(String command, String help, TLRPC.User user, boolean ephemeral)` -> `void`
-- `setChat(TLRPC.Chat chat)` -> `void`
+- `setBotCommand(String command, String help, TLGen_User user, boolean ephemeral)` -> `void`
+- `setChat(TLGen_Chat chat)` -> `void`
 - `setDivider(boolean enabled)` -> `void`
 - `setEmojiSuggestion(MediaDataController.KeywordResult suggestion)` -> `void`
 - `setIsDarkTheme(boolean isDarkTheme)` -> `void`
 - `setText(String text)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.ActionCardLayout`
+- `drawBackground(@NonNull Canvas canvas, @NonNull RectF rect, @NonNull Paint background, @Nullable Paint dim)` -> `default void`
+- `drawOutbounds(@NonNull Canvas canvas)` -> `default void`
+- `getBackgroundRect(@NonNull RectF rect)` -> `default void`
+- `getBottomPadding()` -> `default int`
+- `getTop(int textBottom)` -> `default float`
+- `replacesText()` -> `default boolean`
+
+## `org.telegram.ui.Cells.Messages.ButtonCardActionLayout`
+- `adjustTextWidth(CharSequence text, int textWidth)` -> `int`
+- `attach()` -> `void`
+- `catchesAllTouches()` -> `boolean`
+- `createGiftPremiumLayouts(CharSequence title, CharSequence subtitle, CharSequence releasedBy, CharSequence text, boolean allowCollapsing, CharSequence button, int ribbonTextDp, CharSequence ribbon, int width, boolean buttonClickableAsImage, boolean hideImage)` -> `void`
+- `detach()` -> `void`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `drawBackground(@NonNull Canvas canvas, @NonNull RectF rect, @NonNull Paint background, @Nullable Paint dim)` -> `void`
+- `drawBotButtons(@NonNull Canvas canvas)` -> `void`
+- `drawMainText(@NonNull Canvas canvas, @NonNull MessageObject messageObject, float x, float y)` -> `boolean`
+- `drawPictureImage(@NonNull Canvas canvas, @NonNull MessageObject messageObject)` -> `void`
+- `drawPictureOverlay(@NonNull Canvas canvas, @NonNull MessageObject messageObject)` -> `void`
+- `getBackgroundRect(@NonNull RectF rect)` -> `void`
+- `getBottomPadding()` -> `int`
+- `getButtonRect()` -> `RectF`
+- `getHeight()` -> `float`
+- `getImageSize(@NonNull MessageObject messageObject)` -> `int`
+- `getPictureRadius()` -> `int`
+- `getPictureShiftX()` -> `float`
+- `getRectScale(@NonNull MessageObject messageObject)` -> `float`
+- `getTextInset()` -> `int`
+- `getTextSizePx()` -> `float`
+- `getTitleSizeDp()` -> `int`
+- `getTop(int textBottom)` -> `float`
+- `getWidth()` -> `float`
+- `insetsPicture()` -> `boolean`
+- `measure(int textY, int textHeight)` -> `void`
+- `measureLayoutWidth(Layout layout)` -> `float`
+- `onExtraTouch(float x, float y, @NonNull MotionEvent event)` -> `boolean`
+- `onTouchEvent(float viewX, float viewY, @NonNull MotionEvent event)` -> `boolean`
+- `prepareMeasure()` -> `void`
+- `replacesText()` -> `boolean`
+- `reservesButtonSpace()` -> `boolean`
+- `set(@NonNull MessageObject messageObject, boolean messageIdChanged)` -> `void`
+- `setCardBackground(@NonNull TL_stars.StarGift gift)` -> `void`
+- `setGiftDocument(@NonNull MessageObject messageObject, @NonNull TLRPC.Document document, @Nullable Object parentObject)` -> `void`
+- `setOrigin(float x, float y)` -> `void`
+- `showingCancelButton()` -> `boolean`
+- `sizeCard(@NonNull MessageObject messageObject)` -> `void`
+- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.ButtonCardActionLayout$TextLayout`
+- `attach()` -> `void`
+- `detach()` -> `void`
+- `setText(CharSequence text, TextPaint textPaint, int width)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.ChatBirthdayActionCell`
+- `bindCardLayout(@NonNull MessageObject messageObject, boolean messageIdChanged)` -> `ActionCardLayout`
+- `getItemType()` -> `ChatItemType`
+
+## `org.telegram.ui.Cells.Messages.ChatButtonCardActionCell`
+- `bindCard(@NonNull MessageObject messageObject, boolean ownKind, boolean messageIdChanged)` -> `void`
+- `bindCardLayout(@NonNull MessageObject messageObject, boolean messageIdChanged)` -> `ActionCardLayout`
+- `buildCard(@Nullable CharSequence text)` -> `void`
+- `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
+- `drawOutboundsContent(Canvas canvas)` -> `void`
+- `getBounce()` -> `ButtonBounce`
+- `getDimPaint()` -> `Paint`
+- `getPhotoImage()` -> `ImageReceiver`
+- `measureCard()` -> `int`
+- `onAttachedToWindow()` -> `void`
+- `onCardTouchEvent(@NonNull MotionEvent event, boolean afterReactions)` -> `boolean`
+- `onDetachedFromWindow()` -> `void`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `placeCard()` -> `void`
+- `prepareCardMeasure()` -> `void`
+- `showingCancelButton()` -> `boolean`
+- `startCardLongPress()` -> `void`
+- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.ChatCardActionCell`
+- `bindCard(@NonNull MessageObject messageObject, boolean ownKind, boolean messageIdChanged)` -> `void`
+- `cardReplacesText()` -> `boolean`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `drawCard(@NonNull Canvas canvas)` -> `void`
+- `drawCardBackground(@NonNull Canvas canvas, @NonNull Paint background, boolean fromParent)` -> `void`
+- `drawCardOutbounds(@NonNull Canvas canvas)` -> `void`
+- `getBoundsLeft()` -> `int`
+- `getBoundsRight()` -> `int`
+- `measureCard()` -> `int`
+- `onAttachedToWindow()` -> `void`
+- `onCardTouchEvent(@NonNull MotionEvent event, boolean afterReactions)` -> `boolean`
+- `onDetachedFromWindow()` -> `void`
+- `placeCard()` -> `void`
+- `setCard(@Nullable ActionCardLayout card)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.ChatItemType`
+- `static actionCard(@NonNull MessageObject messageObject)` -> `ChatItemType`
+- `static of(int viewType)` -> `ChatItemType`
+- `static of(@NonNull MessageObject messageObject)` -> `ChatItemType`
+- `viewType()` -> `int`
+
+## `org.telegram.ui.Cells.Messages.ChatNoticeActionCell`
+- `createButtonCard()` -> `ButtonCardActionLayout`
+- `getItemType()` -> `ChatItemType`
+- `onAttachedToWindow()` -> `void`
+- `setMessageObject(MessageObject messageObject, boolean force)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.ChatOfferActionCell`
+- `createButtonCard()` -> `ButtonCardActionLayout`
+- `getItemType()` -> `ChatItemType`
+- `getTextLayoutPaint()` -> `TextPaint`
+
+## `org.telegram.ui.Cells.Messages.ChatPhotoActionCell`
+- `bindCard(@NonNull MessageObject messageObject, boolean ownKind, boolean messageIdChanged)` -> `void`
+- `buildCard(@Nullable CharSequence text)` -> `void`
+- `drawCard(@NonNull Canvas canvas)` -> `void`
+- `getBoundsLeft()` -> `int`
+- `getBoundsRight()` -> `int`
+- `getCardExtraHeight()` -> `int`
+- `getItemType()` -> `ChatItemType`
+- `getObserverTag()` -> `int`
+- `getPhotoImage()` -> `ImageReceiver`
+- `onAttachedToWindow()` -> `void`
+- `onCardTouchEvent(@NonNull MotionEvent event, boolean afterReactions)` -> `boolean`
+- `onDetachedFromWindow()` -> `void`
+- `onFailedDownload(String fileName, boolean canceled)` -> `void`
+- `onProgressDownload(String fileName, long downloadSize, long totalSize)` -> `void`
+- `onProgressUpload(String fileName, long downloadSize, long totalSize, boolean isEncrypted)` -> `void`
+- `onSuccessDownload(String fileName)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.ChatPostApprovalActionCell`
+- `createTextLayout(@NonNull CharSequence text, @NonNull TextPaint paint, int maxWidth)` -> `StaticLayout`
+- `drawCard(@NonNull Canvas canvas)` -> `void`
+- `getBackgroundBox(int top)` -> `RectF`
+- `getCardExtraHeight()` -> `int`
+- `getItemType()` -> `ChatItemType`
+- `getTextLayoutPaint()` -> `TextPaint`
+- `getTextMaxWidth(int maxWidth)` -> `int`
+- `getTextTopOffset()` -> `int`
+- `static replaceTermsEmoji(@NonNull CharSequence text, @NonNull TextPaint paint)` -> `CharSequence`
+
+## `org.telegram.ui.Cells.Messages.ChatWalletActionCell`
+- `animateWalletActionHighlight()` -> `void`
+- `bindCard(@NonNull MessageObject messageObject, boolean ownKind, boolean messageIdChanged)` -> `void`
+- `bindCardLayout(@NonNull MessageObject messageObject, boolean messageIdChanged)` -> `ActionCardLayout`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `drawCard(@NonNull Canvas canvas)` -> `void`
+- `getCardExtraHeight()` -> `int`
+- `getCardText(@NonNull MessageObject messageObject)` -> `CharSequence`
+- `getItemType()` -> `ChatItemType`
+- `getWalletSlidingOffset()` -> `float`
+- `measureCard()` -> `int`
+- `onAttachedToWindow()` -> `void`
+- `onCardTouchEvent(@NonNull MotionEvent event, boolean afterReactions)` -> `boolean`
+- `onDetachedFromWindow()` -> `void`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `playWalletReceiveAnimation(float visibleTop, float visibleBottom, Runnable onEnd)` -> `boolean`
+- `setMessageObject(MessageObject messageObject, boolean force)` -> `void`
+- `setSpoilersSuppressed(boolean s)` -> `void`
+- `setWalletSlidingOffset(float offset)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.NoticeCardActionLayout`
+- `adjustTextWidth(CharSequence text, int textWidth)` -> `int`
+- `build(CharSequence text)` -> `void`
+- `catchesAllTouches()` -> `boolean`
+- `drawMainText(@NonNull Canvas canvas, @NonNull MessageObject messageObject, float x, float y)` -> `boolean`
+- `drawPictureImage(@NonNull Canvas canvas, @NonNull MessageObject messageObject)` -> `void`
+- `drawPictureOverlay(@NonNull Canvas canvas, @NonNull MessageObject messageObject)` -> `void`
+- `getImageSize(@NonNull MessageObject messageObject)` -> `int`
+- `getPictureRadius()` -> `int`
+- `getPictureShiftX()` -> `float`
+- `getRectScale(@NonNull MessageObject messageObject)` -> `float`
+- `static has(@NonNull MessageObject messageObject)` -> `boolean`
+- `isCardPressable(float x, float y)` -> `boolean`
+- `isNewStyle(@NonNull MessageObject messageObject)` -> `boolean`
+- `isTextFullWidth()` -> `boolean`
+- `onButtonClick(@NonNull MessageObject messageObject, @Nullable ChatActionCell.ChatActionCellDelegate delegate)` -> `void`
+- `onImageClick(@NonNull MessageObject messageObject, @Nullable ChatActionCell.ChatActionCellDelegate delegate)` -> `void`
+- `reservesButtonSpace()` -> `boolean`
+- `setImage(@NonNull MessageObject messageObject, boolean messageIdChanged)` -> `void`
+- `showingCancelButton()` -> `boolean`
+- `sizeCard(@NonNull MessageObject messageObject)` -> `void`
+- `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.OfferCardActionLayout`
+- `build(CharSequence text)` -> `void`
+- `drawBackground(@NonNull Canvas canvas, @NonNull RectF rect, @NonNull Paint background, @Nullable Paint dim)` -> `void`
+- `drawBotButtons(@NonNull Canvas canvas)` -> `void`
+- `drawPictureOverlay(@NonNull Canvas canvas, @NonNull MessageObject messageObject)` -> `void`
+- `getBottomPadding()` -> `int`
+- `getImageSize(@NonNull MessageObject messageObject)` -> `int`
+- `getRectScale(@NonNull MessageObject messageObject)` -> `float`
+- `getTextSizePx()` -> `float`
+- `static has(@NonNull MessageObject messageObject)` -> `boolean`
+- `insetsPicture()` -> `boolean`
+- `isButtonBusy()` -> `boolean`
+- `isCardPressable(float x, float y)` -> `boolean`
+- `isNewStyle(@NonNull MessageObject messageObject)` -> `boolean`
+- `onButtonClick(@NonNull MessageObject messageObject, @Nullable ChatActionCell.ChatActionCellDelegate delegate)` -> `void`
+- `onExtraTouch(float x, float y, @NonNull MotionEvent event)` -> `boolean`
+- `onImageClick(@NonNull MessageObject messageObject, @Nullable ChatActionCell.ChatActionCellDelegate delegate)` -> `void`
+- `reservesButtonSpace()` -> `boolean`
+- `setImage(@NonNull MessageObject messageObject, boolean messageIdChanged)` -> `void`
+- `sizeCard(@NonNull MessageObject messageObject)` -> `void`
+
+## `org.telegram.ui.Cells.Messages.ServiceMessageLayout`
+- `areSpoilersSuppressed()` -> `boolean`
+- `attach(boolean emojiInParent)` -> `void`
+- `buildPathIfDirty(int hostWidth, int centerX)` -> `boolean`
+- `clear()` -> `void`
+- `detach()` -> `void`
+- `drawBackground(@NonNull Canvas canvas, @NonNull Paint background, @Nullable Paint dim)` -> `void`
+- `drawEmoji(@NonNull Canvas canvas, @Nullable ColorFilter emojiColorFilter)` -> `void`
+- `drawText(@NonNull Canvas canvas, boolean drawEmoji, @Nullable ColorFilter emojiColorFilter)` -> `void`
+- `getBottom()` -> `int`
+- `getHeight()` -> `int`
+- `getLayout()` -> `StaticLayout`
+- `getOffsetAt(float px, float py)` -> `int`
+- `getPathTop()` -> `int`
+- `getPillLeft()` -> `int`
+- `getPillRight()` -> `int`
+- `getWidth()` -> `int`
+- `getY()` -> `int`
+- `set(@NonNull StaticLayout layout, @Nullable CharSequence text, int hostWidth, int top, int maxWidth, boolean measure, boolean emojiInParent)` -> `void`
+- `setBox(@NonNull RectF box, float radius)` -> `void`
+- `setSpoilersSuppressed(boolean suppressed)` -> `void`
 
 ## `org.telegram.ui.Cells.PatternCell`
 - `getObserverTag()` -> `int`
@@ -2749,14 +3009,14 @@
 - `onProgressDownload(String fileName, long downloadedSize, long totalSize)` -> `void`
 - `onProgressUpload(String fileName, long uploadedSize, long totalSize, boolean isEncrypted)` -> `void`
 - `onSuccessDownload(String fileName)` -> `void`
-- `setPattern(TLRPC.TL_wallPaper wallPaper)` -> `void`
+- `setPattern(TLGen_WallPaper_wallPaper wallPaper)` -> `void`
 - `updateSelected(boolean animated)` -> `void`
 
 ## `org.telegram.ui.Cells.PaymentInfoCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setInfo(String title, String description, TLRPC.WebDocument photo, String botname, Object parentObject)` -> `void`
+- `setInfo(String title, String description, TLGen_WebDocument photo, String botname, Object parentObject)` -> `void`
 - `setInvoice(TLRPC.TL_messageMediaInvoice invoice, String botname)` -> `void`
-- `setReceipt(TLRPC.PaymentReceipt receipt, String botname)` -> `void`
+- `setReceipt(TLGen_payments_PaymentReceipt receipt, String botname)` -> `void`
 
 ## `org.telegram.ui.Cells.PhotoAttachPermissionCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -2772,6 +3032,7 @@
 - `getGridSquareColor()` -> `int`
 - `getImageView()` -> `BackupImageView`
 - `getPhotoEntry()` -> `MediaController.PhotoEntry`
+- `getPlaceholder()` -> `Drawable`
 - `getScale()` -> `float`
 - `getThemedColor(int key)` -> `int`
 - `getVideoInfoContainer()` -> `View`
@@ -2780,6 +3041,7 @@
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onParentFastScrollFinished()` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
@@ -2787,11 +3049,13 @@
 - `setChecked(int num, boolean checked, boolean animated)` -> `void`
 - `setDelegate(PhotoAttachPhotoCellDelegate delegate)` -> `void`
 - `setFastScrollDelegate(ParentFastScrollDelegate fastScrollDelegate)` -> `void`
+- `setGridSized()` -> `void`
 - `setHasSpoiler(boolean hasSpoiler)` -> `void`
 - `setHasSpoiler(boolean hasSpoiler, Float crossfadeDuration)` -> `void`
 - `setHighQuality(boolean highQuality)` -> `void`
 - `setIsVertical(boolean value)` -> `void`
 - `setItemSize(int size)` -> `void`
+- `setMarkPulse(float pulse)` -> `void`
 - `setNum(int num)` -> `void`
 - `setOnCheckClickListener(OnClickListener onCheckClickListener)` -> `void`
 - `setPhotoEntry(MediaController.PhotoEntry entry, boolean selectedMultiple, boolean needCheckShow, boolean last, boolean allowLivePhotos)` -> `void`
@@ -2799,9 +3063,16 @@
 - `setSquareFilledByGrid(boolean filled)` -> `void`
 - `setStarsPrice(long stars, boolean multiple)` -> `void`
 - `setUnderColor(int color)` -> `void`
+- `setZoomScale(float scale, float markScale)` -> `void`
 - `showCheck(boolean show)` -> `void`
 - `showImage()` -> `void`
 - `startRevealMedia(float x, float y)` -> `void`
+
+## `org.telegram.ui.Cells.PhotoAttachPhotoCell$PlaceholderDrawable`
+- `draw(Canvas canvas)` -> `void`
+- `getOpacity()` -> `int`
+- `setAlpha(int alpha)` -> `void`
+- `setColorFilter(ColorFilter colorFilter)` -> `void`
 
 ## `org.telegram.ui.Cells.PhotoEditRadioCell`
 - `getCurrentColor()` -> `int`
@@ -2917,9 +3188,9 @@
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `openStory(long dialogId, Runnable onDone)` -> `void`
-- `setObject(TLRPC.User user, long date, boolean b)` -> `void`
-- `setUserReaction(TLRPC.User user, TLRPC.Chat chat, TLRPC.Reaction reaction, boolean like, long date, TL_stories.StoryItem storyItem, boolean isForward, boolean dateIsSeen, boolean animated)` -> `void`
-- `setUserReaction(TLRPC.MessagePeerReaction reaction)` -> `void`
+- `setObject(TLGen_User user, long date, boolean b)` -> `void`
+- `setUserReaction(TLGen_User user, TLGen_Chat chat, TLRPC.Reaction reaction, boolean like, long date, TL_stories.StoryItem storyItem, boolean isForward, boolean dateIsSeen, boolean animated)` -> `void`
+- `setUserReaction(TLGen_MessagePeerReaction reaction)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Cells.RecurrentPaymentsAcceptCell`
@@ -2937,6 +3208,9 @@
 - `static make(CharSequence text)` -> `Requirement`
 - `static make(int pad, CharSequence text)` -> `Requirement`
 
+## `org.telegram.ui.Cells.RippleDrawableSafe`
+- `draw(@NonNull Canvas canvas)` -> `void`
+
 ## `org.telegram.ui.Cells.SendLocationCell`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
@@ -2950,7 +3224,7 @@
 
 ## `org.telegram.ui.Cells.SessionCell`
 - `static createDrawable(int sz, String platform)` -> `CombinedDrawable`
-- `static createDrawable(int sz, TLRPC.TL_authorization session)` -> `CombinedDrawable`
+- `static createDrawable(int sz, TLGen_Authorization session)` -> `CombinedDrawable`
 - `isStub()` -> `boolean`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -2975,7 +3249,7 @@
 - `getCurrentTopic()` -> `long`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setAsNewBotForumTopic(boolean canCreateNewTopic)` -> `void`
-- `setTopic(TLRPC.Dialog dialog, TLRPC.TL_forumTopic topic, boolean checked, CharSequence name)` -> `void`
+- `setTopic(TLGen_Dialog dialog, TLRPC.TL_forumTopic topic, boolean checked, CharSequence name)` -> `void`
 
 ## `org.telegram.ui.Cells.SharedDocumentCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -3062,11 +3336,9 @@
 ## `org.telegram.ui.Cells.SharedPhotoVideoCell2`
 - `customDraw(View view, Canvas canvas, float width, float height, float progress)` -> `void`
 - `drawAuthor(Canvas canvas, RectF bounds, float alpha)` -> `void`
-- `drawCrossafadeImage(Canvas canvas)` -> `void`
 - `drawDuration(Canvas canvas, RectF bounds, float alpha)` -> `void`
 - `drawPrivacy(Canvas canvas, RectF bounds, float alpha)` -> `void`
 - `drawViews(Canvas canvas, RectF bounds, float alpha)` -> `void`
-- `getCrossfadeView()` -> `View`
 - `getMessageId()` -> `int`
 - `getMessageObject()` -> `MessageObject`
 - `getStyle()` -> `int`
@@ -3081,16 +3353,16 @@
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `setCheck2()` -> `void`
 - `setChecked(final boolean checked, boolean animated)` -> `void`
-- `setCrossfadeView(SharedPhotoVideoCell2 cell, float crossfadeProgress, int crossfadeToColumnsCount)` -> `void`
 - `setGradientView(FlickerLoadingView globalGradientView)` -> `void`
 - `setHighlightProgress(float p)` -> `void`
 - `setImageAlpha(float alpha, boolean invalidate)` -> `void`
-- `setImageScale(float scale, boolean invalidate)` -> `void`
 - `setMessageObject(MessageObject messageObject, int parentColumnsCount)` -> `void`
 - `setReorder(boolean value)` -> `void`
 - `setReordering(boolean reordering, boolean animated)` -> `void`
+- `setSpaced(boolean spaced)` -> `void`
 - `setStyle(int style)` -> `void`
 - `setVideoText(String videoText, boolean drawVideoIcon)` -> `void`
+- `setZoomScale(float scale, float markScale)` -> `void`
 - `startHighlight()` -> `void`
 - `startRevealMedia(float x, float y)` -> `void`
 - `updateViews()` -> `void`
@@ -3107,7 +3379,7 @@
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setDialog(long dialogId, TLRPC.TL_channelLocation chatLocation)` -> `void`
+- `setDialog(long dialogId, TLGen_ChannelLocation_channelLocation chatLocation)` -> `void`
 - `setDialog(MessageObject messageObject, Location userLocation, boolean userLocationDenied)` -> `void`
 - `setDialog(LocationActivity.LiveLocation info, Location userLocation)` -> `void`
 - `setDialog(LocationController.SharingLocationInfo info)` -> `void`
@@ -3204,6 +3476,7 @@
 - `setTextAndValueDrawable(CharSequence text, Drawable drawable, boolean divider)` -> `void`
 - `setTextColor(int color)` -> `void`
 - `setValue(CharSequence value, boolean animated)` -> `void`
+- `setValueImageAlignedToValue(boolean value)` -> `void`
 - `setValueSticker(TLRPC.Document document)` -> `void`
 - `setValueSticker(String path)` -> `void`
 - `updateColors()` -> `void`
@@ -3530,18 +3803,18 @@
 
 ## `org.telegram.ui.Cells.UserInfoCell`
 - `animating()` -> `boolean`
-- `applyServiceShaderMatrix()` -> `void`
-- `applyServiceShaderMatrix(int measuredWidth, int backgroundHeight, float x, float viewTop)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `static displayDate(String date)` -> `String`
-- `static isEmpty(TLRPC.PeerSettings settings)` -> `boolean`
+- `static isEmpty(TLGen_PeerSettings settings)` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `set(long dialogId, TLRPC.PeerSettings settings)` -> `void`
+- `set(long dialogId, TLGen_PeerSettings settings)` -> `void`
 - `setAnimating(boolean animating)` -> `void`
+- `setServicePosition()` -> `void`
+- `setServicePosition(int measuredWidth, int backgroundHeight, float x, float viewTop)` -> `void`
 - `setVisiblePart(float visibleTop, int parentH)` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
@@ -3566,19 +3839,16 @@
 - `setWallpaper(Object object, Object selectedWallpaper, Drawable themedWallpaper, boolean themed)` -> `void`
 - `updateColors()` -> `void`
 
-## `org.telegram.ui.ChangeBioActivity`
-- `createView(Context context)` -> `View`
-- `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
-- `onResume()` -> `void`
-- `onThemeColorsChanged()` -> `void`
-- `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
-
 ## `org.telegram.ui.ChangeNameActivity`
 - `createView(Context context)` -> `View`
 - `getResourceProvider()` -> `Theme.ResourcesProvider`
+- `getScrollViewForSimpleGlass()` -> `SectionsScrollView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
+- `isSupportEdgeToEdge()` -> `boolean`
+- `onInsetsInternal(@NonNull View view, @NonNull WindowInsetsCompat windowInsets)` -> `WindowInsetsCompat`
 - `onResume()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.ChangeUsernameActivity`
 - `createView(Context context)` -> `View`
@@ -3588,8 +3858,8 @@
 - `onResume()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `shakeIfOff()` -> `void`
-- `toggleUsername(TLRPC.TL_username username, boolean newActive)` -> `void`
-- `toggleUsername(TLRPC.TL_username username, boolean newActive, boolean shake)` -> `void`
+- `toggleUsername(TLGen_Username username, boolean newActive)` -> `void`
+- `toggleUsername(TLGen_Username username, boolean newActive, boolean shake)` -> `void`
 - `toggleUsername(int position, boolean newActive)` -> `void`
 - `toggleUsername(int position, boolean newActive, boolean shake)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
@@ -3619,8 +3889,8 @@
 - `getUsernameEditable()` -> `String`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TLRPC.TL_username username, boolean useDivider, boolean animated)` -> `void`
-- `set(TLRPC.TL_username username, boolean useDivider, boolean animated, long botId)` -> `void`
+- `set(TLGen_Username username, boolean useDivider, boolean animated)` -> `void`
+- `set(TLGen_Username username, boolean useDivider, boolean animated, long botId)` -> `void`
 - `setLoading(boolean loading)` -> `void`
 - `update()` -> `void`
 - `updateColors()` -> `void`
@@ -3635,7 +3905,7 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `drawEdgeNavigationBar()` -> `boolean`
 - `static findDrawable(CharSequence messageText)` -> `ProfileActivity.ShowDrawable`
-- `getCurrentChat()` -> `TLRPC.Chat`
+- `getCurrentChat()` -> `TLGen_Chat`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `isKeyboardVisible()` -> `boolean`
 - `isSupportEdgeToEdge()` -> `boolean`
@@ -3649,7 +3919,7 @@
 - `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `onTransitionAnimationStart(boolean isOpen, boolean backward)` -> `void`
-- `openVCard(TLRPC.User user, String vcard, String first_name, String last_name)` -> `void`
+- `openVCard(TLGen_User user, String vcard, String first_name, String last_name)` -> `void`
 - `reloadLastMessages()` -> `void`
 - `scrollToMessage(MessageObject object, boolean select)` -> `void`
 - `showNoQuoteFound()` -> `void`
@@ -3672,11 +3942,13 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `dismissCurrentDialog()` -> `void`
 - `dismissDialogOnPause(Dialog dialog)` -> `boolean`
 - `getInitialSearchString()` -> `String`
+- `getScrollViewForSimpleGlass()` -> `SectionsScrollView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `onActivityResultFragment(int requestCode, int resultCode, Intent data)` -> `void`
 - `onBackPressed(boolean invoked)` -> `boolean`
 - `onFragmentCreate()` -> `boolean`
@@ -3689,6 +3961,7 @@
 - `onUploadProgressChanged(float progress)` -> `void`
 - `restoreSelfArgs(Bundle args)` -> `void`
 - `setOnFinishListener(Utilities.Callback2<BaseFragment, Long> onFinishListener)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.ChannelMonetizationLayout`
 - `configureTabsGlass(BaseFragmentSimpleGlass glass)` -> `void`
@@ -3707,7 +3980,7 @@
 - `setActionBar(ActionBar actionBar)` -> `void`
 - `setScreenInsets(int top, int bottom, int controlsHeight)` -> `void`
 - `setTabsPinnedChangedListener(Runnable listener)` -> `void`
-- `setupBalances(boolean ton, TLRPC.TL_starsRevenueStatus balances)` -> `void`
+- `setupBalances(boolean ton, TLGen_StarsRevenueStatus balances)` -> `void`
 - `static showTransactionSheet(Context context, int currentAccount, TL_stats.BroadcastRevenueTransaction transaction, long dialogId, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `updateColors()` -> `void`
 - `updateList()` -> `void`
@@ -3744,26 +4017,6 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `set(TL_stats.BroadcastRevenueTransaction transaction, boolean divider)` -> `void`
-
-## `org.telegram.ui.ChannelWallpaperActivity`
-- `createView(Context context)` -> `View`
-- `findChildAt(int position)` -> `View`
-- `isDark()` -> `boolean`
-- `onThemeColorsChanged()` -> `void`
-- `setForceDark(boolean isDark, boolean playAnimation)` -> `void`
-- `setOnSelectedWallpaperChange(Utilities.Callback3<TLRPC.WallPaper, TLRPC.WallPaper, TLRPC.WallPaper> listener)` -> `void`
-- `setSelectedWallpaper(TLRPC.WallPaper wallpaper, TLRPC.WallPaper galleryWallpaper)` -> `void`
-- `toggleTheme()` -> `void`
-- `updateColors()` -> `void`
-- `updateRows()` -> `void`
-
-## `org.telegram.ui.ChannelWallpaperActivity$Adapter`
-- `getItemCount()` -> `int`
-- `getItemViewType(int position)` -> `int`
-- `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
-- `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
-- `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
-- `onViewAttachedToWindow(@NonNull RecyclerView.ViewHolder holder)` -> `void`
 
 ## `org.telegram.ui.Charts.BarChartView`
 - `createLineViewData(ChartData.Line line)` -> `BarViewData`
@@ -3962,12 +4215,12 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.ChatBackgroundDrawable`
-- `static createThumb(TLRPC.WallPaper wallPaper)` -> `Drawable`
+- `static createThumb(TLGen_WallPaper wallPaper)` -> `Drawable`
 - `draw(@NonNull Canvas canvas)` -> `void`
 - `getDimAmount()` -> `float`
 - `getDrawable(boolean prioritizeThumb)` -> `Drawable`
 - `getOpacity()` -> `int`
-- `static getOrCreate(Drawable backgroundDrawable, TLRPC.WallPaper wallpaper, boolean themeIsDark)` -> `Drawable`
+- `static getOrCreate(Drawable backgroundDrawable, TLGen_WallPaper wallpaper, boolean themeIsDark)` -> `Drawable`
 - `onAttachedToWindow(View view)` -> `void`
 - `onDetachedFromWindow(View view)` -> `void`
 - `setAlpha(int alpha)` -> `void`
@@ -3979,7 +4232,7 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `dismissCurrentDialog()` -> `void`
 - `dismissDialogOnPause(Dialog dialog)` -> `boolean`
 - `getInitialSearchString()` -> `String`
@@ -3999,8 +4252,8 @@
 - `onUploadProgressChanged(float progress)` -> `void`
 - `openSetPhotoAlert()` -> `void`
 - `restoreSelfArgs(Bundle args)` -> `void`
-- `setInfo(TLRPC.UserFull userFull)` -> `void`
-- `setInfo(TLRPC.ChatFull chatFull)` -> `void`
+- `setInfo(TLGen_UserFull userFull)` -> `void`
+- `setInfo(TLGen_ChatFull chatFull)` -> `void`
 - `showConvertTooltip()` -> `void`
 - `updateColorCell()` -> `void`
 - `updateSuggestedCell(boolean animated)` -> `void`
@@ -4013,19 +4266,20 @@
 - `getScrollViewForSimpleGlass()` -> `SectionsScrollView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `isSupportEdgeToEdge()` -> `boolean`
+- `static linksOnly(long id)` -> `ChatEditTypeActivity`
 - `onBecomeFullyVisible()` -> `void`
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
 - `onResume()` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `setInfo(TLRPC.ChatFull chatFull)` -> `void`
+- `setInfo(TLGen_ChatFull chatFull)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.ChatEditTypeActivity$UsernamesListView`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthSpec, int heightSpec)` -> `void`
-- `toggleUsername(TLRPC.TL_username username, boolean newActive)` -> `void`
-- `toggleUsername(TLRPC.TL_username username, boolean newActive, boolean shake)` -> `void`
+- `toggleUsername(TLGen_Username username, boolean newActive)` -> `void`
+- `toggleUsername(TLGen_Username username, boolean newActive, boolean shake)` -> `void`
 - `toggleUsername(int position, boolean newActive)` -> `void`
 - `toggleUsername(int position, boolean newActive, boolean shake)` -> `void`
 
@@ -4048,7 +4302,7 @@
 - `onFragmentDestroy()` -> `void`
 - `onResume()` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `setInfo(TLRPC.ChatFull chatFull)` -> `void`
+- `setInfo(TLGen_ChatFull chatFull)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.ChatLinkActivity$EmptyView`
@@ -4068,7 +4322,7 @@
 - `onViewRecycled(RecyclerView.ViewHolder holder)` -> `void`
 
 ## `org.telegram.ui.ChatLinkActivity$SearchAdapter`
-- `getItem(int i)` -> `TLRPC.Chat`
+- `getItem(int i)` -> `TLGen_Chat`
 - `getItemCount()` -> `int`
 - `getItemViewType(int i)` -> `int`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
@@ -4090,8 +4344,9 @@
 - `onDetach()` -> `void`
 - `reset()` -> `void`
 - `runOnAnimationFinish(Runnable runnable)` -> `void`
+- `setServicePosition(float width, float height, float x, float y)` -> `void`
 - `setWidth(int width)` -> `void`
-- `updateDialog(TLRPC.Chat chat)` -> `void`
+- `updateDialog(TLGen_Chat chat)` -> `void`
 - `updateDialog()` -> `void`
 - `updateTopic()` -> `void`
 
@@ -4141,15 +4396,15 @@
 - `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `setDelegate(ChatUsersActivityDelegate chatUsersActivityDelegate)` -> `void`
-- `setIgnoresUsers(LongSparseArray<TLRPC.GroupCallParticipant> participants)` -> `void`
-- `setInfo(TLRPC.ChatFull chatFull)` -> `void`
+- `setIgnoresUsers(LongSparseArray<TLGen_GroupCallParticipant> participants)` -> `void`
+- `setInfo(TLGen_ChatFull chatFull)` -> `void`
 - `static sortAdmins(ArrayList<TLObject> participants)` -> `void`
 - `updateListAnimated(DiffCallback savedState)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.ChatUsersActivity$ChatUsersActivityDelegate`
 - `didAddParticipantToList(long uid, TLObject participant)` -> `default void`
-- `didChangeOwner(TLRPC.User user)` -> `default void`
+- `didChangeOwner(TLGen_User user)` -> `default void`
 - `didKickParticipant(long userId)` -> `default void`
 - `didSelectUser(long uid)` -> `default void`
 
@@ -4235,17 +4490,17 @@
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dismiss()` -> `void`
-- `static formatStyled(TL_iv.RichMessage richMessage)` -> `CharSequence`
+- `static formatStyled(TLGen_RichMessage richMessage)` -> `CharSequence`
 - `getTitle()` -> `CharSequence`
 - `onActionBarAlpha(float alpha)` -> `void`
 - `onContainerViewTranslation()` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `setOnAlwaysChanged(Runnable r)` -> `AIEditorAlert`
 - `setOnSend(long dialogId, boolean editing, Utilities.Callback4<CharSequence, Integer, Integer, Boolean> onSend)` -> `AIEditorAlert`
-- `setOnSendRich(long dialogId, Utilities.Callback4<TL_iv.RichMessage, Integer, Integer, Boolean> onSend)` -> `AIEditorAlert`
+- `setOnSendRich(long dialogId, Utilities.Callback4<TLGen_RichMessage, Integer, Integer, Boolean> onSend)` -> `AIEditorAlert`
 - `setOnUse(Utilities.Callback<CharSequence> onUse)` -> `AIEditorAlert`
-- `setOnUseRich(Utilities.Callback<TL_iv.RichMessage> onUseRich)` -> `AIEditorAlert`
-- `setText(TL_iv.RichMessage richMessage)` -> `AIEditorAlert`
+- `setOnUseRich(Utilities.Callback<TLGen_RichMessage> onUseRich)` -> `AIEditorAlert`
+- `setText(TLGen_RichMessage richMessage)` -> `AIEditorAlert`
 - `setText(String from_lang, CharSequence text)` -> `AIEditorAlert`
 - `setText(CharSequence text)` -> `AIEditorAlert`
 - `show()` -> `void`
@@ -4274,9 +4529,9 @@
 - `getTitle()` -> `CharSequence`
 - `onSmoothContainerViewLayout(float ty)` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `setEditing(TL_aicompose.TL_aiComposeTone tone)` -> `CreateAiStyleAlert`
-- `setOnToneCreated(Utilities.Callback<TL_aicompose.AiComposeTone> listener)` -> `CreateAiStyleAlert`
-- `setOnToneEdited(Utilities.Callback<TL_aicompose.AiComposeTone> listener)` -> `CreateAiStyleAlert`
+- `setEditing(TLGen_AiComposeTone_aiComposeTone tone)` -> `CreateAiStyleAlert`
+- `setOnToneCreated(Utilities.Callback<TLGen_AiComposeTone> listener)` -> `CreateAiStyleAlert`
+- `setOnToneEdited(Utilities.Callback<TLGen_AiComposeTone> listener)` -> `CreateAiStyleAlert`
 
 ## `org.telegram.ui.Components.AIEditorAlert$LimitSpan`
 - `draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint)` -> `void`
@@ -4286,12 +4541,12 @@
 - `clearTabs()` -> `void`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `getSelectedTab()` -> `int`
-- `getSelectedTone()` -> `TL_aicompose.AiComposeTone`
+- `getSelectedTone()` -> `TLGen_AiComposeTone`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `selectTab(int tab)` -> `void`
 - `selectTab(int tab, boolean animated)` -> `void`
-- `selectTone(TL_aicompose.AiComposeTone tone)` -> `void`
-- `selectTone(TL_aicompose.AiComposeTone tone, boolean animated)` -> `void`
+- `selectTone(TLGen_AiComposeTone tone)` -> `void`
+- `selectTone(TLGen_AiComposeTone tone, boolean animated)` -> `void`
 - `setDivider(boolean divider)` -> `void`
 - `setOnItemLongClick(Utilities.CallbackReturn<Tab, Boolean> onLongClick)` -> `Tabs`
 - `setPadding(int left, int top, int right, int bottom)` -> `void`
@@ -4324,7 +4579,7 @@
 - `setCurrentAdmins(ArrayList<TLRPC.ChannelParticipant> admins)` -> `void`
 
 ## `org.telegram.ui.Components.AiAlways`
-- `static findTone(int account, TL_aicompose.InputAiComposeTone in)` -> `TL_aicompose.AiComposeTone`
+- `static findTone(int account, TLGen_InputAiComposeTone in)` -> `TLGen_AiComposeTone`
 - `static get(int account, long dialogId)` -> `Setting`
 - `static same(Setting a, Setting b)` -> `boolean`
 - `static set(int account, long dialogId, Setting s)` -> `void`
@@ -4354,18 +4609,18 @@
 - `static createApkRestrictedDialog(Context ctx, Theme.ResourcesProvider resourcesProvider)` -> `Dialog`
 - `static createAutoDeleteDatePickerDialog(Context context, int type, Theme.ResourcesProvider resourcesProvider, final ScheduleDatePickerDelegate datePickerDelegate)` -> `BottomSheet.Builder`
 - `static createBackgroundActivityDialog(Context ctx)` -> `Dialog`
-- `static createBirthdayPickerDialog(Context context, String title, String button, TL_account.TL_birthday currentBirthday, final Utilities.Callback<TL_account.TL_birthday> whenSelectedBirthday, Runnable addPrivacyText, boolean showRemoveYear, boolean showDelete, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet.Builder`
-- `static createBlockDialogAlert(BaseFragment fragment, int count, boolean reportSpam, TLRPC.User user, BlockDialogCallback onProcessRunnable)` -> `void`
-- `static createBotLaunchAlert(BaseFragment fragment, TLRPC.User user, Runnable onConfirm, Runnable onDismiss)` -> `void`
-- `static createBotLaunchAlert(BaseFragment fragment, AtomicBoolean allowWrite, TLRPC.User user, Runnable loadBotSheet)` -> `void`
+- `static createBirthdayPickerDialog(Context context, String title, String button, TLGen_Birthday currentBirthday, final Utilities.Callback<TLGen_Birthday> whenSelectedBirthday, Runnable addPrivacyText, boolean showRemoveYear, boolean showDelete, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet.Builder`
+- `static createBlockDialogAlert(BaseFragment fragment, int count, boolean reportSpam, TLGen_User user, BlockDialogCallback onProcessRunnable)` -> `void`
+- `static createBotLaunchAlert(BaseFragment fragment, TLGen_User user, Runnable onConfirm, Runnable onDismiss)` -> `void`
+- `static createBotLaunchAlert(BaseFragment fragment, AtomicBoolean allowWrite, TLGen_User user, Runnable loadBotSheet)` -> `void`
 - `static createCalendarPickerDialog(Context context, long minDate, final MessagesStorage.IntCallback callback, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet.Builder`
-- `static createCallDialogAlert(BaseFragment fragment, TLRPC.User user, boolean videoCall)` -> `void`
+- `static createCallDialogAlert(BaseFragment fragment, TLGen_User user, boolean videoCall)` -> `void`
 - `static createChangeBioAlert(String currentBio, long peerId, Context context, int currentAccount)` -> `void`
 - `static createChangeNameAlert(long peerId, Context context, int currentAccount)` -> `void`
-- `static createClearDaysDialogAlert(BaseFragment fragment, int days, TLRPC.User user, TLRPC.Chat chat, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static createClearOrDeleteDialogAlert(BaseFragment fragment, boolean clear, TLRPC.Chat chat, TLRPC.User user, boolean secret, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable)` -> `void`
-- `static createClearOrDeleteDialogAlert(BaseFragment fragment, boolean clear, TLRPC.Chat chat, TLRPC.User user, boolean secret, boolean checkDeleteForAll, boolean forceDeleteForAll, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable)` -> `void`
-- `static createClearOrDeleteDialogAlert(BaseFragment fragment, boolean clear, boolean second, TLRPC.Chat chat, TLRPC.User user, boolean secret, boolean checkDeleteForAll, boolean forceDeleteForAll, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static createClearDaysDialogAlert(BaseFragment fragment, int days, TLGen_User user, TLGen_Chat chat, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static createClearOrDeleteDialogAlert(BaseFragment fragment, boolean clear, TLGen_Chat chat, TLGen_User user, boolean secret, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable)` -> `void`
+- `static createClearOrDeleteDialogAlert(BaseFragment fragment, boolean clear, TLGen_Chat chat, TLGen_User user, boolean secret, boolean checkDeleteForAll, boolean forceDeleteForAll, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable)` -> `void`
+- `static createClearOrDeleteDialogAlert(BaseFragment fragment, boolean clear, boolean second, TLGen_Chat chat, TLGen_User user, boolean secret, boolean checkDeleteForAll, boolean forceDeleteForAll, boolean canDeleteHistory, MessagesStorage.BooleanCallback onProcessRunnable, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static createClearOrDeleteDialogsAlert(BaseFragment fragment, boolean clear, boolean canDeleteHistory, int canClearCacheCount, int count, boolean hasDialogsToRevoke, MessagesStorage.BooleanCallback onProcessRunnable, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static createColorSelectDialog(Activity parentActivity, final long dialog_id, final int topicId, final int globalType, final Runnable onSelect)` -> `Dialog`
 - `static createColorSelectDialog(Activity parentActivity, final long dialog_id, final long topicId, final int globalType, final Runnable onSelect, Theme.ResourcesProvider resourcesProvider)` -> `Dialog`
@@ -4374,16 +4629,16 @@
 - `static createCustomPicker(Context context, String title, int selected, String[] positions, final Utilities.Callback<Integer> whenPicked)` -> `BottomSheet`
 - `static createDatePickerDialog(Context context, int minYear, int maxYear, int currentYearDiff, int selectedDay, int selectedMonth, int selectedYear, String title, final boolean checkMinDate, final DatePickerDelegate datePickerDelegate)` -> `AlertDialog.Builder`
 - `static createDatePickerDialog(Context context, String title, String button, long currentDate, final ScheduleDatePickerDelegate datePickerDelegate)` -> `BottomSheet.Builder`
-- `static createDeleteMessagesAlert(BaseFragment fragment, TLRPC.User user, TLRPC.Chat chat, TLRPC.EncryptedChat encryptedChat, TLRPC.ChatFull chatInfo, long mergeDialogId, MessageObject selectedMessage, SparseArray<MessageObject>[] selectedMessages, MessageObject.GroupedMessages selectedGroup, int topicId, int mode, TLRPC.ChannelParticipant[] channelParticipants, Runnable onDelete, Runnable hideDim, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static createDeleteMessagesAlert(BaseFragment fragment, TLGen_User user, TLGen_Chat chat, TLRPC.EncryptedChat encryptedChat, TLGen_ChatFull chatInfo, long mergeDialogId, MessageObject selectedMessage, SparseArray<MessageObject>[] selectedMessages, MessageObject.GroupedMessages selectedGroup, int topicId, int mode, TLRPC.ChannelParticipant[] channelParticipants, Runnable onDelete, Runnable hideDim, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static createDrawOverlayGroupCallPermissionDialog(Context context)` -> `AlertDialog.Builder`
 - `static createForgotPasscodeDialog(Context ctx)` -> `Dialog`
 - `static createFormattedDatePickerDialog(Context context, final FormattedDatePickerDelegate datePickerDelegate, final Runnable cancelRunnable, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet.Builder`
 - `static createFreeSpaceDialog(final LaunchActivity parentActivity)` -> `Dialog`
 - `static createGigagroupConvertAlert(Activity activity, AlertDialog.OnButtonClickListener onProcess, AlertDialog.OnButtonClickListener onCancel)` -> `AlertDialog.Builder`
-- `static createImportDialogAlert(BaseFragment fragment, String title, String message, TLRPC.User user, TLRPC.Chat chat, Runnable onProcessRunnable)` -> `void`
-- `static createLanguageAlert(LaunchActivity activity, final TLRPC.TL_langPackLanguage language)` -> `AlertDialog.Builder`
+- `static createImportDialogAlert(BaseFragment fragment, String title, String message, TLGen_User user, TLGen_Chat chat, Runnable onProcessRunnable)` -> `void`
+- `static createLanguageAlert(LaunchActivity activity, final TLGen_LangPackLanguage language)` -> `AlertDialog.Builder`
 - `static createLocationRequiredDialog(Context ctx, boolean friends)` -> `Dialog`
-- `static createLocationUpdateDialog(final Activity parentActivity, boolean expand, TLRPC.User user, final MessagesStorage.IntCallback callback, Theme.ResourcesProvider resourcesProvider)` -> `Dialog`
+- `static createLocationUpdateDialog(final Activity parentActivity, boolean expand, TLGen_User user, final MessagesStorage.IntCallback callback, Theme.ResourcesProvider resourcesProvider)` -> `Dialog`
 - `static createMuteAlert(BaseFragment fragment, final long dialog_id, long topicId, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `static createMuteAlert(BaseFragment fragment, ArrayList<Long> dialog_ids, int topicId, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `static createMuteForPickerDialog(Context context, Theme.ResourcesProvider resourcesProvider, final ScheduleDatePickerDelegate datePickerDelegate)` -> `BottomSheet.Builder`
@@ -4435,17 +4690,17 @@
 - `static ensurePaidMessagesMultiConfirmationTopicKeys(int currentAccount, ArrayList<MessagesStorage.TopicKey> topicKeys, int messagesCount, Utilities.Callback<HashMap<Long, Long>> confirmed)` -> `boolean`
 - `static needsPaidMessageAlert(int currentAccount, long dialogId)` -> `boolean`
 - `static showAddBrowserException(Context context, Theme.ResourcesProvider resourcesProvider, boolean inAppBrowserEnabled, Utilities.Callback<String> whenDone)` -> `void`
-- `static showAddLinkToPoll(Context context, Theme.ResourcesProvider resourcesProvider, String existingUrl, TLRPC.WebPage webPage, Utilities.Callback<String> whenDone, @Nullable Runnable onDelete)` -> `void`
+- `static showAddLinkToPoll(Context context, Theme.ResourcesProvider resourcesProvider, String existingUrl, TLGen_WebPage webPage, Utilities.Callback<String> whenDone, @Nullable Runnable onDelete)` -> `void`
 - `static showAddUserAlert(TLRPC.TL_error error, final BaseFragment fragment, boolean isChannel, boolean isCommunity, TLObject request)` -> `void`
 - `static showAlertWithCheckbox(Context context, CharSequence title, CharSequence message, CharSequence check, CharSequence button, Utilities.Callback<Boolean> onAction, Theme.ResourcesProvider resourcesProvider)` -> `AlertDialog`
 - `static showAlertWithCheckbox(Context context, CharSequence title, CharSequence message, CharSequence check, CharSequence button, Utilities.Callback<Boolean> onAction, Theme.ResourcesProvider resourcesProvider, boolean withBalance)` -> `AlertDialog`
 - `static showAlertWithCheckboxWithBalance(Context context, CharSequence title, CharSequence message, CharSequence check, CharSequence button, Utilities.Callback<Boolean> onAction, Theme.ResourcesProvider resourcesProvider)` -> `AlertDialog`
 - `static showBanGroupCreatorFromCommunityConfirmAlert(final Context context, final Theme.ResourcesProvider resourcesProvider, final int currentAccount, final long dialogId, final ArrayList<Long> chats, final MessagesStorage.LongCallback onChatClick, final Runnable onConfirm)` -> `AlertDialog`
 - `static showBanGroupCreatorFromCommunityJoinedChatsAlert(final Context context, final Theme.ResourcesProvider resourcesProvider, final int currentAccount, final long dialogId, final ArrayList<Long> chats, final MessagesStorage.LongCallback onChatClick)` -> `AlertDialog`
-- `static showBlockReportSpamAlert(BaseFragment fragment, long dialog_id, TLRPC.User currentUser, TLRPC.Chat currentChat, TLRPC.EncryptedChat encryptedChat, boolean isLocation, TLRPC.ChatFull chatInfo, MessagesStorage.IntCallback callback, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showBlockReportSpamAlert(BaseFragment fragment, long dialog_id, TLGen_User currentUser, TLGen_Chat currentChat, TLRPC.EncryptedChat encryptedChat, boolean isLocation, TLGen_ChatFull chatInfo, MessagesStorage.IntCallback callback, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static showBlockReportSpamReplyAlert(ChatActivity fragment, MessageObject messageObject, long peerId, Theme.ResourcesProvider resourcesProvider, Runnable hideDim)` -> `void`
 - `static showCallsForbidden(Context context, int currentAccount, long dialogId, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showChatWithAdmin(BaseFragment fragment, TLRPC.User user, String chatWithAdmin, boolean isChannel, int chatWithAdminDate)` -> `void`
+- `static showChatWithAdmin(BaseFragment fragment, TLGen_User user, String chatWithAdmin, boolean isChannel, int chatWithAdminDate)` -> `void`
 - `static showCustomNotificationsDialog(BaseFragment parentFragment, long did, int topicId, int globalType, ArrayList<NotificationsSettingsActivity.NotificationException> exceptions, ArrayList<NotificationsSettingsActivity.NotificationException> autoExceptions, int currentAccount, MessagesStorage.IntCallback callback)` -> `void`
 - `static showCustomNotificationsDialog(BaseFragment parentFragment, long did, int topicId, int globalType, ArrayList<NotificationsSettingsActivity.NotificationException> exceptions, ArrayList<NotificationsSettingsActivity.NotificationException> autoExceptions, int currentAccount, MessagesStorage.IntCallback callback, MessagesStorage.IntCallback resultCallback)` -> `void`
 - `static showDeclineSuggestedPostDialog(BaseFragment fragment, long author_did, boolean useDecor, Utilities.Callback<String> onDecline)` -> `void`
@@ -4453,15 +4708,15 @@
 - `static showDiscardTopicDialog(BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, Runnable onDiscard)` -> `void`
 - `static showFloodWaitAlert(String error, final BaseFragment fragment)` -> `void`
 - `static showGiftThemeApplyConfirm(Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, TL_stars.StarGift gift, long dialogId, Runnable onConfirm)` -> `void`
-- `static showLeaveGroupWithFutureOwner(BaseFragment fragment, TLRPC.Chat chat, TLRPC.User futureCreator, Runnable onAppointNewOwner, Runnable onLeave)` -> `void`
+- `static showLeaveGroupWithFutureOwner(BaseFragment fragment, TLGen_Chat chat, TLGen_User futureCreator, Runnable onAppointNewOwner, Runnable onLeave)` -> `void`
 - `static showOpenExternalBrowserAlert(Context context, Theme.ResourcesProvider resourcesProvider, String url, boolean currentDefaultIsInApp, boolean showCheckbox, Utilities.Callback2<Boolean, Boolean> whenDone)` -> `void`
 - `static showOpenUrlAlert(BaseFragment fragment, String url, boolean punycode, boolean ask)` -> `void`
 - `static showOpenUrlAlert(BaseFragment fragment, String url, boolean punycode, boolean ask, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static showOpenUrlAlert(BaseFragment fragment, String url, boolean punycode, boolean tryTelegraph, boolean ask, Browser.Progress progress, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static showOpenUrlAlert(BaseFragment fragment, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, Browser.Progress progress, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static showOpenUrlAlert(Context context, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, long inlineReturn, Browser.Progress progress, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showOpenUrlAlert(BaseFragment fragment, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, Browser.Progress progress, @Nullable TLRPC.WebPage webPage, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showOpenUrlAlert(Context context, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, long inlineReturn, Browser.Progress progress, @Nullable TLRPC.WebPage webPage, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showOpenUrlAlert(BaseFragment fragment, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, Browser.Progress progress, @Nullable TLGen_WebPage webPage, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showOpenUrlAlert(Context context, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, long inlineReturn, Browser.Progress progress, @Nullable TLGen_WebPage webPage, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static showPayForMessageAlert(int currentAccount, long dialogId, long stars, int messagesCount, Runnable confirmed)` -> `void`
 - `static showPopupMenu(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, View anchorView, int offsetX, int offsetY)` -> `ActionBarPopupWindow`
 - `static showSecretLocationAlert(Context context, int currentAccount, final Runnable onSelectRunnable, boolean inChat, Theme.ResourcesProvider resourcesProvider)` -> `AlertDialog`
@@ -4495,7 +4750,7 @@
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
-- `setAttachBot(TLRPC.TL_attachMenuBot bot)` -> `void`
+- `setAttachBot(TLGen_AttachMenuBot bot)` -> `void`
 - `setBackgroundColor(int color)` -> `void`
 - `setColor(int color)` -> `void`
 
@@ -4639,14 +4894,18 @@
 ## `org.telegram.ui.Components.AvatarConstructorFragment`
 - `createView(Context context)` -> `View`
 - `isLightStatusBar()` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `isSwipeBackEnabled(MotionEvent event)` -> `boolean`
 - `onBackPressed(boolean invoked)` -> `boolean`
+- `onInsets(int left, int top, int right, int bottom)` -> `void`
+- `onInsetsInternal(@NonNull View view, @NonNull WindowInsetsCompat windowInsets)` -> `WindowInsetsCompat`
 - `onPreviewClick()` -> `void`
 - `onResume()` -> `void`
 - `setDelegate(Delegate delegate)` -> `void`
 - `startFrom(AvatarConstructorPreviewCell previewCell)` -> `void`
 - `startFrom(long docId, boolean forUser)` -> `void`
 - `startFrom(TLRPC.VideoSize emojiMarkup)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Components.AvatarConstructorFragment$BackgroundGradient`
 - `colorsCount()` -> `int`
@@ -4678,10 +4937,12 @@
 
 ## `org.telegram.ui.Components.AvatarConstructorFragment$PreviewView`
 - `dispatchDraw(Canvas canvas)` -> `void`
+- `drawBackgroundForCapture(Canvas canvas)` -> `void`
 - `getDuration()` -> `long`
 - `getImageReceiver()` -> `ImageReceiver`
 - `invalidate()` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `setCapturePosition(float x, float y)` -> `void`
 - `setExpanded(boolean expanded)` -> `void`
 - `setGradient(BackgroundGradient backgroundGradient, boolean isCustom)` -> `void`
 
@@ -4689,7 +4950,7 @@
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `getAnimatedEmoji()` -> `AnimatedEmojiDrawable`
 - `getBackgroundGradient()` -> `AvatarConstructorFragment.BackgroundGradient`
-- `static getOrCreateEmojiList(int currentAccount, boolean forUser)` -> `TLRPC.TL_emojiList`
+- `static getOrCreateEmojiList(int currentAccount, boolean forUser)` -> `TLGen_EmojiList_emojiList`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -4723,14 +4984,14 @@
 - `setCustomIcon(Drawable drawable)` -> `void`
 - `setDrawAvatarBackground(boolean drawAvatarBackground)` -> `void`
 - `setIconTranslation(int tx, int ty)` -> `void`
-- `setInfo(TLRPC.User user)` -> `void`
-- `setInfo(int currentAccount, TLRPC.User user)` -> `void`
+- `setInfo(TLGen_User user)` -> `void`
+- `setInfo(int currentAccount, TLGen_User user)` -> `void`
 - `setInfo(TLObject object)` -> `void`
 - `setInfo(int currentAccount, TLObject object)` -> `void`
-- `setInfo(TLRPC.Chat chat)` -> `void`
-- `setInfo(int currentAccount, TLRPC.Chat chat)` -> `void`
-- `setInfo(TLRPC.ChatInvite chat)` -> `void`
-- `setInfo(int currentAccount, TLRPC.ChatInvite chat)` -> `void`
+- `setInfo(TLGen_Chat chat)` -> `void`
+- `setInfo(int currentAccount, TLGen_Chat chat)` -> `void`
+- `setInfo(TLGen_ChatInvite chat)` -> `void`
+- `setInfo(int currentAccount, TLGen_ChatInvite chat)` -> `void`
 - `setInfo(long id, String firstName, String lastName)` -> `void`
 - `setInfo(long id)` -> `void`
 - `setInfo(long id, String firstName, String lastName, String custom)` -> `void`
@@ -4793,7 +5054,7 @@
 - `getAnimatedWidth()` -> `float`
 - `getOpacity()` -> `int`
 - `getTotalVisibility()` -> `float`
-- `set(List<TLRPC.Peer> peers, boolean animated)` -> `void`
+- `set(List<TLGen_Peer> peers, boolean animated)` -> `void`
 - `setAlpha(int alpha)` -> `void`
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 
@@ -4972,7 +5233,7 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `setVisibility(int visibility)` -> `void`
-- `show(int account, TLRPC.TL_help_appUpdate update, boolean check)` -> `void`
+- `show(int account, TLGen_help_AppUpdate_appUpdate update, boolean check)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.BottomPagerTabs`
@@ -5245,7 +5506,7 @@
 - `createBanBulletin(boolean banned)` -> `Bulletin`
 - `createCaptionLimitBulletin(int count, Runnable callback)` -> `Bulletin`
 - `createChatsBulletin(List<TLObject> objects, CharSequence text, CharSequence subtitle)` -> `Bulletin`
-- `createContainsEmojiBulletin(TLRPC.Document document, int type, Utilities.Callback<TLRPC.InputStickerSet> openSet)` -> `Bulletin`
+- `createContainsEmojiBulletin(TLRPC.Document document, int type, Utilities.Callback<TLGen_InputStickerSet> openSet)` -> `Bulletin`
 - `createCopyBulletin(String message)` -> `Bulletin`
 - `createCopyBulletin(String message, Theme.ResourcesProvider resourcesProvider)` -> `Bulletin`
 - `createCopyLinkBulletin()` -> `Bulletin`
@@ -5284,7 +5545,7 @@
 - `static createMuteBulletin(BaseFragment fragment, boolean muted, Theme.ResourcesProvider resourcesProvider)` -> `Bulletin`
 - `static createPinMessageBulletin(BaseFragment fragment, Theme.ResourcesProvider resourcesProvider)` -> `Bulletin`
 - `static createPromoteToAdminBulletin(BaseFragment fragment, String userFirstName)` -> `Bulletin`
-- `static createRemoveFromChatBulletin(BaseFragment fragment, TLRPC.User user, String chatName)` -> `Bulletin`
+- `static createRemoveFromChatBulletin(BaseFragment fragment, TLGen_User user, String chatName)` -> `Bulletin`
 - `createReportSent(Theme.ResourcesProvider resourcesProvider)` -> `Bulletin`
 - `createRestrictVoiceMessagesPremiumBulletin()` -> `Bulletin`
 - `static createSaveMediaToGalleryBulletin(FrameLayout containerLayout, int amount, boolean hasVideo, boolean hasPhoto, boolean hasLivePhoto, int backgroundColor, int textColor)` -> `Bulletin`
@@ -5329,7 +5590,7 @@
 - `createUndoBulletin(CharSequence text, CharSequence subtitle, boolean textAndIcon, Runnable onUndo, Runnable onAction)` -> `Bulletin`
 - `static createUnpinAllMessagesBulletin(BaseFragment fragment, int count, boolean hide, Runnable undoAction, Runnable delayedAction, Theme.ResourcesProvider resourcesProvider)` -> `Bulletin`
 - `static createUnpinMessageBulletin(BaseFragment fragment, Runnable undoAction, Runnable delayedAction, Theme.ResourcesProvider resourcesProvider)` -> `Bulletin`
-- `createUsersAddedBulletin(ArrayList<TLRPC.User> users, TLRPC.Chat chat)` -> `Bulletin`
+- `createUsersAddedBulletin(ArrayList<TLGen_User> users, TLGen_Chat chat)` -> `Bulletin`
 - `createUsersBulletin(List<? extends TLObject> users, CharSequence text)` -> `Bulletin`
 - `createUsersBulletin(TLObject user, CharSequence text, CharSequence subtitle)` -> `Bulletin`
 - `createUsersBulletin(TLObject user, CharSequence text)` -> `Bulletin`
@@ -5358,6 +5619,7 @@
 - `getScale(float diff)` -> `float`
 - `getView()` -> `View`
 - `invalidate()` -> `void`
+- `release(long duration, TimeInterpolator interpolator)` -> `void`
 - `setAdditionalInvalidate(Runnable additionalInvalidate)` -> `void`
 - `setPressed(boolean pressed)` -> `void`
 - `setReleaseDelay(long releaseDelay)` -> `ButtonBounce`
@@ -5480,6 +5742,15 @@
 - `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
 - `show()` -> `void`
 
+## `org.telegram.ui.Components.ChatAutoplayCaptions`
+- `static draw(View cell, Canvas canvas, int account, MessageObject message, AnimatedFileDrawable animation, ImageReceiver photoImage, int bottomMarginDp)` -> `void`
+- `static setForegroundTranscribing(boolean busy)` -> `void`
+- `static stopAll()` -> `void`
+- `static unbind(View cell)` -> `void`
+
+## `org.telegram.ui.Components.ChatAutoplayCaptions$Slot`
+- `destroy()` -> `void`
+
 ## `org.telegram.ui.Components.ChatAvatarContainer`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -5487,7 +5758,7 @@
 - `drawChild(@NonNull Canvas canvas, View child, long drawingTime)` -> `boolean`
 - `getAvatarImageView()` -> `BackupImageView`
 - `getBotVerificationDrawable(long icon, boolean animated)` -> `AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable`
-- `static getChatSubtitle(TLRPC.Chat chat, TLRPC.ChatFull info, int onlineCount)` -> `CharSequence`
+- `static getChatSubtitle(TLGen_Chat chat, TLGen_ChatFull info, int onlineCount)` -> `CharSequence`
 - `getLastSubtitleColorKey()` -> `int`
 - `getLeftPadding()` -> `int`
 - `getSharedMediaPreloader()` -> `SharedMediaLayout.SharedMediaPreloader`
@@ -5512,7 +5783,7 @@
 - `openSearch()` -> `void`
 - `openSetTimer()` -> `boolean`
 - `setActionBar(ActionBar actionBar)` -> `void`
-- `setChatAvatar(TLRPC.Chat chat)` -> `void`
+- `setChatAvatar(TLGen_Chat chat)` -> `void`
 - `setCommunityItemVisible(boolean visible)` -> `void`
 - `setGlassMode()` -> `void`
 - `setLeftPadding(int value)` -> `void`
@@ -5529,8 +5800,8 @@
 - `setTitle(CharSequence value, boolean scam, boolean fake, boolean spam, boolean verified, boolean premium, TLRPC.EmojiStatus emojiStatus, boolean animated)` -> `void`
 - `setTitleColors(int title, int subtitle)` -> `void`
 - `setTitleIcons(Drawable leftIcon, Drawable mutedIcon)` -> `void`
-- `setUserAvatar(TLRPC.User user)` -> `void`
-- `setUserAvatar(TLRPC.User user, boolean showSelf)` -> `void`
+- `setUserAvatar(TLGen_User user)` -> `void`
+- `setUserAvatar(TLGen_User user, boolean showSelf)` -> `void`
 - `showTimeItem(boolean animated)` -> `void`
 - `updateColors()` -> `void`
 - `updateOnlineCount()` -> `void`
@@ -5553,7 +5824,6 @@
 - `onDetachedFromWindow()` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `resetPremiumLock()` -> `void`
-- `setBackground(Drawable background)` -> `void`
 - `setListener(Listener listener)` -> `void`
 - `setNextSticker(TLRPC.Document sticker, Runnable whenDone)` -> `void`
 - `setPremiumLock(boolean lock, CharSequence text, CharSequence buttonText, View.OnClickListener onButtonClick)` -> `void`
@@ -5562,7 +5832,6 @@
 - `setSticker(TLRPC.Document sticker)` -> `void`
 - `setSticker(String stickerPath)` -> `void`
 - `setText(CharSequence title, CharSequence description)` -> `void`
-- `setVisiblePart(float visibleTop, int parentH)` -> `void`
 - `static showPremiumSheet(Context context, int currentAccount, long dialogId, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `updateColors()` -> `void`
 
@@ -5670,6 +5939,7 @@
 - `setSize(float size)` -> `void`
 - `setStrokeBackgroundColor(int key)` -> `void`
 - `setStrokeBackgroundWidth(int width)` -> `void`
+- `setUncheckedOutlineKey(int key)` -> `void`
 - `setUseDefaultCheck(boolean value)` -> `void`
 
 ## `org.telegram.ui.Components.CheckBoxSquare`
@@ -5888,13 +6158,13 @@
 - `updateBackgroundRect()` -> `void`
 
 ## `org.telegram.ui.Components.CreateBotAlert`
-- `static show(Context context, int currentAccount, TLRPC.User bot, TLRPC.TL_requestPeerTypeCreateBot peerType, boolean via_deeplink, Utilities.Callback<TLRPC.User> onCreated, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletinFactory, boolean inWebApp)` -> `void`
+- `static show(Context context, int currentAccount, TLGen_User bot, TLRPC.TL_requestPeerTypeCreateBot peerType, boolean via_deeplink, Utilities.Callback<TLGen_User> onCreated, Theme.ResourcesProvider resourcesProvider, BulletinFactory bulletinFactory, boolean inWebApp)` -> `void`
 
 ## `org.telegram.ui.Components.CreateRtmpStreamBottomSheet`
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
 - `dismissInternal()` -> `void`
 - `getTitle()` -> `CharSequence`
-- `static show(TLRPC.Peer peer, BaseFragment fragment, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate)` -> `void`
+- `static show(TLGen_Peer peer, BaseFragment fragment, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate)` -> `void`
 
 ## `org.telegram.ui.Components.CreateRtmpStreamBottomSheet$TextDetailCellFactory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
@@ -6066,6 +6336,7 @@
 - `setColorKey(int colorKey)` -> `void`
 - `setCrossOut(boolean cross, boolean animated)` -> `void`
 - `setOffsets(float xOffset, float lenOffsetTop, float lenOffsetBottom)` -> `void`
+- `setResourcesProvider(Theme.ResourcesProvider resourcesProvider)` -> `CrossOutDrawable`
 - `setStrokeWidth(float w)` -> `void`
 
 ## `org.telegram.ui.Components.CrossfadeDrawable`
@@ -6130,7 +6401,7 @@
 - `getObject(int position)` -> `Object`
 - `getTopPeerObject(int position)` -> `Object`
 - `hideKeyboard()` -> `void`
-- `openBot(TLRPC.User user)` -> `void`
+- `openBot(TLGen_User user)` -> `void`
 - `search(String query)` -> `void`
 - `searchMore()` -> `void`
 - `seesLoading()` -> `boolean`
@@ -6138,7 +6409,7 @@
 ## `org.telegram.ui.Components.DialogsChannelsAdapter`
 - `atTop()` -> `boolean`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
-- `getNextChannels(int position)` -> `ArrayList<TLRPC.Chat>`
+- `getNextChannels(int position)` -> `ArrayList<TLGen_Chat>`
 - `getObject(int position)` -> `Object`
 - `hideKeyboard()` -> `void`
 - `search(String query)` -> `void`
@@ -6179,24 +6450,6 @@
 
 ## `org.telegram.ui.Components.DownloadsInfoBottomSheet`
 - `static show(Activity parentActivity, BaseFragment parentFragment)` -> `void`
-
-## `org.telegram.ui.Components.DrawingInBackgroundThreadDrawable`
-- `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `draw(Canvas canvas, long time, int w, int h, float alpha)` -> `void`
-- `drawBitmap(Canvas canvas, Bitmap bitmap, Paint paint)` -> `void`
-- `drawInBackground(Canvas canvas)` -> `void`
-- `drawInUiThread(Canvas nextRenderingCanvas, float alpha)` -> `void`
-- `onAttachToWindow()` -> `void`
-- `onDetachFromWindow()` -> `void`
-- `onFrameReady()` -> `void`
-- `onPaused()` -> `void`
-- `onResume()` -> `void`
-- `prepareDraw(long time)` -> `void`
-- `reset()` -> `void`
-- `setLayerNum(int value)` -> `void`
-
-## `org.telegram.ui.Components.DrawingInBackgroundThreadDrawable$DispatchQueuePool`
-- `getNextQueue()` -> `DispatchQueue`
 
 ## `org.telegram.ui.Components.EarListener`
 - `attach()` -> `void`
@@ -6831,16 +7084,16 @@
 - `static createTopicDrawable(String text, int color, boolean isDialog)` -> `Drawable`
 - `static filterMessagesByTopic(long threadMessageId, ArrayList<MessageObject> messageObjects)` -> `void`
 - `static getMonoForumTitle(int currentAccount, long dialogId, boolean showChannelName)` -> `String`
-- `static getMonoForumTitle(int currentAccount, TLRPC.Chat chat)` -> `String`
-- `static getMonoForumTitle(int currentAccount, TLRPC.Chat chat, boolean showChannelName)` -> `String`
+- `static getMonoForumTitle(int currentAccount, TLGen_Chat chat)` -> `String`
+- `static getMonoForumTitle(int currentAccount, TLGen_Chat chat, boolean showChannelName)` -> `String`
 - `static getTopicSpannedName(TLRPC.ForumTopic topic, Paint paint, boolean isDialog)` -> `CharSequence`
 - `static getTopicSpannedName(TLRPC.ForumTopic topic, Paint paint, Drawable[] drawableToSet, boolean isDialog)` -> `CharSequence`
 - `static monoForumTopicIdToTopicId(long id)` -> `int`
-- `static monoForumTopicToTopic(ArrayList<TLRPC.savedDialog> dialogs)` -> `ArrayList<TLRPC.TL_forumTopic>`
-- `static monoForumTopicToTopic(TLRPC.TL_monoForumDialog tlMonoForumDialog)` -> `TLRPC.TL_forumTopic`
+- `static monoForumTopicToTopic(ArrayList<TLGen_SavedDialog> dialogs)` -> `ArrayList<TLRPC.TL_forumTopic>`
+- `static monoForumTopicToTopic(TLGen_SavedDialog_monoForumDialog tlMonoForumDialog)` -> `TLRPC.TL_forumTopic`
 - `static openTopic(BaseFragment baseFragment, long chatId, TLRPC.TL_forumTopic topic, int fromMessageId)` -> `void`
-- `static setMonoForumAvatar(int currentAccount, TLRPC.Chat chat, AvatarDrawable avatarDrawable, BackupImageView imageView)` -> `void`
-- `static setMonoForumAvatar(int currentAccount, TLRPC.Chat chat, AvatarDrawable avatarDrawable, ImageReceiver imageView)` -> `void`
+- `static setMonoForumAvatar(int currentAccount, TLGen_Chat chat, AvatarDrawable avatarDrawable, BackupImageView imageView)` -> `void`
+- `static setMonoForumAvatar(int currentAccount, TLGen_Chat chat, AvatarDrawable avatarDrawable, ImageReceiver imageView)` -> `void`
 - `static setTopicIcon(BackupImageView backupImageView, TLRPC.TL_forumTopic forumTopic)` -> `void`
 - `static setTopicIcon(BackupImageView backupImageView, TLRPC.TL_forumTopic forumTopic, boolean actionBar, boolean largeIcon, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static setTopicIcon(Context context, ImageReceiver imageReceiver, TLRPC.TL_forumTopic forumTopic, boolean actionBar, boolean largeIcon, Theme.ResourcesProvider resourcesProvider)` -> `void`
@@ -7141,7 +7394,7 @@
 ## `org.telegram.ui.Components.IPhotoPaintView`
 - `getAdditionalBottom()` -> `default int`
 - `getAdditionalTop()` -> `default int`
-- `getMasks()` -> `default List<TLRPC.InputDocument>`
+- `getMasks()` -> `default List<TLGen_InputDocument>`
 - `getView()` -> `default View`
 - `onAnimationStateChanged(boolean isStart)` -> `default void`
 - `onCleanupEntities()` -> `default void`
@@ -7229,7 +7482,7 @@
 - `setCanEdit(boolean canEdit)` -> `void`
 - `setInviteDelegate(InviteDelegate inviteDelegate)` -> `void`
 - `show()` -> `void`
-- `static showSubscriptionSheet(Context context, int currentAccount, long dialogId, TL_stars.TL_starsSubscriptionPricing pricing, TLRPC.TL_chatInviteImporter importer, TLRPC.ChannelParticipant participant, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showSubscriptionSheet(Context context, int currentAccount, long dialogId, TLGen_StarsSubscriptionPricing pricing, TLGen_ChatInviteImporter importer, TLRPC.ChannelParticipant participant, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.InviteLinkBottomSheet$Adapter`
@@ -7244,7 +7497,7 @@
 
 ## `org.telegram.ui.Components.InviteLinkBottomSheet$RevenueCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TL_stars.TL_starsSubscriptionPricing pricing, int count)` -> `void`
+- `set(TLGen_StarsSubscriptionPricing pricing, int count)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.InviteLinkBottomSheet$TimerPrivacyCell`
@@ -7326,6 +7579,7 @@
 - `moveScrimNearPlace()` -> `ItemOptions`
 - `needsFocus()` -> `ItemOptions`
 - `offsetByContainer()` -> `ItemOptions`
+- `onLongPressTouchEvent(MotionEvent event)` -> `void`
 - `openSwipeback(ItemOptions options)` -> `void`
 - `reposition()` -> `void`
 - `setBackgroundColor(int color)` -> `ItemOptions`
@@ -7472,8 +7726,8 @@
 - `setPermanent(boolean permanent)` -> `void`
 - `setQrText(String text)` -> `void`
 - `setRevoke(boolean revoked)` -> `void`
-- `setUsers(int usersCount, ArrayList<TLRPC.User> importers)` -> `void`
-- `setUsers(int usersCount, ArrayList<TLRPC.User> importers, boolean animated)` -> `void`
+- `setUsers(int usersCount, ArrayList<TLGen_User> importers)` -> `void`
+- `setUsers(int usersCount, ArrayList<TLGen_User> importers, boolean animated)` -> `void`
 - `showBulletin(int resId, CharSequence str)` -> `void`
 - `showOptions(boolean b)` -> `void`
 - `updateColors()` -> `void`
@@ -7621,9 +7875,9 @@
 - `setColorFilter(ColorFilter cf)` -> `void`
 
 ## `org.telegram.ui.Components.MarkdownParser`
-- `static fromDiff(MessageObject messageObject)` -> `TLRPC.WebPage`
-- `static fromDocument(MessageObject messageObject)` -> `TLRPC.WebPage`
-- `static fromMarkdown(MessageObject messageObject)` -> `TLRPC.WebPage`
+- `static fromDiff(MessageObject messageObject)` -> `TLGen_WebPage`
+- `static fromDocument(MessageObject messageObject)` -> `TLGen_WebPage`
+- `static fromMarkdown(MessageObject messageObject)` -> `TLGen_WebPage`
 - `static getDiffLineType(CharSequence text, int start)` -> `int`
 - `static maskDiff(CharSequence text)` -> `String`
 - `static parse(String source, ArrayList<TL_iv.PageBlock> blocks)` -> `String`
@@ -7716,7 +7970,7 @@
 - `onFragmentDestroy()` -> `void`
 - `onGetDebugItems()` -> `List<FloatingDebugController.DebugItem>`
 - `onInsets(int left, int top, int right, int bottom)` -> `void`
-- `setChatInfo(TLRPC.ChatFull currentChatInfo)` -> `void`
+- `setChatInfo(TLGen_ChatFull currentChatInfo)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Components.MemberRequestsBottomSheet`
@@ -7744,7 +7998,7 @@
 - `onAnimationScroll()` -> `void`
 - `onAttachedToWindow()` -> `void`
 - `onClose()` -> `void`
-- `onContextClick(TLRPC.BotInlineResult result)` -> `void`
+- `onContextClick(TLGen_BotInlineResult result)` -> `void`
 - `onContextSearch(boolean searching)` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
@@ -7789,6 +8043,7 @@
 - `draw(Canvas canvas)` -> `void`
 - `getLastTouchTime()` -> `long`
 - `getOpacity()` -> `int`
+- `getSelectionProgress()` -> `float`
 - `getTouchX()` -> `float`
 - `getTouchY()` -> `float`
 - `isAnimationInProgress()` -> `boolean`
@@ -7811,7 +8066,7 @@
 - `onFullDismiss(boolean canShowKeyboard)` -> `void`
 - `onQuoteSelectedPart()` -> `void`
 - `selectAnotherChat(boolean forward)` -> `void`
-- `setSendAsPeer(TLRPC.Peer defPeer)` -> `void`
+- `setSendAsPeer(TLGen_Peer defPeer)` -> `void`
 - `updateAll()` -> `void`
 - `updateLink()` -> `void`
 
@@ -7862,6 +8117,16 @@
 
 ## `org.telegram.ui.Components.MessageSeenCheckDrawable`
 - `getSpanned(Context context, Theme.ResourcesProvider resourcesProvider)` -> `CharSequence`
+
+## `org.telegram.ui.Components.MessageStylePickerView`
+- `onDraw(Canvas canvas)` -> `void`
+- `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
+- `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
+- `performClick()` -> `boolean`
+- `setDelegate(Delegate delegate)` -> `void`
+- `setSelected(int style, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Components.MotionPhotoDrawable`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -8646,7 +8911,7 @@
 - `getDoneView()` -> `View`
 - `getEmojiPadding(boolean panned)` -> `int`
 - `getLcm()` -> `long`
-- `getMasks()` -> `List<TLRPC.InputDocument>`
+- `getMasks()` -> `List<TLGen_InputDocument>`
 - `getOffsetTranslationY()` -> `float`
 - `getPKeyboardHeight()` -> `int`
 - `getRenderView()` -> `RenderView`
@@ -8750,7 +9015,7 @@
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setColor(int color)` -> `void`
-- `setLink(int currentAccount, LinkPreview.WebPagePreview link, TL_stories.MediaArea area)` -> `void`
+- `setLink(int currentAccount, LinkPreview.WebPagePreview link, TLGen_MediaArea area)` -> `void`
 - `setMaxWidth(int maxWidth)` -> `void`
 - `setType(int type)` -> `void`
 
@@ -8796,7 +9061,7 @@
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setColor(int color)` -> `void`
-- `setLocation(int currentAccount, TLRPC.MessageMedia location, TL_stories.MediaArea area)` -> `void`
+- `setLocation(int currentAccount, TLRPC.MessageMedia location, TLGen_MediaArea area)` -> `void`
 - `setMaxWidth(int maxWidth)` -> `void`
 - `setType(int type)` -> `void`
 
@@ -9515,12 +9780,12 @@
 - `genPosition(long time, int index, boolean reset)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.LimitPreviewView`
-- `animateStarRating(TL_stars.Tl_starsRating from, TL_stars.Tl_starsRating to)` -> `void`
+- `animateStarRating(TLGen_StarsRating from, TLGen_StarsRating to)` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `increaseCurrentValue(int boosts, int value, int maxValue)` -> `void`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `setBagePosition(float position)` -> `void`
-- `setBoosts(TL_stories.TL_premium_boostsStatus boosts, boolean boosted)` -> `void`
+- `setBoosts(TLGen_premium_BoostsStatus boosts, boolean boosted)` -> `void`
 - `setDarkGradientProvider(DarkGradientProvider darkGradientProvider)` -> `void`
 - `setDelayedAnimation()` -> `void`
 - `setHideNegativeValues(boolean hideNegativeValues)` -> `void`
@@ -9529,8 +9794,8 @@
 - `setIconValue(int currentValue, int totalValue, boolean allowShort, boolean animated)` -> `void`
 - `setParentViewForGradien(ViewGroup containerView)` -> `void`
 - `setPremiumLocked()` -> `void`
-- `setStarRating(TL_stars.Tl_starsRating rating)` -> `void`
-- `setStarsUpgradePrice(TL_stars.StarGiftUpgradePrice from, long current_stars, TL_stars.StarGiftUpgradePrice to)` -> `void`
+- `setStarRating(TLGen_StarsRating rating)` -> `void`
+- `setStarsUpgradePrice(TLGen_StarGiftUpgradePrice from, long current_stars, TLGen_StarGiftUpgradePrice to)` -> `void`
 - `setStaticGradinet(PremiumGradient.PremiumGradientTools gradientTools)` -> `void`
 - `setStatus(int currentLevel, int maxLevel, boolean animated)` -> `void`
 - `setType(int type)` -> `void`
@@ -9561,16 +9826,16 @@
 - `onDetachedFromWindow()` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `onViewCreated(FrameLayout containerView)` -> `void`
-- `static openBoostsForPostingStories(BaseFragment baseFragment, long dialogId, ChannelBoostsController.CanApplyBoost canApplyBoost, TL_stories.TL_premium_boostsStatus boostsStatus, Runnable statisticAction)` -> `void`
-- `static openBoostsForRemoveRestrictions(BaseFragment baseFragment, TL_stories.TL_premium_boostsStatus boostsStatus, ChannelBoostsController.CanApplyBoost canApplyBoos, long dialogId, boolean inFragment)` -> `LimitReachedBottomSheet`
-- `static openBoostsForUsers(BaseFragment baseFragment, boolean isCurrentChat, long dialogId, ChannelBoostsController.CanApplyBoost canApplyBoost, TL_stories.TL_premium_boostsStatus boostsStatus, ChatMessageCell chatMessageCell)` -> `void`
-- `setBoostsStats(TL_stories.TL_premium_boostsStatus boostsStatus, boolean isCurrentChat)` -> `void`
+- `static openBoostsForPostingStories(BaseFragment baseFragment, long dialogId, ChannelBoostsController.CanApplyBoost canApplyBoost, TLGen_premium_BoostsStatus boostsStatus, Runnable statisticAction)` -> `void`
+- `static openBoostsForRemoveRestrictions(BaseFragment baseFragment, TLGen_premium_BoostsStatus boostsStatus, ChannelBoostsController.CanApplyBoost canApplyBoos, long dialogId, boolean inFragment)` -> `LimitReachedBottomSheet`
+- `static openBoostsForUsers(BaseFragment baseFragment, boolean isCurrentChat, long dialogId, ChannelBoostsController.CanApplyBoost canApplyBoost, TLGen_premium_BoostsStatus boostsStatus, ChatMessageCell chatMessageCell)` -> `void`
+- `setBoostsStats(TLGen_premium_BoostsStatus boostsStatus, boolean isCurrentChat)` -> `void`
 - `setCanApplyBoost(ChannelBoostsController.CanApplyBoost canApplyBoost)` -> `void`
 - `setChatMessageCell(ChatMessageCell chatMessageCell)` -> `void`
 - `setCurrentValue(int currentValue)` -> `void`
 - `setDialogId(long dialogId)` -> `void`
 - `setRequiredLvl(int requiredLvl)` -> `void`
-- `setRestrictedUsers(TLRPC.Chat chat, ArrayList<TLRPC.User> userRestrictedPrivacy, ArrayList<Long> premiumMessagingBlockedUsers, ArrayList<Long> premiumInviteBlockedUsers, String forceLink)` -> `void`
+- `setRestrictedUsers(TLGen_Chat chat, ArrayList<TLGen_User> userRestrictedPrivacy, ArrayList<Long> premiumMessagingBlockedUsers, ArrayList<Long> premiumInviteBlockedUsers, String forceLink)` -> `void`
 - `setVeryLargeFile(boolean b)` -> `void`
 - `showStatisticButtonInLink(Runnable runnable)` -> `void`
 - `updatePremiumButtonText()` -> `void`
@@ -9791,17 +10056,17 @@
 - `static applyDialogStyle(AlertDialog dialog, boolean defaultMarginTop)` -> `void`
 - `static getThreeDaysAfterToday()` -> `long`
 - `static openGiveAwayStatusDialog(MessageObject messageObject, Browser.Progress progress, Context context, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showAbout(boolean isChannel, String from, long msgDate, TLRPC.TL_payments_giveawayInfo giveawayInfo, TLRPC.TL_messageMediaGiveaway giveaway, Context context, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showAboutEnd(boolean isChannel, String from, long msgDate, TLRPC.TL_payments_giveawayInfoResults giveawayInfo, TLRPC.TL_messageMediaGiveaway giveaway, Context context, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showBulletin(FrameLayout container, Theme.ResourcesProvider resourcesProvider, final TLRPC.Chat chat, final boolean isGiveaway)` -> `void`
-- `static showBulletin(final BaseFragment baseFragment, final TLRPC.Chat chat, final boolean isGiveaway)` -> `void`
+- `static showAbout(boolean isChannel, String from, long msgDate, TLGen_payments_GiveawayInfo_giveawayInfo giveawayInfo, TLRPC.TL_messageMediaGiveaway giveaway, Context context, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showAboutEnd(boolean isChannel, String from, long msgDate, TLGen_payments_GiveawayInfo_giveawayInfoResults giveawayInfo, TLRPC.TL_messageMediaGiveaway giveaway, Context context, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showBulletin(FrameLayout container, Theme.ResourcesProvider resourcesProvider, final TLGen_Chat chat, final boolean isGiveaway)` -> `void`
+- `static showBulletin(final BaseFragment baseFragment, final TLGen_Chat chat, final boolean isGiveaway)` -> `void`
 - `static showBulletinAbout(MessageObject messageObject)` -> `void`
 - `static showBulletinError(TLRPC.TL_error error)` -> `void`
 - `static showDatePicker(Context context, long currentDate, final AlertsCreator.ScheduleDatePickerDelegate datePickerDelegate, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static showFloodWait(int time)` -> `void`
 - `static showGiftLinkForwardedBulletin(long did)` -> `void`
 - `static showMoreBoostsNeeded(long dialogId, BottomSheet bottomSheet)` -> `void`
-- `static showPrivateChannelAlert(TLRPC.Chat chat, Context context, Theme.ResourcesProvider resourcesProvider, Runnable onCanceled, Runnable onAccepted)` -> `void`
+- `static showPrivateChannelAlert(TLGen_Chat chat, Context context, Theme.ResourcesProvider resourcesProvider, Runnable onCanceled, Runnable onAccepted)` -> `void`
 - `static showStartGiveawayDialog(Runnable onStart)` -> `void`
 - `static showToastError(Context context, TLRPC.TL_error error)` -> `void`
 - `static showUnsavedChanges(int type, Context context, Theme.ResourcesProvider resourcesProvider, Runnable onApply, Runnable onDiscard)` -> `void`
@@ -9812,34 +10077,34 @@
 - `onBackPressed()` -> `void`
 - `onConfigurationChanged(Configuration newConfig)` -> `void`
 - `static show(BaseFragment fragment, long dialogId, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static show(BaseFragment fragment, Theme.ResourcesProvider resourcesProvider, long dialogId, TL_stories.PrepaidGiveaway prepaidGiveaway)` -> `void`
+- `static show(BaseFragment fragment, Theme.ResourcesProvider resourcesProvider, long dialogId, TLGen_PrepaidGiveaway prepaidGiveaway)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.BoostRepository`
-- `static applyBoost(long dialogId, List<Integer> slots, Utilities.Callback<TL_stories.TL_premium_myBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static applyBoost(long dialogId, List<Integer> slots, Utilities.Callback<TLGen_premium_MyBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
 - `static applyGiftCode(String slug, Utilities.Callback<Void> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
 - `static boostsPerSentGift()` -> `int`
-- `static filterGiftOptions(List<TLRPC.TL_premiumGiftCodeOption> list, int selected)` -> `List<TLRPC.TL_premiumGiftCodeOption>`
-- `static filterGiftOptionsByBilling(List<TLRPC.TL_premiumGiftCodeOption> list)` -> `List<TLRPC.TL_premiumGiftCodeOption>`
-- `static getCachedGiftOptions(int currentAccount)` -> `List<TLRPC.TL_premiumGiftCodeOption>`
-- `static getGiveawayInfo(MessageObject messageObject, Utilities.Callback<TLRPC.payments_GiveawayInfo> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static getMyBoosts(Utilities.Callback<TL_stories.TL_premium_myBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static getMyChannels(long currentChatId)` -> `ArrayList<TLRPC.InputPeer>`
+- `static filterGiftOptions(List<TLGen_PremiumGiftCodeOption> list, int selected)` -> `List<TLGen_PremiumGiftCodeOption>`
+- `static filterGiftOptionsByBilling(List<TLGen_PremiumGiftCodeOption> list)` -> `List<TLGen_PremiumGiftCodeOption>`
+- `static getCachedGiftOptions(int currentAccount)` -> `List<TLGen_PremiumGiftCodeOption>`
+- `static getGiveawayInfo(MessageObject messageObject, Utilities.Callback<TLGen_payments_GiveawayInfo> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static getMyBoosts(Utilities.Callback<TLGen_premium_MyBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static getMyChannels(long currentChatId)` -> `ArrayList<TLGen_InputPeer>`
 - `static giveawayAddPeersMax()` -> `long`
 - `static giveawayBoostsPerPremium()` -> `int`
 - `static giveawayCountriesMax()` -> `long`
 - `static giveawayPeriodMax()` -> `long`
 - `static invalidateGiftOptionsToCache(int currentAccount)` -> `void`
-- `static launchPreparedGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway, List<TLObject> chats, List<TLObject> selectedCountries, TLRPC.Chat chat, int date, boolean onlyNewSubscribers, boolean winnersVisible, boolean withAdditionPrize, int users, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static payGiftCode(List<TLObject> users, TLRPC.TL_premiumGiftCodeOption option, TLRPC.Chat chat, TLRPC.TL_textWithEntities message, BaseFragment baseFragment, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static payGiftCodeByGoogle(List<TLObject> users, TLRPC.TL_premiumGiftCodeOption option, TLRPC.Chat chat, TLRPC.TL_textWithEntities message, BaseFragment baseFragment, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static payGiftCodeByInvoice(List<TLObject> users, TLRPC.TL_premiumGiftCodeOption option, TLRPC.Chat chat, TLRPC.TL_textWithEntities message, BaseFragment baseFragment, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static payGiveAway(List<TLObject> chats, List<TLObject> selectedCountries, TLRPC.TL_premiumGiftCodeOption option, TLRPC.Chat chat, int date, boolean onlyNewSubscribers, BaseFragment baseFragment, boolean winnersVisible, boolean withAdditionPrize, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static payGiveAwayByGoogle(List<TLObject> chats, List<TLObject> selectedCountries, TLRPC.TL_premiumGiftCodeOption option, TLRPC.Chat chat, int date, boolean onlyNewSubscribers, BaseFragment baseFragment, boolean winnersVisible, boolean withAdditionPrize, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `static payGiveAwayByInvoice(List<TLObject> chats, List<TLObject> selectedCountries, TLRPC.TL_premiumGiftCodeOption option, TLRPC.Chat chat, int date, boolean onlyNewSubscribers, BaseFragment baseFragment, boolean winnersVisible, boolean withAdditionPrize, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static launchPreparedGiveaway(TLGen_PrepaidGiveaway prepaidGiveaway, List<TLObject> chats, List<TLObject> selectedCountries, TLGen_Chat chat, int date, boolean onlyNewSubscribers, boolean winnersVisible, boolean withAdditionPrize, int users, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static payGiftCode(List<TLObject> users, TLGen_PremiumGiftCodeOption option, TLGen_Chat chat, TLRPC.TL_textWithEntities message, BaseFragment baseFragment, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static payGiftCodeByGoogle(List<TLObject> users, TLGen_PremiumGiftCodeOption option, TLGen_Chat chat, TLRPC.TL_textWithEntities message, BaseFragment baseFragment, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static payGiftCodeByInvoice(List<TLObject> users, TLGen_PremiumGiftCodeOption option, TLGen_Chat chat, TLRPC.TL_textWithEntities message, BaseFragment baseFragment, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static payGiveAway(List<TLObject> chats, List<TLObject> selectedCountries, TLGen_PremiumGiftCodeOption option, TLGen_Chat chat, int date, boolean onlyNewSubscribers, BaseFragment baseFragment, boolean winnersVisible, boolean withAdditionPrize, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static payGiveAwayByGoogle(List<TLObject> chats, List<TLObject> selectedCountries, TLGen_PremiumGiftCodeOption option, TLGen_Chat chat, int date, boolean onlyNewSubscribers, BaseFragment baseFragment, boolean winnersVisible, boolean withAdditionPrize, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `static payGiveAwayByInvoice(List<TLObject> chats, List<TLObject> selectedCountries, TLGen_PremiumGiftCodeOption option, TLGen_Chat chat, int date, boolean onlyNewSubscribers, BaseFragment baseFragment, boolean winnersVisible, boolean withAdditionPrize, String prizeDesc, Utilities.Callback<Void> onSuccess, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
 - `static prepareServerDate(long date)` -> `int`
-- `static searchChats(long currentChatId, int guid, String query, int count, Utilities.Callback<List<TLRPC.InputPeer>> onDone)` -> `void`
-- `static searchContacts(String query, boolean allowBots, Utilities.Callback<List<TLRPC.User>> onDone)` -> `int`
-- `static searchContactsLocally(String query, boolean allowBots, Utilities.Callback<List<TLRPC.User>> onDone)` -> `void`
+- `static searchChats(long currentChatId, int guid, String query, int count, Utilities.Callback<List<TLGen_InputPeer>> onDone)` -> `void`
+- `static searchContacts(String query, boolean allowBots, Utilities.Callback<List<TLGen_User>> onDone)` -> `int`
+- `static searchContactsLocally(String query, boolean allowBots, Utilities.Callback<List<TLGen_User>> onDone)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.DarkFragmentWrapper`
 - `getParentActivity()` -> `Activity`
@@ -9863,11 +10128,11 @@
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onOpenAnimationEnd()` -> `void`
-- `static show(BaseFragment fragment, TL_stories.TL_premium_myBoosts myBoosts, TLRPC.Chat currentChat)` -> `ReassignBoostBottomSheet`
+- `static show(BaseFragment fragment, TLGen_premium_MyBoosts myBoosts, TLGen_Chat currentChat)` -> `ReassignBoostBottomSheet`
 
 ## `org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet$AvatarHolderView`
 - `dispatchDraw(Canvas canvas)` -> `void`
-- `setChat(TLRPC.Chat chat)` -> `void`
+- `setChat(TLGen_Chat chat)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet$BoostIconView`
@@ -9875,9 +10140,9 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet$TopCell`
-- `setData(TLRPC.Chat chat, BottomSheet bottomSheet)` -> `void`
-- `showBoosts(List<TL_stories.TL_myBoost> selectedBoosts, TLRPC.Chat currentChat)` -> `void`
-- `showChats(List<TLRPC.Chat> selectedChats, TLRPC.Chat currentChat)` -> `void`
+- `setData(TLGen_Chat chat, BottomSheet bottomSheet)` -> `void`
+- `showBoosts(List<TLGen_MyBoost> selectedBoosts, TLGen_Chat currentChat)` -> `void`
+- `showChats(List<TLGen_Chat> selectedChats, TLGen_Chat currentChat)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet`
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
@@ -9913,7 +10178,7 @@
 - `onDetachedFromWindow()` -> `void`
 - `onPreDraw(Canvas canvas, int top, float progressToFullView)` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `openOptions(TLRPC.User user)` -> `View.OnClickListener`
+- `openOptions(TLGen_User user)` -> `View.OnClickListener`
 - `scrollToTop(boolean animate)` -> `void`
 - `setOnShareCallLinkListener(Runnable listener)` -> `UserSelectorBottomSheet`
 - `setOnUsersSelector(Utilities.Callback2<Boolean, HashSet<Long>> listener)` -> `UserSelectorBottomSheet`
@@ -9927,14 +10192,14 @@
 - `notifyAllVisibleTextDividers()` -> `void`
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
-- `setItems(TLRPC.Chat currentChat, List<Item> items, RecyclerListView recyclerListView, SlideChooseView.Callback sliderCallback, ChatCell.ChatDeleteListener chatDeleteListener, EnterPrizeCell.AfterTextChangedListener afterTextChangedListener)` -> `void`
+- `setItems(TLGen_Chat currentChat, List<Item> items, RecyclerListView recyclerListView, SlideChooseView.Callback sliderCallback, ChatCell.ChatDeleteListener chatDeleteListener, EnterPrizeCell.AfterTextChangedListener afterTextChangedListener)` -> `void`
 - `setPausedStars(boolean paused)` -> `void`
 - `updateBoostCounter(int value)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.adapters.BoostAdapter$Item`
 - `static asAddChannel()` -> `Item`
 - `static asBoost(int subType, int count, Object user, int selectedSubType)` -> `Item`
-- `static asChat(TLRPC.Chat chat, boolean removable, int count)` -> `Item`
+- `static asChat(TLGen_Chat chat, boolean removable, int count)` -> `Item`
 - `static asDateEnd(long time)` -> `Item`
 - `static asDivider()` -> `Item`
 - `static asDivider(CharSequence text, boolean onlyTopDivider)` -> `Item`
@@ -9943,9 +10208,9 @@
 - `static asExpandOptions()` -> `Item`
 - `static asHeader()` -> `Item`
 - `static asHeader(boolean golden)` -> `Item`
-- `static asOption(TL_stars.TL_starsGiveawayOption option, int index, long starsPerUser, boolean selected, boolean needDivider)` -> `Item`
+- `static asOption(TLGen_StarsGiveawayOption option, int index, long starsPerUser, boolean selected, boolean needDivider)` -> `Item`
 - `static asParticipants(int subType, int selectedSubType, boolean needDivider, List<TLObject> countries)` -> `Item`
-- `static asPeer(TLRPC.InputPeer peer, boolean removable, int count)` -> `Item`
+- `static asPeer(TLGen_InputPeer peer, boolean removable, int count)` -> `Item`
 - `static asSingleBoost(Object user)` -> `Item`
 - `static asSlider(List<Integer> values, int selected)` -> `Item`
 - `static asSubTitle(CharSequence text)` -> `Item`
@@ -9958,7 +10223,7 @@
 ## `org.telegram.ui.Components.Premium.boosts.adapters.SelectorAdapter`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
-- `getParticipantsCount(TLRPC.Chat chat)` -> `int`
+- `getParticipantsCount(TLGen_Chat chat)` -> `int`
 - `notifyChangedLast()` -> `void`
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
@@ -9972,16 +10237,16 @@
 
 ## `org.telegram.ui.Components.Premium.boosts.adapters.SelectorAdapter$Item`
 - `static asButton(int id, int resId, String text)` -> `Item`
-- `static asChat(TLRPC.Chat chat, boolean checked)` -> `Item`
-- `static asCountry(TLRPC.TL_help_country tlHelpCountry, boolean checked)` -> `Item`
+- `static asChat(TLGen_Chat chat, boolean checked)` -> `Item`
+- `static asCountry(TLGen_help_Country tlHelpCountry, boolean checked)` -> `Item`
 - `static asCustom(View view)` -> `Item`
 - `static asCustomUser(int id, Drawable icon, CharSequence title, CharSequence subtitle)` -> `Item`
 - `static asLetter(String letter)` -> `Item`
 - `static asNoUsers()` -> `Item`
 - `static asPad(int padHeight)` -> `Item`
-- `static asPeer(TLRPC.InputPeer peer, boolean checked)` -> `Item`
+- `static asPeer(TLGen_InputPeer peer, boolean checked)` -> `Item`
 - `static asTopSection(CharSequence text)` -> `Item`
-- `static asUser(TLRPC.User user, boolean checked)` -> `Item`
+- `static asUser(TLGen_User user, boolean checked)` -> `Item`
 - `contentsEquals(AdapterWithDiffUtils.Item o)` -> `boolean`
 - `equals(Object o)` -> `boolean`
 - `withCall(View.OnClickListener onAudioCallListener, View.OnClickListener onVideoCallListener)` -> `Item`
@@ -10021,19 +10286,19 @@
 ## `org.telegram.ui.Components.Premium.boosts.cells.BoostTypeCell`
 - `getSelectedType()` -> `int`
 - `needCheck()` -> `boolean`
-- `setType(int type, int count, TLRPC.User singleUser, boolean isSelected)` -> `void`
+- `setType(int type, int count, TLGen_User singleUser, boolean isSelected)` -> `void`
 - `updateLayouts()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.BoostTypeSingleCell`
 - `needCheck()` -> `boolean`
-- `setGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway)` -> `void`
+- `setGiveaway(TLGen_PrepaidGiveaway prepaidGiveaway)` -> `void`
 - `updateLayouts()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.ChatCell`
-- `getChat()` -> `TLRPC.Chat`
+- `getChat()` -> `TLGen_Chat`
 - `needCheck()` -> `boolean`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setChat(TLRPC.Chat chat, int boosts, boolean removable, int participants_count)` -> `void`
+- `setChat(TLGen_Chat chat, int boosts, boolean removable, int participants_count)` -> `void`
 - `setChatDeleteListener(ChatDeleteListener chatDeleteListener)` -> `void`
 - `setCounter(int count, int participants_count)` -> `void`
 - `updateColors()` -> `void`
@@ -10049,10 +10314,10 @@
 - `setDuration(Object code, int months, int count, long price, CharSequence currency, boolean needDivider, boolean selected)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.DurationWithDiscountCell`
-- `getOption()` -> `TLRPC.TL_premiumGiftCodeOption`
+- `getOption()` -> `TLGen_PremiumGiftCodeOption`
 - `needCheck()` -> `boolean`
 - `setChecked(boolean checked, boolean animated)` -> `void`
-- `setDuration(TLRPC.TL_premiumGiftCodeOption option, TLRPC.TL_premiumGiftCodeOption minOption, int usersCount, boolean needDivider, boolean selected)` -> `void`
+- `setDuration(TLGen_PremiumGiftCodeOption option, TLGen_PremiumGiftCodeOption minOption, int usersCount, boolean needDivider, boolean selected)` -> `void`
 - `updateLayouts()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.EnterPrizeCell`
@@ -10063,7 +10328,7 @@
 ## `org.telegram.ui.Components.Premium.boosts.cells.HeaderCell`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setBoostViaGifsText(TLRPC.Chat currentChat)` -> `void`
+- `setBoostViaGifsText(TLGen_Chat currentChat)` -> `void`
 - `setGiftLinkText()` -> `void`
 - `setGiftLinkToUserText(long toUserId, Utilities.Callback<TLObject> onObjectClicked)` -> `void`
 - `setPaused(boolean value)` -> `void`
@@ -10078,17 +10343,17 @@
 ## `org.telegram.ui.Components.Premium.boosts.cells.ParticipantsTypeCell`
 - `getSelectedType()` -> `int`
 - `needCheck()` -> `boolean`
-- `setType(int type, boolean isSelected, boolean needDivider, List<TLRPC.TL_help_country> countries, TLRPC.Chat chat)` -> `void`
+- `setType(int type, boolean isSelected, boolean needDivider, List<TLGen_help_Country> countries, TLGen_Chat chat)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.SliderCell`
 - `setCallBack(SlideChooseView.Callback callback)` -> `void`
 - `setValues(List<Integer> values, int selected)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.StarGiveawayOptionCell`
-- `getOption()` -> `TL_stars.TL_starsGiveawayOption`
+- `getOption()` -> `TLGen_StarsGiveawayOption`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setOption(TL_stars.TL_starsGiveawayOption option, int index, long per_user_stars, boolean selected, boolean needDivider)` -> `void`
+- `setOption(TLGen_StarsGiveawayOption option, int index, long per_user_stars, boolean selected, boolean needDivider)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.SubtitleWithCounterCell`
 - `updateCounter(boolean animated, int count)` -> `void`
@@ -10125,12 +10390,12 @@
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorCountryCell`
 - `dividerPadding()` -> `int`
-- `getCountry()` -> `TLRPC.TL_help_country`
+- `getCountry()` -> `TLGen_help_Country`
 - `getFullHeight()` -> `int`
 - `needCheck()` -> `boolean`
 - `setCheckboxAlpha(float alpha, boolean animated)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
-- `setCountry(TLRPC.TL_help_country country, boolean divider)` -> `void`
+- `setCountry(TLGen_help_Country country, boolean divider)` -> `void`
 - `updateLayouts()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorCountryCell$SpaceDrawable`
@@ -10164,7 +10429,7 @@
 - `setOnSearchTextChange(Utilities.Callback<String> listener)` -> `void`
 - `setText(CharSequence text)` -> `void`
 - `updateColors()` -> `void`
-- `updateSpans(boolean animated, HashSet<Long> selectedIds, Runnable afterDelete, List<TLRPC.TL_help_country> countries)` -> `void`
+- `updateSpans(boolean animated, HashSet<Long> selectedIds, Runnable afterDelete, List<TLGen_help_Country> countries)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorSearchCell$SpansContainer`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
@@ -10181,9 +10446,9 @@
 - `setText(String text)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.statistics.GiveawayCell`
-- `getPrepaidGiveaway()` -> `TL_stories.PrepaidGiveaway`
+- `getPrepaidGiveaway()` -> `TLGen_PrepaidGiveaway`
 - `onDraw(Canvas canvas)` -> `void`
-- `setImage(TL_stories.PrepaidGiveaway prepaidGiveaway)` -> `void`
+- `setImage(TLGen_PrepaidGiveaway prepaidGiveaway)` -> `void`
 
 ## `org.telegram.ui.Components.ProgressButton`
 - `onDraw(Canvas canvas)` -> `void`
@@ -10331,8 +10596,7 @@
 - `decodeFrameFinishedInternal()` -> `void`
 - `draw(Canvas canvas)` -> `void`
 - `draw(Canvas canvas, Paint paint)` -> `void`
-- `drawInBackground(Canvas canvas, float x, float y, float w, float h, int alpha, ColorFilter colorFilter, int threadIndex)` -> `void`
-- `drawInternal(Canvas canvas, Paint overridePaint, boolean drawInBackground, long time, int threadIndex)` -> `void`
+- `drawInternal(Canvas canvas, Paint overridePaint, long time)` -> `void`
 - `estimateSizeInCache()` -> `int`
 - `finalize()` -> `void`
 - `getAnimatedBitmap()` -> `Bitmap`
@@ -10378,6 +10642,7 @@
 - `setGeneratingFrame(int i)` -> `void`
 - `setInvalidateOnProgressSet(boolean value)` -> `void`
 - `setLayerColor(String layerName, int color)` -> `void`
+- `setLimitFps(boolean limitFps)` -> `void`
 - `setMasterParent(View parent)` -> `void`
 - `setOnAnimationEndListener(Runnable onAnimationEndListener)` -> `void`
 - `setOnFinishCallback(Runnable callback, int frame)` -> `void`
@@ -10715,7 +10980,6 @@
 - `setSections(int padding, float roundRadius, boolean topPadding)` -> `void`
 - `setSections(Utilities.CallbackReturn<View, Boolean> isSectionView, int padding, float roundRadius, boolean topPadding)` -> `void`
 - `setSections(Utilities.CallbackReturn<View, Boolean> isSectionView, Utilities.CallbackReturn<Integer, Boolean> isViewTypeSection, int padding, float roundRadius, boolean topPadding)` -> `void`
-- `setSectionsBackgroundDrawer(@Nullable Utilities.Callback5<Canvas, RectF, Float, Float, Float> drawer)` -> `void`
 - `setSectionsDrawBackground(boolean drawBackground)` -> `void`
 - `setSectionsDrawingMode(@NonNull SectionsDrawingMode drawingMode)` -> `void`
 - `setSectionsOverscanTop(int overscanTop)` -> `void`
@@ -10977,7 +11241,13 @@
 ## `org.telegram.ui.Components.RoundVideoProgressView`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `getPaint()` -> `Paint`
+- `setArcFade(float fade)` -> `void`
+- `setArcInset(float inset)` -> `void`
+- `setArcReveal(float reveal)` -> `void`
+- `setDayTheme(boolean day)` -> `void`
+- `setFlashK(float k)` -> `void`
 - `setProgress(float progress)` -> `void`
+- `setShapeRadii(float[] radii)` -> `void`
 
 ## `org.telegram.ui.Components.ScaleStateListAnimator`
 - `static apply(View view)` -> `void`
@@ -11074,6 +11344,7 @@
 - `setAnimationIdicatorProgress(float value)` -> `void`
 - `setBlurredBackground(BlurredBackgroundDrawable background)` -> `void`
 - `setColors(int line, int active, int unactive, int selector)` -> `void`
+- `setCompactPills(boolean compact)` -> `void`
 - `setDelegate(ScrollSlidingTabStripDelegate scrollSlidingTabStripDelegate)` -> `void`
 - `setEnabled(boolean enabled)` -> `void`
 - `setInitialTabId(int id)` -> `void`
@@ -11087,6 +11358,10 @@
 ## `org.telegram.ui.Components.ScrollSlidingTextTabStrip$ScrollSlidingTabStripDelegate`
 - `onSamePageSelected()` -> `default void`
 - `showOptions(int page, View view)` -> `default boolean`
+
+## `org.telegram.ui.Components.ScrollSlidingTextTabStrip$TabBackground`
+- `getPadding(Rect padding)` -> `boolean`
+- `onBoundsChange(Rect bounds)` -> `void`
 
 ## `org.telegram.ui.Components.Scroller`
 - `abortAnimation()` -> `void`
@@ -11125,7 +11400,7 @@
 - `setPagesPaddings(int top, int bottom)` -> `void`
 - `setPagesPaddings(int top, int bottom, boolean doNotRequestLayout)` -> `void`
 - `setUiCallback(FilteredSearchView.UiCallback callback)` -> `void`
-- `showPremiumFloodWaitBulletin(final boolean isUpload)` -> `void`
+- `showPremiumFloodWaitBulletin(final boolean isUpload, final boolean force)` -> `void`
 - `update(boolean animated)` -> `void`
 
 ## `org.telegram.ui.Components.SearchDownloadsContainer$Cell`
@@ -11423,10 +11698,10 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dismiss()` -> `void`
 - `dismissInternal()` -> `void`
-- `doSend(LongSparseArray<TLRPC.Dialog> dids, TLRPC.TL_forumTopic topic)` -> `boolean`
+- `doSend(LongSparseArray<TLGen_Dialog> dids, TLRPC.TL_forumTopic topic)` -> `boolean`
 - `getContainerViewHeight()` -> `int`
 - `onBackPressed()` -> `void`
-- `onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast)` -> `void`
+- `onSend(LongSparseArray<TLGen_Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast)` -> `void`
 - `onShareStory(View cell)` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `setDelegate(ShareAlertDelegate shareAlertDelegate)` -> `void`
@@ -11439,7 +11714,7 @@
 - `didShare()` -> `default void`
 
 ## `org.telegram.ui.Components.ShareAlert$ShareSearchAdapter`
-- `getItem(int position)` -> `TLRPC.Dialog`
+- `getItem(int position)` -> `TLGen_Dialog`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
 - `getSpanSize(int spanCount, int position)` -> `int`
@@ -11474,7 +11749,7 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dismissWebPagePreview()` -> `void`
 - `static extractFirstUrl(CharSequence text)` -> `String`
-- `getLoadedWebPage()` -> `TLRPC.WebPage`
+- `getLoadedWebPage()` -> `TLGen_WebPage`
 - `getMode()` -> `int`
 - `getThumbView(int index)` -> `BackupImageView`
 - `isPreviewEnabled()` -> `boolean`
@@ -11527,12 +11802,12 @@
 - `getSearchOptionsItem()` -> `RLottieImageView`
 - `getSectionContentAboveTop()` -> `int`
 - `getSelectedTab()` -> `int`
-- `getStoriesArea()` -> `TL_stories.MediaArea`
+- `getStoriesArea()` -> `TLGen_MediaArea`
 - `getStoriesCount(int tab)` -> `int`
 - `getStoriesHashtag()` -> `String`
 - `getStoriesHashtagUsername()` -> `String`
-- `static getTab(int id, boolean isChannel)` -> `TLRPC.ProfileTab`
-- `static getTabId(TLRPC.ProfileTab tab)` -> `int`
+- `static getTab(int id, boolean isChannel)` -> `TLGen_ProfileTab`
+- `static getTabId(TLGen_ProfileTab tab)` -> `int`
 - `static getTabName(int id)` -> `String`
 - `getTabProgress()` -> `float`
 - `getTabTranslationX(int type, boolean includeSubtabs)` -> `float`
@@ -11541,7 +11816,6 @@
 - `getTopPanelShift()` -> `int`
 - `includeSavedDialogs()` -> `boolean`
 - `includeStories()` -> `boolean`
-- `invalidatePagesBackground()` -> `void`
 - `isActionModeShown()` -> `boolean`
 - `isAnimatingForward()` -> `boolean`
 - `static isAnyStoryPageType(int type)` -> `boolean`
@@ -11590,15 +11864,14 @@
 - `openStoryAlbumPage(int albumId, boolean forward)` -> `void`
 - `overrideColumnsCount()` -> `int`
 - `scrollToPage(int page)` -> `void`
-- `setChatInfo(TLRPC.ChatFull chatInfo)` -> `void`
-- `setChatUsers(ArrayList<Integer> sortedUsers, TLRPC.ChatFull chatInfo)` -> `void`
+- `setChatInfo(TLGen_ChatFull chatInfo)` -> `void`
+- `setChatUsers(ArrayList<Integer> sortedUsers, TLGen_ChatFull chatInfo)` -> `void`
 - `setCommonGroupsCount(int count)` -> `void`
 - `setForwardRestrictedHint(HintView2 hintView)` -> `void`
 - `setMergeDialogId(long did)` -> `void`
 - `setNewMediaCounts(int[] mediaCounts)` -> `void`
 - `setOnTopPanelShiftChanged(Runnable listener)` -> `void`
 - `setPadding(int left, int top, int right, int bottom)` -> `void`
-- `setPagesBackground(PagesBackground background)` -> `void`
 - `setPagesGlassEngine(GlassEngine engine)` -> `void`
 - `setPagesInsets(int tabsTop, int overscanTop, int overscanBottom, int paddingBottom)` -> `void`
 - `setPagesPaddingBottom(int pagesPaddingBottom)` -> `void`
@@ -11608,7 +11881,7 @@
 - `setSimpleMenuItemsAllowed(boolean allowed, boolean animated, boolean optionsAnimated)` -> `void`
 - `setStoriesFilter(boolean photos, boolean videos)` -> `void`
 - `setTabsGlass(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundProvider colors)` -> `void`
-- `setUserInfo(TLRPC.UserFull userInfo)` -> `void`
+- `setUserInfo(TLGen_UserFull userInfo)` -> `void`
 - `setVisibleHeight(int height)` -> `void`
 - `showActionMode(boolean show)` -> `void`
 - `showChatPreview(DialogCell dialogCell)` -> `void`
@@ -11623,7 +11896,6 @@
 - `updateSearchItemIconAnimated()` -> `void`
 - `updateStoriesList(StoriesController.StoriesList list)` -> `void`
 - `updateTabs(boolean animated)` -> `void`
-- `updateTabsColors()` -> `void`
 - `zoomIn()` -> `Boolean`
 - `zoomIn(View mediaZoomInItem, View mediaZoomOutItem)` -> `Boolean`
 - `zoomOut()` -> `Boolean`
@@ -11671,9 +11943,23 @@
 - `setPadding(int left, int top, int right, int bottom)` -> `void`
 - `updateClip(int[] clip)` -> `void`
 
+## `org.telegram.ui.Components.SharedMediaLayout$MediaGridZoom`
+- `applyColumns(int columns, float cellsTop, int key, float keyTop)` -> `void`
+- `drawChild(@NonNull Canvas canvas, @NonNull View child, long drawingTime)` -> `void`
+- `fillModel(@NonNull GridZoomModel model)` -> `void`
+- `findKey(@NonNull Object identity)` -> `int`
+- `getFirstRowCornerRadius()` -> `int`
+- `getLayoutColumns()` -> `int`
+- `getMaxCellsTop()` -> `float`
+- `identityOf(int key)` -> `Object`
+- `keyOf(@NonNull View child)` -> `int`
+- `onListReleased()` -> `void`
+- `onZoomEnd(int columns, boolean changed)` -> `void`
+- `onZoomFrame()` -> `void`
+- `onZoomStart()` -> `void`
+
 ## `org.telegram.ui.Components.SharedMediaLayout$MediaPage`
 - `dispatchDraw(Canvas canvas)` -> `void`
-- `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Components.SharedMediaLayout$MediaSearchAdapter`
@@ -11700,7 +11986,7 @@
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 - `onScrolled(RecyclerListView listView)` -> `void`
-- `update(RecyclerListView listView, long pollId, TLRPC.TL_poll poll, TLRPC.PollResults results)` -> `void`
+- `update(RecyclerListView listView, long pollId, TLGen_Poll poll, TLGen_PollResults results)` -> `void`
 
 ## `org.telegram.ui.Components.SharedMediaLayout$SavedMessagesSearchAdapter`
 - `getItemCount()` -> `int`
@@ -11744,28 +12030,23 @@
 - `getTotalCount()` -> `int`
 - `replaceMid(int loadIndex, int oldMid, int newMid)` -> `void`
 - `setEndReached(int num, boolean value)` -> `void`
-- `setListFrozen(boolean frozen)` -> `void`
 - `setMaxId(int num, int value)` -> `void`
 - `setTotalCount(int count)` -> `void`
 - `setTotalCount(int num, int count)` -> `void`
 
 ## `org.telegram.ui.Components.SharedMediaLayout$SharedMediaListView`
-- `checkHighlightCell(SharedPhotoVideoCell2 cell)` -> `void`
+- `captureCalculateHash(IBlur3Hash builder, RectF position)` -> `void`
+- `captureChildren(Canvas canvas, RectF position, long drawingTime)` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
-- `getAnimateToColumnsCount()` -> `int`
-- `getChangeColumnsProgress()` -> `float`
-- `getColumnsCount()` -> `int`
 - `getMessageAlphaEnter()` -> `SparseArray<Float>`
-- `getMovingAdapter()` -> `RecyclerListView.FastScrollAdapter`
-- `getPinchCenterPosition()` -> `int`
-- `getSupportingAdapter()` -> `RecyclerListView.FastScrollAdapter`
-- `getSupportingListView()` -> `InternalListView`
-- `isChangeColumnsAnimation()` -> `boolean`
-- `isStories()` -> `boolean`
-- `isThisListView()` -> `boolean`
+- `onChildAttachedToWindow(@NonNull View child)` -> `void`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `setGridZoom(@Nullable GridZoomController zoom, @Nullable GridZoomRenderer renderer)` -> `void`
+- `updateGridZoomScales()` -> `void`
 
 ## `org.telegram.ui.Components.SharedMediaLayout$SharedMediaPreloader`
+- `areMediaCountsLoaded()` -> `boolean`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `getLastMediaCount()` -> `int[]`
 - `getSharedMediaData()` -> `SharedMediaData[]`
@@ -11892,6 +12173,7 @@
 - `getBackgroundTranslationY()` -> `int`
 - `getBottomPadding()` -> `int`
 - `getHeightWithKeyboard()` -> `int`
+- `getIndexAboveBackground()` -> `int`
 - `getKeyboardHeight()` -> `int`
 - `getNewDrawable()` -> `Drawable`
 - `getNewDrawableMotion()` -> `boolean`
@@ -11907,6 +12189,7 @@
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onPause()` -> `void`
 - `onResume()` -> `void`
+- `static servicePlacement(@NonNull MotionBackgroundDrawable drawable)` -> `GlassSourceBitmap.Placement`
 - `setBackgroundImage(Drawable bitmap, boolean motion)` -> `void`
 - `setBackgroundTranslation(int translation)` -> `void`
 - `setBottomClip(int value)` -> `void`
@@ -12010,10 +12293,6 @@
 - `setValue(float value, boolean animated)` -> `void`
 - `unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what)` -> `void`
 
-## `org.telegram.ui.Components.SpoilersShowcase`
-- `createView(Context context)` -> `View`
-- `isSwipeBackEnabled(MotionEvent event)` -> `boolean`
-
 ## `org.telegram.ui.Components.SquigglyLinesSpan`
 - `draw(Canvas canvas, float y, float left, float right)` -> `void`
 - `static drawOnText(Canvas canvas, Layout layout)` -> `void`
@@ -12036,7 +12315,7 @@
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
-- `set(TL_stars.Tl_starsRating starsRating)` -> `void`
+- `set(TLGen_StarsRating starsRating)` -> `void`
 - `setDelegate(Delegate delegate)` -> `void`
 - `setParentExpanded(float parentExpanded)` -> `void`
 - `setResourcesProvider(Theme.ResourcesProvider resourcesProvider)` -> `void`
@@ -12075,7 +12354,7 @@
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `updateDrawable(TLObject object, int colorFilter, boolean animated)` -> `Drawable`
-- `updateDrawable(TLRPC.User user, TLRPC.Chat chat, int colorFilter, boolean animated)` -> `Drawable`
+- `updateDrawable(TLGen_User user, TLGen_Chat chat, int colorFilter, boolean animated)` -> `Drawable`
 
 ## `org.telegram.ui.Components.StatusDrawable`
 - `invalidateLimited()` -> `void`
@@ -12116,12 +12395,14 @@
 ## `org.telegram.ui.Components.SuggestBirthdayActionLayout`
 - `attach()` -> `void`
 - `detach()` -> `void`
-- `draw(Canvas canvas)` -> `void`
-- `height()` -> `int`
-- `onTouchEvent(MotionEvent e)` -> `boolean`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getHeight()` -> `float`
+- `getTop(int textBottom)` -> `float`
+- `getWidth()` -> `float`
+- `onTouchEvent(float x, float y, @NonNull MotionEvent e)` -> `boolean`
 - `open()` -> `void`
+- `replacesText()` -> `boolean`
 - `set(MessageObject messageObject)` -> `void`
-- `width()` -> `int`
 
 ## `org.telegram.ui.Components.SuggestionOffer`
 - `draw(Canvas canvas, int parentWidth, float sideMenuWidth, float top, float bgAlpha, float alpha, boolean withCenter)` -> `void`
@@ -12306,6 +12587,8 @@
 ## `org.telegram.ui.Components.TableView`
 - `clear()` -> `void`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `setMaxTitleWidth(float maxTitleWidth)` -> `TableView`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.TableView$TableRowContent`
@@ -12324,9 +12607,9 @@
 
 ## `org.telegram.ui.Components.TagEditCell`
 - `isOverLimit()` -> `boolean`
-- `set(TLRPC.User user, String rank, boolean admin, boolean owner, Utilities.Callback<String> onRankEdited)` -> `void`
-- `static showInfoSheet(Context context, int currentAccount, long dialogId, TLRPC.User user, String rank, boolean admin, boolean owner, boolean admin_can_edit, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static showSheet(Context context, int currentAccount, long dialogId, TLRPC.User user, String rank, boolean admin, boolean owner, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `set(TLGen_User user, String rank, boolean admin, boolean owner, Utilities.Callback<String> onRankEdited)` -> `void`
+- `static showInfoSheet(Context context, int currentAccount, long dialogId, TLGen_User user, String rank, boolean admin, boolean owner, boolean admin_can_edit, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showSheet(Context context, int currentAccount, long dialogId, TLGen_User user, String rank, boolean admin, boolean owner, Theme.ResourcesProvider resourcesProvider)` -> `void`
 
 ## `org.telegram.ui.Components.TagEditCell$LineSpan`
 - `draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint)` -> `void`
@@ -12343,7 +12626,7 @@
 
 ## `org.telegram.ui.Components.TermsOfServiceView`
 - `setDelegate(TermsOfServiceViewDelegate termsOfServiceViewDelegate)` -> `void`
-- `show(int account, TLRPC.TL_help_termsOfService tos)` -> `void`
+- `show(int account, TLGen_help_TermsOfService tos)` -> `void`
 
 ## `org.telegram.ui.Components.Text`
 - `align(Layout.Alignment align)` -> `Text`
@@ -12462,6 +12745,41 @@
 - `done(boolean runCallback)` -> `void`
 - `draw()` -> `void`
 
+## `org.telegram.ui.Components.TimelineDetailFrames`
+- `clear()` -> `void`
+- `static coverCrop(Bitmap src, int width, int height, boolean round)` -> `Bitmap`
+- `ensureCapacity(int visibleTiles)` -> `void`
+- `get(int index)` -> `Bitmap`
+- `getAlpha(int index)` -> `float`
+- `has(int index)` -> `boolean`
+- `release()` -> `void`
+- `setGrid(long startMs, float stepMs)` -> `void`
+- `wants(int index)` -> `boolean`
+
+## `org.telegram.ui.Components.TimelinePrecisionZoom`
+- `static factorFor(long stripDurationMs)` -> `float`
+- `fromScreen(float f)` -> `float`
+- `getFactor()` -> `int`
+- `getOffset()` -> `float`
+- `getProgress()` -> `float`
+- `getScale()` -> `float`
+- `keepVisible(float f)` -> `void`
+- `onHeldTime(long timeMs, boolean pushed)` -> `void`
+- `reset()` -> `void`
+- `setFinger(float x, float stripLeft, float stripWidth)` -> `void`
+- `start(float anchor, float factor)` -> `void`
+- `stop()` -> `void`
+- `toScreen(float f)` -> `float`
+- `update()` -> `void`
+
+## `org.telegram.ui.Components.TimelineTimeHint`
+- `hide()` -> `void`
+- `hideTip()` -> `void`
+- `setHost(ViewGroup host)` -> `void`
+- `show(float x, float y, long timeMs)` -> `void`
+- `show(float x, float y, long timeMs, long selectionMs)` -> `void`
+- `showTip(float x, float y, CharSequence message)` -> `void`
+
 ## `org.telegram.ui.Components.TimerDrawable`
 - `draw(@NonNull Canvas canvas)` -> `void`
 - `getIntrinsicHeight()` -> `int`
@@ -12518,8 +12836,8 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `set(MessageObject object)` -> `void`
-- `setBackgroundHeight(int backgroundHeight)` -> `void`
 - `setOnTopicClickListener(Utilities.Callback<Long> listener)` -> `void`
+- `setServiceBackground(View serviceBackground)` -> `void`
 
 ## `org.telegram.ui.Components.TopicsSidePanel`
 - `close()` -> `void`
@@ -12678,6 +12996,7 @@
 - `static closeStale(MessageObject messageObject)` -> `void`
 - `draw(Canvas canvas, float alpha)` -> `void`
 - `drawGradientBackground(Canvas canvas, Rect bounds, float alpha)` -> `void`
+- `static expandSavedTranscription(MessageObject messageObject)` -> `boolean`
 - `static finishTranscription(MessageObject messageObject, long transcription_id, String text)` -> `boolean`
 - `static getTranscribeTrialCount(int currentAccount)` -> `int`
 - `height()` -> `int`
@@ -12686,6 +13005,7 @@
 - `onTouch(int action, float x, float y)` -> `boolean`
 - `static openVideoTranscription(MessageObject messageObject)` -> `void`
 - `static resetVideoTranscriptionsOpen()` -> `void`
+- `setBackgroundStrength(float strength)` -> `void`
 - `setBounds(int x, int y, int w, int h, int r)` -> `void`
 - `setColor(int color, int grayColor, boolean isOut, float bgBack)` -> `void`
 - `setLoading(boolean loading, boolean animated)` -> `void`
@@ -12714,10 +13034,6 @@
 
 ## `org.telegram.ui.Components.TranslateAlert2`
 - `static alternativeTranslate(String text, String fromLng, String toLng, Utilities.Callback2<String, Boolean> done)` -> `void`
-- `static appLanguageName(String locale)` -> `String`
-- `static appLanguageName(String locale, boolean[] accusative)` -> `String`
-- `static appLanguageName(String locale, boolean[] accusative, boolean[] genitive)` -> `String`
-- `static appLanguageNameCapital(String locale)` -> `String`
 - `static capitalFirst(String text)` -> `String`
 - `static capitalFirst(CharSequence text)` -> `CharSequence`
 - `static cut(String encodedText, int maxLength)` -> `ArrayList<String>`
@@ -12740,8 +13056,8 @@
 - `setOnLinkPress(Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress)` -> `void`
 - `static setToLanguage(String toLang)` -> `void`
 - `show()` -> `void`
-- `static showAlert(Context context, BaseFragment fragment, int currentAccount, TLRPC.InputPeer peer, int msgId, boolean sum, String fromLanguage, String toLanguage, CharSequence text, ArrayList<TLRPC.MessageEntity> entities, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss)` -> `TranslateAlert2`
-- `static showAlert(Context context, BaseFragment fragment, int currentAccount, TLRPC.InputPeer peer, int msgId, String fromLanguage, String toLanguage, TL_iv.RichMessage richMessage, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss)` -> `TranslateAlert2`
+- `static showAlert(Context context, BaseFragment fragment, int currentAccount, TLGen_InputPeer peer, int msgId, boolean sum, String fromLanguage, String toLanguage, CharSequence text, ArrayList<TLRPC.MessageEntity> entities, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss)` -> `TranslateAlert2`
+- `static showAlert(Context context, BaseFragment fragment, int currentAccount, TLGen_InputPeer peer, int msgId, String fromLanguage, String toLanguage, TLGen_RichMessage richMessage, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss)` -> `TranslateAlert2`
 - `static showAlert(Context context, BaseFragment fragment, int currentAccount, String fromLanguage, String toLanguage, CharSequence text, ArrayList<TLRPC.MessageEntity> entities, boolean noforwards, Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress, Runnable onDismiss)` -> `TranslateAlert2`
 - `static systemLanguageName(String langCode)` -> `String`
 - `static systemLanguageName(String langCode, boolean inItsOwnLocale)` -> `String`
@@ -12949,7 +13265,7 @@
 - `setPad(int pad)` -> `UItem`
 - `setReordering(boolean reordering)` -> `UItem`
 - `setSpanCount(int spanCount)` -> `UItem`
-- `withOpenButton(Utilities.Callback<TLRPC.User> onOpenButton)` -> `UItem`
+- `withOpenButton(Utilities.Callback<TLGen_User> onOpenButton)` -> `UItem`
 - `withUsername(boolean value)` -> `UItem`
 
 ## `org.telegram.ui.Components.UItem$UItemFactory`
@@ -13219,6 +13535,116 @@
 - `setTime(long dt)` -> `void`
 - `startAnimation()` -> `void`
 
+## `org.telegram.ui.Components.VideoMessageDualIcon`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getIntrinsicHeight()` -> `int`
+- `getIntrinsicWidth()` -> `int`
+- `getOpacity()` -> `int`
+- `setActive(boolean active)` -> `void`
+- `setAlpha(int alpha)` -> `void`
+- `setColorFilter(ColorFilter colorFilter)` -> `void`
+- `setColors(int idle, int active)` -> `void`
+- `setCorner(int corner)` -> `void`
+- `setIslandRadius(float radius)` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageDust`
+- `draw(Canvas canvas)` -> `boolean`
+
+## `org.telegram.ui.Components.VideoMessageFlight`
+- `static create(View view, float pivotX, float pivotY, float dx, float dy, float scale)` -> `ValueAnimator`
+
+## `org.telegram.ui.Components.VideoMessageGenieView`
+- `isRunning()` -> `boolean`
+- `onDraw(Canvas canvas)` -> `void`
+- `setDustFadeSnap(Bitmap snap, RectF rect)` -> `void`
+- `setShape(float[] radii)` -> `void`
+- `static spring(float t, float response, float damping)` -> `float`
+- `start(boolean open, Bitmap picture, RectF circleRect, RectF mouthRect, float dim, Callback callback)` -> `void`
+- `startDust(VideoMessageDust dust, Runnable onDone)` -> `void`
+- `stop()` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageGlyph`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `getIntrinsicHeight()` -> `int`
+- `getIntrinsicWidth()` -> `int`
+- `getOpacity()` -> `int`
+- `onFrame()` -> `void`
+- `setAlpha(int alpha)` -> `void`
+- `setColorFilter(ColorFilter colorFilter)` -> `void`
+- `setFrameDriven(boolean driven)` -> `void`
+- `setOff(boolean off, boolean animated)` -> `void`
+- `spin()` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageHalo`
+- `draw(Canvas canvas, float cx, float cy, float scale, float alpha, int color)` -> `void`
+- `setLevel(float target)` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageShapeIsland`
+- `currentWidth()` -> `float`
+- `getSelectedShape()` -> `int`
+- `isOpen()` -> `boolean`
+- `onDraw(Canvas canvas)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
+- `setColors(int idle, int accent)` -> `void`
+- `setGlass(BlurredBackgroundDrawable glass)` -> `void`
+- `setListener(Listener listener)` -> `void`
+- `setOpen(boolean open)` -> `void`
+- `setSelected(int shape)` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageTrimDust`
+- `averageColor(int fallback)` -> `int`
+- `draw(Canvas canvas, float dx, float dy, float alpha)` -> `void`
+- `static fineGrain()` -> `float`
+- `static grainColumns(float width)` -> `int`
+- `setCornerRadius(float r)` -> `void`
+- `setHome(float x, float y)` -> `void`
+- `setKept(float keptL, float keptR)` -> `boolean`
+- `setPicture(Bitmap grains, RectF rect, float keptL, float keptR)` -> `void`
+- `sweepFront()` -> `float`
+- `sweepIntoHome(float delay, float sweep)` -> `void`
+- `sweepIntoHome(float delay, float sweep, float fromX, float toX)` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageViewOnce`
+- `draw(Canvas canvas, RectF island, float alpha, int greyInk)` -> `void`
+- `drawAir(Canvas canvas, float dx, float dy)` -> `void`
+- `fireFbm(float2 p)` -> `float`
+- `fireHash(float2 p)` -> `float`
+- `fireNoise(float2 p)` -> `float`
+- `flameFire(float heat)` -> `float3`
+- `glassScale()` -> `float`
+- `isBurning()` -> `boolean`
+- `jump(boolean on, int greyInk)` -> `void`
+- `main(float2 fc)` -> `half4`
+- `main(float2 fc)` -> `half4`
+- `puffParam(int i)` -> `float4`
+- `setAirHost(View view)` -> `void`
+- `setOn(boolean on, int greyInk)` -> `void`
+- `setPressed(boolean pressed)` -> `void`
+- `smokeCloud(float2 q, float age, float amount, float seed)` -> `float4`
+- `smokePuffs(float2 q, float age)` -> `float`
+- `sparkBurst(float2 q, float age)` -> `float4`
+- `sparkParam(int i)` -> `float4`
+- `tick(int greyInk)` -> `void`
+
+## `org.telegram.ui.Components.VideoMessageViewOnce$Anim`
+- `running(long now)` -> `boolean`
+- `set(float v)` -> `Anim`
+- `to(long now, float v, long delay, long dur, CubicBezierInterpolator curve)` -> `void`
+- `value(long now)` -> `float`
+
+## `org.telegram.ui.Components.VideoMessageZoomDial`
+- `endHoldDial()` -> `void`
+- `handleTouch(MotionEvent e)` -> `boolean`
+- `holdDial(float r)` -> `void`
+- `isDragging()` -> `boolean`
+- `isShown2()` -> `boolean`
+- `onDraw(Canvas canvas)` -> `void`
+- `setListener(Listener listener)` -> `void`
+- `setMaxRatio(float max)` -> `void`
+- `setRatio(float r)` -> `void`
+- `setShape(float[] radii)` -> `void`
+- `setShown(boolean show)` -> `void`
+
 ## `org.telegram.ui.Components.VideoSeekBarView`
 - `getProgress()` -> `float`
 - `onDraw(Canvas canvas)` -> `void`
@@ -13267,6 +13693,7 @@
 - `setMode(int mode)` -> `void`
 - `setProgress(float value)` -> `void`
 - `setRightProgress(float value)` -> `void`
+- `setTimeHintContainer(ViewGroup container)` -> `void`
 - `setVideoPath(String path, long pathOffset, float left, float right, long livePhotoTimestampUs)` -> `void`
 
 ## `org.telegram.ui.Components.VideoTimelineView`
@@ -13275,6 +13702,7 @@
 - `destroy(boolean recycle)` -> `void`
 - `getLeftProgress()` -> `float`
 - `getRightProgress()` -> `float`
+- `getVideoLength()` -> `long`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
@@ -13286,7 +13714,10 @@
 - `setTimeHintView(TimeHintView timeHintView)` -> `void`
 - `setTrimProgress(float left, float right)` -> `void`
 - `setVideoPath(String path)` -> `void`
+- `setVideoPathAsync(String path, long estimatedLengthMs)` -> `void`
 - `updateColors()` -> `void`
+- `vmBlurredStrip(RectF outStrip)` -> `Bitmap`
+- `vmKeptRange(RectF out)` -> `void`
 
 ## `org.telegram.ui.Components.VideoTimelineView$TimeHintView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -13382,6 +13813,7 @@
 - `setOnTabLongClick(Utilities.Callback2Return<Integer, View, Boolean> onTabLongClick)` -> `void`
 - `setPreTabClick(Utilities.Callback2Return<Integer, Integer, Boolean> listener)` -> `void`
 - `setReordering(boolean reordering)` -> `void`
+- `setWrapContent(boolean wrapContent)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.ViewPagerFixed$TabsView$ListAdapter`
@@ -13447,7 +13879,7 @@
 
 ## `org.telegram.ui.Components.WebPagePreviewView`
 - `onDraw(Canvas canvas)` -> `void`
-- `setWebPage(TLRPC.WebPage webPage)` -> `void`
+- `setWebPage(TLGen_WebPage webPage)` -> `void`
 
 ## `org.telegram.ui.Components.WebPlayerView`
 - `destroy()` -> `void`
@@ -13523,7 +13955,7 @@
 - `invalidateWidget()` -> `void`
 - `onWidgetResized()` -> `void`
 - `show(int widthPx)` -> `void`
-- `static supports(TLRPC.BotInlineResult result)` -> `boolean`
+- `static supports(TLGen_BotInlineResult result)` -> `boolean`
 
 ## `org.telegram.ui.Components.WidgetSandboxPlayer`
 - `bind(WidgetSandboxMessage message)` -> `void`
@@ -13735,7 +14167,7 @@
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
-- `setRecentVoters(List<TLRPC.Peer> peers, boolean animated)` -> `void`
+- `setRecentVoters(List<TLGen_Peer> peers, boolean animated)` -> `void`
 - `setText(String text)` -> `void`
 
 ## `org.telegram.ui.Components.poll.RecentVotersCell$Factory`
@@ -13757,9 +14189,9 @@
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 
 ## `org.telegram.ui.Components.poll.WebPageLoader`
-- `apply(LongSparseArray<TLRPC.WebPage> newPages)` -> `void`
-- `get(String url, Utilities.Callback2<TLRPC.WebPage, TLObject> callback)` -> `void`
-- `getWebPage(String url)` -> `TLRPC.WebPage`
+- `apply(LongSparseArray<TLGen_WebPage> newPages)` -> `void`
+- `get(String url, Utilities.Callback2<TLGen_WebPage, TLObject> callback)` -> `void`
+- `getWebPage(String url)` -> `TLGen_WebPage`
 
 ## `org.telegram.ui.Components.poll.attached.PollAttachedMediaFile`
 - `static createMessagePreviewDrawable(View view, String title, String subtitle, TLRPC.Document document, MessageObject messageObject)` -> `Drawable`
@@ -13778,11 +14210,11 @@
 - `attach(View parent)` -> `void`
 - `detach()` -> `void`
 - `draw(Canvas canvas, int w, int h)` -> `void`
-- `getWebPage()` -> `TLRPC.WebPage`
+- `getWebPage()` -> `TLGen_WebPage`
 - `invalidateDrawable(@NonNull Drawable who)` -> `void`
 - `onFactorChanged(int id, float factor, float fraction, FactorAnimator callee)` -> `void`
 - `scheduleDrawable(@NonNull Drawable who, @NonNull Runnable what, long when)` -> `void`
-- `setWebPage(TLRPC.WebPage webPage, boolean progress, boolean animated)` -> `void`
+- `setWebPage(TLGen_WebPage webPage, boolean progress, boolean animated)` -> `void`
 - `unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what)` -> `void`
 
 ## `org.telegram.ui.Components.poll.attached.PollAttachedMediaLocation`
@@ -13821,7 +14253,7 @@
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 - `setHasMediaPadding(boolean hasMediaPadding)` -> `void`
 - `setMedia(MessageObject messageObject, TLRPC.MessageMedia media, Object parentObject, String attachPath, boolean animated)` -> `void`
-- `setRecentVoters(List<TLRPC.Peer> recentVoters, boolean animated)` -> `void`
+- `setRecentVoters(List<TLGen_Peer> recentVoters, boolean animated)` -> `void`
 - `setVotersCount(int count, boolean animated)` -> `void`
 - `setVotersCountTextColor(int color)` -> `void`
 - `setVotersVisible(boolean visible, boolean animated)` -> `void`
@@ -13863,7 +14295,7 @@
 - `setListener(Listener listener)` -> `void`
 
 ## `org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet$Factory`
-- `static asCountry(TLRPC.TL_help_country country, boolean checked)` -> `UItem`
+- `static asCountry(TLGen_help_Country country, boolean checked)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `contentsEquals(UItem a, UItem b)` -> `boolean`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `SelectorCountryCell`
@@ -14021,7 +14453,7 @@
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
 - `didUploadFailed()` -> `void`
-- `didUploadPhoto(TLRPC.InputFile photo, TLRPC.InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(TLGen_InputFile photo, TLGen_InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `getInitialSearchString()` -> `String`
 - `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getResourceProvider()` -> `Theme.ResourcesProvider`
@@ -14062,7 +14494,7 @@
 - `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationProgress(boolean isOpen, float progress)` -> `void`
 - `setDelegate(ContactsActivityDelegate delegate)` -> `void`
-- `setIgnoreUsers(LongSparseArray<TLRPC.User> users)` -> `void`
+- `setIgnoreUsers(LongSparseArray<TLGen_User> users)` -> `void`
 - `setInitialSearchString(String initialSearchString)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
@@ -14078,8 +14510,8 @@
 - `static getInstance()` -> `ContentPreviewViewer`
 - `onInterceptTouchEvent(MotionEvent event, final RecyclerListView listView, final int height, ContentPreviewViewerDelegate contentPreviewViewerDelegate, Theme.ResourcesProvider resourcesProvider)` -> `boolean`
 - `onTouch(MotionEvent event, final RecyclerListView listView, final int height, final Object listener, ContentPreviewViewerDelegate contentPreviewViewerDelegate, Theme.ResourcesProvider resourcesProvider)` -> `boolean`
-- `open(TLRPC.Document document, SendMessagesHelper.ImportingSticker sticker, String emojiPath, String query, TLRPC.BotInlineResult botInlineResult, int contentType, boolean isRecent, Object parent, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `open(TLRPC.Document document, SendMessagesHelper.ImportingSticker sticker, String emojiPath, String query, TLRPC.BotInlineResult botInlineResult, int contentType, boolean isRecent, Object parent, Theme.ResourcesProvider resourcesProvider, int menuOpenDelay)` -> `void`
+- `open(TLRPC.Document document, SendMessagesHelper.ImportingSticker sticker, String emojiPath, String query, TLGen_BotInlineResult botInlineResult, int contentType, boolean isRecent, Object parent, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `open(TLRPC.Document document, SendMessagesHelper.ImportingSticker sticker, String emojiPath, String query, TLGen_BotInlineResult botInlineResult, int contentType, boolean isRecent, Object parent, Theme.ResourcesProvider resourcesProvider, int menuOpenDelay)` -> `void`
 - `reset()` -> `void`
 - `runSmoothHaptic()` -> `void`
 - `setDelegate(ContentPreviewViewerDelegate contentPreviewViewerDelegate)` -> `void`
@@ -14105,7 +14537,7 @@
 - `needRemoveFromRecent(TLRPC.Document document)` -> `default boolean`
 - `needSend(int contentType)` -> `default boolean`
 - `newStickerPackSelected(CharSequence name, String emoji, Utilities.Callback<Boolean> whenDone)` -> `default void`
-- `openSet(TLRPC.InputStickerSet set, boolean clearInputField)` -> `default void`
+- `openSet(TLGen_InputStickerSet set, boolean clearInputField)` -> `default void`
 - `resetTouch()` -> `default void`
 - `retractVote()` -> `default void`
 - `sendVote()` -> `default void`
@@ -14230,19 +14662,6 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setText(CharSequence text)` -> `void`
 
-## `org.telegram.ui.DataUsageActivity`
-- `createView(Context context)` -> `View`
-- `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
-- `isSwipeBackEnabled(MotionEvent event)` -> `boolean`
-- `onResume()` -> `void`
-
-## `org.telegram.ui.DataUsageActivity$ListAdapter`
-- `getItemCount()` -> `int`
-- `getItemViewType(int position)` -> `int`
-- `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
-- `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
-- `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
-
 ## `org.telegram.ui.DebugRecordingCanvasReplayFragment`
 - `createActionBar(Context context)` -> `ActionBar`
 - `createView(Context context)` -> `View`
@@ -14257,9 +14676,9 @@
 - `getRecyclerView()` -> `RecyclerListView`
 - `getRootLayout()` -> `FrameLayout`
 - `getSearchEmptyView()` -> `StickerEmptyView`
-- `onAddClicked(TLRPC.TL_chatInviteImporter importer)` -> `void`
+- `onAddClicked(TLGen_ChatInviteImporter importer)` -> `void`
 - `onBackPressed(boolean invoked)` -> `boolean`
-- `onDismissClicked(TLRPC.TL_chatInviteImporter importer)` -> `void`
+- `onDismissClicked(TLGen_ChatInviteImporter importer)` -> `void`
 - `onImportersChanged(String query, boolean fromCache, boolean fromHide)` -> `void`
 - `onItemClick(View view, int position)` -> `void`
 - `setAdapterItemsEnabled(boolean adapterItemsEnabled)` -> `void`
@@ -14269,18 +14688,18 @@
 - `setShowLastItemDivider(boolean showLastItemDivider)` -> `void`
 
 ## `org.telegram.ui.Delegates.MemberRequestsDelegate$Adapter`
-- `appendItems(List<TLRPC.TL_chatInviteImporter> newItems)` -> `void`
+- `appendItems(List<TLGen_ChatInviteImporter> newItems)` -> `void`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerListView.Holder`
-- `setItems(List<TLRPC.TL_chatInviteImporter> newItems)` -> `void`
+- `setItems(List<TLGen_ChatInviteImporter> newItems)` -> `void`
 
 ## `org.telegram.ui.Delegates.MemberRequestsDelegate$PreviewDialog`
 - `dismiss()` -> `void`
 - `onCreate(Bundle savedInstanceState)` -> `void`
-- `setImporter(TLRPC.TL_chatInviteImporter importer, BackupImageView imageView)` -> `void`
+- `setImporter(TLGen_ChatInviteImporter importer, BackupImageView imageView)` -> `void`
 - `show()` -> `void`
 
 ## `org.telegram.ui.DialogCacheBottomSheet`
@@ -14318,7 +14737,10 @@
 - `static base(String tag)` -> `String`
 - `static beam()` -> `int`
 - `static concat(String text, String more, boolean join)` -> `String`
+- `static contextFor(int account, long dialogId, org.telegram.messenger.MessageObject message)` -> `Context`
+- `static contextFor(int account, long dialogId, CharSequence caption)` -> `Context`
 - `static detectRoute(float[] pcm)` -> `Route`
+- `static detectRoute(float[] pcm, String[] heardOut, boolean[] sureOut)` -> `Route`
 - `static download(Model m)` -> `void`
 - `static download(Model m, String lang)` -> `void`
 - `static ensure(Route route)` -> `void`
@@ -14340,6 +14762,7 @@
 - `static routeAmong(String[] lidLangs, float[] probs, Route base)` -> `Route`
 - `static routeFor(String lang, Route base)` -> `Route`
 - `static routeForCaptions(String lang, Route base)` -> `Route`
+- `static routeHeard(String heard, boolean[] known)` -> `Route`
 - `static selectLanguage(String lang)` -> `void`
 - `static setAutoDetect(boolean on)` -> `void`
 - `static setLanguageEnabled(String lang, boolean on)` -> `void`
@@ -14349,10 +14772,15 @@
 - `static setVariant(String lang, String tag)` -> `void`
 - `static singleLanguage()` -> `String`
 - `static transcribe(float[] pcm, Route route, FileListener listener)` -> `Runnable`
+- `static transcribe(float[] pcm, Route route, Context context, FileListener listener)` -> `Runnable`
+- `static transcribe(AudioSource stream, Route route, FileListener listener)` -> `Runnable`
+- `static transcribe(AudioSource stream, Route route, Context context, FileListener listener)` -> `Runnable`
 - `static transcribeFile(String path, Route route, FileListener listener)` -> `Runnable`
+- `static transcribeFile(String path, Route route, Context context, FileListener listener)` -> `Runnable`
 - `static updatableModel(String lang)` -> `Model`
 - `static update(Model m)` -> `void`
 - `static userLanguageProgress(String lang)` -> `float`
+- `static vadFile()` -> `File`
 - `static variant(Model m, String lang)` -> `String`
 - `static version()` -> `int`
 - `static whenReady(Model m, Ready ready)` -> `void`
@@ -14373,6 +14801,7 @@
 
 ## `org.telegram.ui.Dictation.DictationAsr$Route`
 - `first()` -> `String`
+- `recognized()` -> `String`
 - `toString()` -> `String`
 
 ## `org.telegram.ui.Dictation.DictationAsr$Session`
@@ -14380,6 +14809,7 @@
 - `finish(Runnable done)` -> `void`
 - `heardLanguage()` -> `String`
 - `position()` -> `int`
+- `setContext(Context context)` -> `void`
 - `snapshot()` -> `Snapshot`
 - `start(int from)` -> `void`
 
@@ -14398,6 +14828,7 @@
 - `getBubbleRectInWindow(RectF out)` -> `boolean`
 - `getRebuild()` -> `DictationRebuild`
 - `getWallpaperAverage()` -> `int`
+- `static languageFlag(String tag)` -> `String`
 - `static languageName(String tag)` -> `String`
 - `static makeCheckRow(Context context, CharSequence text, int textColor, boolean checked)` -> `View`
 - `static makeCheckRow(Context context, CharSequence text, CharSequence subtitle, int textColor, boolean checked)` -> `View`
@@ -14525,6 +14956,7 @@
 - `static collectForFile(long dialogId)` -> `ArrayList<String>`
 - `static keyboard(Context context)` -> `ArrayList<String>`
 - `static match(java.util.Collection<String> list, String tag)` -> `String`
+- `static preferred(Context context, int currentAccount)` -> `ArrayList<String>`
 - `static sameLanguage(String a, String b)` -> `boolean`
 
 ## `org.telegram.ui.Dictation.DictationLid`
@@ -14542,7 +14974,9 @@
 - `static predict(byte[] pcm, int minSpeechMs, Result result)` -> `void`
 - `static predict(byte[] pcm, int minSpeechMs, String allowed, Result result)` -> `void`
 - `static predictNow(byte[] pcm, int minSpeechMs, int[] speechMsOut)` -> `float[]`
+- `static predictNow(byte[] pcm, int minSpeechMs, int[] speechMsOut, int shortMs, String allowed)` -> `float[]`
 - `static preload(Context context)` -> `void`
+- `static speechMs(float[] audio, int from, int to)` -> `int`
 - `static speechOnly(byte[] pcm)` -> `byte[]`
 - `static verdict(float[] probs, float minP)` -> `Verdict`
 
@@ -14550,14 +14984,14 @@
 - `toString()` -> `String`
 
 ## `org.telegram.ui.Dictation.DictationModels`
-- `static cachedList()` -> `ArrayList<TLRPC.TL_transcriptionModel>`
-- `static download(TLRPC.TL_transcriptionModel m, File f, Progress progress)` -> `int`
-- `static download(TLRPC.TL_transcriptionModel m, File f, boolean update, Progress progress)` -> `int`
-- `static find(ArrayList<TLRPC.TL_transcriptionModel> l, String... langs)` -> `TLRPC.TL_transcriptionModel`
+- `static cachedList()` -> `ArrayList<TLGen_TranscriptionModel>`
+- `static download(TLGen_TranscriptionModel m, File f, Progress progress)` -> `int`
+- `static download(TLGen_TranscriptionModel m, File f, boolean update, Progress progress)` -> `int`
+- `static find(ArrayList<TLGen_TranscriptionModel> l, String... langs)` -> `TLGen_TranscriptionModel`
 - `static forget(File f)` -> `void`
 - `static forgetAll()` -> `void`
-- `static fresh()` -> `ArrayList<TLRPC.TL_transcriptionModel>`
-- `static list()` -> `ArrayList<TLRPC.TL_transcriptionModel>`
+- `static fresh()` -> `ArrayList<TLGen_TranscriptionModel>`
+- `static list()` -> `ArrayList<TLGen_TranscriptionModel>`
 - `static refresh()` -> `void`
 - `static size(String... langs)` -> `long`
 
@@ -14606,6 +15040,7 @@
 ## `org.telegram.ui.Dictation.DictationRecognizer`
 - `feedPosition()` -> `int`
 - `prepareCapture()` -> `void`
+- `setAutoDetect()` -> `void`
 - `setForceDownload(boolean force)` -> `void`
 - `setLanguage(String lang)` -> `void`
 - `start()` -> `void`
@@ -15028,7 +15463,7 @@
 - `static asHeader(CharSequence text)` -> `ItemInner`
 - `static asHint()` -> `ItemInner`
 - `static asShadow(CharSequence text)` -> `ItemInner`
-- `static asSuggested(TLRPC.TL_dialogFilterSuggested suggested)` -> `ItemInner`
+- `static asSuggested(TLGen_DialogFilterSuggested suggested)` -> `ItemInner`
 - `equals(Object obj)` -> `boolean`
 
 ## `org.telegram.ui.FiltersSetupActivity$ListAdapter`
@@ -15040,12 +15475,12 @@
 - `swapElements(int fromPosition, int toPosition)` -> `void`
 
 ## `org.telegram.ui.FiltersSetupActivity$SuggestedFilterCell`
-- `getSuggestedFilter()` -> `TLRPC.TL_dialogFilterSuggested`
+- `getSuggestedFilter()` -> `TLGen_DialogFilterSuggested`
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setAddOnClickListener(OnClickListener onClickListener)` -> `void`
-- `setFilter(TLRPC.TL_dialogFilterSuggested filter, boolean divider)` -> `void`
+- `setFilter(TLGen_DialogFilterSuggested filter, boolean divider)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.FiltersSetupActivity$TextCell`
@@ -15055,7 +15490,22 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.FragmentUsernameBottomSheet`
-- `static open(Context context, int type, String name, TLObject owner, TL_fragment.TL_collectibleInfo info, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static headerColors(TLGen_ShareThemeBackdropOption backdrop)` -> `int[]`
+- `static open(Context context, int type, String name, TLObject owner, TLGen_fragment_CollectibleInfo info, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static openUsername(Context context, String username, TLGen_fragment_CollectibleInfo info, Theme.ResourcesProvider resourcesProvider)` -> `UsernameCard`
+- `static usernameTypeface()` -> `Typeface`
+
+## `org.telegram.ui.FragmentUsernameBottomSheet$UsernameCard`
+- `update(TLGen_fragment_CollectibleInfo info)` -> `void`
+
+## `org.telegram.ui.FragmentUsernameBottomSheet$UsernameHeaderView`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `setAssignedTo(int account, long did, Runnable onClick)` -> `void`
+- `setButtons(Runnable transfer, Runnable assign, Runnable sell)` -> `void`
 
 ## `org.telegram.ui.GradientClip`
 - `clipOut(Canvas canvas, RectF rect, float alpha)` -> `void`
@@ -15125,7 +15575,7 @@
 - `setDelegate(GroupCreateActivityDelegate groupCreateActivityDelegate)` -> `void`
 - `setDelegate2(ContactsAddActivityDelegate contactsAddActivityDelegate)` -> `void`
 - `setIgnoreUsers(LongSparseArray<TLObject> users)` -> `void`
-- `setInfo(TLRPC.ChatFull chatFull)` -> `void`
+- `setInfo(TLGen_ChatFull chatFull)` -> `void`
 - `setShowDiscardConfirm(boolean show)` -> `void`
 - `setTitle(String title)` -> `void`
 
@@ -15133,7 +15583,7 @@
 - `compare(TLObject o1, TLObject o2)` -> `int`
 
 ## `org.telegram.ui.GroupCreateActivity$ContactsAddActivityDelegate`
-- `needAddBot(TLRPC.User user)` -> `default void`
+- `needAddBot(TLGen_User user)` -> `default void`
 
 ## `org.telegram.ui.GroupCreateActivity$GroupCreateAdapter`
 - `getItemCount()` -> `int`
@@ -15152,12 +15602,14 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `dismissCurrentDialog()` -> `void`
 - `dismissDialogOnPause(Dialog dialog)` -> `boolean`
 - `getInitialSearchString()` -> `String`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `hideKeyboardOnShow()` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `onActivityResultFragment(int requestCode, int resultCode, Intent data)` -> `void`
 - `onBackPressed(boolean invoked)` -> `boolean`
 - `onFragmentCreate()` -> `boolean`
@@ -15170,6 +15622,7 @@
 - `onUploadProgressChanged(float progress)` -> `void`
 - `restoreSelfArgs(Bundle args)` -> `void`
 - `setDelegate(GroupCreateFinalActivityDelegate groupCreateFinalActivityDelegate)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.GroupCreateFinalActivity$GroupCreateAdapter`
 - `getItemCount()` -> `int`
@@ -15223,13 +15676,11 @@
 
 ## `org.telegram.ui.IdenticonActivity`
 - `createView(Context context)` -> `View`
-- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `getScrollViewForSimpleGlass()` -> `SectionsScrollView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
-- `onConfigurationChanged(android.content.res.Configuration newConfig)` -> `void`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `onFragmentCreate()` -> `boolean`
-- `onFragmentDestroy()` -> `void`
-- `onResume()` -> `void`
-- `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.IdenticonActivity$LinkMovementMethodMy`
 - `onTouchEvent(TextView widget, Spannable buffer, MotionEvent event)` -> `boolean`
@@ -15408,7 +15859,7 @@
 - `onThemeProgress(float progress)` -> `void`
 - `onUserInteraction()` -> `void`
 - `onUserLeaveHint()` -> `void`
-- `openEmailSettings(TL_account.Password currentPassword)` -> `void`
+- `openEmailSettings(TLGen_account_Password currentPassword)` -> `void`
 - `openMessage(long dialogId, int messageId, String quote, final Browser.Progress progress, int fromMessageId, final int quoteOffset, Integer task_id, byte[] pollOption)` -> `void`
 - `presentFragment(INavigationLayout.NavigationParams params)` -> `void`
 - `presentFragment(BaseFragment fragment)` -> `void`
@@ -15419,7 +15870,7 @@
 - `setNavigationBarColor(int color)` -> `void`
 - `setRequestedOrientation(int requestedOrientation)` -> `void`
 - `showAlertDialog(AlertDialog.Builder builder)` -> `Dialog`
-- `static showAttachMenuBot(LaunchActivity launchActivity, int currentAccount, TLRPC.TL_attachMenuBot attachMenuBot, String startApp, boolean sidemenu)` -> `void`
+- `static showAttachMenuBot(LaunchActivity launchActivity, int currentAccount, TLGen_AttachMenuBot attachMenuBot, String startApp, boolean sidemenu)` -> `void`
 - `showBulletin(Function<BulletinFactory, Bulletin> createBulletin)` -> `void`
 - `showPasscodeActivity(boolean fingerprint, boolean animated, int x, int y, Runnable onShow, Runnable onStart)` -> `void`
 - `switchToAccount(int account, boolean removeAll)` -> `void`
@@ -15450,7 +15901,7 @@
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `isSupportEdgeToEdge()` -> `boolean`
 - `setCallback(Callback callback)` -> `void`
-- `setInviteToEdit(TLRPC.TL_chatInviteExported invite)` -> `void`
+- `setInviteToEdit(TLGen_ExportedChatInvite invite)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.LinkManager`
@@ -15477,12 +15928,12 @@
 - `onResume()` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
-- `searchStories(TL_stories.MediaArea area)` -> `LocationActivity`
+- `searchStories(TLGen_MediaArea area)` -> `LocationActivity`
 - `setChatActivity(ChatActivity chatActivity)` -> `void`
-- `setChatLocation(long chatId, TLRPC.TL_channelLocation location)` -> `void`
+- `setChatLocation(long chatId, TLGen_ChannelLocation_channelLocation location)` -> `void`
 - `setDelegate(LocationActivityDelegate delegate)` -> `void`
 - `setDialogId(long did)` -> `void`
-- `setInitialLocation(TLRPC.TL_channelLocation location)` -> `void`
+- `setInitialLocation(TLGen_ChannelLocation_channelLocation location)` -> `void`
 - `setInitialMaxZoom(boolean initialMaxZoom)` -> `void`
 - `setMessageObject(MessageObject message)` -> `void`
 - `setSharingAllowed(boolean allowed)` -> `void`
@@ -15597,7 +16048,7 @@
 ## `org.telegram.ui.ManageLinksActivity`
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `fixDate(TLRPC.TL_chatInviteExported edited)` -> `void`
+- `fixDate(TLGen_ExportedChatInvite edited)` -> `void`
 - `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `isSupportEdgeToEdge()` -> `boolean`
@@ -15608,8 +16059,8 @@
 - `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `onTransitionAnimationStart(boolean isOpen, boolean backward)` -> `void`
-- `revokeLink(TLRPC.TL_chatInviteExported invite)` -> `void`
-- `setInfo(TLRPC.ChatFull chatFull, TLRPC.ExportedChatInvite invite)` -> `void`
+- `revokeLink(TLGen_ExportedChatInvite invite)` -> `void`
+- `setInfo(TLGen_ChatFull chatFull, TLGen_ExportedChatInvite invite)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.ManageLinksActivity$EmptyView`
@@ -15623,7 +16074,7 @@
 ## `org.telegram.ui.ManageLinksActivity$LinkCell`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setLink(TLRPC.TL_chatInviteExported invite, int position)` -> `void`
+- `setLink(TLGen_ExportedChatInvite invite, int position)` -> `void`
 
 ## `org.telegram.ui.ManageLinksActivity$ListAdapter`
 - `getItemCount()` -> `int`
@@ -15746,7 +16197,7 @@
 - `createView(Context context)` -> `View`
 - `dismiss()` -> `void`
 - `static getAllAccounts(Context context)` -> `ArrayList<AccountInfo>`
-- `static getPhoneNumber(Context context, TLRPC.User user, String number, boolean withCoutryCode)` -> `String`
+- `static getPhoneNumber(Context context, TLGen_User user, String number, boolean withCoutryCode)` -> `String`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `onItemSelected(AdapterView<?> adapterView, View view, int i, long l)` -> `void`
 - `onNothingSelected(AdapterView<?> adapterView)` -> `void`
@@ -15768,7 +16219,6 @@
 - `static translateLanguages(int account)` -> `ArrayList<String>`
 
 ## `org.telegram.ui.NewsActivity$FeedList`
-- `holdGesture()` -> `void`
 - `isSwipeCandidate()` -> `boolean`
 
 ## `org.telegram.ui.NewsActivity$MorphValue`
@@ -15798,6 +16248,7 @@
 - `clearPlacements()` -> `void`
 - `lastPlaced()` -> `Ad`
 - `newSession()` -> `void`
+- `unplace(HashSet<String> keys)` -> `void`
 
 ## `org.telegram.ui.NewsHiddenChannelsActivity`
 - `createView(Context context)` -> `View`
@@ -15862,13 +16313,13 @@
 ## `org.telegram.ui.PasskeysActivity$PasskeyCell`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TL_account.Passkey passkey, View.OnClickListener onOptions, boolean divider)` -> `void`
+- `set(TLGen_Passkey passkey, View.OnClickListener onOptions, boolean divider)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.PasskeysActivity$PasskeyCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `PasskeyCell`
-- `static of(TL_account.Passkey passkey, View.OnClickListener options)` -> `UItem`
+- `static of(TLGen_Passkey passkey, View.OnClickListener options)` -> `UItem`
 
 ## `org.telegram.ui.PassportActivity`
 - `createView(Context context)` -> `View`
@@ -15959,9 +16410,9 @@
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `presentFragment(BaseFragment fragment)` -> `boolean`
 - `presentFragment(BaseFragment fragment, boolean removeLast)` -> `boolean`
-- `setCustomAnyResultReceiver(Utilities.Callback<TLRPC.payments_PaymentResult> receiver)` -> `PaymentFormActivity`
+- `setCustomAnyResultReceiver(Utilities.Callback<TLGen_payments_PaymentResult> receiver)` -> `PaymentFormActivity`
 - `setCustomErrorReceiver(Utilities.CallbackReturn<TLRPC.TL_error, Boolean> receiver)` -> `void`
-- `setCustomResultReceiver(Utilities.Callback<TLRPC.TL_payments_paymentResult> receiver)` -> `PaymentFormActivity`
+- `setCustomResultReceiver(Utilities.Callback<TLGen_payments_PaymentResult_paymentResult> receiver)` -> `PaymentFormActivity`
 - `setPaymentFormCallback(PaymentFormCallback callback)` -> `void`
 - `setResourcesProvider(Theme.ResourcesProvider provider)` -> `void`
 
@@ -15974,9 +16425,9 @@
 - `updateDrawState(TextPaint ds)` -> `void`
 
 ## `org.telegram.ui.PaymentFormActivity$PaymentFormActivityDelegate`
-- `currentPasswordUpdated(TL_account.Password password)` -> `default void`
-- `didSelectNewAddress(TLRPC.TL_payments_validateRequestedInfo validateRequested)` -> `default void`
-- `didSelectNewCard(String tokenJson, String card, boolean saveCard, TLRPC.TL_inputPaymentCredentialsGooglePay googlePay, TLRPC.TL_paymentSavedCredentialsCard credentialsCard)` -> `default boolean`
+- `currentPasswordUpdated(TLGen_account_Password password)` -> `default void`
+- `didSelectNewAddress(TLMethod_payments_validateRequestedInfo validateRequested)` -> `default void`
+- `didSelectNewCard(String tokenJson, String card, boolean saveCard, TLGen_InputPaymentCredentials_inputPaymentCredentialsGooglePay googlePay, TLGen_PaymentSavedCredentials credentialsCard)` -> `default boolean`
 - `onFragmentDestroyed()` -> `default void`
 
 ## `org.telegram.ui.PaymentFormActivity$TelegramWebviewProxy`
@@ -16218,7 +16669,7 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(TLRPC.InputFile photo, TLRPC.InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(TLGen_InputFile photo, TLGen_InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `isSupportEdgeToEdge()` -> `boolean`
@@ -16306,15 +16757,16 @@
 - `updateStatus()` -> `void`
 
 ## `org.telegram.ui.QrShare.Backdrops`
-- `static apply(java.util.List<org.telegram.tgnet.TLRPC.TL_shareThemeBackdropOption> list)` -> `boolean`
+- `static apply(java.util.List<TLGen_ShareThemeBackdropOption> list)` -> `boolean`
+- `static colorsOf(String name)` -> `int[]`
 - `static indexOfId(int id)` -> `int`
 - `static indexOfName(String name)` -> `int`
 - `static orderToIndex(int k)` -> `int`
 
 ## `org.telegram.ui.QrShare.QrBackdrops`
-- `find(int id)` -> `TLRPC.TL_shareThemeBackdropOption`
+- `find(int id)` -> `TLGen_ShareThemeBackdropOption`
 - `static get(int account)` -> `QrBackdrops`
-- `getList()` -> `List<TLRPC.TL_shareThemeBackdropOption>`
+- `getList()` -> `List<TLGen_ShareThemeBackdropOption>`
 
 ## `org.telegram.ui.QrShare.QrCodeLayer`
 - `assemble(Code code)` -> `void`
@@ -16444,7 +16896,7 @@
 - `prewarmIslandColors()` -> `void`
 - `release()` -> `void`
 - `renderShareImage()` -> `Bitmap`
-- `replacePalette(java.util.List<TLRPC.TL_shareThemeBackdropOption> list)` -> `void`
+- `replacePalette(java.util.List<TLGen_ShareThemeBackdropOption> list)` -> `void`
 - `restoreFreeMode(boolean timer)` -> `void`
 - `revealTime()` -> `float`
 - `static rimLightFor(int edge)` -> `int`
@@ -16508,7 +16960,7 @@
 - `static openChat(BaseFragment fragment, long dialogId)` -> `void`
 - `static openMessage(BaseFragment fragment, MessageObject message)` -> `void`
 - `static openSponsored(ChatActivity fragment, MessageObject message, Theme.ResourcesProvider resourceProvider)` -> `void`
-- `static openSponsored(int currentAccount, Context context, long dialogId, TLRPC.TL_sponsoredMessage ad, BulletinFactory bulletinFactory, Theme.ResourcesProvider resourceProvider, Runnable showPremium, Runnable done)` -> `void`
+- `static openSponsored(int currentAccount, Context context, long dialogId, TLGen_SponsoredMessage ad, BulletinFactory bulletinFactory, Theme.ResourcesProvider resourceProvider, Runnable showPremium, Runnable done)` -> `void`
 - `static openSponsoredPeer(BaseFragment fragment, byte[] random_id, Theme.ResourcesProvider resourceProvider, Runnable remove)` -> `void`
 - `static openStory(int currentAccount, Context context, TL_stories.StoryItem storyItem, BulletinFactory bulletinFactory, Theme.ResourcesProvider resourceProvider, Utilities.Callback<Boolean> whenDone)` -> `void`
 
@@ -16528,9 +16980,9 @@
 - `bind(int pageType)` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 - `setHeaderText(CharSequence headerText)` -> `void`
-- `setOption(TLRPC.TL_channels_sponsoredMessageReportResultChooseOption option)` -> `void`
-- `setOption(TLRPC.TL_reportResultChooseOption option)` -> `void`
-- `setOption(TLRPC.TL_reportResultAddComment option)` -> `void`
+- `setOption(TLGen_channels_SponsoredMessageReportResult_sponsoredMessageReportResultChooseOption option)` -> `void`
+- `setOption(TLGen_ReportResult_reportResultChooseOption option)` -> `void`
+- `setOption(TLGen_ReportResult_reportResultAddComment option)` -> `void`
 - `top()` -> `float`
 - `updateColors()` -> `void`
 - `updateTops()` -> `void`
@@ -16601,6 +17053,7 @@
 
 ## `org.telegram.ui.RoundVideoProgressShadow`
 - `draw(Canvas canvas, float cx, float cy, float radius, float alpha)` -> `void`
+- `draw(Canvas canvas, float cx, float cy, float radius, float alpha, Path shape)` -> `void`
 
 ## `org.telegram.ui.RtmpStreamActivity`
 - `static create(LaunchActivity activity, AccountInstance account, ChatObject.Call call)` -> `void`
@@ -16699,6 +17152,28 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 
+## `org.telegram.ui.SecurityCodeChatHiddenActivity`
+- `createView(Context context)` -> `View`
+- `drawEdgeNavigationBar()` -> `boolean`
+- `getEdgeToEdgeSupportMode()` -> `EdgeToEdgeSupportMode`
+- `static isCallActive()` -> `boolean`
+- `isLightStatusBar()` -> `boolean`
+- `static isSecurityCodeChat(long dialogId)` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`
+- `onFragmentDestroy()` -> `void`
+- `onPause()` -> `void`
+- `onResume()` -> `void`
+- `static redirect(BaseFragment fragment)` -> `BaseFragment`
+
+## `org.telegram.ui.SecurityCodeChatHiddenActivity$BackgroundView`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+
+## `org.telegram.ui.SecurityCodeChatHiddenActivity$ShieldView`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+
 ## `org.telegram.ui.SelectChatUserSheet`
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
 - `dismiss()` -> `void`
@@ -16711,7 +17186,7 @@
 - `detach()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `listen(Runnable onUpdate)` -> `ParticipantsList`
-- `setFilter(TLRPC.ChannelParticipantsFilter filter)` -> `ParticipantsList`
+- `setFilter(TLGen_ChannelParticipantsFilter filter)` -> `ParticipantsList`
 
 ## `org.telegram.ui.SessionBottomSheet`
 - `show()` -> `void`
@@ -16814,12 +17289,12 @@
 - `getBotStarsBalance(long did)` -> `TL_stars.StarsAmount`
 - `getChannelConnectedBots(long dialogId)` -> `ChannelConnectedBots`
 - `getChannelSuggestedBots(long dialogId)` -> `ChannelSuggestedBots`
-- `getConnectedBot(Context context, long dialogId, long botId, Utilities.Callback<TL_payments.connectedBotStarRef> whenDone)` -> `void`
+- `getConnectedBot(Context context, long dialogId, long botId, Utilities.Callback<TLGen_ConnectedBotStarRef> whenDone)` -> `void`
 - `static getInstance(int num)` -> `BotStarsController`
-- `getStarsRevenueStats(long did)` -> `TLRPC.TL_payments_starsRevenueStats`
-- `getStarsRevenueStats(long did, boolean force)` -> `TLRPC.TL_payments_starsRevenueStats`
+- `getStarsRevenueStats(long did)` -> `TLGen_payments_StarsRevenueStats`
+- `getStarsRevenueStats(long did, boolean force)` -> `TLGen_payments_StarsRevenueStats`
 - `getTONBalance(long did)` -> `long`
-- `getTONRevenueStats(long did, boolean force)` -> `TLRPC.TL_payments_starsRevenueStats`
+- `getTONRevenueStats(long did, boolean force)` -> `TLGen_payments_StarsRevenueStats`
 - `getTransactions(long did, int type)` -> `ArrayList<TL_stars.StarsTransaction>`
 - `invalidateStarsBalance(long did)` -> `void`
 - `invalidateTransactions(long did, boolean load)` -> `void`
@@ -16828,8 +17303,8 @@
 - `preloadTransactions(long did)` -> `void`
 
 ## `org.telegram.ui.Stars.BotStarsController$ChannelConnectedBots`
-- `apply(TL_payments.connectedStarRefBots res)` -> `void`
-- `applyEdit(TL_payments.connectedStarRefBots res)` -> `void`
+- `apply(TLGen_payments_ConnectedStarRefBots res)` -> `void`
+- `applyEdit(TLGen_payments_ConnectedStarRefBots res)` -> `void`
 - `clear()` -> `void`
 
 ## `org.telegram.ui.Stars.BotStarsController$ChannelSuggestedBots`
@@ -16869,20 +17344,20 @@
 - `beforeSendingFinalRequest(TLObject req, MessageObject msg, Runnable send)` -> `boolean`
 - `beforeSendingFinalRequest(TLObject req, ArrayList<MessageObject> messages, Runnable send)` -> `boolean`
 - `beforeSendingMessage(MessageObject msg)` -> `void`
-- `buy(Activity activity, TL_stars.TL_starsTopupOption option, Utilities.Callback2<Boolean, String> whenDone, TLRPC.InputPeer purposePeer)` -> `void`
-- `buyGift(Activity activity, TL_stars.TL_starsGiftOption option, long user_id, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
-- `buyGiveaway(Activity activity, TLRPC.Chat chat, List<TLObject> chats, TL_stars.TL_starsGiveawayOption option, int users, List<TLObject> countries, int date, boolean winnersVisible, boolean onlyNewSubscribers, boolean withAdditionPrize, String prizeDescription, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
+- `buy(Activity activity, TLGen_StarsTopupOption option, Utilities.Callback2<Boolean, String> whenDone, TLGen_InputPeer purposePeer)` -> `void`
+- `buyGift(Activity activity, TLGen_StarsGiftOption option, long user_id, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
+- `buyGiveaway(Activity activity, TLGen_Chat chat, List<TLObject> chats, TLGen_StarsGiveawayOption option, int users, List<TLObject> countries, int date, boolean winnersVisible, boolean onlyNewSubscribers, boolean withAdditionPrize, String prizeDescription, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
 - `buyPremiumGift(long dialogId, Object option, TLRPC.TL_textWithEntities text, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
-- `buyResellingGift(TLRPC.TL_payments_paymentFormStarGift form, TL_stars.StarGift gift, long dialogId, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
-- `buyResellingGift(TLRPC.TL_payments_paymentFormStarGift form, TL_stars.StarGift gift, long dialogId, TLRPC.TL_textWithEntities message, boolean hideMyName, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
+- `buyResellingGift(TLGen_payments_PaymentForm_paymentFormStarGift form, TL_stars.StarGift gift, long dialogId, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
+- `buyResellingGift(TLGen_payments_PaymentForm_paymentFormStarGift form, TL_stars.StarGift gift, long dialogId, TLRPC.TL_textWithEntities message, boolean hideMyName, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
 - `buyStarGift(TL_stars.StarGift gift, boolean anonymous, boolean upgraded, long dialogId, TLRPC.TL_textWithEntities text, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
 - `commitPaidReaction()` -> `void`
 - `didFullyLoadSubscriptions()` -> `boolean`
 - `didFullyLoadTransactions(int type)` -> `boolean`
-- `static eq(final TL_stars.SavedStarGift a, final TL_stars.SavedStarGift b)` -> `boolean`
-- `static findAttribute(ArrayList<TL_stars.StarGiftAttribute> attributes, Class<T> clazz)` -> `T`
-- `static findAttributes(ArrayList<TL_stars.StarGiftAttribute> attributes, Class<T> clazz)` -> `ArrayList<T>`
-- `findUserStarGift(long collection_id)` -> `TL_stars.SavedStarGift`
+- `static eq(final TLGen_SavedStarGift a, final TLGen_SavedStarGift b)` -> `boolean`
+- `static findAttribute(ArrayList<TLGen_StarGiftAttribute> attributes, Class<T> clazz)` -> `T`
+- `static findAttributes(ArrayList<TLGen_StarGiftAttribute> attributes, Class<T> clazz)` -> `ArrayList<T>`
+- `findUserStarGift(long collection_id)` -> `TLGen_SavedStarGift`
 - `static getAllowedPaidStars(TLObject req)` -> `long`
 - `getBalance()` -> `TL_stars.StarsAmount`
 - `getBalance(boolean withMinus)` -> `long`
@@ -16890,16 +17365,16 @@
 - `getBalance(boolean withMinus, Runnable loaded, boolean force)` -> `TL_stars.StarsAmount`
 - `getBalanceAmount()` -> `AmountUtils.Amount`
 - `getContext(BaseFragment fragment)` -> `Context`
-- `static getFormStarsPrice(TLRPC.PaymentForm form)` -> `long`
-- `getGiftOptions()` -> `ArrayList<TL_stars.TL_starsGiftOption>`
-- `getGiftOptionsCached()` -> `ArrayList<TL_stars.TL_starsGiftOption>`
-- `getGiveawayOptions()` -> `ArrayList<TL_stars.TL_starsGiveawayOption>`
-- `getGiveawayOptionsCached()` -> `ArrayList<TL_stars.TL_starsGiveawayOption>`
+- `static getFormStarsPrice(TLGen_payments_PaymentForm form)` -> `long`
+- `getGiftOptions()` -> `ArrayList<TLGen_StarsGiftOption>`
+- `getGiftOptionsCached()` -> `ArrayList<TLGen_StarsGiftOption>`
+- `getGiveawayOptions()` -> `ArrayList<TLGen_StarsGiveawayOption>`
+- `getGiveawayOptionsCached()` -> `ArrayList<TLGen_StarsGiveawayOption>`
 - `static getInstance(int num)` -> `StarsController`
 - `static getInstance(int num, AmountUtils.Currency currency)` -> `StarsController`
 - `static getInstance(int num, boolean ton)` -> `StarsController`
-- `getOptions()` -> `ArrayList<TL_stars.TL_starsTopupOption>`
-- `getOptionsCached()` -> `ArrayList<TL_stars.TL_starsTopupOption>`
+- `getOptions()` -> `ArrayList<TLGen_StarsTopupOption>`
+- `getOptionsCached()` -> `ArrayList<TLGen_StarsTopupOption>`
 - `getPaidRevenue(long user_id, long parent_id, Utilities.Callback<Long> got)` -> `void`
 - `static getPeer(TLObject req)` -> `long`
 - `getPendingPaidReactions(MessageObject messageObject)` -> `long`
@@ -16907,27 +17382,27 @@
 - `getProfileGiftCollectionsList(long dialogId, boolean create)` -> `GiftsCollections`
 - `getProfileGiftsList(long dialogId)` -> `GiftsList`
 - `getProfileGiftsList(long dialogId, boolean create)` -> `GiftsList`
-- `getResellingGiftForm(TL_stars.StarGift gift, long dialogId, Utilities.Callback<TLRPC.TL_payments_paymentFormStarGift> whenDone)` -> `void`
-- `getResellingGiftForm(TL_stars.StarGift gift, long dialogId, TLRPC.TL_textWithEntities message, boolean hideMyName, Utilities.Callback<TLRPC.TL_payments_paymentFormStarGift> whenDone)` -> `void`
+- `getResellingGiftForm(TL_stars.StarGift gift, long dialogId, Utilities.Callback<TLGen_payments_PaymentForm_paymentFormStarGift> whenDone)` -> `void`
+- `getResellingGiftForm(TL_stars.StarGift gift, long dialogId, TLRPC.TL_textWithEntities message, boolean hideMyName, Utilities.Callback<TLGen_payments_PaymentForm_paymentFormStarGift> whenDone)` -> `void`
 - `getResourceProvider()` -> `Theme.ResourcesProvider`
 - `getStarGift(long gift_id)` -> `TL_stars.StarGift`
 - `getStarGift(long gift_id, Utilities.Callback<TL_stars.StarGift> whenDone)` -> `Runnable`
-- `getStarGiftPreview(long gift_id, Utilities.Callback<TL_stars.starGiftUpgradePreview> got)` -> `void`
+- `getStarGiftPreview(long gift_id, Utilities.Callback<TLGen_payments_StarGiftUpgradePreview> got)` -> `void`
 - `static getTonInstance(int num)` -> `StarsController`
 - `hidePaidMessageToast(MessageObject messageObject)` -> `void`
 - `invalidateBalance()` -> `void`
 - `invalidateBalance(Runnable loaded)` -> `void`
 - `invalidateInsufficientSubscriptions(boolean load)` -> `void`
 - `invalidateProfileGifts(long dialogId)` -> `void`
-- `invalidateProfileGifts(TLRPC.UserFull userFull)` -> `void`
+- `invalidateProfileGifts(TLGen_UserFull userFull)` -> `void`
 - `invalidateProfileGiftsWith(String slug)` -> `void`
 - `invalidateStarGifts()` -> `void`
 - `invalidateSubscriptions(boolean load)` -> `void`
 - `invalidateTransactions(boolean load)` -> `void`
 - `makeStarGiftSoldOut(TL_stars.StarGift starGift)` -> `void`
-- `openPaymentForm(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars form, Runnable whenShown, Utilities.Callback<String> whenAllDone)` -> `void`
+- `openPaymentForm(MessageObject messageObject, TLGen_InputInvoice inputInvoice, TLGen_payments_PaymentForm_paymentFormStars form, Runnable whenShown, Utilities.Callback<String> whenAllDone)` -> `void`
 - `pay(MessageObject messageObject, Runnable whenShown)` -> `Runnable`
-- `payAfterConfirmed(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars form, Utilities.Callback<Boolean> whenDone)` -> `void`
+- `payAfterConfirmed(MessageObject messageObject, TLGen_InputInvoice inputInvoice, TLGen_payments_PaymentForm_paymentFormStars form, Utilities.Callback<Boolean> whenDone)` -> `void`
 - `preloadTransactions()` -> `void`
 - `replaceUniqueGiftLocally(TL_stars.TL_starGiftUnique gift)` -> `void`
 - `static showNoSupportDialog(Context context, Theme.ResourcesProvider resourcesProvider)` -> `void`
@@ -16935,7 +17410,7 @@
 - `showPriceChangedToast(List<MessageObject> msgs)` -> `void`
 - `showStarsTopup(Activity activity, long amount, String purpose)` -> `void`
 - `stopPaidMessages(long user_id, long parent_id, boolean refund, boolean stop)` -> `void`
-- `subscribeTo(String hash, TLRPC.ChatInvite chatInvite, Utilities.Callback2<String, Long> whenAllDone)` -> `void`
+- `subscribeTo(String hash, TLGen_ChatInvite chatInvite, Utilities.Callback2<String, Long> whenAllDone)` -> `void`
 - `undoPaidReaction()` -> `void`
 - `updateBalance(TL_stars.StarsAmount balance)` -> `void`
 - `updateMediaPrice(MessageObject msg, long price, Runnable done)` -> `void`
@@ -16985,8 +17460,8 @@
 - `onItemClick(UItem item, int position)` -> `void`
 - `onPause()` -> `void`
 - `onResume()` -> `void`
-- `static openConfirmPurchaseSheet(Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, MessageObject messageObject, long userId, String purchase, long stars, TLRPC.WebDocument photo, int subscription_period, Utilities.Callback<Utilities.Callback<Boolean>> whenConfirmed, Runnable whenDismissed)` -> `BottomSheet`
-- `static openStarsChannelInviteSheet(Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, TLRPC.ChatInvite chatInvite, Utilities.Callback<Utilities.Callback<Boolean>> whenConfirmed, Runnable whenDismissed)` -> `BottomSheet`
+- `static openConfirmPurchaseSheet(Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, MessageObject messageObject, long userId, String purchase, long stars, TLGen_WebDocument photo, int subscription_period, Utilities.Callback<Utilities.Callback<Boolean>> whenConfirmed, Runnable whenDismissed)` -> `BottomSheet`
+- `static openStarsChannelInviteSheet(Context context, Theme.ResourcesProvider resourcesProvider, int currentAccount, TLGen_ChatInvite chatInvite, Utilities.Callback<Utilities.Callback<Boolean>> whenConfirmed, Runnable whenDismissed)` -> `BottomSheet`
 - `static replaceDiamond(CharSequence cs)` -> `SpannableStringBuilder`
 - `static replaceDiamond(CharSequence cs, final float scale)` -> `SpannableStringBuilder`
 - `static replaceDiamond(CharSequence cs, final float scale, ColoredImageSpan[] cache, final float tx, final float ty, float sx)` -> `SpannableStringBuilder`
@@ -17022,12 +17497,12 @@
 - `static showGiftResellPriceSheet(Context context, int currentAccount, @Nullable TL_stars.StarGift gift, @Nullable AmountUtils.Amount price, Utilities.Callback2<AmountUtils.Amount, Runnable> whenDone, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `static showMediaPriceSheet(Context context, long stars, boolean allowClear, Utilities.Callback2<Long, Runnable> whenDone, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `static showSoldOutGiftSheet(Context context, int currentAccount, TL_stars.StarGift gift, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
-- `static showSubscriptionSheet(Context context, int currentAccount, TL_stars.StarsSubscription subscription, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
-- `static showTransactionSheet(Context context, int currentAccount, int date, TLRPC.Peer sent_by, TLRPC.Peer received_by, TLRPC.TL_messageActionPrizeStars action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
-- `static showTransactionSheet(Context context, int currentAccount, int date, TLRPC.Peer sent_by, TLRPC.Peer received_by, TLRPC.TL_messageActionGiftStars action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
-- `static showTransactionSheet(Context context, int currentAccount, int date, TLRPC.Peer sent_by, TLRPC.Peer received_by, TLRPC.TL_messageActionGiftTon action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
-- `static showTransactionSheet(Context context, int currentAccount, int date, TLRPC.TL_messageActionPaymentRefunded action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
-- `static showTransactionSheet(Context context, boolean bot, int currentAccount, TLRPC.TL_payments_paymentReceiptStars receipt, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showSubscriptionSheet(Context context, int currentAccount, TLGen_StarsSubscription subscription, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showTransactionSheet(Context context, int currentAccount, int date, TLGen_Peer sent_by, TLGen_Peer received_by, TLGen_MessageAction_messageActionPrizeStars action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showTransactionSheet(Context context, int currentAccount, int date, TLGen_Peer sent_by, TLGen_Peer received_by, TLGen_MessageAction_messageActionGiftStars action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showTransactionSheet(Context context, int currentAccount, int date, TLGen_Peer sent_by, TLGen_Peer received_by, TLGen_MessageAction_messageActionGiftTon action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showTransactionSheet(Context context, int currentAccount, int date, TLGen_MessageAction_messageActionPaymentRefunded action, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showTransactionSheet(Context context, boolean bot, int currentAccount, TLGen_payments_PaymentReceipt_paymentReceiptStars receipt, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `static showTransactionSheet(Context context, boolean bot, long dialogId, int currentAccount, TL_stars.StarsTransaction transaction, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `useSimpleActionBar()` -> `boolean`
 - `usesActionBarFadeBackground()` -> `boolean`
@@ -17051,8 +17526,8 @@
 - `set(int starsCount, CharSequence text1, CharSequence text2, boolean divider)` -> `void`
 
 ## `org.telegram.ui.Stars.StarsIntroActivity$StarTierView$Factory`
-- `static asStarTier(int id, int index, TL_stars.TL_starsTopupOption option)` -> `UItem`
-- `static asStarTier(int id, int index, TL_stars.TL_starsGiftOption option)` -> `UItem`
+- `static asStarTier(int id, int index, TLGen_StarsTopupOption option)` -> `UItem`
+- `static asStarTier(int id, int index, TLGen_StarsGiftOption option)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `contentsEquals(UItem a, UItem b)` -> `boolean`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `StarTierView`
@@ -17090,10 +17565,10 @@
 ## `org.telegram.ui.Stars.StarsIntroActivity$StarsSubscriptionView`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TL_stars.StarsSubscription subscription, boolean divider)` -> `void`
+- `set(TLGen_StarsSubscription subscription, boolean divider)` -> `void`
 
 ## `org.telegram.ui.Stars.StarsIntroActivity$StarsSubscriptionView$Factory`
-- `static asSubscription(TL_stars.StarsSubscription subscription)` -> `UItem`
+- `static asSubscription(TLGen_StarsSubscription subscription)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `StarsSubscriptionView`
 - `equals(UItem a, UItem b)` -> `boolean`
@@ -17148,12 +17623,12 @@
 - `animate(float cx, float cy, float intensity)` -> `void`
 
 ## `org.telegram.ui.StatisticActivity`
-- `static create(TLRPC.Chat chat)` -> `BaseFragment`
-- `static create(TLRPC.Chat chat, boolean startFromBoosts)` -> `BaseFragment`
+- `static create(TLGen_Chat chat)` -> `BaseFragment`
+- `static create(TLGen_Chat chat, boolean startFromBoosts)` -> `BaseFragment`
 - `static createChartData(JSONObject jsonObject, int graphType, boolean isLanguages)` -> `ChartData`
 - `createView(Context context)` -> `View`
-- `static createViewData(TL_stats.StatsGraph graph, String title, int graphType, boolean isLanguages)` -> `ChartViewData`
-- `static createViewData(TL_stats.StatsGraph graph, String title, int graphType)` -> `ChartViewData`
+- `static createViewData(TLGen_StatsGraph graph, String title, int graphType, boolean isLanguages)` -> `ChartViewData`
+- `static createViewData(TLGen_StatsGraph graph, String title, int graphType)` -> `ChartViewData`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `isLightStatusBar()` -> `boolean`
@@ -17191,15 +17666,15 @@
 - `zoomCanceled()` -> `void`
 
 ## `org.telegram.ui.StatisticActivity$MemberData`
-- `static find(long user_id, ArrayList<TLRPC.User> users)` -> `TLRPC.User`
-- `static from(TL_stats.TL_statsGroupTopPoster poster, ArrayList<TLRPC.User> users)` -> `MemberData`
-- `static from(TL_stats.TL_statsGroupTopAdmin admin, ArrayList<TLRPC.User> users)` -> `MemberData`
-- `static from(TL_stats.TL_statsGroupTopInviter inviter, ArrayList<TLRPC.User> users)` -> `MemberData`
+- `static find(long user_id, ArrayList<TLGen_User> users)` -> `TLGen_User`
+- `static from(TLGen_StatsGroupTopPoster poster, ArrayList<TLGen_User> users)` -> `MemberData`
+- `static from(TLGen_StatsGroupTopAdmin admin, ArrayList<TLGen_User> users)` -> `MemberData`
+- `static from(TLGen_StatsGroupTopInviter inviter, ArrayList<TLGen_User> users)` -> `MemberData`
 - `onClick(BaseFragment fragment)` -> `void`
-- `onLongClick(TLRPC.ChatFull chat, StatisticActivity fragment, AlertDialog[] progressDialog)` -> `void`
+- `onLongClick(TLGen_ChatFull chat, StatisticActivity fragment, AlertDialog[] progressDialog)` -> `void`
 
 ## `org.telegram.ui.StatisticActivity$OverviewCell`
-- `setData(OverviewChannelData data, TLRPC.ChatFull chatFull)` -> `void`
+- `setData(OverviewChannelData data, TLGen_ChatFull chatFull)` -> `void`
 - `setData(OverviewChatData data)` -> `void`
 - `setData(int index, String primary, String secondary, String title)` -> `void`
 - `updateColors()` -> `void`
@@ -17243,7 +17718,7 @@
 
 ## `org.telegram.ui.TON.GramEarningsWithdraw`
 - `static fillHistory(int account, int type, java.util.List<TL_stars.StarsTransaction> transactions, java.util.ArrayList<org.telegram.ui.Components.UItem> items, TransactionCell.SmartWalletAddressFormatter formatter)` -> `void`
-- `static show(BaseFragment fragment, long amount, Utilities.Callback2<TLRPC.InputCheckPasswordSRP, TwoStepVerificationActivity> fallbackToFragment)` -> `void`
+- `static show(BaseFragment fragment, long amount, Utilities.Callback2<TLGen_InputCheckPasswordSRP, TwoStepVerificationActivity> fallbackToFragment)` -> `void`
 - `static showAvailable(BaseFragment fragment, org.telegram.ui.Stories.recorder.ButtonWithCounterView button)` -> `void`
 - `static showUseForPurchase(Context context, int currentAccount, long available, long needed, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, Runnable onReady)` -> `void`
 - `static withIcons(CharSequence text)` -> `CharSequence`
@@ -17289,12 +17764,6 @@
 - `onItemClick(UItem item, UniversalAdapter adapter)` -> `void`
 - `onThemeColorsChanged()` -> `void`
 - `show()` -> `void`
-
-## `org.telegram.ui.TestActivity`
-- `createView(Context context)` -> `View`
-- `onFragmentCreate()` -> `boolean`
-- `onFragmentDestroy()` -> `void`
-- `onResume()` -> `void`
 
 ## `org.telegram.ui.TextMessageEnterTransition`
 - `onDraw(Canvas canvas)` -> `void`
@@ -17353,7 +17822,7 @@
 - `drawEdgeNavigationBar()` -> `boolean`
 - `getAvatarContainer()` -> `ChatAvatarContainer`
 - `getContentView()` -> `SizeNotifierFrameLayout`
-- `getCurrentChat()` -> `TLRPC.Chat`
+- `getCurrentChat()` -> `TLGen_Chat`
 - `getDialogId()` -> `long`
 - `getFrostedGlassSource()` -> `GlassSourceRenderNode`
 - `getFullscreenView()` -> `View`
@@ -17445,10 +17914,11 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `finishFragment()` -> `void`
-- `getNewSrpPassword()` -> `TLRPC.TL_inputCheckPasswordSRP`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
+- `getNewSrpPassword()` -> `TLGen_InputCheckPasswordSRP_inputCheckPasswordSRP`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
-- `static initPasswordNewAlgo(TL_account.Password password)` -> `void`
-- `isLightStatusBar()` -> `boolean`
+- `static initPasswordNewAlgo(TLGen_account_Password password)` -> `void`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `needHideProgress()` -> `void`
 - `onBackPressed(boolean invoked)` -> `boolean`
 - `onConfigurationChanged(Configuration newConfig)` -> `void`
@@ -17460,12 +17930,13 @@
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `preload(Runnable whenPreloaded)` -> `void`
 - `setBlockingAlert(int otherwiseRelogin)` -> `void`
-- `setCurrentPasswordInfo(byte[] hash, TL_account.Password password)` -> `void`
-- `setCurrentPasswordParams(TL_account.Password password, byte[] passwordHash, long secretId, byte[] secret)` -> `void`
+- `setCurrentPasswordInfo(byte[] hash, TLGen_account_Password password)` -> `void`
+- `setCurrentPasswordParams(TLGen_account_Password password, byte[] passwordHash, long secretId, byte[] secret)` -> `void`
 - `setDelegate(int a, TwoStepVerificationActivityDelegate twoStepVerificationActivityDelegate)` -> `void`
 - `setDelegateString(String string)` -> `void`
 - `setForgotPasswordOnShow()` -> `void`
-- `setPassword(TL_account.Password password)` -> `void`
+- `setPassword(TLGen_account_Password password)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.TwoStepVerificationActivity$ListAdapter`
 - `getItemCount()` -> `int`
@@ -17476,12 +17947,12 @@
 
 ## `org.telegram.ui.TwoStepVerificationSetupActivity`
 - `createView(Context context)` -> `View`
-- `finishFragment(boolean animated)` -> `boolean`
 - `finishFragment()` -> `void`
-- `getNewSrpPassword()` -> `TLRPC.TL_inputCheckPasswordSRP`
+- `getNewSrpPassword()` -> `TLGen_InputCheckPasswordSRP_inputCheckPasswordSRP`
+- `getScrollViewForSimpleGlass()` -> `SectionsScrollView`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `hideKeyboardOnShow()` -> `boolean`
-- `isLightStatusBar()` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `isSwipeBackEnabled(MotionEvent event)` -> `boolean`
 - `needHideProgress()` -> `void`
 - `onBackPressed(boolean invoked)` -> `boolean`
@@ -17490,7 +17961,6 @@
 - `onPause()` -> `void`
 - `onReset()` -> `void`
 - `onResume()` -> `void`
-- `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
 - `setBlockingAlert(int otherwiseRelogin)` -> `void`
 - `setCloseAfterSet(boolean value)` -> `void`
@@ -17498,6 +17968,7 @@
 - `setCurrentPasswordParams(byte[] passwordHash, long secretId, byte[] secret, boolean email)` -> `void`
 - `setFromRegistration(boolean fromRegistration)` -> `void`
 - `setOnOpenedSettings(Runnable openedSettings)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.UpdateLayoutWrapper`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
@@ -17508,8 +17979,8 @@
 - `setPadding(int left, int top, int right, int bottom)` -> `void`
 
 ## `org.telegram.ui.UserInfoActivity`
-- `static birthdayString(TL_account.TL_birthday birthday)` -> `String`
-- `static birthdaysEqual(TL_account.TL_birthday a, TL_account.TL_birthday b)` -> `boolean`
+- `static birthdayString(TLGen_Birthday birthday)` -> `String`
+- `static birthdaysEqual(TLGen_Birthday a, TLGen_Birthday b)` -> `boolean`
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
@@ -17535,6 +18006,46 @@
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `InfoCell`
 - `static of(int id, int icon, CharSequence title, CharSequence subtitle, int icon2)` -> `UItem`
+
+## `org.telegram.ui.UsernameAssign`
+- `static findInWallet(int currentAccount, String username, BottomSheet card, Runnable found)` -> `void`
+- `static nftOf(int currentAccount, String username)` -> `TL_wallet.nftItem`
+- `static onAssignedLater(int currentAccount, String username, long dialogId, String text)` -> `void`
+- `static onCardOpened(FragmentUsernameBottomSheet.UsernameCard card, String username)` -> `void`
+- `static openCard(Context context, int currentAccount, String username, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static openCard(Context context, int currentAccount, String username, boolean link, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static pickTarget(Context context, int currentAccount, FragmentUsernameBottomSheet.UsernameCard card, String username, TLGen_fragment_CollectibleInfo info, Theme.ResourcesProvider resourcesProvider)` -> `void`
+- `static showError(BulletinFactory bulletins, String error)` -> `void`
+- `static topBulletins()` -> `BulletinFactory`
+- `static usernameOf(int currentAccount, TL_wallet.nftItem item)` -> `String`
+
+## `org.telegram.ui.UsernameAssign$OwnTargets`
+- `onChanged()` -> `void`
+
+## `org.telegram.ui.UsernameAssign$TargetRow`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `contentsEquals(UItem a, UItem b)` -> `boolean`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `Cell`
+- `equals(UItem a, UItem b)` -> `boolean`
+- `static of(TLObject peer, CharSequence name, CharSequence status, boolean used)` -> `UItem`
+
+## `org.telegram.ui.UsernameAssign$TargetRow$Cell`
+- `set(UItem item, boolean divider)` -> `void`
+- `update(int mask)` -> `void`
+
+## `org.telegram.ui.UsernameAssign$TargetsSheet`
+- `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
+- `getBulletinBottomOffset()` -> `int`
+- `getTitle()` -> `CharSequence`
+- `onConfigurationChanged(Configuration newConfig)` -> `void`
+- `preDrawInternal(Canvas canvas, View parent)` -> `void`
+
+## `org.telegram.ui.UsernameBotPayment`
+- `static onAssigned(int currentAccount, String username, boolean toBot)` -> `void`
+- `static onInfo(int currentAccount, String username, TLGen_fragment_CollectibleInfo info)` -> `void`
+- `static pendingBot(int currentAccount, String username)` -> `long`
+- `static setPendingBot(int currentAccount, String username, long botId)` -> `void`
+- `static show(Context context, int currentAccount, String username, TLGen_User bot, TLGen_fragment_AssignUsernameResult_assignUsernameResultWallet tx, Theme.ResourcesProvider resourcesProvider)` -> `void`
 
 ## `org.telegram.ui.UsersSelectActivity`
 - `asPrivateChats()` -> `UsersSelectActivity`
@@ -17629,6 +18140,7 @@
 - `static of(TL_wallet.nftItem item)` -> `UItem`
 
 ## `org.telegram.ui.Wallet.CollectibleFlickerCell`
+- `static giftCellHeight(View tile)` -> `int`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 
 ## `org.telegram.ui.Wallet.CollectibleFlickerCell$Factory`
@@ -17640,25 +18152,25 @@
 
 ## `org.telegram.ui.Wallet.CurrenciesController`
 - `static capitalizeFirstLetter(String value, Locale locale)` -> `String`
-- `getCurrencies()` -> `TL_wallet.currencyRates`
+- `getCurrencies()` -> `TLGen_payments_CurrencyRates`
 - `getCurrency()` -> `String`
 - `getCurrencyRate()` -> `double`
 - `getCurrencyTitle()` -> `String`
-- `getHintCurrencies()` -> `ArrayList<TL_wallet.currencyRate>`
-- `getSelectedCurrencyRate()` -> `TL_wallet.currencyRate`
+- `getHintCurrencies()` -> `ArrayList<TLGen_CurrencyRate>`
+- `getSelectedCurrencyRate()` -> `TLGen_CurrencyRate`
 - `setCurrency(String currency)` -> `void`
 
 ## `org.telegram.ui.Wallet.GramWallet`
 - `static cleanup(int currentAccount)` -> `void`
 - `collectibleOf(TL_stars.TL_starGiftUnique gift)` -> `TL_wallet.nftItem`
 - `createNewWallet(Utilities.Callback<String> whenDone)` -> `void`
-- `static createRecipientPeer(TLRPC.User user, String address, String domain)` -> `TL_wallet.WalletTransactionPeer`
+- `static createRecipientPeer(TLGen_User user, String address, String domain)` -> `TL_wallet.WalletTransactionPeer`
 - `decryptTransactionComment(String encryptedComment, String senderAddress, Utilities.Callback2<String , String > whenDone)` -> `void`
-- `depositNFT(TLRPC.User user, TL_wallet.nftItem collectible, TL_stars.starGiftDepositPayload deposit, Utilities.Callback<String> whenSent)` -> `void`
-- `depositNFT(TLRPC.User user, TL_wallet.nftItem collectible, TL_stars.starGiftDepositPayload deposit, Utilities.Callback<String> whenSent, Utilities.Callback<Boolean> whenCompleted)` -> `void`
+- `depositNFT(TLGen_User user, TL_wallet.nftItem collectible, TLGen_payments_StarGiftDepositPayload deposit, Utilities.Callback<String> whenSent)` -> `void`
+- `depositNFT(TLGen_User user, TL_wallet.nftItem collectible, TLGen_payments_StarGiftDepositPayload deposit, Utilities.Callback<String> whenSent, Utilities.Callback<Boolean> whenCompleted)` -> `void`
 - `disableBackup(PreparedDisableBackup prepared, Utilities.Callback<String> whenSent)` -> `void`
 - `disableBackupWithoutUpdatingPhrase(Utilities.Callback<String> whenDone)` -> `void`
-- `emulateDepositNFT(TL_stars.starGiftDepositPayload deposit, Utilities.Callback2<TL_wallet.walletTransaction, String> whenDone)` -> `Runnable`
+- `emulateDepositNFT(TLGen_payments_StarGiftDepositPayload deposit, Utilities.Callback2<TL_wallet.walletTransaction, String> whenDone)` -> `Runnable`
 - `emulateDisableBackup(Utilities.Callback2<Long, String> whenDone)` -> `void`
 - `emulatePreparedMessage(PreparedMessage message, Utilities.Callback2<TL_wallet.walletTransaction, String> whenDone)` -> `Runnable`
 - `emulateSend(String address, long amount, String comment, byte[] comment_recipient_public_key, Utilities.Callback2<TL_wallet.walletTransaction, String> whenDone)` -> `Runnable`
@@ -17689,7 +18201,7 @@
 - `getBalance()` -> `long`
 - `getBalanceOfPreviousWallets()` -> `long`
 - `getCollectibles()` -> `CollectiblesList`
-- `getGasless()` -> `TL_update.TL_updateWalletGaslessInfo`
+- `getGasless()` -> `TLGen_Update_updateWalletGaslessInfo`
 - `static getInstance(int num)` -> `GramWallet`
 - `getPreviousWallets()` -> `List<PreviousWallet>`
 - `getPublicKey()` -> `byte[]`
@@ -17701,6 +18213,7 @@
 - `importWallet(SecretPhrase phrase, Utilities.Callback<String > whenDone)` -> `void`
 - `importWallet(boolean sheet, boolean progress, SecretPhrase phrase, Utilities.Callback<String> whenDone)` -> `void`
 - `invalidateState()` -> `void`
+- `static keepCraftChance(TL_stars.StarGift from, TL_stars.StarGift to)` -> `void`
 - `listen()` -> `Runnable`
 - `makeSureSecretPhraseBackedUpLocally(Utilities.Callback<String > whenDone)` -> `void`
 - `makeSureSecretPhraseBackedUpLocally(boolean sheet, boolean progress, Utilities.Callback<String > whenDone)` -> `void`
@@ -17715,17 +18228,18 @@
 - `onEvent(JSONObject event)` -> `void`
 - `prepareDisableBackup(Utilities.Callback2<PreparedDisableBackup, String > whenDone)` -> `void`
 - `reset()` -> `void`
-- `resolveWallet(TLRPC.User user, boolean force, Utilities.Callback2<TL_wallet.walletUserAddress, String > whenDone)` -> `void`
-- `resolveWallet(String address, Utilities.Callback2<TL_wallet.walletUserAddress, String > whenDone)` -> `void`
+- `resolveWallet(TLGen_User user, boolean force, Utilities.Callback2<TLGen_WalletUserAddress, String > whenDone)` -> `void`
+- `resolveWallet(String address, Utilities.Callback2<TLGen_WalletUserAddress, String > whenDone)` -> `void`
 - `static sameTransactionHash(String first, String second)` -> `boolean`
 - `setNeedsFingerprint(boolean value, Utilities.Callback<Boolean> whenDone)` -> `void`
 - `setNeedsPasscode(boolean value)` -> `void`
 - `tonConnectEngine()` -> `WalletEngine2`
 - `static transactionHashKey(String hash)` -> `String`
 - `static transactionMatches(TL_wallet.walletTransaction a, TL_wallet.walletTransaction b)` -> `boolean`
-- `updateState(TL_wallet.WalletState state)` -> `void`
+- `updateState(TLGen_WalletState state)` -> `void`
 - `whenReady(Runnable callback)` -> `void`
 - `whenReadyGasless(Runnable callback)` -> `void`
+- `whenStateLoaded(Runnable callback)` -> `void`
 
 ## `org.telegram.ui.Wallet.GramWallet$CollectiblesList`
 - `clear()` -> `void`
@@ -17746,13 +18260,13 @@
 ## `org.telegram.ui.Wallet.GramWallet$PreparedMessage`
 - `asTopUp()` -> `PreparedMessage`
 - `messages()` -> `List<PreparedMessage>`
-- `static of(TL_stars.TL_payments_starGiftOnchainSalePayload payload)` -> `PreparedMessage`
-- `static of(TL_stars.TL_payments_starGiftOnchainFixedSalePayload payload)` -> `PreparedMessage`
-- `static of(List<TL_stars.TL_payments_starGiftOnchainOfferTxMessage> messages)` -> `PreparedMessage`
-- `static of(TL_stars.TL_payments_starGiftOnchainOfferTxMessage message)` -> `PreparedMessage`
+- `static of(TLGen_payments_StarGiftOnchainSalePayload_starGiftOnchainSalePayload payload)` -> `PreparedMessage`
+- `static of(TLGen_payments_StarGiftOnchainSalePayload_starGiftOnchainFixedSalePayload payload)` -> `PreparedMessage`
+- `static of(List<TLGen_payments_StarGiftOnchainOfferTxMessage> messages)` -> `PreparedMessage`
+- `static of(TLGen_payments_StarGiftOnchainOfferTxMessage message)` -> `PreparedMessage`
 - `withGasless(PreparedMessage gasless)` -> `PreparedMessage`
 - `withPending(TL_wallet.WalletOnchainGiftAction action, TL_stars.StarGift gift)` -> `PreparedMessage`
-- `withPendingStaking(TL_wallet.WalletStakingAction action, long amount)` -> `PreparedMessage`
+- `withPendingStaking(TLGen_WalletStakingAction action, long amount)` -> `PreparedMessage`
 
 ## `org.telegram.ui.Wallet.GramWallet$SecretPhrase`
 - `byteCount()` -> `int`
@@ -17785,13 +18299,18 @@
 - `static cleanup(int account)` -> `void`
 - `static errorText(String error)` -> `CharSequence`
 - `static formatCountdown(int seconds)` -> `String`
+- `getAllFunds()` -> `long`
 - `getInfo()` -> `TL_wallet.walletStakingInfo`
 - `static getInstance(int account)` -> `GramWalletStaking`
+- `getMonthlyProfit()` -> `long`
+- `getStaked()` -> `long`
+- `getTotalBalance()` -> `long`
 - `pendingPayoutTransaction()` -> `TL_wallet.walletTransaction`
 - `pollAfterSend(TL_wallet.walletStakingInfo base)` -> `void`
 - `secondsToRoundClose()` -> `int`
 - `stake(long amount, boolean all, Utilities.Callback<String> whenSent)` -> `void`
 - `unstake(long amount, boolean all, Utilities.Callback<String> whenSent)` -> `void`
+- `whenLoaded(Runnable callback)` -> `void`
 
 ## `org.telegram.ui.Wallet.GramWalletStorage`
 - `containsSecretPhrase(byte[] publicKey)` -> `boolean`
@@ -17821,21 +18340,21 @@
 - `static block(Context context, IconBackgroundColors color, int iconRes, CharSequence title, CharSequence subtitle, CharSequence price, CharSequence comment, Theme.ResourcesProvider resourcesProvider)` -> `LinearLayout`
 - `createSession(String dappClientId, String manifestUrl, String requestJson, String traceId, String embeddedRequest, Utilities.Callback2<ConnectRequest, String> whenDone)` -> `void`
 - `decide(Pending request, boolean declined, Utilities.Callback<String> callback)` -> `void`
-- `disconnectSession(TL_wallet.tonConnectSession session, Utilities.Callback<String > whenDone)` -> `void`
+- `disconnectSession(TLGen_TonConnectSession session, Utilities.Callback<String > whenDone)` -> `void`
 - `static domainView(Context context, String domain, Theme.ResourcesProvider resourcesProvider)` -> `TextView`
 - `static exception(String operation, Throwable error)` -> `String`
 - `static formatCardDebit(long nanotons)` -> `CharSequence`
 - `static log(String operation, String message)` -> `void`
 - `static openTransactionRequest(Context context, int currentAccount, long sessionId, int messageId, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static openTransactionRequest(Context context, int currentAccount, long sessionId, int messageId, Theme.ResourcesProvider resourcesProvider, Runnable onDismiss)` -> `void`
-- `static parseRequest(String plaintext, TL_wallet.tonConnectSession session, String address, int now)` -> `JSONObject`
+- `static parseRequest(String plaintext, TLGen_TonConnectSession session, String address, int now)` -> `JSONObject`
 - `preview(Pending request, Utilities.Callback2<TL_wallet.walletTransaction, String> callback)` -> `void`
 - `release(Pending request)` -> `void`
 - `static rpc(String operation, TLRPC.TL_error error)` -> `String`
-- `static sameIcon(TLRPC.WebDocument first, TLRPC.WebDocument second)` -> `boolean`
+- `static sameIcon(TLGen_WebDocument first, TLGen_WebDocument second)` -> `boolean`
 - `static shortAddress(String address)` -> `String`
 - `static showConnectSheet(Context context, int currentAccount, ConnectRequest connection, Theme.ResourcesProvider resourcesProvider, Runnable onComplete)` -> `BottomSheet`
-- `static showOauthConnectSheet(Context context, int currentAccount, TLRPC.TL_urlAuthResultRequest auth, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<TL_wallet.inputTonConnectOauthSession> onApproved, Runnable onCancel)` -> `BottomSheet`
+- `static showOauthConnectSheet(Context context, int currentAccount, TLGen_UrlAuthResult_urlAuthResultRequest auth, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<TLGen_InputTonConnectOauthSession> onApproved, Runnable onCancel)` -> `BottomSheet`
 - `static showTransactionSheet(Context context, int currentAccount, Pending request, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 - `static supportedFeatures()` -> `JSONArray`
 - `static transactionBlock(Context context, String title, Theme.ResourcesProvider resourcesProvider)` -> `LinearLayout`
@@ -17849,7 +18368,7 @@
 - `fields()` -> `String[]`
 
 ## `org.telegram.ui.Wallet.GramWalletWidget`
-- `static open(Context context, int account, TLRPC.User bot, JSONObject call, Theme.ResourcesProvider resourcesProvider, Delegate delegate)` -> `void`
+- `static open(Context context, int account, TLGen_User bot, JSONObject call, Theme.ResourcesProvider resourcesProvider, Delegate delegate)` -> `void`
 
 ## `org.telegram.ui.Wallet.GramWalletWidget$Window`
 - `close()` -> `void`
@@ -17891,12 +18410,12 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Wallet.PasswordRequest`
-- `static open(int currentAccount, Utilities.CallbackReturn<TLRPC.InputCheckPasswordSRP, TLMethod<Result>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLRPC.InputCheckPasswordSRP> done)` -> `void`
-- `static open(int currentAccount, Utilities.CallbackReturn<TLRPC.InputCheckPasswordSRP, TLMethod<Result>> makeRequestReturn, Utilities.Callback3<Result, TLRPC.TL_error, TLRPC.InputCheckPasswordSRP> done, boolean sheet, boolean progress)` -> `void`
-- `static open(int currentAccount, Utilities.Callback2<TLRPC.InputCheckPasswordSRP, Utilities.Callback<TLMethod<Result>>> makeRequestCallback, Utilities.Callback3<Result, TLRPC.TL_error, TLRPC.InputCheckPasswordSRP> done, boolean sheet, boolean progress)` -> `void`
-- `static open(int currentAccount, Utilities.CallbackReturn<TLRPC.InputCheckPasswordSRP, TLMethod<Result>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLRPC.InputCheckPasswordSRP> done, boolean sheet, boolean progress, Runnable cleanup)` -> `void`
-- `static open(int currentAccount, Utilities.Callback2<TLRPC.InputCheckPasswordSRP, Utilities.Callback<TLMethod<Result>>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLRPC.InputCheckPasswordSRP> done, boolean sheet, boolean progress, Runnable cleanup)` -> `void`
-- `static open(int currentAccount, Utilities.CallbackReturn<TLRPC.InputCheckPasswordSRP, TLMethod<Result>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLRPC.InputCheckPasswordSRP> done, boolean sheet, boolean progress, Runnable cleanup, Runnable cancelled)` -> `void`
+- `static open(int currentAccount, Utilities.CallbackReturn<TLGen_InputCheckPasswordSRP, TLMethod<Result>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLGen_InputCheckPasswordSRP> done)` -> `void`
+- `static open(int currentAccount, Utilities.CallbackReturn<TLGen_InputCheckPasswordSRP, TLMethod<Result>> makeRequestReturn, Utilities.Callback3<Result, TLRPC.TL_error, TLGen_InputCheckPasswordSRP> done, boolean sheet, boolean progress)` -> `void`
+- `static open(int currentAccount, Utilities.Callback2<TLGen_InputCheckPasswordSRP, Utilities.Callback<TLMethod<Result>>> makeRequestCallback, Utilities.Callback3<Result, TLRPC.TL_error, TLGen_InputCheckPasswordSRP> done, boolean sheet, boolean progress)` -> `void`
+- `static open(int currentAccount, Utilities.CallbackReturn<TLGen_InputCheckPasswordSRP, TLMethod<Result>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLGen_InputCheckPasswordSRP> done, boolean sheet, boolean progress, Runnable cleanup)` -> `void`
+- `static open(int currentAccount, Utilities.Callback2<TLGen_InputCheckPasswordSRP, Utilities.Callback<TLMethod<Result>>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLGen_InputCheckPasswordSRP> done, boolean sheet, boolean progress, Runnable cleanup)` -> `void`
+- `static open(int currentAccount, Utilities.CallbackReturn<TLGen_InputCheckPasswordSRP, TLMethod<Result>> makeRequest, Utilities.Callback3<Result, TLRPC.TL_error, TLGen_InputCheckPasswordSRP> done, boolean sheet, boolean progress, Runnable cleanup, Runnable cancelled)` -> `void`
 
 ## `org.telegram.ui.Wallet.PasswordRequest$RequestScope`
 - `close()` -> `void`
@@ -17937,22 +18456,25 @@
 
 ## `org.telegram.ui.Wallet.WalletActionLayout`
 - `animateHighlight()` -> `void`
-- `applyCardTransform(Canvas canvas, float x, float y)` -> `void`
-- `draw(Canvas canvas)` -> `void`
+- `attach()` -> `void`
+- `detach()` -> `void`
+- `draw(@NonNull Canvas canvas)` -> `void`
+- `drawBackground(@NonNull Canvas canvas, @NonNull RectF rect, @NonNull Paint background, @Nullable Paint dim)` -> `void`
 - `getDiamondSurface()` -> `View`
 - `getFlightPitch()` -> `float`
 - `getFlightYaw()` -> `float`
-- `getHeight()` -> `int`
-- `getWidth()` -> `int`
+- `getHeight()` -> `float`
+- `getTop(int textBottom)` -> `float`
+- `getWidth()` -> `float`
 - `holdDiamondForFlight(boolean hold)` -> `void`
-- `onTouchEvent(float offsetX, float offsetY, MotionEvent event)` -> `boolean`
+- `onTouchEvent(float offsetX, float offsetY, @NonNull MotionEvent event)` -> `boolean`
 - `playLanding(float velocityDpPerSecond)` -> `void`
 - `playReceiveAnimation(Runnable onEnd)` -> `boolean`
-- `set(boolean out, TLRPC.TL_messageActionGramTransfer action)` -> `void`
-- `set(boolean out, TLRPC.TL_messageActionGramTransfer action, String peerLink)` -> `void`
-- `set(boolean out, TLRPC.TL_messageActionGramTransfer action, String peerLink, int sendState)` -> `void`
-- `set(boolean out, TLRPC.TL_messageActionGramTransfer action, String peerLink, int sendState, boolean messageChanged)` -> `void`
-- `set(boolean out, TLRPC.TL_messageActionGramTransfer action, String peerLink, int sendState, boolean messageChanged, boolean waitingForReceive)` -> `void`
+- `set(boolean out, TLGen_MessageAction_messageActionGramTransfer action)` -> `void`
+- `set(boolean out, TLGen_MessageAction_messageActionGramTransfer action, String peerLink)` -> `void`
+- `set(boolean out, TLGen_MessageAction_messageActionGramTransfer action, String peerLink, int sendState)` -> `void`
+- `set(boolean out, TLGen_MessageAction_messageActionGramTransfer action, String peerLink, int sendState, boolean messageChanged)` -> `void`
+- `set(boolean out, TLGen_MessageAction_messageActionGramTransfer action, String peerLink, int sendState, boolean messageChanged, boolean waitingForReceive)` -> `void`
 - `setOnClickListener(Runnable onClick)` -> `void`
 - `setSpoilersSuppressed(boolean suppressed)` -> `void`
 - `setSurfaceEnabled(boolean enabled)` -> `void`
@@ -17989,7 +18511,7 @@
 - `static openWalletQRAlert(Context context, int currentAccount, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `static openWalletQRAlert(Context context, int currentAccount, String address, boolean own, Runnable onSendMoney, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `prepareSendLanding(TL_wallet.walletTransaction transaction)` -> `void`
-- `static resolveWalletQrUser(int account, String username, Utilities.Callback<TLRPC.User> done)` -> `void`
+- `static resolveWalletQrUser(int account, String username, Utilities.Callback<TLGen_User> done)` -> `void`
 - `showCollectibles()` -> `void`
 - `showTransactions()` -> `void`
 - `useFadeDrawableForActionBar()` -> `boolean`
@@ -18038,6 +18560,7 @@
 ## `org.telegram.ui.Wallet.WalletActivity$WalletNestedLayout`
 - `dispatchTouchEvent(MotionEvent event)` -> `boolean`
 - `getNestedScrollAxes()` -> `int`
+- `handLongPressTo(ItemOptions menu)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onNestedPreFling(View target, float velocityX, float velocityY)` -> `boolean`
 - `onNestedPreScroll(View target, int dx, int dy, int[] consumed, int type)` -> `void`
@@ -18073,6 +18596,7 @@
 - `drawRim(Canvas canvas)` -> `void`
 - `drawStars(Canvas canvas, boolean hasCardNumber)` -> `void`
 - `drawSurface(Canvas canvas, float[] style)` -> `void`
+- `faceTone(float[] style, int stop)` -> `int`
 - `static prewarm(Context context)` -> `void`
 - `setIcon(int res)` -> `void`
 - `setRotation(float x, float y)` -> `void`
@@ -18080,6 +18604,7 @@
 
 ## `org.telegram.ui.Wallet.WalletCard2DView`
 - `applyRotation(float rotationX, float rotationY)` -> `void`
+- `chipFaceTone()` -> `int`
 - `getCardRotationX()` -> `float`
 - `getCardRotationY()` -> `float`
 - `getFrontFace()` -> `FrameLayout`
@@ -18155,7 +18680,8 @@
 - `setCardOnClickListener(OnClickListener listener)` -> `void`
 - `setDiamondOnCard(boolean enabled)` -> `void`
 - `setOnFrontContentPresented(Runnable callback)` -> `void`
-- `setProfileCard(int account, TLRPC.User user, TL_wallet.card profileCard)` -> `void`
+- `setProfileCard(int account, TLGen_User user, TL_wallet.card profileCard)` -> `void`
+- `setStaking(long staked, long monthly)` -> `void`
 - `setStickerImpact(float scale)` -> `void`
 - `setStickerKick(float h, float v)` -> `void`
 - `setStickerStyle(float[] style)` -> `void`
@@ -18165,6 +18691,11 @@
 - `static transformToRoot(View view, Matrix result)` -> `void`
 - `update(GramWallet currentWallet)` -> `void`
 - `whenMaterialReady(Runnable action)` -> `void`
+
+## `org.telegram.ui.Wallet.WalletCardComponent$StakingChip`
+- `onDraw(Canvas canvas)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `set(CharSequence stakedText, CharSequence monthlyText)` -> `void`
 
 ## `org.telegram.ui.Wallet.WalletCardGeometry`
 - `static radiusX(float width)` -> `float`
@@ -18243,12 +18774,12 @@
 - `static encryptedCommentPayload(String body)` -> `String`
 - `static getMnemonicWordlist()` -> `String[]`
 - `getTransactionByHash(String tx_hash, Utilities.Callback<TL_wallet.walletTransaction> done)` -> `void`
-- `prepareRotateKey(SecretPhrase secret_phrase, @Nullable String gasless_address, Utilities.Callback4<TL_wallet.sendTransfer, SecretPhrase , byte[] , String > onResult)` -> `void`
-- `prepareSend(SecretPhrase secret_phrase, String address, long amount, String comment, byte[] comment_recipient_public_key, String gasless_address, Utilities.Callback3<TL_wallet.sendTransfer, String , String > onResult)` -> `void`
-- `prepareSendNFT(SecretPhrase secret_phrase, String address, String gift_address, Utilities.Callback2<TL_wallet.sendTransfer, String> onResult)` -> `void`
-- `prepareSendNFT(SecretPhrase secret_phrase, String address, String gift_address, String comment, Utilities.Callback2<TL_wallet.sendTransfer, String> onResult)` -> `void`
-- `prepareTonConnectTransfer(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction request, String operationId, Utilities.Callback2<TL_wallet.sendTransfer, String> callback)` -> `void`
-- `prepareTonConnectTransferPair(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction normal, GramWalletTonConnect.Transaction gasless, String operationId, Utilities.Callback2<TL_wallet.sendTransfer, String> callback)` -> `void`
+- `prepareRotateKey(SecretPhrase secret_phrase, @Nullable String gasless_address, Utilities.Callback4<TLMethod_wallet_sendTransfer, SecretPhrase , byte[] , String > onResult)` -> `void`
+- `prepareSend(SecretPhrase secret_phrase, String address, long amount, String comment, byte[] comment_recipient_public_key, String gasless_address, Utilities.Callback3<TLMethod_wallet_sendTransfer, String , String > onResult)` -> `void`
+- `prepareSendNFT(SecretPhrase secret_phrase, String address, String gift_address, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> onResult)` -> `void`
+- `prepareSendNFT(SecretPhrase secret_phrase, String address, String gift_address, String comment, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> onResult)` -> `void`
+- `prepareTonConnectTransfer(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction request, String operationId, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> callback)` -> `void`
+- `prepareTonConnectTransferPair(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction normal, GramWalletTonConnect.Transaction gasless, String operationId, Utilities.Callback2<TLMethod_wallet_sendTransfer, String> callback)` -> `void`
 - `previewSignMessage(GramWalletTonConnect.Transaction request, Utilities.Callback<String> callback)` -> `void`
 - `previewTonConnect(GramWalletTonConnect.Transaction request, Utilities.Callback2<TL_wallet.walletTransaction, String> callback)` -> `void`
 - `rotateKey(SecretPhrase current_secret_phrase, Utilities.Callback2<SecretPhrase , byte[] > onNewSecretPhrase, Utilities.Callback2<SendPhase, String > onState)` -> `void`
@@ -18256,11 +18787,11 @@
 - `static secretPhraseToAddress(SecretPhrase secretPhrase)` -> `String`
 - `static secretPhraseToAnchorPublicKey(SecretPhrase secretPhrase)` -> `byte[]`
 - `static secretPhraseToPublicKey(SecretPhrase secretPhrase)` -> `byte[]`
-- `static signData(SecretPhrase phrase, TL_wallet.tonConnectSession session, String address, byte[] publicKey, JSONObject payload, String domain, int timestamp)` -> `JSONObject`
+- `static signData(SecretPhrase phrase, TLGen_TonConnectSession session, String address, byte[] publicKey, JSONObject payload, String domain, int timestamp)` -> `JSONObject`
 - `signMessage(SecretPhrase secretPhrase, GramWalletTonConnect.Transaction request, String operationId, Utilities.Callback2<String, String> callback)` -> `void`
 - `static textCommentFromBody(String body)` -> `String`
 - `static toUserFriendlyAddress(String address)` -> `String`
-- `static tonConnectCrypto(SecretPhrase secretPhrase, TL_wallet.tonConnectSession session, String address, byte[] publicKey, JSONObject parameters)` -> `JSONObject`
+- `static tonConnectCrypto(SecretPhrase secretPhrase, TLGen_TonConnectSession session, String address, byte[] publicKey, JSONObject parameters)` -> `JSONObject`
 
 ## `org.telegram.ui.Wallet.WalletEngine2$HttpTransport`
 - `close()` -> `void`
@@ -18315,7 +18846,7 @@
 - `getContentBottom()` -> `float`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setRecipient(TLRPC.User user, String address)` -> `void`
+- `setRecipient(TLGen_User user, String address)` -> `void`
 
 ## `org.telegram.ui.Wallet.WalletRecipientView$AddressView`
 - `getAddressWidth()` -> `float`
@@ -18352,6 +18883,7 @@
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 - `getAddress()` -> `String`
 - `getPublicKey()` -> `byte[]`
+- `getSimpleGlassBackgroundColorKey()` -> `int`
 - `getTitle()` -> `CharSequence`
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
 - `onCustomTransitionAnimation(boolean isOpen, Runnable callback)` -> `AnimatorSet`
@@ -18368,6 +18900,7 @@
 - `setAmount(long nanos)` -> `WalletSendEnterAmount`
 - `setComment(String comment, boolean encrypted)` -> `WalletSendEnterAmount`
 - `setRecipientDomain(String domain)` -> `WalletSendEnterAmount`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Wallet.WalletSendEnterAmount$AmountInputView`
 - `getCurrencyView()` -> `AnimatedTextView`
@@ -18402,6 +18935,7 @@
 ## `org.telegram.ui.Wallet.WalletSendSelectSender`
 - `createView(Context context)` -> `View`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getTitle()` -> `CharSequence`
 - `onBackPressed(boolean invoked)` -> `boolean`
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
@@ -18413,7 +18947,9 @@
 - `onRequestPermissionsResultFragment(int requestCode, String[] permissions, int[] grantResults)` -> `void`
 - `onResume()` -> `void`
 - `onThemeColorsChanged()` -> `void`
+- `onViewCreated(View view)` -> `void`
 - `setCollectible(TL_wallet.nftItem collectible)` -> `WalletSendSelectSender`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Wallet.WalletSendTransition`
 - `animator()` -> `AnimatorSet`
@@ -18424,6 +18960,7 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getSimpleGlassBackgroundColorKey()` -> `int`
 - `getTitle()` -> `CharSequence`
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
 - `onFragmentCreate()` -> `boolean`
@@ -18433,6 +18970,7 @@
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
 - `onPause()` -> `void`
 - `onTransitionAnimationEnd(boolean isOpen, boolean backward)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Wallet.WalletStakeFragment$CircledNumberSpan`
 - `draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y, int bottom, @NonNull Paint paint)` -> `void`
@@ -18443,6 +18981,7 @@
 - `static formatEstimate(long nanos)` -> `CharSequence`
 - `static formatGrouped(long nanos)` -> `String`
 - `static formatIn(int seconds)` -> `String`
+- `static formatProfit(long nanos, boolean signed)` -> `String`
 - `static gramAmount(CharSequence amount, boolean recolor)` -> `CharSequence`
 - `static growthIcon(Context context, int sizeDp)` -> `ImageView`
 - `static maxStake(long balance)` -> `long`
@@ -18476,17 +19015,17 @@
 - `onFragmentDestroy()` -> `void`
 - `onInsets(int left, int top, int right, int bottom)` -> `void`
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
-- `static openSessionSheet(Context context, TL_wallet.tonConnectSession session, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Utilities.Callback<String >> onDelete)` -> `void`
+- `static openSessionSheet(Context context, TLGen_TonConnectSession session, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Utilities.Callback<String >> onDelete)` -> `void`
 
 ## `org.telegram.ui.Wallet.WalletTonConnectSessionsFragment$TONConnectionCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TL_wallet.tonConnectSession session)` -> `void`
+- `set(TLGen_TonConnectSession session)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Wallet.WalletTonConnectSessionsFragment$TONConnectionCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `TONConnectionCell`
-- `static of(TL_wallet.tonConnectSession session)` -> `UItem`
+- `static of(TLGen_TonConnectSession session)` -> `UItem`
 
 ## `org.telegram.ui.Wallet.WalletTransactionAmountView`
 - `getDiamond()` -> `WalletDiamondView`
@@ -18549,7 +19088,7 @@
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 
 ## `org.telegram.ui.WebAppDisclaimerAlert`
-- `static show(Context context, Utilities.Callback<Boolean> consumer, TLRPC.User withSendMessage, Runnable dismissed)` -> `void`
+- `static show(Context context, Utilities.Callback<Boolean> consumer, TLGen_User withSendMessage, Runnable dismissed)` -> `void`
 
 ## `org.telegram.ui.WebviewActivity`
 - `createView(Context context)` -> `View`
@@ -18572,13 +19111,13 @@
 
 ## `org.telegram.ui.WrappedResourceProvider`
 - `appendColors()` -> `void`
-- `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `void`
 - `getAnimatedEmojiColorFilter()` -> `ColorFilter`
 - `getColor(int key)` -> `int`
 - `getColorOrDefault(int key)` -> `int`
 - `getCurrentColor(int key)` -> `int`
 - `getDrawable(String drawableKey)` -> `Drawable`
 - `getPaint(String paintKey)` -> `Paint`
+- `getServiceBackground()` -> `ServiceBackground`
 - `setAnimatedColor(int key, int color)` -> `void`
 
 ## `org.telegram.ui.bots.AffiliateProgramFragment`
@@ -18587,7 +19126,7 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
-- `getDefaultProgram()` -> `TL_payments.starRefProgram`
+- `getDefaultProgram()` -> `TLGen_StarRefProgram`
 - `getHeader(Context context)` -> `View`
 - `getNavigationBarColor()` -> `int`
 - `static makeParticlesView(Context context, int particlesCount, int type)` -> `StarParticlesView`
@@ -18615,6 +19154,99 @@
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `FeatureCell`
 - `isClickable()` -> `boolean`
+
+## `org.telegram.ui.bots.AgentChipMenu`
+- `createMenuGlass(View owner)` -> `BlurredBackgroundDrawable`
+- `dismiss()` -> `void`
+- `getButtonsGlassBackgroundColor()` -> `int`
+- `getButtonsGlassColorProvider()` -> `BlurredBackgroundColorProvider`
+- `getColor(int key)` -> `int`
+- `getMenuGlassColorProvider()` -> `BlurredBackgroundColorProvider`
+- `getMenuHostView()` -> `View`
+- `getMenuItemGlassRect(@Nullable ActionBarMenuItem item, RectF out)` -> `boolean`
+- `getMenuResourcesProvider()` -> `Theme.ResourcesProvider`
+- `getMenuView()` -> `View`
+- `getOpenMenuOverlay()` -> `SimpleActionBarMenuOverlay`
+- `onShown(boolean shown)` -> `void`
+- `setMenuGlassFrostedProgress(float progress)` -> `void`
+- `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
+- `show()` -> `void`
+- `update()` -> `void`
+
+## `org.telegram.ui.bots.AgentConnectSheet`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `dismiss()` -> `void`
+- `onBackPressed()` -> `void`
+- `show()` -> `void`
+
+## `org.telegram.ui.bots.AgentConnectSheet$Pages`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
+- `setPage(int page, boolean animated)` -> `void`
+- `setPages(View first, View second)` -> `void`
+
+## `org.telegram.ui.bots.AgentEffortSlider`
+- `getStop()` -> `int`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `onTouchEvent(MotionEvent event)` -> `boolean`
+- `setListener(Listener listener)` -> `void`
+- `setStop(int stop, boolean animated)` -> `void`
+
+## `org.telegram.ui.bots.AgentModelBar`
+- `didReceivedNotification(int id, int account, Object... args)` -> `void`
+- `static getEffortName(String effort)` -> `String`
+- `static getPillColor(Theme.ResourcesProvider resourcesProvider)` -> `int`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `setChipMaxWidth(int width)` -> `void`
+- `setChipsShown(float alpha, float scale)` -> `void`
+- `update()` -> `void`
+
+## `org.telegram.ui.bots.AgentModelBar$Pill`
+- `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+
+## `org.telegram.ui.bots.AgentModelMenu`
+- `dismiss()` -> `void`
+- `getMenuAnchorTint()` -> `int`
+- `getMenuDimAlpha()` -> `int`
+- `onPrepare()` -> `boolean`
+- `onShown(boolean shown)` -> `void`
+- `update()` -> `void`
+
+## `org.telegram.ui.bots.AgentModelMenu$Adapter`
+- `getItemCount()` -> `int`
+- `getItemViewType(int position)` -> `int`
+- `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
+- `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
+- `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
+
+## `org.telegram.ui.bots.AgentModelMenu$Content`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `update()` -> `void`
+- `updateEffort(boolean animated)` -> `void`
+
+## `org.telegram.ui.bots.AgentModelMenu$Item`
+- `height()` -> `int`
+
+## `org.telegram.ui.bots.AgentModelMenu$LoadingCell`
+- `onDraw(@NonNull Canvas canvas)` -> `void`
+
+## `org.telegram.ui.bots.AgentModelMenu$ModelCell`
+- `set(TLGen_agent_Model model, boolean checked)` -> `void`
+
+## `org.telegram.ui.bots.AgentProviderCell`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
+- `onDraw(Canvas canvas)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `set(TLGen_agent_Provider provider, String fallbackId, boolean showVendor, boolean checked, boolean arrow, boolean divider)` -> `void`
+
+## `org.telegram.ui.bots.AgentProviderCell$Factory`
+- `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
+- `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `AgentProviderCell`
+- `static of(int id, TLGen_agent_Provider provider, boolean arrow)` -> `UItem`
 
 ## `org.telegram.ui.bots.BotAdView`
 - `set(ChatActivity chatActivity, MessageObject messageObject, Runnable onRemoveListener, Runnable onCloseListener)` -> `void`
@@ -18694,7 +19326,7 @@
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
 - `onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
-- `setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo)` -> `void`
+- `setBotInfo(LongSparseArray<TLGen_BotInfo> botInfo)` -> `void`
 
 ## `org.telegram.ui.bots.BotDownloads`
 - `static clear()` -> `void`
@@ -18739,7 +19371,7 @@
 - `toJSON()` -> `JSONObject`
 
 ## `org.telegram.ui.bots.BotInvite`
-- `static open(BaseFragment fragment, int currentAccount, TLRPC.User bot)` -> `void`
+- `static open(BaseFragment fragment, int currentAccount, TLGen_User bot)` -> `void`
 
 ## `org.telegram.ui.bots.BotKeyboardView`
 - `applyInAppKeyboardAnimatedHeight(float height)` -> `void`
@@ -18793,8 +19425,8 @@
 - `stopOrientation()` -> `boolean`
 
 ## `org.telegram.ui.bots.BotShareSheet`
-- `static convert(int currentAccount, long botId, TLRPC.BotInlineResult result, File file, TLRPC.WebPage webPage)` -> `MessageObject`
-- `static convert(int currentAccount, long botId, TLRPC.BotInlineResult result, TLRPC.Photo photo, TLRPC.Document document, TLRPC.WebPage webPage)` -> `MessageObject`
+- `static convert(int currentAccount, long botId, TLGen_BotInlineResult result, File file, TLGen_WebPage webPage)` -> `MessageObject`
+- `static convert(int currentAccount, long botId, TLGen_BotInlineResult result, TLRPC.Photo photo, TLRPC.Document document, TLGen_WebPage webPage)` -> `MessageObject`
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
 - `dismiss()` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
@@ -18979,14 +19611,14 @@
 - `onFragmentDestroy()` -> `void`
 - `onPause()` -> `void`
 - `onResume()` -> `void`
-- `static showConnectAffiliateAlert(Context context, int currentAccount, TL_payments.starRefProgram bot, long dialogId, Theme.ResourcesProvider resourcesProvider, boolean forceOpenStats)` -> `void`
-- `static showShareAffiliateAlert(Context context, int currentAccount, TL_payments.connectedBotStarRef bot, long dialogId, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
+- `static showConnectAffiliateAlert(Context context, int currentAccount, TLGen_StarRefProgram bot, long dialogId, Theme.ResourcesProvider resourcesProvider, boolean forceOpenStats)` -> `void`
+- `static showShareAffiliateAlert(Context context, int currentAccount, TLGen_ConnectedBotStarRef bot, long dialogId, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 
 ## `org.telegram.ui.bots.ChannelAffiliateProgramsFragment$BotCell`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TL_payments.connectedBotStarRef bot, boolean showArrow, boolean needDivider)` -> `void`
-- `set(TL_payments.starRefProgram bot, boolean showArrow, boolean needDivider)` -> `void`
+- `set(TLGen_ConnectedBotStarRef bot, boolean showArrow, boolean needDivider)` -> `void`
+- `set(TLGen_StarRefProgram bot, boolean showArrow, boolean needDivider)` -> `void`
 
 ## `org.telegram.ui.bots.ChannelAffiliateProgramsFragment$BotCell$Factory`
 - `static as(Object obj)` -> `UItem`
@@ -19007,15 +19639,17 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
-- `isLightStatusBar()` -> `boolean`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
+- `isSupportEdgeToEdge()` -> `boolean`
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
 - `onItemClick(UItem item, View view, int position, float x, float y)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.bots.WebViewRequestProps`
 - `applyResponse(TLObject response)` -> `void`
 - `equals(@Nullable Object obj)` -> `boolean`
-- `static of(int currentAccount, long peerId, long botId, String buttonText, String buttonUrl, @BotWebViewAttachedSheet.WebViewType int type, int replyToMsgId, long monoforumTopicId, boolean silent, TLRPC.BotApp app, boolean allowWrite, String startParam, TLRPC.User botUser, int flags, boolean compact, boolean fullscreen)` -> `WebViewRequestProps`
+- `static of(int currentAccount, long peerId, long botId, String buttonText, String buttonUrl, @BotWebViewAttachedSheet.WebViewType int type, int replyToMsgId, long monoforumTopicId, boolean silent, TLGen_BotApp app, boolean allowWrite, String startParam, TLGen_User botUser, int flags, boolean compact, boolean fullscreen)` -> `WebViewRequestProps`
 
 ## `org.telegram.ui.community.CommunityArrowDrawable`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -19047,7 +19681,7 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `dismissCurrentDialog()` -> `void`
 - `dismissDialogOnPause(Dialog dialog)` -> `boolean`
 - `drawEdgeNavigationBar()` -> `boolean`
@@ -19122,17 +19756,17 @@
 ## `org.telegram.ui.community.CommunityUtils`
 - `static buildServiceMessageText(MessageObject messageObject, String communityName, String userName, boolean isChannel, boolean isBot)` -> `CharSequence`
 - `static fillLinkedPeers(int currentAccount, ArrayList<UItem> items, DialogCell.DialogCellDelegate delegate, long communityId, boolean withGap)` -> `void`
-- `static fillPendingRequests(int currentAccount, ArrayList<UItem> items, ArrayList<TL_communities.CommunityPeerRequest> pendingRequests, LongSparseArray<Void> hiddenJoinRequests, CommunityPendingRequestCell.ClickDelegate delegate)` -> `void`
-- `static linkToCommunityAndConvertIfNeeded(BaseFragment baseFragment, int currentAccount, TLRPC.Chat chat, long communityId, boolean isHidden)` -> `void`
+- `static fillPendingRequests(int currentAccount, ArrayList<UItem> items, ArrayList<TLGen_CommunityPeerRequest> pendingRequests, LongSparseArray<Void> hiddenJoinRequests, CommunityPendingRequestCell.ClickDelegate delegate)` -> `void`
+- `static linkToCommunityAndConvertIfNeeded(BaseFragment baseFragment, int currentAccount, TLGen_Chat chat, long communityId, boolean isHidden)` -> `void`
 - `static linkToCommunityWithoutConvert(BaseFragment baseFragment, int currentAccount, long chatId, long communityId, boolean isHidden)` -> `void`
 - `static onCommunityLinkSuccess(BaseFragment baseFragment, long groupDialogId, int status)` -> `void`
-- `static showChatsToAddToCommunity(AlertDialog[] progressDialog, BaseFragment baseFragment, int currentAccount, TLRPC.Chat community)` -> `void`
+- `static showChatsToAddToCommunity(AlertDialog[] progressDialog, BaseFragment baseFragment, int currentAccount, TLGen_Chat community)` -> `void`
 - `static showCommunityLinkSuccessToast(BulletinFactory bulletinFactory, int status, boolean isChannel)` -> `void`
 
 ## `org.telegram.ui.community.CommunityUtils$PendingRequests`
 - `commit()` -> `void`
 - `fillItems(ArrayList<UItem> items)` -> `void`
-- `getPendingRequests()` -> `ArrayList<TL_communities.CommunityPeerRequest>`
+- `getPendingRequests()` -> `ArrayList<TLGen_CommunityPeerRequest>`
 - `getTotalCount()` -> `int`
 - `getUnreadCount()` -> `int`
 - `onClickApprove(long dialogId)` -> `void`
@@ -19144,7 +19778,7 @@
 ## `org.telegram.ui.community.cells.CommunityLinkView`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setChat(int currentAccount, TLRPC.Chat chat)` -> `void`
+- `setChat(int currentAccount, TLGen_Chat chat)` -> `void`
 - `setSubtitle(CharSequence text)` -> `void`
 - `setTitle(CharSequence text)` -> `void`
 - `updateColors()` -> `void`
@@ -19152,7 +19786,7 @@
 ## `org.telegram.ui.community.cells.CommunityLinkView2`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setChat(int currentAccount, TLRPC.Chat chat)` -> `void`
+- `setChat(int currentAccount, TLGen_Chat chat)` -> `void`
 - `setSubtitle(CharSequence text)` -> `void`
 - `setTitle(CharSequence text)` -> `void`
 - `updateColors()` -> `void`
@@ -19164,7 +19798,7 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.community.cells.CommunityPendingRequestCell$Factory`
-- `static asPendingRequest(long dialogToAdd, TLRPC.User requestFromUser, boolean isHidden, ClickDelegate delegate, boolean divider)` -> `UItem`
+- `static asPendingRequest(long dialogToAdd, TLGen_User requestFromUser, boolean isHidden, ClickDelegate delegate, boolean divider)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `CommunityPendingRequestCell`
 - `equals(UItem a, UItem b)` -> `boolean`
@@ -19515,7 +20149,7 @@
 - `attachExternalMedia(Uri uri)` -> `void`
 - `attachMedia(MediaController.PhotoEntry entry)` -> `void`
 - `beginSelectionEdit()` -> `SelectionEdit`
-- `buildDraftRichMessage()` -> `TL_iv.RichMessage`
+- `buildDraftRichMessage()` -> `TLGen_RichMessage`
 - `captionEditText(int adapterPos)` -> `RichEditText`
 - `clearContent()` -> `void`
 - `collectDocuments()` -> `ArrayList<TLRPC.Document>`
@@ -19525,7 +20159,7 @@
 - `deselectIfAny()` -> `boolean`
 - `destroy()` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
-- `enterCellSelectionMode(RichTableCell table, TL_iv.pageTableCell cell)` -> `void`
+- `enterCellSelectionMode(RichTableCell table, TLGen_PageTableCell cell)` -> `void`
 - `static expandBlockquoteBlocks(ArrayList<BlockRow> out, TL_iv.pageBlockBlockquoteBlocks src, Map<Long, TL_iv.RichText> authors)` -> `void`
 - `findExceededLimit()` -> `int`
 - `findFocusedEditText()` -> `RichEditText`
@@ -19533,11 +20167,11 @@
 - `findFocusedTableCell()` -> `RichTableCell`
 - `static flattenBlocks(ArrayList<BlockRow> out, ArrayList<TL_iv.PageBlock> blocks)` -> `void`
 - `static flattenBlocks(ArrayList<BlockRow> out, ArrayList<TL_iv.PageBlock> blocks, Map<Long, TL_iv.RichText> authors)` -> `void`
-- `static flattenForCopy(TL_iv.RichMessage msg)` -> `ArrayList<BlockRow>`
-- `static flattenForCopy(TL_iv.RichMessage msg, Map<Long, TL_iv.RichText> authors)` -> `ArrayList<BlockRow>`
+- `static flattenForCopy(TLGen_RichMessage msg)` -> `ArrayList<BlockRow>`
+- `static flattenForCopy(TLGen_RichMessage msg, Map<Long, TL_iv.RichText> authors)` -> `ArrayList<BlockRow>`
 - `flattenRowsToBlocks()` -> `ArrayList<TL_iv.PageBlock>`
 - `focusForDraft()` -> `void`
-- `focusedCellOf(RichTableCell table)` -> `TL_iv.pageTableCell`
+- `focusedCellOf(RichTableCell table)` -> `TLGen_PageTableCell`
 - `static galleryItems(TL_iv.PageBlock b)` -> `ArrayList<TL_iv.PageBlock>`
 - `getFocusedEditTextOrNull()` -> `RichEditText`
 - `getMapDelegate()` -> `RichMapCell.Delegate`
@@ -19810,19 +20444,19 @@
 - `onWidthHeightResolved(int w, int h)` -> `default void`
 
 ## `org.telegram.ui.iv.RichMessageButtonUsers`
-- `static collect(int currentAccount, ArrayList<TL_iv.PageBlock> blocks)` -> `ArrayList<TLRPC.InputUser>`
+- `static collect(int currentAccount, ArrayList<TL_iv.PageBlock> blocks)` -> `ArrayList<TLGen_InputUser>`
 
 ## `org.telegram.ui.iv.RichMessageConvert`
 - `static blocksFromCharSequence(CharSequence text)` -> `ArrayList<TL_iv.PageBlock>`
 - `static blocksToCharSequence(List<TL_iv.PageBlock> blocks)` -> `CharSequence`
-- `static fromCharSequence(CharSequence text)` -> `TL_iv.RichMessage`
+- `static fromCharSequence(CharSequence text)` -> `TLGen_RichMessage`
 - `static rowsToCharSequence(List<BlockRow> rows)` -> `CharSequence`
 - `static rowsToSimpleMessage(List<BlockRow> rows)` -> `CharSequence`
-- `static toCharSequence(TL_iv.RichMessage msg)` -> `CharSequence`
+- `static toCharSequence(TLGen_RichMessage msg)` -> `CharSequence`
 
 ## `org.telegram.ui.iv.RichTableCell`
 - `allSelectedHeader()` -> `boolean`
-- `anchorForChildPos(int childPos)` -> `TL_iv.pageTableCell`
+- `anchorForChildPos(int childPos)` -> `TLGen_PageTableCell`
 - `applyBordered(boolean bordered)` -> `void`
 - `applyCompact(boolean compact)` -> `void`
 - `applyDeleteColumnsFromSelection()` -> `boolean`
@@ -19837,7 +20471,7 @@
 - `applyVerticalAlign(int valign)` -> `void`
 - `bind(BlockRow row, Delegate delegate)` -> `void`
 - `childCount()` -> `int`
-- `childPosForAnchor(TL_iv.pageTableCell cell)` -> `int`
+- `childPosForAnchor(TLGen_PageTableCell cell)` -> `int`
 - `childTextLength(int childPos)` -> `int`
 - `clearCellSelection()` -> `void`
 - `colHandleEnd(int start)` -> `int`
@@ -19845,7 +20479,7 @@
 - `commonVerticalAlign()` -> `int`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `fillTextLayoutBlocks(ArrayList<TextSelectionHelper.TextLayoutBlock> out)` -> `void`
-- `findCellAt(int localX, int localY)` -> `TL_iv.pageTableCell`
+- `findCellAt(int localX, int localY)` -> `TLGen_PageTableCell`
 - `findColHandleAt(int localX, int localY)` -> `int`
 - `findHostContaining(View focused)` -> `RichTableCellHost`
 - `findRowHandleAt(int localX, int localY)` -> `int`
@@ -19854,7 +20488,7 @@
 - `getGrid()` -> `RichTableCellGrid`
 - `getModel()` -> `TableModel`
 - `getRow()` -> `BlockRow`
-- `getSelectedCells()` -> `Set<TL_iv.pageTableCell>`
+- `getSelectedCells()` -> `Set<TLGen_PageTableCell>`
 - `getTitleEditText()` -> `RichEditText`
 - `hideActionModes()` -> `void`
 - `invalidate()` -> `void`
@@ -19870,7 +20504,7 @@
 - `persistTitleFromEditor()` -> `void`
 - `refreshAfterModelChange()` -> `void`
 - `rowHandleEnd(int start)` -> `int`
-- `selectCellRectangle(TL_iv.pageTableCell start, TL_iv.pageTableCell end)` -> `void`
+- `selectCellRectangle(TLGen_PageTableCell start, TLGen_PageTableCell end)` -> `void`
 - `selectWholeColumns(int first, int last)` -> `void`
 - `selectWholeRows(int first, int last)` -> `void`
 - `selectionContainsWholeColumns(int first, int last)` -> `boolean`
@@ -19878,7 +20512,7 @@
 - `setCellSelectionListener(CellSelectionListener l)` -> `void`
 - `setLocked(boolean locked)` -> `void`
 - `titleChildPos()` -> `int`
-- `toggleCellSelection(TL_iv.pageTableCell cell)` -> `void`
+- `toggleCellSelection(TLGen_PageTableCell cell)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.iv.RichTableCell$Delegate`
@@ -19906,9 +20540,9 @@
 - `contentBottom()` -> `int`
 - `contentRight()` -> `int`
 - `dispatchDraw(Canvas canvas)` -> `void`
-- `findFocusedCell()` -> `TL_iv.pageTableCell`
+- `findFocusedCell()` -> `TLGen_PageTableCell`
 - `getModel()` -> `TableModel`
-- `hostForAnchor(TL_iv.pageTableCell anchor)` -> `RichTableCellHost`
+- `hostForAnchor(TLGen_PageTableCell anchor)` -> `RichTableCellHost`
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `rebindAfterModelChange()` -> `void`
@@ -19921,7 +20555,7 @@
 
 ## `org.telegram.ui.iv.RichTableCellHost`
 - `applyHeaderWithDefaultBold(boolean header)` -> `void`
-- `bind(TL_iv.pageTableCell cell)` -> `void`
+- `bind(TLGen_PageTableCell cell)` -> `void`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `refreshFromCell()` -> `void`
 - `setCompact(boolean compact)` -> `void`
@@ -20017,27 +20651,27 @@
 - `equals(Run o)` -> `boolean`
 
 ## `org.telegram.ui.iv.TableModel`
-- `static alignOf(TL_iv.pageTableCell cell)` -> `int`
-- `anchorAt(int flatIndex)` -> `TL_iv.pageTableCell`
-- `anchorColOf(TL_iv.pageTableCell cell)` -> `int`
-- `anchorRowOf(TL_iv.pageTableCell cell)` -> `int`
-- `anchors()` -> `List<TL_iv.pageTableCell>`
-- `static applyPlainText(TL_iv.pageTableCell cell, String text)` -> `void`
-- `static applyStyledText(TL_iv.pageTableCell cell, CharSequence styled)` -> `void`
-- `flatIndexOfAnchor(TL_iv.pageTableCell cell)` -> `int`
+- `static alignOf(TLGen_PageTableCell cell)` -> `int`
+- `anchorAt(int flatIndex)` -> `TLGen_PageTableCell`
+- `anchorColOf(TLGen_PageTableCell cell)` -> `int`
+- `anchorRowOf(TLGen_PageTableCell cell)` -> `int`
+- `anchors()` -> `List<TLGen_PageTableCell>`
+- `static applyPlainText(TLGen_PageTableCell cell, String text)` -> `void`
+- `static applyStyledText(TLGen_PageTableCell cell, CharSequence styled)` -> `void`
+- `flatIndexOfAnchor(TLGen_PageTableCell cell)` -> `int`
 - `insertColumnAt(int idx)` -> `boolean`
 - `insertRowAt(int idx)` -> `boolean`
-- `mergeCells(Set<TL_iv.pageTableCell> sel)` -> `boolean`
-- `static newEmptyCell()` -> `TL_iv.pageTableCell`
+- `mergeCells(Set<TLGen_PageTableCell> sel)` -> `boolean`
+- `static newEmptyCell()` -> `TLGen_PageTableCell`
 - `static normalizeForSend(TL_iv.pageBlockTable t)` -> `void`
 - `rebuildFromBlock()` -> `void`
-- `static setAlign(TL_iv.pageTableCell cell, int align)` -> `void`
-- `static setHeader(TL_iv.pageTableCell cell, boolean header)` -> `void`
-- `static setVAlign(TL_iv.pageTableCell cell, int valign)` -> `void`
-- `static spanCol(TL_iv.pageTableCell cell)` -> `int`
-- `static spanRow(TL_iv.pageTableCell cell)` -> `int`
-- `unmergeCell(TL_iv.pageTableCell anchorCell)` -> `boolean`
-- `static valignOf(TL_iv.pageTableCell cell)` -> `int`
+- `static setAlign(TLGen_PageTableCell cell, int align)` -> `void`
+- `static setHeader(TLGen_PageTableCell cell, boolean header)` -> `void`
+- `static setVAlign(TLGen_PageTableCell cell, int valign)` -> `void`
+- `static spanCol(TLGen_PageTableCell cell)` -> `int`
+- `static spanRow(TLGen_PageTableCell cell)` -> `int`
+- `unmergeCell(TLGen_PageTableCell anchorCell)` -> `boolean`
+- `static valignOf(TLGen_PageTableCell cell)` -> `int`
 
 ## `org.telegram.ui.recyclerview.LinearSmoothScrollerCustom`
 - `calculateDyToMakeVisible(View view)` -> `int`
@@ -20122,15 +20756,17 @@
 - `clickSelect(UItem item, View view)` -> `void`
 - `createView(Context context)` -> `View`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getTitle()` -> `CharSequence`
 - `gotoMessage()` -> `void`
 - `static matches(String src, String q)` -> `boolean`
+- `onBackPressed(boolean invoked)` -> `boolean`
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
-- `onThemeColorsChanged()` -> `void`
 - `setSelected(MessageObject msg, boolean select)` -> `void`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.web.BotWebViewContainer`
 - `d(String s)` -> `void`
@@ -20192,7 +20828,7 @@
 - `resetWebView()` -> `void`
 - `restoreButtonData()` -> `void`
 - `static rotateTONHost(String hostname)` -> `String`
-- `setBotUser(TLRPC.User botUser)` -> `void`
+- `setBotUser(TLGen_User botUser)` -> `void`
 - `setDelegate(Delegate delegate)` -> `void`
 - `setFlickerViewColor(int bgColor)` -> `void`
 - `setForceHeight(int height)` -> `void`
@@ -20338,28 +20974,28 @@
 - `static filterRecursiveAnchorLinks(TL_iv.RichText text, String url, String anchor)` -> `TL_iv.RichText`
 - `static generate(WebView webView, boolean unsafe, Utilities.Callback<WebInstantView> whenDone)` -> `Runnable`
 - `getHTML(WebView webView, boolean unsafe, Utilities.Callback<InputStream> whenDone)` -> `void`
-- `parseDetails(String url, JSONObject details, TL_iv.TL_page page)` -> `TL_iv.pageBlockDetails`
-- `parseFigure(JSONObject figure, TL_iv.TL_page page)` -> `TL_iv.pageBlockPhoto`
-- `parseImage(JSONObject img, TL_iv.TL_page page)` -> `TL_iv.pageBlockPhoto`
-- `parseInlineImage(JSONObject o, TL_iv.TL_page page)` -> `TL_iv.textImage`
-- `parseJSON(String url, JSONObject root)` -> `TLRPC.TL_webPage`
-- `parseList(String url, JSONObject json, TL_iv.TL_page page)` -> `TL_iv.PageBlock`
-- `parsePage(String url, JSONObject parsed)` -> `TL_iv.TL_page`
-- `parsePageBlocks(String url, JSONArray json, TL_iv.TL_page page)` -> `ArrayList<TL_iv.PageBlock>`
-- `parseRichText(JSONObject tag, TL_iv.TL_page page)` -> `TL_iv.RichText`
-- `parseRichText(JSONArray json, TL_iv.TL_page page)` -> `TL_iv.RichText`
+- `parseDetails(String url, JSONObject details, TLGen_Page page)` -> `TL_iv.pageBlockDetails`
+- `parseFigure(JSONObject figure, TLGen_Page page)` -> `TL_iv.pageBlockPhoto`
+- `parseImage(JSONObject img, TLGen_Page page)` -> `TL_iv.pageBlockPhoto`
+- `parseInlineImage(JSONObject o, TLGen_Page page)` -> `TL_iv.textImage`
+- `parseJSON(String url, JSONObject root)` -> `TLGen_WebPage_webPage`
+- `parseList(String url, JSONObject json, TLGen_Page page)` -> `TL_iv.PageBlock`
+- `parsePage(String url, JSONObject parsed)` -> `TLGen_Page`
+- `parsePageBlocks(String url, JSONArray json, TLGen_Page page)` -> `ArrayList<TL_iv.PageBlock>`
+- `parseRichText(JSONObject tag, TLGen_Page page)` -> `TL_iv.RichText`
+- `parseRichText(JSONArray json, TLGen_Page page)` -> `TL_iv.RichText`
 - `static parseRichText(String str)` -> `TL_iv.RichText`
-- `parseTable(String url, JSONObject json, TL_iv.TL_page page)` -> `TL_iv.pageBlockTable`
-- `parseTableRow(String url, JSONObject tr_json, TL_iv.TL_page page)` -> `TL_iv.pageTableRow`
-- `parseTableRows(String url, JSONArray table_content, TL_iv.TL_page page)` -> `ArrayList<TL_iv.pageTableRow>`
+- `parseTable(String url, JSONObject json, TLGen_Page page)` -> `TL_iv.pageBlockTable`
+- `parseTableRow(String url, JSONObject tr_json, TLGen_Page page)` -> `TLGen_PageTableRow`
+- `parseTableRows(String url, JSONArray table_content, TLGen_Page page)` -> `ArrayList<TLGen_PageTableRow>`
 - `recycle()` -> `void`
-- `static recycle(TLRPC.WebPage webPage)` -> `void`
+- `static recycle(TLGen_WebPage webPage)` -> `void`
 - `static trim(TL_iv.RichText text)` -> `TL_iv.RichText`
 - `static trimEnd(TL_iv.RichText text)` -> `TL_iv.RichText`
 - `static trimStart(TL_iv.RichText text)` -> `TL_iv.RichText`
 
 ## `org.telegram.ui.web.WebInstantView$Loader`
-- `getWebPage()` -> `TLRPC.WebPage`
+- `getWebPage()` -> `TLGen_WebPage`
 - `listen(Runnable whenUpdated)` -> `Runnable`
 - `recycle()` -> `void`
 - `retryLocal(BotWebViewContainer.MyWebView webView)` -> `void`
@@ -20390,8 +21026,37 @@
 - `getWidth()` -> `int`
 - `measure(PkPass pass, int width)` -> `int`
 
+## `org.telegram.utils.grid.GridSpacingDecoration`
+- `getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state)` -> `void`
+- `isCell(@NonNull View view, @NonNull RecyclerView parent)` -> `boolean`
+
+## `org.telegram.utils.grid.GridZoomController`
+- `animateTo(int columns)` -> `boolean`
+
+## `org.telegram.utils.grid.GridZoomModel`
+- `drawOf(int grid, int key)` -> `int`
+
+## `org.telegram.utils.grid.GridZoomRenderer`
+- `draw(@NonNull Canvas canvas, long drawingTime, @Nullable RectF position)` -> `void`
+- `skipsChild(@NonNull View child)` -> `boolean`
+
+## `org.telegram.utils.grid.GridZoomRenderer$Host`
+- `drawTile(@NonNull Canvas canvas, float left, float top, float width, float height, boolean capture)` -> `default void`
+
 ## `org.telegram.utils.recorder.round.RoundVideoTranscoder$FrameRenderer`
 - `drawFrame(long presentationTimeNs)` -> `void`
+
+## `org.telegram.utils.recorder.round.RoundVideoTurnRenderer`
+- `draw(float g, int frontTexture, int frontOverTexture, float frontOver, int backTexture, int backOverTexture, float backOver, int radiiTexture, int width, int height)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoEffect$Program`
+- `drawFrame(int inputTexId, long presentationTimeUs)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoRenderer`
+- `draw(Canvas canvas, Bitmap frame, Shader frameShader, float x, float y, float size, float alpha)` -> `void`
+- `draw(Canvas canvas, Bitmap frame, Shader frameShader, float x, float y, float size, float alpha, int orientation, int invert)` -> `void`
+- `drawOutline(Canvas canvas, float x, float y, float size, Paint fill)` -> `void`
+- `getOutline(float x, float y, float size)` -> `Path`
 
 ## `org.telegram.utils.twidget.WidgetEngineBackend`
 - `deleteFont(int id)` -> `void`
@@ -20533,6 +21198,7 @@
 - `getBitmapShader()` -> `BitmapShader`
 - `getColors()` -> `int[]`
 - `getGiftPlacement(GiftPlacement out)` -> `boolean`
+- `getGradientMatrix(int bitmapWidth, int bitmapHeight, float left, float top, float right, float bottom, @NonNull Matrix out)` -> `void`
 - `getIndeterminateSpeedScale()` -> `float`
 - `getIntensity()` -> `int`
 - `getIntrinsicHeight()` -> `int`
@@ -20541,6 +21207,7 @@
 - `getPatternBitmap()` -> `Bitmap`
 - `static getPatternColor(int color1, int color2, int color3, int color4)` -> `int`
 - `getPatternColor()` -> `int`
+- `getPatternGeneration()` -> `long`
 - `getPhase()` -> `int`
 - `getPosAnimationProgress()` -> `float`
 - `static getPreviewPatternColor(int color1, int color2, int color3, int color4)` -> `int`

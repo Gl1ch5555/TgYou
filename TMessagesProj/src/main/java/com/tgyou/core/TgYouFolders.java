@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.TLRPC;
 
@@ -133,14 +135,14 @@ public final class TgYouFolders {
             return 0;
         }
         MessagesController controller = MessagesController.getInstance(account);
-        ArrayList<TLRPC.Dialog> list = isDefault || filter == null ? controller.getAllDialogs() : filter.dialogs;
+        ArrayList<TLGen_Dialog> list = isDefault || filter == null ? controller.getAllDialogs() : filter.dialogs;
         if (list == null) {
             return stock;
         }
         int count = 0;
         try {
             for (int i = 0, n = list.size(); i < n; i++) {
-                TLRPC.Dialog d = list.get(i);
+                TLGen_Dialog d = list.get(i);
                 if (d == null || (isDefault && d.folder_id != 0)) {
                     continue;
                 }

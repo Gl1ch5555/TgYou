@@ -1,4 +1,4 @@
-# function / emoji (171 методов)
+# function / emoji (170 методов)
 
 ## `org.telegram.messenger.AnimatedFileDrawableStream`
 - `cancel()` -> `void`
@@ -102,10 +102,6 @@
 - `isEmpty()` -> `boolean`
 - `remove(Layout layout, AnimatedEmojiHolder holder)` -> `void`
 - `remove(int i)` -> `void`
-
-## `org.telegram.ui.Components.AnimatedEmojiSpan$SpansChunk`
-- `add(AnimatedEmojiHolder holder)` -> `void`
-- `remove(AnimatedEmojiHolder holder)` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedFileDrawable`
 - `addParent(ImageReceiver imageReceiver)` -> `void`
@@ -218,6 +214,7 @@
 
 ## `org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble$ReactionButton`
 - `isPlaying()` -> `boolean`
+- `removeImageReceiver()` -> `void`
 - `setUsers(ArrayList<TLObject> users)` -> `void`
 
 ## `org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble$ReactionLayoutButton`
@@ -228,7 +225,7 @@
 - `isSame(TLRPC.Reaction reaction)` -> `boolean`
 
 ## `org.telegram.ui.Components.Reactions.ReactionsUtils`
-- `static addReactionToEditText(TLRPC.TL_availableReaction availableReaction, HashMap<Long, AnimatedEmojiSpan> selectedEmojis, List<Long> selectedEmojisIds, Editable editText, SelectAnimatedEmojiDialog selectAnimatedEmojiDialog, Paint.FontMetricsInt fontMetricsInt)` -> `void`
+- `static addReactionToEditText(TLGen_AvailableReaction availableReaction, HashMap<Long, AnimatedEmojiSpan> selectedEmojis, List<Long> selectedEmojisIds, Editable editText, SelectAnimatedEmojiDialog selectAnimatedEmojiDialog, Paint.FontMetricsInt fontMetricsInt)` -> `void`
 - `static addReactionToEditText(TLRPC.TL_reactionCustomEmoji customEmoji, HashMap<Long, AnimatedEmojiSpan> selectedEmojis, List<Long> selectedEmojisIds, Editable editText, SelectAnimatedEmojiDialog selectAnimatedEmojiDialog, Paint.FontMetricsInt fontMetricsInt)` -> `void`
 
 ## `org.telegram.ui.Components.Reactions.UpdateReactionsButton`

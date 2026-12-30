@@ -1,4 +1,4 @@
-# visual / stories (2135 методов)
+# visual / stories (2149 методов)
 
 ## `org.telegram.ui.Adapters.MessagesSearchAdapter$StoriesView`
 - `onDraw(Canvas canvas)` -> `void`
@@ -48,7 +48,6 @@
 - `getStoryIds()` -> `ArrayList<Integer>`
 - `getTopOffset()` -> `int`
 - `getTotalItemsCount()` -> `int`
-- `makeSupporting()` -> `StoriesAdapter`
 - `notifyDataSetChanged()` -> `void`
 - `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
@@ -115,7 +114,7 @@
 - `showPremiumHint()` -> `void`
 - `updateColors()` -> `void`
 - `updateItems(boolean animated, boolean force)` -> `void`
-- `updateStatus(TLRPC.User user, boolean animated)` -> `void`
+- `updateStatus(TLGen_User user, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.DialogStoriesCell$Adapter`
 - `getItemCount()` -> `int`
@@ -145,7 +144,7 @@
 - `static getMaxLength(int currentAccount)` -> `int`
 - `static getTierOption(int currentAccount, int stars, int option)` -> `int`
 - `static open(Context context, int currentAccount, long dialogId, String dialogName, TLRPC.TL_textWithEntities text, long minStars, long currentStars, Utilities.Callback<Long> onStarsSelected, Theme.ResourcesProvider resourcesProvider)` -> `void`
-- `static parseTiers(TLRPC.TL_jsonArray arr)` -> `int[]`
+- `static parseTiers(TLGen_JSONValue_jsonArray arr)` -> `int[]`
 - `static parseTiersString(String str)` -> `int[]`
 - `static tiersEqual(int[] a, int[] b)` -> `boolean`
 - `static tiersToString(int[] tiers)` -> `String`
@@ -183,7 +182,7 @@
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `drawChild(@NonNull Canvas canvas, View child, long drawingTime)` -> `boolean`
 - `findComment(int messageId)` -> `LiveCommentView`
-- `getDefaultSendAs()` -> `TLRPC.Peer`
+- `getDefaultSendAs()` -> `TLGen_Peer`
 - `getListViewContentTop()` -> `int`
 - `getMessagesCount()` -> `int`
 - `getStarsCount()` -> `long`
@@ -206,7 +205,7 @@
 - `setCollapsed(boolean collapsed, boolean animated)` -> `void`
 - `setKeyboardOffset(float t, float offset, float finalOffset)` -> `void`
 - `setLivePlayer(LivePlayer livePlayer)` -> `void`
-- `setup(long dialogId, final TLRPC.InputGroupCall inputCall)` -> `boolean`
+- `setup(long dialogId, final TLGen_InputGroupCall inputCall)` -> `boolean`
 - `top()` -> `float`
 - `updatedMinStars()` -> `void`
 
@@ -258,15 +257,15 @@
 - `areMessagesEnabled()` -> `boolean`
 - `commentsDisabled()` -> `boolean`
 - `continueStreaming()` -> `void`
-- `static create(Context context, int currentAccount, TL_stories.StoryItem storyItem, long dialogId, int storyId, boolean isRtmpStream, TLRPC.InputGroupCall inputCall)` -> `LivePlayer`
-- `static create(Context context, int currentAccount, TL_stories.StoryItem storyItem, long dialogId, int storyId, boolean isRtmpStream, TLRPC.InputGroupCall inputCall, boolean outgoing, boolean isFront)` -> `LivePlayer`
+- `static create(Context context, int currentAccount, TL_stories.StoryItem storyItem, long dialogId, int storyId, boolean isRtmpStream, TLGen_InputGroupCall inputCall)` -> `LivePlayer`
+- `static create(Context context, int currentAccount, TL_stories.StoryItem storyItem, long dialogId, int storyId, boolean isRtmpStream, TLGen_InputGroupCall inputCall, boolean outgoing, boolean isFront)` -> `LivePlayer`
 - `destroy()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `end()` -> `void`
-- `equals(TLRPC.InputGroupCall call)` -> `boolean`
+- `equals(TLGen_InputGroupCall call)` -> `boolean`
 - `getCallId()` -> `long`
 - `getCallStreamDatacenterId()` -> `int`
-- `getDefaultSendAs()` -> `TLRPC.Peer`
+- `getDefaultSendAs()` -> `TLGen_Peer`
 - `getWatchersCount()` -> `int`
 - `joinCall(int ssrc, String json)` -> `void`
 - `onJoinCompleted()` -> `void`
@@ -274,7 +273,7 @@
 - `onJoinFailed(TLRPC.TL_error err)` -> `void`
 - `onNetworkClass(boolean wifi)` -> `void`
 - `setConnected(boolean connected)` -> `void`
-- `setDefaultSendAs(TLRPC.Peer peer)` -> `void`
+- `setDefaultSendAs(TLGen_Peer peer)` -> `void`
 - `setEmptyStream(boolean isEmpty)` -> `void`
 - `setMuted(boolean muted)` -> `void`
 - `setPolling(boolean poll)` -> `void`
@@ -413,7 +412,7 @@
 - `onDestroy()` -> `void`
 - `onJoinCompleted()` -> `void`
 - `onJoinMissing()` -> `void`
-- `onJoined(TLRPC.TL_dataJSON params, boolean isRtmpStream)` -> `void`
+- `onJoined(TLGen_DataJSON params, boolean isRtmpStream)` -> `void`
 - `onNetworkClass(boolean wifi)` -> `void`
 - `setDisplaySink(VideoSink sink)` -> `void`
 - `setMuted(boolean muted)` -> `void`
@@ -429,7 +428,7 @@
 - `onJoinConfirmed()` -> `void`
 - `onJoinFailed(TLRPC.TL_error err)` -> `void`
 - `onJoinMissing()` -> `void`
-- `onJoined(TLRPC.TL_dataJSON params, boolean isRtmpStream)` -> `void`
+- `onJoined(TLGen_DataJSON params, boolean isRtmpStream)` -> `void`
 - `onNetworkClass(boolean wifi)` -> `void`
 - `static onOutputSurfaceChanged(@NonNull RtmpStreamPlayer.VideoOutput output, @Nullable Runnable onOldSurfaceUnused)` -> `void`
 - `setOnVideoSizeChanged(@Nullable Runnable listener)` -> `void`
@@ -536,7 +535,7 @@
 
 ## `org.telegram.ui.Stories.StoriesController`
 - `static applyStoryUpdate(TL_stories.StoryItem oldStoryItem, TL_stories.StoryItem newStoryItem)` -> `TL_stories.StoryItem`
-- `applyStoryViewsBlocked(TL_stories.StoryViewsList res)` -> `void`
+- `applyStoryViewsBlocked(TLGen_stories_StoryViewsList res)` -> `void`
 - `cleanup()` -> `void`
 - `createAlbum(long dialogId, String name)` -> `void`
 - `createAlbum(long dialogId, String name, Utilities.Callback<StoryAlbum> onCreate)` -> `void`
@@ -548,13 +547,13 @@
 - `getBlocklistCount()` -> `int`
 - `getDraftsController()` -> `DraftsController`
 - `getEditingStory(long dialogId)` -> `UploadingStory`
-- `getHiddenList()` -> `ArrayList<TL_stories.PeerStories>`
+- `getHiddenList()` -> `ArrayList<TLGen_PeerStories>`
 - `getMaxStoriesReadId(long dialogId)` -> `int`
 - `getMyStoriesCount()` -> `int`
 - `getSelfStoriesCount()` -> `int`
-- `getStealthMode()` -> `TL_stories.TL_storiesStealthMode`
-- `getStories(long peerId)` -> `TL_stories.PeerStories`
-- `getStoriesFromFullPeer(long dialogId)` -> `TL_stories.PeerStories`
+- `getStealthMode()` -> `TLGen_StoriesStealthMode`
+- `getStories(long peerId)` -> `TLGen_PeerStories`
+- `getStoriesFromFullPeer(long dialogId)` -> `TLGen_PeerStories`
 - `getStoriesList(long dialogId, int type)` -> `StoriesList`
 - `getStoriesList(long dialogId, int type, int albumId)` -> `StoriesList`
 - `getStoriesStorage()` -> `StoriesStorage`
@@ -569,14 +568,14 @@
 - `invalidateStoryLimit()` -> `void`
 - `onPremiumChanged()` -> `void`
 - `pollViewsForSelfStories(long dialogId, boolean start)` -> `void`
-- `preloadUserStories(TL_stories.PeerStories userStories)` -> `void`
+- `preloadUserStories(TLGen_PeerStories userStories)` -> `void`
 - `renameAlbum(long dialogId, int albumId, String name)` -> `void`
 - `resolveLiveStoryLink(long peerId, Utilities.Callback<TL_stories.StoryItem> consumer)` -> `void`
-- `resolveStoryAlbumLink(long peerId, int storyAlbumId, Utilities.Callback<TL_stories.TL_storyAlbum> consumer)` -> `void`
+- `resolveStoryAlbumLink(long peerId, int storyAlbumId, Utilities.Callback<TLGen_StoryAlbum> consumer)` -> `void`
 - `resolveStoryLink(long peerId, int storyId, Utilities.Callback<TL_stories.StoryItem> consumer)` -> `void`
 - `scheduleSort()` -> `void`
 - `setLoading(long dialogId, boolean loading)` -> `void`
-- `setStealthMode(TL_stories.TL_storiesStealthMode stealthMode)` -> `void`
+- `setStealthMode(TLGen_StoriesStealthMode stealthMode)` -> `void`
 - `setStoryReaction(long dialogId, TL_stories.StoryItem storyItem, ReactionsLayoutInBubble.VisibleReaction visibleReaction)` -> `void`
 - `sortHiddenStories()` -> `void`
 - `stopAllPollers()` -> `void`
@@ -585,7 +584,7 @@
 - `updateBlockUser(long did, boolean block, boolean request)` -> `void`
 - `updateBlockedUsers(HashSet<Long> ids, Runnable done)` -> `void`
 - `updateDeletedStoriesInLists(long dialogId, List<TL_stories.StoryItem> storyItems)` -> `void`
-- `updateStoriesFromFullPeer(long dialogId, TL_stories.PeerStories stories)` -> `void`
+- `updateStoriesFromFullPeer(long dialogId, TLGen_PeerStories stories)` -> `void`
 - `updateStoriesInLists(long dialogId, List<TL_stories.StoryItem> storyItems)` -> `void`
 - `updateStoriesInLists(long dialogId, List<TL_stories.StoryItem> storyItems, boolean force)` -> `void`
 - `updateStoriesPinned(long dialogId, ArrayList<TL_stories.StoryItem> storyItems, boolean pinned, Utilities.Callback<Boolean> whenDone)` -> `void`
@@ -602,7 +601,7 @@
 - `invalidateCache()` -> `void`
 - `notifyUpdate()` -> `void`
 - `preloadCache()` -> `void`
-- `push(TL_bots.botPreviewMedia media)` -> `void`
+- `push(TLGen_BotPreviewMedia media)` -> `void`
 - `reload(Runnable callback)` -> `void`
 - `updatePinnedOrder(ArrayList<Integer> ids, boolean apply)` -> `void`
 
@@ -649,11 +648,11 @@
 - `updatePinnedOrder(ArrayList<Integer> ids, boolean apply)` -> `void`
 - `updateStories(List<TL_stories.StoryItem> storyItems, boolean force)` -> `void`
 - `updateStoryItemsAlbums(int albumId, List<Integer> stories, boolean remove)` -> `void`
-- `updateStoryViews(List<Integer> ids, ArrayList<TL_stories.StoryViews> storyViews)` -> `void`
+- `updateStoryViews(List<Integer> ids, ArrayList<TLGen_StoryViews> storyViews)` -> `void`
 
 ## `org.telegram.ui.Stories.StoriesController$StoryAlbum`
-- `static from(TL_stories.TL_storyAlbum album)` -> `StoryAlbum`
-- `toTl()` -> `TL_stories.TL_storyAlbum`
+- `static from(TLGen_StoryAlbum album)` -> `StoryAlbum`
+- `toTl()` -> `TLGen_StoryAlbum`
 
 ## `org.telegram.ui.Stories.StoriesController$StoryLimit`
 - `active(int currentAccount)` -> `boolean`
@@ -714,18 +713,18 @@
 - `static applyStory(int currentAccount, long dialogId, MessageObject messageObject, TL_stories.StoryItem storyItem)` -> `void`
 - `fillMessagesWithStories(LongSparseArray<ArrayList<MessageObject>> messagesWithUnknownStories, Runnable runnable, int classGuid, Timer timer)` -> `void`
 - `fillMessagesWithStories(LongSparseArray<ArrayList<MessageObject>> messagesWithUnknownStories, Runnable runnable, int classGuid, boolean updateDatabase, Timer timer)` -> `void`
-- `getAllStories(Utilities.Callback<TL_stories.TL_stories_allStories> consumer)` -> `void`
+- `getAllStories(Utilities.Callback<TLGen_stories_AllStories_allStories> consumer)` -> `void`
 - `getMaxReadIds(Utilities.Callback<LongSparseIntArray> consumer)` -> `void`
-- `getStories(long dialogId, Utilities.Callback<TL_stories.PeerStories> consumer)` -> `void`
+- `getStories(long dialogId, Utilities.Callback<TLGen_PeerStories> consumer)` -> `void`
 - `updateMaxReadId(long dialogId, int max_read_id)` -> `void`
 - `updateMessagesWithStories(List<MessageObject> updatedMessages)` -> `void`
-- `updateStories(TL_stories.PeerStories currentStories)` -> `void`
+- `updateStories(TLGen_PeerStories currentStories)` -> `void`
 - `updateStoryItem(long dialogId, TL_stories.StoryItem storyItem)` -> `void`
 
 ## `org.telegram.ui.Stories.StoriesUtilities`
 - `static applyUploadingStr(SimpleTextView textView, boolean medium, boolean edit)` -> `void`
 - `static applyUploadingStr(AnimatedTextView textView, boolean medium, boolean animated)` -> `void`
-- `static applyViewedUser(TL_stories.StoryItem storyItem, TLRPC.User currentUser)` -> `void`
+- `static applyViewedUser(TL_stories.StoryItem storyItem, TLGen_User currentUser)` -> `void`
 - `static createExpiredStoryString()` -> `CharSequence`
 - `static createExpiredStoryString(boolean useScale, int strRes, Object... args)` -> `CharSequence`
 - `static createReplyStoryString()` -> `CharSequence`
@@ -733,7 +732,7 @@
 - `static drawAvatarWithStory(long dialogId, Canvas canvas, ImageReceiver avatarImage, AvatarStoryParams params)` -> `void`
 - `static drawAvatarWithStory(long dialogId, Canvas canvas, ImageReceiver avatarImage, boolean hasStories, AvatarStoryParams params)` -> `void`
 - `static drawLive(Canvas canvas, RectF rect, float alpha, boolean drawText, float large)` -> `void`
-- `static ensureStoryFileLoaded(TL_stories.PeerStories stories, Runnable onDoneOrTimeout)` -> `EnsureStoryFileLoadedObject`
+- `static ensureStoryFileLoaded(TLGen_PeerStories stories, Runnable onDoneOrTimeout)` -> `EnsureStoryFileLoadedObject`
 - `static getCloseFriendsPaint(ImageReceiver avatarImage)` -> `Paint`
 - `static getErrorPaint(ImageReceiver avatarImage)` -> `Paint`
 - `static getErrorPaint(RectF rect)` -> `Paint`
@@ -900,7 +899,7 @@
 ## `org.telegram.ui.Stories.StoryMediaAreasView`
 - `closeHint()` -> `void`
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
-- `static getMediaAreasFor(StoryEntry entry)` -> `ArrayList<TL_stories.MediaArea>`
+- `static getMediaAreasFor(StoryEntry entry)` -> `ArrayList<TLGen_MediaArea>`
 - `getPlayingBitmap()` -> `Bitmap`
 - `onClick(View v)` -> `void`
 - `onDetachedFromWindow()` -> `void`
@@ -911,7 +910,7 @@
 - `presentFragment(BaseFragment fragment)` -> `void`
 - `static rgbaToArgb(int rgba)` -> `int`
 - `set(TL_stories.StoryItem storyItem, EmojiAnimationsOverlay animationsOverlay)` -> `void`
-- `set(TL_stories.StoryItem storyItem, ArrayList<TL_stories.MediaArea> mediaAreas, EmojiAnimationsOverlay animationsOverlay)` -> `void`
+- `set(TL_stories.StoryItem storyItem, ArrayList<TLGen_MediaArea> mediaAreas, EmojiAnimationsOverlay animationsOverlay)` -> `void`
 - `shine()` -> `void`
 - `showEffect(StoryReactionWidgetView v)` -> `void`
 
@@ -957,7 +956,7 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `playAnimation()` -> `void`
 - `setScaleX(float scaleX)` -> `void`
-- `setViews(TL_stories.StoryViews storyViews, boolean animated)` -> `void`
+- `setViews(TLGen_StoryViews storyViews, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.StoryViewer`
 - `allowScreenshots(boolean allowScreenshots)` -> `void`
@@ -990,10 +989,10 @@
 - `open(int account, Context context, TL_stories.StoryItem storyItem, PlaceProvider placeProvider)` -> `void`
 - `open(Context context, long dialogId, PlaceProvider placeProvider)` -> `void`
 - `open(Context context, int startStoryId, StoriesController.StoriesList storiesList, PlaceProvider placeProvider)` -> `void`
-- `open(Context context, TL_stories.PeerStories userStories, PlaceProvider placeProvider)` -> `void`
+- `open(Context context, TLGen_PeerStories userStories, PlaceProvider placeProvider)` -> `void`
 - `open(Context context, TL_stories.StoryItem storyItem, int startStoryId, StoriesController.StoriesList storiesList, boolean reversed, PlaceProvider placeProvider)` -> `void`
-- `open(Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TL_stories.PeerStories userStories, PlaceProvider placeProvider, boolean reversed)` -> `void`
-- `open(int account, Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TL_stories.PeerStories userStories, PlaceProvider placeProvider, boolean reversed)` -> `void`
+- `open(Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TLGen_PeerStories userStories, PlaceProvider placeProvider, boolean reversed)` -> `void`
+- `open(int account, Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TLGen_PeerStories userStories, PlaceProvider placeProvider, boolean reversed)` -> `void`
 - `openFor(BaseFragment fragment, RecyclerListView recyclerListView, ChatActionCell cell)` -> `void`
 - `openViews()` -> `void`
 - `presentFragment(BaseFragment fragment)` -> `void`
@@ -1062,7 +1061,7 @@
 ## `org.telegram.ui.Stories.ViewsForPeerStoriesRequester`
 - `getStoryIds(ArrayList<Integer> ids)` -> `void`
 - `start(boolean start)` -> `void`
-- `updateStories(ArrayList<Integer> reqIds, TL_stories.TL_stories_storyViews storyViews)` -> `boolean`
+- `updateStories(ArrayList<Integer> reqIds, TLGen_stories_StoryViews storyViews)` -> `boolean`
 
 ## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer`
 - `createStory(final String lang_code)` -> `void`
@@ -1074,12 +1073,13 @@
 - `getItemsCount()` -> `int`
 - `getStartedTrackingX()` -> `int`
 - `isActionModeShowed()` -> `boolean`
+- `isPinnedToTop()` -> `boolean`
 - `isSelected(MessageObject messageObject)` -> `boolean`
 - `isSelectedAll()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
 - `onSelectedTabChanged()` -> `void`
-- `static push(int currentAccount, long did, String lang_code, TL_bots.botPreviewMedia media)` -> `void`
+- `static push(int currentAccount, long did, String lang_code, TLGen_BotPreviewMedia media)` -> `void`
 - `select(MessageObject messageObject)` -> `boolean`
 - `selectAll()` -> `void`
 - `setVisibleHeight(int height)` -> `void`
@@ -1089,8 +1089,6 @@
 - `updateSelection(boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer$BotPreviewsEditLangContainer`
-- `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
-- `getNextMediaColumnsCount(int mediaColumnsCount, boolean up)` -> `int`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setList(StoriesController.BotPreviewsList list)` -> `void`
 - `setVisibleHeight(int height)` -> `void`
@@ -1100,6 +1098,21 @@
 - `set(CharSequence text, CharSequence buttonText, Runnable buttonListener)` -> `void`
 - `set(CharSequence text, CharSequence buttonText, Runnable buttonListener, CharSequence button2Text, Runnable button2Listener)` -> `void`
 
+## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer$BotPreviewsEditLangContainer$GridZoom`
+- `applyColumns(int columns, float cellsTop, int key, float keyTop)` -> `void`
+- `drawChild(@NonNull Canvas canvas, @NonNull View child, long drawingTime)` -> `void`
+- `fillModel(@NonNull GridZoomModel model)` -> `void`
+- `findKey(@NonNull Object identity)` -> `int`
+- `getFirstRowCornerRadius()` -> `int`
+- `getLayoutColumns()` -> `int`
+- `getMaxCellsTop()` -> `float`
+- `identityOf(int key)` -> `Object`
+- `keyOf(@NonNull View child)` -> `int`
+- `onListReleased()` -> `void`
+- `onZoomEnd(int columns, boolean changed)` -> `void`
+- `onZoomFrame()` -> `void`
+- `onZoomStart()` -> `void`
+
 ## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer$BotPreviewsEditLangContainer$StoriesAdapter`
 - `getItemCount()` -> `int`
 - `getItemViewType(int i)` -> `int`
@@ -1107,7 +1120,6 @@
 - `getPositionForScrollProgress(RecyclerListView listView, float progress, int[] position)` -> `void`
 - `getTotalItemsCount()` -> `int`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
-- `makeSupporting()` -> `StoriesAdapter`
 - `notifyDataSetChanged()` -> `void`
 - `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
@@ -1511,13 +1523,6 @@
 - `setBounds(float topBound, float bottomBound)` -> `void`
 - `setLayoutManager(@Nullable LayoutManager layout)` -> `void`
 
-## `org.telegram.ui.Stories.recorder.EmojiBottomSheet$EmojiListView$DrawingInBackgroundLine`
-- `draw(Canvas canvas, long time, int w, int h, float alpha)` -> `void`
-- `drawInBackground(Canvas canvas)` -> `void`
-- `drawInUiThread(Canvas canvas, float palpha)` -> `void`
-- `onFrameReady()` -> `void`
-- `prepareDraw(long time)` -> `void`
-
 ## `org.telegram.ui.Stories.recorder.EmojiBottomSheet$EmojiListView$EmojiImageView`
 - `getScale()` -> `float`
 - `invalidate()` -> `void`
@@ -1531,6 +1536,9 @@
 - `setPressed(boolean pressed)` -> `void`
 - `setSticker(TLRPC.Document document)` -> `void`
 - `update(long time)` -> `void`
+
+## `org.telegram.ui.Stories.recorder.EmojiBottomSheet$EmojiListView$EmojiRowDrawer`
+- `draw(Canvas canvas, float alpha)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.EmojiBottomSheet$IPage`
 - `bind(int type)` -> `void`
@@ -1806,7 +1814,7 @@
 - `getEmojiPadding(boolean panned)` -> `int`
 - `getEntitiesView()` -> `View`
 - `getLcm()` -> `long`
-- `getMasks()` -> `List<TLRPC.InputDocument>`
+- `getMasks()` -> `List<TLGen_InputDocument>`
 - `getOffsetTranslationY()` -> `float`
 - `getPreviewViews()` -> `List<View>`
 - `getRenderInputView()` -> `View`
@@ -1946,7 +1954,7 @@
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
 - `drawContent(Canvas canvas)` -> `void`
 - `static getBackgroundDrawable(Drawable prevDrawable, int currentAccount, long dialogId, boolean isDark)` -> `Drawable`
-- `static getBackgroundDrawable(Drawable prevDrawable, int currentAccount, TLRPC.WallPaper wallpaper, boolean isDark)` -> `Drawable`
+- `static getBackgroundDrawable(Drawable prevDrawable, int currentAccount, TLGen_WallPaper wallpaper, boolean isDark)` -> `Drawable`
 - `static getBackgroundDrawableFromTheme(int currentAccount, String emoticon, boolean isDark)` -> `Drawable`
 - `static getBackgroundDrawableFromTheme(int currentAccount, String emoticon, boolean isDark, boolean preview)` -> `Drawable`
 - `static getBackgroundDrawableFromTheme(int currentAccount, EmojiThemes chatTheme, int prevPhase, boolean isDark)` -> `Drawable`
@@ -2084,8 +2092,8 @@
 - `whenClicked(Utilities.Callback<Utilities.Callback<BaseFragment>> clickListener)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.ScannedLinkPreview$ResolvedLink`
-- `static fromChat(String link, TLRPC.Chat chat)` -> `ResolvedLink`
-- `static fromUser(String link, TLRPC.User user)` -> `ResolvedLink`
+- `static fromChat(String link, TLGen_Chat chat)` -> `ResolvedLink`
+- `static fromUser(String link, TLGen_User user)` -> `ResolvedLink`
 - `getSubtitle()` -> `String`
 - `getTitle()` -> `String`
 - `open(BaseFragment fragment)` -> `void`
@@ -2093,7 +2101,7 @@
 - `setImage(ImageReceiver imageReceiver)` -> `boolean`
 
 ## `org.telegram.ui.Stories.recorder.SelectPeerView`
-- `set(TLRPC.InputPeer peer)` -> `void`
+- `set(TLGen_InputPeer peer)` -> `void`
 - `setShowing(boolean show, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.SliderView`
@@ -2107,18 +2115,25 @@
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Stories.recorder.StoryCaptions`
-- `static build(ArrayList<Segment> out, String text, int[] words, long offset, Measurer measurer, float maxWidth)` -> `void`
-- `static decodeAudio(File file)` -> `float[]`
+- `static build(ArrayList<Segment> out, String text, int[] words, long offset, Measurer measurer, float maxWidth, boolean join)` -> `void`
 - `destroy()` -> `void`
+- `static forgetHeard()` -> `void`
 - `static fromFile(File file)` -> `Source`
 - `static fromStream(android.net.Uri uri)` -> `Source`
 - `languageName()` -> `String`
+- `static openAudio(File file)` -> `DictationAsr.AudioSource`
 - `static retime(CharSequence text, Segment segment)` -> `int[]`
+- `setContext(DictationAsr.Context context)` -> `void`
 - `setLine(Measurer measurer, float maxWidth)` -> `void`
+- `setLines(Measurer measurer, float lineWidth, int lines)` -> `void`
 - `setLookahead(int chunks)` -> `void`
 - `setPosition(Position position)` -> `void`
+- `setStore(Store store)` -> `void`
 - `start(long startMs, long endMs, Listener listener)` -> `void`
 - `stop()` -> `void`
+
+## `org.telegram.ui.Stories.recorder.StoryCaptions$Source`
+- `streamed()` -> `default boolean`
 
 ## `org.telegram.ui.Stories.recorder.StoryCaptions$StreamSource`
 - `close()` -> `void`
@@ -2174,19 +2189,19 @@
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
 - `getTitle()` -> `CharSequence`
 - `static isPreviewEmpty(TLRPC.MessageMedia media)` -> `boolean`
-- `static isPreviewEmpty(TLRPC.WebPage webpage)` -> `boolean`
+- `static isPreviewEmpty(TLGen_WebPage webpage)` -> `boolean`
 - `set(LinkPreview.WebPagePreview settings)` -> `void`
 - `show()` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.StoryLinkSheet$WebpagePreviewView`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TLRPC.WebPage webpage, View.OnClickListener onCloseClick, boolean animated)` -> `void`
+- `set(TLGen_WebPage webpage, View.OnClickListener onCloseClick, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.StoryLinkSheet$WebpagePreviewView$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `WebpagePreviewView`
-- `static item(TLRPC.WebPage webpage, View.OnClickListener onClose)` -> `UItem`
+- `static item(TLGen_WebPage webpage, View.OnClickListener onClose)` -> `UItem`
 
 ## `org.telegram.ui.Stories.recorder.StoryModeTabs`
 - `allowTouch()` -> `boolean`
@@ -2216,12 +2231,12 @@
 - `setCover(Bitmap cover)` -> `StoryPrivacyBottomSheet`
 - `setLive(boolean live)` -> `StoryPrivacyBottomSheet`
 - `setLiveSettings(boolean liveSettings)` -> `StoryPrivacyBottomSheet`
-- `setPeer(TLRPC.InputPeer inputPeer)` -> `StoryPrivacyBottomSheet`
+- `setPeer(TLGen_InputPeer inputPeer)` -> `StoryPrivacyBottomSheet`
 - `setValue(StoryPrivacy privacy)` -> `StoryPrivacyBottomSheet`
 - `setWarnUsers(ArrayList<String> users)` -> `StoryPrivacyBottomSheet`
 - `whenDismiss(Utilities.Callback<StoryPrivacy> listener)` -> `StoryPrivacyBottomSheet`
 - `whenSelectedAlbums(Utilities.Callback<HashSet<Integer>> onSelectedAlbums)` -> `StoryPrivacyBottomSheet`
-- `whenSelectedPeer(Utilities.Callback<TLRPC.InputPeer> onSelectedPeer)` -> `StoryPrivacyBottomSheet`
+- `whenSelectedPeer(Utilities.Callback<TLGen_InputPeer> onSelectedPeer)` -> `StoryPrivacyBottomSheet`
 - `whenSelectedRules(DoneCallback onDone, boolean whenDismiss)` -> `StoryPrivacyBottomSheet`
 
 ## `org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet$ChoosePeerSheet`
@@ -2255,7 +2270,7 @@
 ## `org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet$ItemInner`
 - `static asButton(int id, CharSequence text, CharSequence text2)` -> `ItemInner`
 - `static asButton(int id, CharSequence text, Drawable drawable)` -> `ItemInner`
-- `static asChat(TLRPC.Chat chat, boolean checked)` -> `ItemInner`
+- `static asChat(TLGen_Chat chat, boolean checked)` -> `ItemInner`
 - `static asCheck(CharSequence text, int id, boolean checked)` -> `ItemInner`
 - `static asHeader()` -> `ItemInner`
 - `static asHeader2(CharSequence title, CharSequence subtitle)` -> `ItemInner`
@@ -2272,7 +2287,7 @@
 - `static asSlider(int id)` -> `ItemInner`
 - `static asType(int type, boolean checked)` -> `ItemInner`
 - `static asType(int type, boolean checked, int count)` -> `ItemInner`
-- `static asUser(TLRPC.User user, boolean checked, boolean halfChecked)` -> `ItemInner`
+- `static asUser(TLGen_User user, boolean checked, boolean halfChecked)` -> `ItemInner`
 - `equals(Object o)` -> `boolean`
 - `red(boolean red)` -> `ItemInner`
 
@@ -2327,11 +2342,11 @@
 - `updateSpans(ArrayList<GroupCreateSpan> toDelete, ArrayList<GroupCreateSpan> toAdd, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet$StoryPrivacy`
-- `containsUser(TLRPC.User user)` -> `boolean`
-- `static toInput(int currentAccount, ArrayList<TLRPC.PrivacyRule> rules)` -> `ArrayList<TLRPC.InputPrivacyRule>`
-- `static toOutput(ArrayList<TLRPC.InputPrivacyRule> rules)` -> `ArrayList<TLRPC.PrivacyRule>`
+- `containsUser(TLGen_User user)` -> `boolean`
+- `static toInput(int currentAccount, ArrayList<TLGen_PrivacyRule> rules)` -> `ArrayList<TLGen_InputPrivacyRule>`
+- `static toOutput(ArrayList<TLGen_InputPrivacyRule> rules)` -> `ArrayList<TLGen_PrivacyRule>`
 - `toString()` -> `String`
-- `toValue()` -> `ArrayList<TLRPC.PrivacyRule>`
+- `toValue()` -> `ArrayList<TLGen_PrivacyRule>`
 
 ## `org.telegram.ui.Stories.recorder.StoryPrivacySelector`
 - `static applySaved(int currentAccount, StoryEntry entry)` -> `void`
@@ -2477,6 +2492,7 @@
 - `setProgress(long progress)` -> `void`
 - `setRound(String roundPath, long roundDuration, long offset, float left, float right, float volume, boolean animated)` -> `void`
 - `setRoundNull(boolean animated)` -> `void`
+- `setTimeHintContainer(ViewGroup container)` -> `void`
 - `setVideo(boolean isRound, String videoPath, long videoDuration, float videoVolume)` -> `void`
 - `setVideoLeft(float left)` -> `void`
 - `setVideoRight(float right)` -> `void`
@@ -2508,11 +2524,14 @@
 ## `org.telegram.ui.Stories.recorder.TimelineView$VideoThumbsLoader`
 - `destroy()` -> `void`
 - `getCount()` -> `int`
+- `getDetailFrames()` -> `TimelineDetailFrames`
 - `getDuration()` -> `long`
+- `getFirstFrameTime()` -> `long`
 - `getFrameAt(int index)` -> `BitmapFrame`
 - `getFrameWidth()` -> `int`
 - `getLoadedCount()` -> `int`
 - `load()` -> `void`
+- `releaseDetailFrames()` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.TimelineView$VideoThumbsLoader$BitmapFrame`
 - `getAlpha()` -> `float`
@@ -2599,12 +2618,11 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.ui.web.HistoryFragment`
-- `clickSelect(UItem item, View view)` -> `void`
 - `createView(Context context)` -> `View`
 - `fillItems(ArrayList<UItem> items, UniversalAdapter adapter)` -> `void`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
 - `getTitle()` -> `CharSequence`
 - `static matches(String src, String q)` -> `boolean`
 - `onClick(UItem item, View view, int position, float x, float y)` -> `void`
 - `onLongClick(UItem item, View view, int position, float x, float y)` -> `boolean`
-- `onThemeColorsChanged()` -> `void`
-- `setSelected(MessageObject msg, boolean select)` -> `void`
+- `useSimpleActionBar()` -> `boolean`

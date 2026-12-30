@@ -1,5 +1,7 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.Hooks;
 import com.tgyou.core.Plugin;
 import com.tgyou.core.PluginContext;
@@ -9,7 +11,6 @@ import com.tgyou.core.SettingField;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
 import java.util.Arrays;
 import java.util.List;
@@ -59,10 +60,10 @@ public final class ExtraPrivacyPlugin implements Plugin {
     public void onLoad(PluginContext context) {
         settings = context.settings();
         context.on(Hooks.OUTGOING_REQUEST, (TLObject request, Boolean blocked) -> {
-            if (request instanceof TLRPC.TL_messages_getMessagesViews && settings.getBoolean(NO_VIEWS, true)) {
-                ((TLRPC.TL_messages_getMessagesViews) request).increment = false;
+            if (request instanceof TLMethod_messages_getMessagesViews && settings.getBoolean(NO_VIEWS, true)) {
+                ((TLMethod_messages_getMessagesViews) request).increment = false;
             }
-            if (request instanceof TL_stories.TL_stories_incrementStoryViews && settings.getBoolean(NO_STORY_VIEWS, true)) {
+            if (request instanceof TLMethod_stories_incrementStoryViews && settings.getBoolean(NO_STORY_VIEWS, true)) {
                 return true;
             }
             return blocked;

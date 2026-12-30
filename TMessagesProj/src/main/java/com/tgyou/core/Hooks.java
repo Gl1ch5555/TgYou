@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
@@ -30,7 +32,7 @@ public final class Hooks {
     /** Input: {account, request, error}. Value: the response; handlers may return a replacement. */
     public static final HookPoint<Object[], TLObject> RESPONSE = new HookPoint<>("request.response");
     /** Incoming updates container; true drops it. */
-    public static final HookPoint<org.telegram.tgnet.TLRPC.Updates, Boolean> UPDATES = new HookPoint<>("updates.incoming");
+    public static final HookPoint<TLGen_Updates, Boolean> UPDATES = new HookPoint<>("updates.incoming");
     /** Chat and profile three-dots menus: plugins add entries to the ItemMenu. */
     public static final HookPoint<ItemMenu, Boolean> ITEM_MENU = new HookPoint<>("menu.item");
     /** Input: app_start / app_resume / app_pause / app_stop. */
@@ -59,7 +61,7 @@ public final class Hooks {
     public static final HookPoint<MessageObject, Boolean> MESSAGE_VISIBLE = new HookPoint<>("message.visible");
 
     /** Input: a chat the user is no longer in (kicked or banned). Value: true to keep it in the dialog list. */
-    public static final HookPoint<TLRPC.Chat, Boolean> KEEP_KICKED_CHAT = new HookPoint<>("chat.keep_kicked");
+    public static final HookPoint<TLGen_Chat, Boolean> KEEP_KICKED_CHAT = new HookPoint<>("chat.keep_kicked");
 
     /** Input: unused. Value: true to not tell the other side about a screenshot in a secret chat. */
     public static final HookPoint<Void, Boolean> SCREENSHOT_NOTICE = new HookPoint<>("secret.screenshot_notice");

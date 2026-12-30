@@ -1,5 +1,7 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.Hooks;
 import com.tgyou.core.Plugin;
 import com.tgyou.core.PluginContext;
@@ -8,8 +10,6 @@ import com.tgyou.core.Section;
 
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stories;
 
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UserConfig;
@@ -144,17 +144,17 @@ public final class GhostModePlugin implements Plugin {
                 r.schedule_date = now() + 12;
             }
             readOnAction(r.peer);
-        } else if (request instanceof TLRPC.TL_messages_sendMultiMedia) {
+        } else if (request instanceof TLMethod_messages_sendMultiMedia) {
             if (silentNow) {
-                ((TLRPC.TL_messages_sendMultiMedia) request).silent = true;
+                ((TLMethod_messages_sendMultiMedia) request).silent = true;
             }
-            readOnAction(((TLRPC.TL_messages_sendMultiMedia) request).peer);
-        } else if (request instanceof TLRPC.TL_messages_forwardMessages) {
+            readOnAction(((TLMethod_messages_sendMultiMedia) request).peer);
+        } else if (request instanceof TLMethod_messages_forwardMessages) {
             if (silentNow) {
-                ((TLRPC.TL_messages_forwardMessages) request).silent = true;
+                ((TLMethod_messages_forwardMessages) request).silent = true;
             }
-        } else if (request instanceof TLRPC.TL_messages_sendReaction) {
-            readOnAction(((TLRPC.TL_messages_sendReaction) request).peer);
+        } else if (request instanceof TLMethod_messages_sendReaction) {
+            readOnAction(((TLMethod_messages_sendReaction) request).peer);
         }
     }
 
@@ -163,7 +163,7 @@ public final class GhostModePlugin implements Plugin {
     }
 
     /** «Читать при действиях»: sending or reacting reads the chat although reading is blocked. */
-    private void readOnAction(TLRPC.InputPeer peer) {
+    private void readOnAction(TLGen_InputPeer peer) {
         if (peer == null || !on(READ_ON_ACTION) || !on(NO_READ)) {
             return;
         }
@@ -171,15 +171,15 @@ public final class GhostModePlugin implements Plugin {
         MessagesController controller = MessagesController.getInstance(account);
         long dialogId;
         TLObject read;
-        if (peer instanceof TLRPC.TL_inputPeerChannel) {
+        if (peer instanceof TLGen_InputPeer_inputPeerChannel) {
             dialogId = -peer.channel_id;
-            TLRPC.TL_channels_readHistory r = new TLRPC.TL_channels_readHistory();
+            TLMethod_channels_readHistory r = new TLMethod_channels_readHistory();
             r.channel = MessagesController.getInputChannel(peer);
             r.max_id = maxId(controller, dialogId);
             read = r;
-        } else if (peer instanceof TLRPC.TL_inputPeerUser || peer instanceof TLRPC.TL_inputPeerChat) {
-            dialogId = peer instanceof TLRPC.TL_inputPeerUser ? peer.user_id : -peer.chat_id;
-            TLRPC.TL_messages_readHistory r = new TLRPC.TL_messages_readHistory();
+        } else if (peer instanceof TLGen_InputPeer_inputPeerUser || peer instanceof TLGen_InputPeer_inputPeerChat) {
+            dialogId = peer instanceof TLGen_InputPeer_inputPeerUser ? peer.user_id : -peer.chat_id;
+            TLMethod_messages_readHistory r = new TLMethod_messages_readHistory();
             r.peer = peer;
             r.max_id = maxId(controller, dialogId);
             read = r;
@@ -192,33 +192,33 @@ public final class GhostModePlugin implements Plugin {
     }
 
     private static int maxId(MessagesController controller, long dialogId) {
-        TLRPC.Dialog d = controller.dialogs_dict.get(dialogId);
+        TLGen_Dialog d = controller.dialogs_dict.get(dialogId);
         return d != null && d.top_message > 0 ? d.top_message : Integer.MAX_VALUE;
     }
 
     private boolean shouldBlock(TLObject request) {
-        if (request instanceof TLRPC.TL_messages_readHistory
-                || request instanceof TLRPC.TL_channels_readHistory
-                || request instanceof TLRPC.TL_messages_readDiscussion
-                || request instanceof TLRPC.TL_messages_readSavedHistory
-                || request instanceof TLRPC.TL_messages_readEncryptedHistory
-                || request instanceof TLRPC.TL_messages_readMessageContents
-                || request instanceof TLRPC.TL_channels_readMessageContents) {
+        if (request instanceof TLMethod_messages_readHistory
+                || request instanceof TLMethod_channels_readHistory
+                || request instanceof TLMethod_messages_readDiscussion
+                || request instanceof TLMethod_messages_readSavedHistory
+                || request instanceof TLMethod_messages_readEncryptedHistory
+                || request instanceof TLMethod_messages_readMessageContents
+                || request instanceof TLMethod_channels_readMessageContents) {
             return on(NO_READ);
         }
-        if (request instanceof TLRPC.TL_messages_setTyping || request instanceof TLRPC.TL_messages_setEncryptedTyping) {
+        if (request instanceof TLMethod_messages_setTyping || request instanceof TLMethod_messages_setEncryptedTyping) {
             return on(NO_TYPING);
         }
-        if (request instanceof TL_account.updateStatus) {
+        if (request instanceof TLMethod_account_updateStatus) {
             if (on(NO_ONLINE)) {
                 return true;
             }
             if (on(AUTO_OFFLINE)) {
-                ((TL_account.updateStatus) request).offline = true;
+                ((TLMethod_account_updateStatus) request).offline = true;
             }
             return false;
         }
-        if (request instanceof TL_stories.TL_stories_readStories || request instanceof TL_stories.TL_stories_incrementStoryViews) {
+        if (request instanceof TLMethod_stories_readStories || request instanceof TLMethod_stories_incrementStoryViews) {
             return on(NO_STORY);
         }
         return false;

@@ -1,4 +1,4 @@
-# visual / settings (443 методов)
+# visual / settings (453 методов)
 
 ## `org.telegram.messenger.SharedConfig`
 - `static measureDevicePerformanceClass()` -> `int`
@@ -100,8 +100,8 @@
 - `onJoinToSendToggle(boolean newValue, Runnable cancel)` -> `boolean`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setChat(TLRPC.Chat chat)` -> `void`
-- `setFullInfo(BaseFragment fragment, TLRPC.ChatFull chatFull)` -> `void`
+- `setChat(TLGen_Chat chat)` -> `void`
+- `setFullInfo(BaseFragment fragment, TLGen_ChatFull chatFull)` -> `void`
 - `setJoinRequest(boolean newJoinRequest)` -> `void`
 - `setJoinToSend(boolean newJoinToSend)` -> `void`
 - `showJoinToSend(boolean show)` -> `void`
@@ -223,28 +223,28 @@
 - `update(Item item)` -> `void`
 
 ## `org.telegram.ui.NewsSettings`
-- `static apply(int account, TL_feed.FeedSettings settings)` -> `void`
+- `static apply(int account, TLGen_FeedSettings settings)` -> `void`
 - `static countArchivedChannels(int account)` -> `int`
 - `static defaultSkippedLanguages(int account)` -> `HashSet<String>`
 - `static foldersWithChannels(int account)` -> `ArrayList<MessagesController.DialogFilter>`
 - `static getHiddenChannels(int account)` -> `ArrayList<Long>`
-- `static getInterests(int account)` -> `TL_feed.TL_interestCategories`
+- `static getInterests(int account)` -> `TLGen_feed_InterestCategories_interestCategories`
 - `static getShownFolders(int account)` -> `HashSet<Integer>`
 - `static getSkippedLanguages(int account)` -> `HashSet<String>`
 - `static getTranslateTarget(int account)` -> `String`
 - `static includesArchive(int account)` -> `boolean`
-- `static orderInterests(List<TL_feed.InterestCategory> categories)` -> `ArrayList<TL_feed.InterestCategory>`
+- `static orderInterests(List<TLGen_feed_InterestCategory> categories)` -> `ArrayList<TLGen_feed_InterestCategory>`
 - `static setChannelHidden(int account, long chatId, boolean hide, Utilities.Callback<TLRPC.TL_error> done)` -> `void`
 - `static setFolders(int account, Set<Integer> offered, Set<Integer> shown)` -> `void`
 - `static setHiddenChannels(int account, List<Long> chatIds)` -> `void`
 - `static setIncludesArchive(int account, boolean include)` -> `void`
-- `static setInterests(int account, TL_feed.TL_interestCategories interests)` -> `void`
+- `static setInterests(int account, TLGen_feed_InterestCategories_interestCategories interests)` -> `void`
 - `static setSelectedInterests(int account, List<Integer> selected)` -> `void`
 - `static setSelectedTab(int account, boolean added)` -> `void`
 - `static setSkippedLanguages(int account, Set<String> codes)` -> `void`
 - `static setTranslate(int account, boolean answered, boolean enabled)` -> `void`
 - `static setTranslateTarget(int account, String code)` -> `void`
-- `static settingsOf(TL_feed.FeedMessages response)` -> `TL_feed.FeedSettings`
+- `static settingsOf(TLGen_feed_FeedMessages response)` -> `TLGen_FeedSettings`
 
 ## `org.telegram.ui.NewsSettingsActivity`
 - `createView(Context context)` -> `View`
@@ -344,7 +344,7 @@
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
 - `onResume()` -> `void`
-- `setCurrentPassword(TL_account.Password currentPassword)` -> `PrivacySettingsActivity`
+- `setCurrentPassword(TLGen_account_Password currentPassword)` -> `PrivacySettingsActivity`
 - `updateRows(boolean notify)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
@@ -390,7 +390,7 @@
 - `createView(Context context)` -> `View`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `drawEdgeNavigationBar()` -> `boolean`
 - `getFrostedGlassSource()` -> `GlassSourceRenderNode`
 - `getGlassSource()` -> `GlassSourceRenderNode`
@@ -406,7 +406,7 @@
 - `onResume()` -> `void`
 - `onUploadProgressChanged(float progress)` -> `void`
 - `setInfo()` -> `void`
-- `setInfo(TLRPC.User user)` -> `void`
+- `setInfo(TLGen_User user)` -> `void`
 - `updateColors()` -> `void`
 - `useFadeDrawableForActionBar()` -> `boolean`
 - `useSimpleActionBar()` -> `boolean`
@@ -443,7 +443,7 @@
 - `static of(int id, int iconColorTop, int iconColorBottom, int icon, CharSequence title)` -> `UItem`
 - `static of(int id, int iconColorTop, int iconColorBottom, int icon, CharSequence title, CharSequence subtitle)` -> `UItem`
 - `static of(int id, int iconColorTop, int iconColorBottom, int icon, CharSequence title, CharSequence subtitle, CharSequence value)` -> `UItem`
-- `static ofBot(TLRPC.TL_attachMenuBot attachMenuBot, int iconColorTop, int iconColorBottom, int icon)` -> `UItem`
+- `static ofBot(TLGen_AttachMenuBot attachMenuBot, int iconColorTop, int iconColorBottom, int icon)` -> `UItem`
 
 ## `org.telegram.ui.SettingsActivity$SuggestionCell`
 - `set(CharSequence title, CharSequence text, CharSequence noText, View.OnClickListener noListener, CharSequence yesText, View.OnClickListener yesListener)` -> `void`
@@ -506,13 +506,22 @@
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 - `onViewAttachedToWindow(RecyclerView.ViewHolder holder)` -> `void`
 
+## `org.telegram.ui.ThemeActivity$MessageStyleInfoCell`
+- `dispatchDraw(Canvas canvas)` -> `void`
+- `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
+- `setStyleText(CharSequence text, boolean animated)` -> `void`
+
 ## `org.telegram.ui.ThemeActivity$TextSizeCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
+- `changeMessageStyle(float originXInWindow, Runnable apply)` -> `void`
+- `dispatchDraw(Canvas canvas)` -> `void`
 - `invalidate()` -> `void`
+- `onDetachedFromWindow()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `performAccessibilityAction(int action, Bundle arguments)` -> `boolean`
+- `refreshPreview()` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.ThemeActivity$ThemeAccentsListAdapter`
@@ -545,6 +554,9 @@
 
 ## `org.telegram.ui.bots.BotBiometrySettings`
 - `createView(Context context)` -> `View`
+- `getListViewForSimpleGlass()` -> `RecyclerListView`
+- `isSupportEdgeToEdge()` -> `boolean`
+- `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.bots.BotWebViewAttachedSheet$MainButtonSettings`
 - `static of(boolean isVisible, boolean isActive, String text, int color, int textColor, boolean isProgressVisible)` -> `MainButtonSettings`

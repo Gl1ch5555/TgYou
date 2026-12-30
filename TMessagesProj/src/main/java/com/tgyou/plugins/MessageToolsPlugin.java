@@ -1,5 +1,7 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -122,11 +124,11 @@ public final class MessageToolsPlugin implements Plugin {
     }
 
     private static String link(MessageObject m) {
-        TLRPC.Peer peer = m.messageOwner.peer_id;
+        TLGen_Peer peer = m.messageOwner.peer_id;
         if (peer == null || peer.channel_id == 0) {
             return null;
         }
-        TLRPC.Chat chat = MessagesController.getInstance(UserConfig.selectedAccount).getChat(peer.channel_id);
+        TLGen_Chat chat = MessagesController.getInstance(UserConfig.selectedAccount).getChat(peer.channel_id);
         if (chat != null && chat.username != null && !chat.username.isEmpty()) {
             return "https://t.me/" + chat.username + "/" + m.getId();
         }

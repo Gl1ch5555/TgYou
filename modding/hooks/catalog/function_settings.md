@@ -1,4 +1,4 @@
-# function / settings (358 методов)
+# function / settings (229 методов)
 
 ## `org.telegram.messenger.GoogleMapsProvider$GoogleUISettings`
 - `setCompassEnabled(boolean enabled)` -> `void`
@@ -6,8 +6,8 @@
 - `setZoomControlsEnabled(boolean enabled)` -> `void`
 
 ## `org.telegram.messenger.NotificationsSettingsFacade`
-- `applyDialogNotificationsSettings(long dialogId, long topicId, TLRPC.PeerNotifySettings notify_settings)` -> `void`
-- `applySoundSettings(TLRPC.NotificationSound settings, SharedPreferences.Editor editor, long dialogId, long topicId, int globalType, boolean serverUpdate)` -> `void`
+- `applyDialogNotificationsSettings(long dialogId, long topicId, TLGen_PeerNotifySettings notify_settings)` -> `void`
+- `applySoundSettings(TLGen_NotificationSound settings, SharedPreferences.Editor editor, long dialogId, long topicId, int globalType, boolean serverUpdate)` -> `void`
 - `clearPreference(long dialogId, long topicId)` -> `void`
 - `getProperty(String property, long dialogId, long topicId, int defaultValue)` -> `int`
 - `getProperty(String property, long dialogId, long topicId, long defaultValue)` -> `long`
@@ -15,7 +15,7 @@
 - `getPropertyString(String property, long dialogId, long topicId, String defaultValue)` -> `String`
 - `isDefault(long dialogId, long topicId)` -> `boolean`
 - `removeProperty(String property, long dialogId, long topicId)` -> `void`
-- `setSettingsForDialog(SharedPreferences.Editor editor, TLRPC.Dialog dialog, TLRPC.PeerNotifySettings notify_settings)` -> `void`
+- `setSettingsForDialog(SharedPreferences.Editor editor, TLGen_Dialog dialog, TLGen_PeerNotifySettings notify_settings)` -> `void`
 
 ## `org.telegram.messenger.SharedConfig`
 - `static addProxy(ProxyInfo proxyInfo)` -> `ProxyInfo`
@@ -42,6 +42,7 @@
 - `static getDevicePerformanceClass()` -> `int`
 - `static getLastLocalId()` -> `int`
 - `static getLegacyDevicePerformanceClass()` -> `int`
+- `static getMessageStyle()` -> `int`
 - `static getPreferences()` -> `SharedPreferences`
 - `static increaseBadPasscodeTries()` -> `void`
 - `static increaseDayNightWallpaperSiwtchHint()` -> `void`
@@ -53,7 +54,6 @@
 - `static isAppUpdateAvailable()` -> `boolean`
 - `static isAutoplayGifs()` -> `boolean`
 - `static isAutoplayVideo()` -> `boolean`
-- `static isCompactMode(int currentAccount, long dialogId)` -> `boolean`
 - `static isPassportConfigLoaded()` -> `boolean`
 - `static isProxyEnabled()` -> `boolean`
 - `static isSecretMapPreviewSet()` -> `boolean`
@@ -62,6 +62,8 @@
 - `static loopStickers()` -> `boolean`
 - `static overrideDevicePerformanceClass(int performanceClass)` -> `void`
 - `static performanceClassName(int perfClass)` -> `String`
+- `static popBubbles()` -> `void`
+- `static pushBubbles()` -> `void`
 - `static removeLockRecordAudioVideoHint()` -> `void`
 - `static removeScheduledHint()` -> `void`
 - `static removeScheduledOrNoSoundHint()` -> `void`
@@ -76,8 +78,9 @@
 - `static setFastScrollHintCount(int count)` -> `void`
 - `static setKeepMedia(int value)` -> `void`
 - `static setMediaColumnsCount(int count)` -> `void`
+- `static setMessageStyle(int style)` -> `void`
 - `static setMultipleReactionsPromoShowed(boolean val)` -> `void`
-- `static setNewAppVersionAvailable(TLRPC.TL_help_appUpdate update)` -> `boolean`
+- `static setNewAppVersionAvailable(TLGen_help_AppUpdate_appUpdate update)` -> `boolean`
 - `static setNoSoundHintShowed(boolean value)` -> `void`
 - `static setPassportConfig(String json, int hash)` -> `void`
 - `static setPlaybackOrderType(int type)` -> `void`
@@ -113,7 +116,6 @@
 - `static togglePauseMusicOnRecord()` -> `void`
 - `static togglePaymentByInvoice()` -> `void`
 - `static togglePhotoViewerBlur()` -> `void`
-- `static toggleProfileNewDesign()` -> `void`
 - `static toggleRaiseToListen()` -> `void`
 - `static toggleRaiseToSpeak()` -> `void`
 - `static toggleSaveStreamMedia()` -> `void`
@@ -140,68 +142,10 @@
 - `static increaseDismissedCount()` -> `void`
 - `static setLastCheckedBackgroundActivity(long l)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$GlobalPrivacySettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `GlobalPrivacySettings`
-
-## `org.telegram.tgnet.TLRPC$PeerNotifySettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `PeerNotifySettings`
-
-## `org.telegram.tgnet.TLRPC$PeerSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `PeerSettings`
-
-## `org.telegram.tgnet.TLRPC$TL_autoDownloadSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_autoDownloadSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_codeSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_codeSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_globalPrivacySettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_globalPrivacySettings_layer200`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputPeerNotifySettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_inputPeerNotifySettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputThemeSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_inputThemeSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getPeerSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_hidePeerSettingsBar`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_peerSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_peerSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_peerNotifySettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_peerNotifySettingsEmpty_layer77`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_peerNotifySettings_layer139`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_peerNotifySettings_layer156`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -213,168 +157,7 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_peerSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_peerSettings_layer176`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_peerSettings_layer199`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_peerSettings_layer233`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_secureSecretSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_secureSecretSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_themeSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_themeSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_themeSettings_layer131`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_themeSettings_layer132`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_wallPaperSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_wallPaperSettings_layer106`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_wallPaperSettings_layer128`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_wallPaperSettings_layer167`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$ThemeSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ThemeSettings`
-
-## `org.telegram.tgnet.TLRPC$WallPaperSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WallPaperSettings`
-
-## `org.telegram.tgnet.tl.TL_account$TL_reactionsNotifySettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_reactionsNotifySettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$TL_webBrowserSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$TL_webBrowserSettingsNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$WebBrowserSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WebBrowserSettings`
-
-## `org.telegram.tgnet.tl.TL_account$autoDownloadSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `autoDownloadSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$changeAuthorizationSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$contentSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `contentSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$deleteWebBrowserSettingsExceptions`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `WebBrowserSettings`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getAutoDownloadSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getContentSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getGlobalPrivacySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getNotifySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getPasswordSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getReactionsNotifySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getWebBrowserSettings`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `WebBrowserSettings`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$passwordInputSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `passwordInputSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$passwordSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `passwordSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$resetNotifySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$saveAutoDownloadSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$setContentSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$setGlobalPrivacySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$setReactionsNotifySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$toggleWebBrowserSettingsException`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$updateNotifySettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$updatePasswordSettings`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$updateWebBrowserSettings`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `WebBrowserSettings`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -391,40 +174,6 @@
 
 ## `org.telegram.tgnet.tl.TL_bots$botAppSettings`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `botAppSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_feed$FeedSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_feed$FeedSourcesSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSourcesSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_feed$TL_feed_getSettings`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSettings`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_feed$TL_feed_setForYouSettings`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `FeedSettings`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateForYouSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateNotifySettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updatePeerSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateWebBrowserSettings`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 

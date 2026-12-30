@@ -1,10 +1,11 @@
 package com.tgyou.ui;
 
+import org.telegram.tlgen.*;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
 import java.util.ArrayList;
 
@@ -17,12 +18,12 @@ public final class TgYouThemes {
 
     /** @return true, если запрос запущен и список будет собран позже */
     public static boolean fallback(int account) {
-        TL_account.getChatThemes request = new TL_account.getChatThemes();
+        TLMethod_account_getChatThemes request = new TLMethod_account_getChatThemes();
         ConnectionsManager.getInstance(account).sendRequestTyped(request, (response, error) -> {
-            if (!(response instanceof TL_account.TL_themes)) {
+            if (!(response instanceof TLGen_account_Themes_themes)) {
                 return;
             }
-            ArrayList<TLRPC.TL_theme> list = new ArrayList<>(((TL_account.TL_themes) response).themes);
+            ArrayList<TLRPC.TL_theme> list = new ArrayList<>(((TLGen_account_Themes_themes) response).themes);
             if (list.isEmpty()) {
                 return;
             }

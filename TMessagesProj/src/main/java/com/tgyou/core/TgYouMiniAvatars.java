@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import android.graphics.Canvas;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -35,7 +37,7 @@ public final class TgYouMiniAvatars {
     }
 
     /** Returns the horizontal space (px) the preview text has to give way, 0 when the avatar is not shown. */
-    public static int prepare(DialogCell cell, int account, MessageObject message, TLRPC.Chat chat, boolean senderShown, boolean twoLines) {
+    public static int prepare(DialogCell cell, int account, MessageObject message, TLGen_Chat chat, boolean senderShown, boolean twoLines) {
         State state = STATES.get(cell);
         boolean ok = TgYouPrefs.bool(KEY, false) && twoLines && senderShown && message != null && chat != null
                 && !ChatObject.isChannelAndNotMegaGroup(chat) && !org.telegram.messenger.LocaleController.isRTL;
@@ -49,7 +51,7 @@ public final class TgYouMiniAvatars {
             }
             return 0;
         }
-        TLRPC.User user = MessagesController.getInstance(account).getUser(from);
+        TLGen_User user = MessagesController.getInstance(account).getUser(from);
         if (user == null) {
             if (state != null) {
                 state.active = false;

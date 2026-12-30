@@ -1,5 +1,7 @@
 package com.tgyou.ui;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.TgYouPrefs;
 
 import org.telegram.messenger.MessagesController;
@@ -36,11 +38,11 @@ public class ListEditScreen extends TgYouScreen {
         try {
             long id = Long.parseLong(item);
             int account = getCurrentAccount();
-            TLRPC.User user = MessagesController.getInstance(account).getUser(id);
+            TLGen_User user = MessagesController.getInstance(account).getUser(id);
             if (user != null) {
                 return org.telegram.messenger.UserObject.getUserName(user) + " (" + id + ")";
             }
-            TLRPC.Chat chat = MessagesController.getInstance(account).getChat(-id);
+            TLGen_Chat chat = MessagesController.getInstance(account).getChat(-id);
             if (chat != null) {
                 return chat.title + " (" + id + ")";
             }

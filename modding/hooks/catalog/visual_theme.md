@@ -1,4 +1,4 @@
-# visual / theme (3291 методов)
+# visual / theme (3382 методов)
 
 ## `org.telegram.messenger.MessagesController$PeerColor`
 - `getColor(int i, Theme.ResourcesProvider resourcesProvider)` -> `int`
@@ -679,6 +679,7 @@
 - `setButton(int type, CharSequence text, final OnButtonClickListener listener)` -> `void`
 - `setCanCancel(boolean value)` -> `void`
 - `setCancelDialog(boolean enable)` -> `void`
+- `setCancelable(boolean flag)` -> `void`
 - `setCanceledOnTouchOutside(boolean cancel)` -> `void`
 - `setDismissDialogByButtons(boolean value)` -> `void`
 - `setFocusable(boolean value)` -> `void`
@@ -768,8 +769,43 @@
 - `show()` -> `AlertDialog`
 - `twoRowsButtonsWhenNeeded()` -> `Builder`
 
+## `org.telegram.ui.ActionBar.AlertDialog$CardWindow`
+- `createExitDim()` -> `Animator`
+- `createRoot()` -> `View`
+- `getCurrentDim()` -> `float`
+- `getFadeView()` -> `View`
+- `onWindowFocusChanged(boolean hasFocus)` -> `void`
+- `scalesCard()` -> `boolean`
+- `setCardWidth(int width)` -> `void`
+- `setContentView(View root)` -> `void`
+- `setUpWindow(Window window, WindowManager.LayoutParams params, boolean setContent)` -> `void`
+- `startEnterDim()` -> `void`
+
+## `org.telegram.ui.ActionBar.AlertDialog$FrameCommit`
+- `static register(View view, Runnable callback)` -> `void`
+
 ## `org.telegram.ui.ActionBar.AlertDialog$KeyboardHide`
 - `static start(View decor, Runnable onHidden)` -> `boolean`
+
+## `org.telegram.ui.ActionBar.AlertDialog$ScreenRootView`
+- `dispatchDraw(@NonNull Canvas canvas)` -> `void`
+- `getDim()` -> `float`
+- `getDimColor()` -> `int`
+- `setDim(float value)` -> `void`
+- `setDimColor(int color)` -> `void`
+
+## `org.telegram.ui.ActionBar.AlertDialog$ScreenWindow`
+- `createExitDim()` -> `Animator`
+- `createRoot()` -> `View`
+- `getCurrentDim()` -> `float`
+- `getFadeView()` -> `View`
+- `getScaledExtra()` -> `View`
+- `prepareWindow(Window window, boolean setContent)` -> `void`
+- `scalesCard()` -> `boolean`
+- `setCardWidth(int width)` -> `void`
+- `setContentView(View root)` -> `void`
+- `setUpWindow(Window window, WindowManager.LayoutParams params, boolean setContent)` -> `void`
+- `startEnterDim()` -> `void`
 
 ## `org.telegram.ui.ActionBar.AlertDialog$ThemedColors`
 - `getColor(int key)` -> `int`
@@ -780,6 +816,18 @@
 - `setAlpha(int alpha)` -> `void`
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
 - `updateColors()` -> `void`
+
+## `org.telegram.ui.ActionBar.AlertDialog$WindowFit`
+- `static fitNoInsets(WindowManager.LayoutParams params)` -> `void`
+
+## `org.telegram.ui.ActionBar.AlertDialog$WindowPresenter`
+- `createDimAnimator(float from, float to, Utilities.Callback<Float> onUpdate)` -> `ValueAnimator`
+- `getScaledExtra()` -> `View`
+- `onWindowFocusChanged(boolean hasFocus)` -> `void`
+- `onWindowRemoved()` -> `void`
+- `prepareWindow(Window window, boolean setContent)` -> `void`
+- `startEnter()` -> `void`
+- `startExit()` -> `boolean`
 
 ## `org.telegram.ui.ActionBar.AlertDialogDecor`
 - `dismiss()` -> `void`
@@ -875,6 +923,8 @@
 - `getResourceProvider()` -> `Theme.ResourcesProvider`
 - `getScrollViewForSimpleGlass()` -> `SectionsScrollView`
 - `getSimpleActionBar()` -> `SimpleActionBar`
+- `getSimpleGlassBackgroundColorKey()` -> `int`
+- `getSimpleGlassTopInset()` -> `int`
 - `getSimpleMenuOverlay()` -> `SimpleActionBarMenuOverlay`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `getThemedColor(int key)` -> `int`
@@ -954,6 +1004,10 @@
 - `showDialog(Dialog dialog)` -> `Dialog`
 - `showDialog(Dialog dialog, Dialog.OnDismissListener onDismissListener)` -> `Dialog`
 - `showDialog(Dialog dialog, boolean allowInTransition, final Dialog.OnDismissListener onDismissListener)` -> `Dialog`
+- `showSimpleMenu(View button, ItemOptions options, boolean down)` -> `void`
+- `showSimpleMenu(View button, ItemOptions options, boolean down, int shiftX, int shiftY)` -> `void`
+- `showSimpleMenu(View button, ActionBarPopupWindow.ActionBarPopupWindowLayout content, boolean down, @Nullable Runnable onClosed)` -> `boolean`
+- `showSimpleMenu(View button, @Nullable RectF startRect, int shiftX, int shiftY, ActionBarPopupWindow.ActionBarPopupWindowLayout content, boolean down, @Nullable Runnable onClosed)` -> `boolean`
 - `startActivityForResult(final Intent intent, final int requestCode)` -> `void`
 - `updateSheetsVisibility()` -> `void`
 - `useFadeDrawableForActionBar()` -> `boolean`
@@ -985,12 +1039,14 @@
 - `getBackgroundPaddingTop()` -> `int`
 - `getBottomInset()` -> `int`
 - `getBottomSheetWidth(boolean isPortrait, int width,int height)` -> `int`
+- `getBulletinBottomOffset()` -> `int`
 - `getBulletinFactory()` -> `BulletinFactory`
 - `getContainer()` -> `ContainerView`
 - `getContainerView()` -> `ViewGroup`
 - `getContainerViewHeight()` -> `int`
 - `getCurrentAccount()` -> `int`
 - `getItemViews()` -> `ArrayList<BottomSheetCell>`
+- `getLastInsets()` -> `WindowInsets`
 - `getLeftInset()` -> `int`
 - `getNavigationBarColor(int color)` -> `int`
 - `getResourcesProvider()` -> `Theme.ResourcesProvider`
@@ -1204,7 +1260,7 @@
 - `tryRemoveTabWith(ArticleViewer articleViewer)` -> `boolean`
 - `tryReopenTab(WebViewRequestProps props)` -> `WebTabData`
 - `tryReopenTab(String url)` -> `WebTabData`
-- `tryReopenTab(TLRPC.WebPage webpage)` -> `WebTabData`
+- `tryReopenTab(TLGen_WebPage webpage)` -> `WebTabData`
 - `tryReopenTab(MessageObject messageObject)` -> `WebTabData`
 - `updateCurrentAccount()` -> `void`
 - `updateVisibility(boolean animated)` -> `void`
@@ -1318,15 +1374,15 @@
 - `getThemeItem(int index)` -> `ThemeItem`
 - `getThemeKey()` -> `ThemeKey`
 - `getTlTheme(int index)` -> `TLRPC.TL_theme`
-- `getWallpaper(int index)` -> `TLRPC.WallPaper`
+- `getWallpaper(int index)` -> `TLGen_WallPaper`
 - `getWallpaperLink(int index)` -> `String`
 - `initColors()` -> `void`
 - `preloadWallpaper()` -> `void`
 
 ## `org.telegram.ui.ActionBar.EmojiThemes$ThemeItem`
 - `getThemeId()` -> `long`
-- `getThemeSettings(int settingsIndex)` -> `TLRPC.ThemeSettings`
-- `getThemeWallPaper(int settingsIndex)` -> `TLRPC.WallPaper`
+- `getThemeSettings(int settingsIndex)` -> `TLGen_ThemeSettings`
+- `getThemeWallPaper(int settingsIndex)` -> `TLGen_WallPaper`
 
 ## `org.telegram.ui.ActionBar.FloatingActionMode`
 - `finish()` -> `void`
@@ -1488,8 +1544,13 @@
 - `getMenuDimAlpha()` -> `default int`
 - `getMenuExtraBelow()` -> `default int`
 - `getMenuHostView()` -> `default View`
+- `getMenuLiftedClipTop()` -> `default int`
+- `getMenuLiftedShape(RectF out)` -> `default float`
+- `getMenuLiftedView()` -> `default View`
 - `getMenuMaxHeight()` -> `default int`
 - `getMenuRise()` -> `default int`
+- `getMenuShiftX()` -> `default int`
+- `getMenuShiftY()` -> `default int`
 - `keepsButtonGlassUnderMenu()` -> `default boolean`
 
 ## `org.telegram.ui.ActionBar.MessageDrawable`
@@ -1550,9 +1611,29 @@
 
 ## `org.telegram.ui.ActionBar.RoundVideoShadow`
 - `draw(@NonNull Canvas canvas)` -> `void`
+- `draw(@NonNull Canvas canvas, @NonNull Path silhouette)` -> `void`
 - `getOpacity()` -> `int`
 - `setAlpha(int alpha)` -> `void`
 - `setColorFilter(@Nullable ColorFilter colorFilter)` -> `void`
+
+## `org.telegram.ui.ActionBar.ServiceBackground`
+- `apply(@NonNull ServiceType type, @NonNull Paint paint, float width, float height, float x, float y, float alpha)` -> `void`
+- `applyRaw(@NonNull ServiceType type, @NonNull Paint paint, float width, float height, float x, float y, float alpha)` -> `void`
+- `getColor(@NonNull ServiceType type)` -> `int`
+- `hasGradient()` -> `boolean`
+- `setColor(@NonNull ServiceType type, int color)` -> `void`
+- `setDarken(int color)` -> `void`
+- `setMatrix(@NonNull ServiceType type, @Nullable ColorMatrix matrix, int alpha)` -> `void`
+- `setMaxBakedSide(int side)` -> `void`
+- `setSource(@Nullable Bitmap source, @Nullable GlassSourceBitmap.Placement placement)` -> `void`
+- `setSource(@NonNull ServiceType type, @Nullable Bitmap source, @Nullable GlassSourceBitmap.Placement placement)` -> `void`
+- `setTransition(@Nullable Bitmap from, float progress)` -> `void`
+
+## `org.telegram.ui.ActionBar.ServiceFill`
+- `apply(@NonNull ServiceType type, @NonNull Paint paint, float alpha)` -> `void`
+- `applyRaw(@NonNull ServiceType type, @NonNull Paint paint, float alpha)` -> `void`
+- `setPosition(float width, float height, float x, float y)` -> `void`
+- `setResourcesProvider(@Nullable Theme.ResourcesProvider resourcesProvider)` -> `void`
 
 ## `org.telegram.ui.ActionBar.SimpleActionBar`
 - `actionModeIsExist()` -> `boolean`
@@ -1666,7 +1747,6 @@
 - `setTitleClickListener(@Nullable Runnable onClick, int arrow)` -> `void`
 - `setTitleColor(int color)` -> `void`
 - `setTitleGlass(boolean value)` -> `void`
-- `setTitleMinSideInset(int value)` -> `void`
 - `setTitlesAlpha(float alpha)` -> `void`
 - `setupGlass(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundColorProvider colorProvider)` -> `void`
 - `showActionMode()` -> `void`
@@ -1692,7 +1772,7 @@
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `setSideInset(int value)` -> `void`
+- `setSideInsets(int left, int right)` -> `void`
 - `setSubtitle(CharSequence value)` -> `void`
 - `setSubtitleAnimated(CharSequence value)` -> `void`
 - `setTitle(CharSequence value)` -> `void`
@@ -1770,6 +1850,7 @@
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
 - `getGlassAlpha()` -> `float`
 - `getItem()` -> `ActionBarMenuItem`
+- `isMenuBetterAbove(View cell, int height)` -> `boolean`
 - `isOpened()` -> `boolean`
 - `isShown(ActionBarMenuItem item)` -> `boolean`
 - `isShown(MenuOverlayHost host)` -> `boolean`
@@ -1793,12 +1874,32 @@
 - `getMenuHostView()` -> `View`
 - `getMenuItemGlassRect(@Nullable ActionBarMenuItem item, RectF out)` -> `boolean`
 - `getMenuResourcesProvider()` -> `Theme.ResourcesProvider`
+- `getMenuShiftX()` -> `int`
+- `getMenuShiftY()` -> `int`
 - `getMenuView()` -> `View`
 - `getOpenMenuOverlay()` -> `SimpleActionBarMenuOverlay`
+- `onShown(@NonNull View button, boolean shown)` -> `void`
 - `setButton(View button)` -> `void`
 - `setMenuDown(boolean down)` -> `void`
 - `setMenuGlassFrostedProgress(float progress)` -> `void`
 - `setMenuOverlay(@Nullable SimpleActionBarMenuOverlay overlay, @Nullable ActionBarMenuItem item)` -> `void`
+- `setMenuShift(int x, int y)` -> `void`
+- `setStartRect(@Nullable RectF rect)` -> `void`
+
+## `org.telegram.ui.ActionBar.SimpleCellMenuHost`
+- `getMenuExtraBelow()` -> `int`
+- `getMenuItemGlassRect(@Nullable ActionBarMenuItem item, RectF out)` -> `boolean`
+- `getMenuLiftedClipTop()` -> `int`
+- `getMenuLiftedShape(RectF out)` -> `float`
+- `getMenuLiftedView()` -> `View`
+- `getMenuShiftY()` -> `int`
+- `getMenuView()` -> `View`
+- `isFor(SimpleActionBarMenuOverlay overlay)` -> `boolean`
+- `isMenuCentered()` -> `boolean`
+- `isMenuFromPillBelow()` -> `boolean`
+- `onShown(@NonNull View button, boolean shown)` -> `void`
+- `setCard(float insetX, float insetY, float radius)` -> `SimpleCellMenuHost`
+- `show(View cell, ItemOptions options)` -> `void`
 
 ## `org.telegram.ui.ActionBar.SimpleTextView`
 - `copyScrolling(SimpleTextView textView)` -> `void`
@@ -1824,6 +1925,7 @@
 - `getText()` -> `CharSequence`
 - `getTextColor()` -> `int`
 - `getTextHeight()` -> `int`
+- `getTextOffsetY()` -> `int`
 - `getTextPaint()` -> `TextPaint`
 - `getTextStartX()` -> `int`
 - `getTextStartY()` -> `int`
@@ -1903,10 +2005,6 @@
 - `static applyDialogsTheme()` -> `void`
 - `static applyPreviousTheme()` -> `void`
 - `static applyProfileTheme()` -> `void`
-- `static applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `void`
-- `static applyServiceShaderMatrix(Bitmap bitmap, BitmapShader shader, Matrix matrix, int w, int h, float translationX, float translationY)` -> `void`
-- `static applyServiceShaderMatrixForView(View view, View background)` -> `void`
-- `static applyServiceShaderMatrixForView(View view, View background, ResourcesProvider resourcesProvider)` -> `void`
 - `static applyTheme(ThemeInfo themeInfo)` -> `void`
 - `static applyTheme(ThemeInfo themeInfo, boolean nightTheme)` -> `void`
 - `static applyTheme(ThemeInfo themeInfo, boolean save, boolean nightTheme)` -> `void`
@@ -1921,6 +2019,7 @@
 - `static changeColorAccent(int color)` -> `int`
 - `static changeColorAccent(float[] baseHsv, float[] accentHsv, int color, boolean isDarkTheme, int fallback)` -> `int`
 - `static clearPreviousTheme()` -> `void`
+- `static compactNightLift(int color, ResourcesProvider resourcesProvider)` -> `int`
 - `static createBackgroundDrawable(ThemeInfo currentTheme, SparseIntArray currentColors, String wallpaperLink, int prevoiusPhase, boolean local)` -> `BackgroundDrawableSettings`
 - `static createBackgroundDrawable(ThemeInfo currentTheme, OverrideWallpaperInfo overrideWallpaper, SparseIntArray currentColors, String patternSlug, String themedWallpaperLink, int themedWallpaperFileOffset, int intensity, int previousPhase, boolean defaultTheme, boolean hasPreviousTheme, boolean isApplyingAccent, boolean wallpaperMotion, TLRPC.Document wallpaperDocument, boolean local)` -> `BackgroundDrawableSettings`
 - `static createChatResources(Context context, boolean fontsOnly)` -> `void`
@@ -1961,9 +2060,7 @@
 - `static createSelectorDrawableFromDrawables(Drawable normal, Drawable pressed)` -> `Drawable`
 - `static createSelectorWithBackgroundDrawable(int backgroundColor, int color)` -> `Drawable`
 - `static createServiceDrawable(int rad, View view, View containerView)` -> `Drawable`
-- `static createServiceDrawable(int rad, View view, View containerView, Paint backgroundPaint)` -> `Drawable`
 - `static createServiceDrawable(int rad, View view, View containerView, Theme.ResourcesProvider resourcesProvider)` -> `Drawable`
-- `static createServiceDrawable(int rad, View view, View containerView, Paint backgroundPaint, Theme.ResourcesProvider resourcesProvider)` -> `Drawable`
 - `static createSimpleSelectorCircleDrawable(int size, int defaultColor, int pressedColor)` -> `Drawable`
 - `static createSimpleSelectorDrawable(Context context, int resource, int defaultColor, int pressedColor)` -> `Drawable`
 - `static createSimpleSelectorRoundRectDrawable(int rad, int defaultColor, int pressedColor)` -> `Drawable`
@@ -1977,17 +2074,18 @@
 - `static getAnimatedEmojiColorFilter(ResourcesProvider resourcesProvider)` -> `ColorFilter`
 - `static getAnimatedOutAudioVisualizerDrawable(MessageObject messageObject)` -> `AudioVisualizerDrawable`
 - `static getAssetFile(String assetName)` -> `File`
-- `static getBaseThemeByKey(String key)` -> `TLRPC.BaseTheme`
-- `static getBaseThemeKey(TLRPC.ThemeSettings settings)` -> `String`
+- `static getBaseThemeByKey(String key)` -> `TLGen_BaseTheme`
+- `static getBaseThemeKey(TLGen_ThemeSettings settings)` -> `String`
 - `static getCachedWallpaper()` -> `Drawable`
 - `static getCachedWallpaperNonBlocking()` -> `Drawable`
-- `static getCardColor(ResourcesProvider resourcesProvider)` -> `int`
 - `static getColor(int key, ResourcesProvider provider)` -> `int`
 - `static getColor(int key)` -> `int`
 - `static getColor(int key, boolean[] isDefault)` -> `int`
 - `static getColor(int key, boolean[] isDefault, boolean ignoreAnimation)` -> `int`
 - `static getCompactColor(int key, ResourcesProvider resourcesProvider)` -> `Integer`
 - `static getCompactOutBubbleColor(ResourcesProvider resourcesProvider)` -> `int`
+- `static getCompactSecondaryTextKey()` -> `int`
+- `static getCompactSelectionColor(ResourcesProvider resourcesProvider)` -> `int`
 - `static getCurrentAudiVisualizerDrawable()` -> `AudioVisualizerDrawable`
 - `static getCurrentColor(int key)` -> `int`
 - `static getCurrentGradientWallpaper()` -> `BackgroundGradientDrawable`
@@ -2017,6 +2115,8 @@
 - `static getSelectorDrawable(int color, boolean whiteBackground)` -> `Drawable`
 - `static getSelectorDrawable(int color, int backgroundColor)` -> `Drawable`
 - `static getSelectorDrawable(int color, int backgroundColor, Theme.ResourcesProvider resourcesProvider)` -> `Drawable`
+- `static getServiceBackground()` -> `ServiceBackground`
+- `static getServiceBackground(ResourcesProvider resourcesProvider)` -> `ServiceBackground`
 - `static getShareColorFilter(int color, boolean selected)` -> `ColorFilter`
 - `static getTempHsv(int num)` -> `float[]`
 - `static getTheme(String key)` -> `ThemeInfo`
@@ -2037,7 +2137,6 @@
 - `static getThemedDrawableByKey(Context context, int resId, int key)` -> `Drawable`
 - `static getThemedWallpaper(boolean thumb, View ownerView)` -> `Drawable`
 - `static getWallpaperColor(int color)` -> `int`
-- `static getWindowsProvider(ResourcesProvider resourcesProvider)` -> `ResourcesProvider`
 - `static invalidateTheme()` -> `void`
 - `static multAlpha(int color, float multiply)` -> `int`
 - `static percentSV(int color1, int color2, float satT, float valT)` -> `int`
@@ -2061,6 +2160,7 @@
 - `static setMaskDrawableRad(Drawable rippleDrawable, float topLeftRad, float topRightRad, float bottomRightRad, float bottomLeftRad)` -> `void`
 - `static setRippleDrawableForceSoftware(RippleDrawable drawable)` -> `void`
 - `static setSelectorDrawableColor(Drawable drawable, int color, boolean selected)` -> `boolean`
+- `static setServicePositionForView(View view, View background, ServiceFill serviceFill)` -> `void`
 - `static setThemeFileReference(TLRPC.TL_theme info)` -> `void`
 - `static setThemeUploadInfo(ThemeInfo theme, ThemeAccent accent, TLRPC.TL_theme info, int account, boolean update)` -> `void`
 - `static setThemeWallpaper(ThemeInfo themeInfo, Bitmap bitmap, File path)` -> `void`
@@ -2115,16 +2215,15 @@
 - `getBackgroundKey(boolean out)` -> `int`
 - `getBackgroundPressedKey(boolean out)` -> `int`
 - `getTextKey(boolean out)` -> `int`
-- `static of(TL_keyboard.RichButtonStyle style)` -> `IvButtonColors`
+- `static of(TLGen_RichButtonStyle style)` -> `IvButtonColors`
 
 ## `org.telegram.ui.ActionBar.Theme$ResourcesProvider`
-- `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `default void`
 - `getAnimatedEmojiColorFilter()` -> `default ColorFilter`
 - `getColorOrDefault(int key)` -> `default int`
 - `getCurrentColor(int key)` -> `default int`
 - `getDrawable(String drawableKey)` -> `default Drawable`
 - `getPaint(String paintKey)` -> `default Paint`
-- `getWindowsProvider()` -> `default ResourcesProvider`
+- `getServiceBackground()` -> `default ServiceBackground`
 - `setAnimatedColor(int key, int color)` -> `default void`
 
 ## `org.telegram.ui.ActionBar.Theme$RippleRadMaskDrawable`
@@ -2141,16 +2240,16 @@
 - `resetAccentColorsForMyMessagesGiftThemeLight(SparseIntArray currentColors)` -> `void`
 
 ## `org.telegram.ui.ActionBar.Theme$ThemeInfo`
-- `static accentEquals(ThemeAccent accent, TLRPC.ThemeSettings settings)` -> `boolean`
+- `static accentEquals(ThemeAccent accent, TLGen_ThemeSettings settings)` -> `boolean`
 - `createBackground(File file, String toPath)` -> `boolean`
-- `createNewAccent(TLRPC.ThemeSettings settings)` -> `ThemeAccent`
+- `createNewAccent(TLGen_ThemeSettings settings)` -> `ThemeAccent`
 - `createNewAccent(TLRPC.TL_theme info, int account)` -> `ThemeAccent`
 - `createNewAccent(TLRPC.TL_theme info, int account, boolean ignoreThemeInfoId, int settingsIndex)` -> `ThemeAccent`
-- `createNewAccent(long themeId, TLRPC.ThemeSettings settings, TLRPC.TL_theme info, int account, boolean ignoreThemeInfoId)` -> `ThemeAccent`
+- `createNewAccent(long themeId, TLGen_ThemeSettings settings, TLRPC.TL_theme info, int account, boolean ignoreThemeInfoId)` -> `ThemeAccent`
 - `static createWithJson(JSONObject object)` -> `ThemeInfo`
 - `static createWithString(String string)` -> `ThemeInfo`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `static fillAccentValues(ThemeAccent themeAccent, TLRPC.ThemeSettings settings)` -> `void`
+- `static fillAccentValues(ThemeAccent themeAccent, TLGen_ThemeSettings settings)` -> `void`
 - `generateWallpaperName(ThemeAccent accent, boolean original)` -> `String`
 - `getAccent(boolean createNew)` -> `ThemeAccent`
 - `getAccentColor(int id)` -> `int`
@@ -2285,11 +2384,11 @@
 - `static equals(@Nullable ThemeKey key1, @Nullable ThemeKey key2)` -> `boolean`
 - `static fromSavedString(String string)` -> `ThemeKey`
 - `static of(TLRPC.TL_theme theme)` -> `ThemeKey`
-- `static of(TLRPC.ChatTheme theme)` -> `ThemeKey`
-- `static of(TLRPC.InputChatTheme theme)` -> `ThemeKey`
+- `static of(TLGen_ChatTheme theme)` -> `ThemeKey`
+- `static of(TLGen_InputChatTheme theme)` -> `ThemeKey`
 - `static ofEmoticon(String emoji)` -> `ThemeKey`
 - `static ofGiftSlug(String slug)` -> `ThemeKey`
-- `static toInputTheme(ThemeKey key)` -> `TLRPC.InputChatTheme`
+- `static toInputTheme(ThemeKey key)` -> `TLGen_InputChatTheme`
 - `toSavedString()` -> `String`
 
 ## `org.telegram.ui.Cells.RadioColorCell`
@@ -2327,8 +2426,11 @@
 - `updateCurrentThemeCheck()` -> `void`
 
 ## `org.telegram.ui.Cells.ThemePreviewMessagesCell`
+- `beginStyleMorph(float originX)` -> `boolean`
+- `dispatchDraw(Canvas canvas)` -> `void`
 - `dispatchSetPressed(boolean pressed)` -> `void`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
+- `endStyleMorph()` -> `void`
 - `getCells()` -> `ChatMessageCell[]`
 - `invalidate()` -> `void`
 - `onAttachedToWindow()` -> `void`
@@ -2337,7 +2439,17 @@
 - `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `setOverrideBackground(Drawable drawable)` -> `void`
+- `setStyleMorphProgress(float progress)` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
+
+## `org.telegram.ui.Cells.ThemePreviewMessagesCell$StyleMorph`
+- `capture(float originX)` -> `boolean`
+- `drawCells(Canvas canvas)` -> `void`
+- `drawOldBackground(Canvas canvas, Drawable old)` -> `void`
+
+## `org.telegram.ui.Cells.ThemePreviewMessagesCell$StyleMorph$State`
+- `record(ChatMessageCell cell)` -> `void`
+- `setSharedName(int length)` -> `void`
 
 ## `org.telegram.ui.Cells.ThemeTypeCell`
 - `onDraw(Canvas canvas)` -> `void`
@@ -2473,7 +2585,7 @@
 ## `org.telegram.ui.ChannelColorActivity$ThemeChooser`
 - `isDark()` -> `boolean`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `setGalleryWallpaper(TLRPC.WallPaper wallPaper)` -> `void`
+- `setGalleryWallpaper(TLGen_WallPaper wallPaper)` -> `void`
 - `setOnEmoticonSelected(Utilities.Callback<String> callback)` -> `void`
 - `setSelectedEmoticon(String emoticon, boolean animated)` -> `void`
 - `setWithRemovedStub(boolean withRemovedStub)` -> `void`
@@ -2585,7 +2697,7 @@
 - `onContainerTranslationYChanged(float y)` -> `void`
 - `onCreate(Bundle savedInstanceState)` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `static openGalleryForBackground(Activity activity, BaseFragment fragment, long dialogId, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<TLRPC.WallPaper> onSet, ThemePreviewActivity.DayNightSwitchDelegate toggleTheme, TL_stories.TL_premium_boostsStatus cachedBoostsStatus)` -> `void`
+- `static openGalleryForBackground(Activity activity, BaseFragment fragment, long dialogId, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<TLGen_WallPaper> onSet, ThemePreviewActivity.DayNightSwitchDelegate toggleTheme, TLGen_premium_BoostsStatus cachedBoostsStatus)` -> `void`
 - `setupLightDarkTheme(boolean isDark)` -> `void`
 
 ## `org.telegram.ui.Components.ChatThemeBottomSheet$Adapter`
@@ -2968,7 +3080,7 @@
 - `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
 - `playEmojiAnimation()` -> `void`
 - `setBackgroundColor(int color)` -> `void`
-- `setFallbackWallpaper(TLRPC.WallPaper wallPaper)` -> `void`
+- `setFallbackWallpaper(TLGen_WallPaper wallPaper)` -> `void`
 - `setItem(ChatThemeBottomSheet.ChatThemeItem item, boolean animated)` -> `void`
 - `setItem(ChatThemeBottomSheet.ChatThemeItem item, long parentDialogId, boolean animated)` -> `void`
 - `setSelected(boolean selected, boolean animated)` -> `void`
@@ -3235,6 +3347,7 @@
 - `static searchFloatingDate(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 - `static shadow(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 - `static simpleActionBar(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
+- `static simpleActionBarOnWhite(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 - `static solveSrcColor(int bgColor, int outColor, float alpha)` -> `int`
 - `static tabsPanelNoShadow(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
 - `static topPanel(Theme.ResourcesProvider resourcesProvider)` -> `BlurredBackgroundProvider`
@@ -3278,8 +3391,8 @@
 - `onPreBind()` -> `void`
 - `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
 - `setAdditionalWidth(int additionalWidth)` -> `void`
-- `setAttachBot(TLRPC.User user, TLRPC.TL_attachMenuBot bot, int currentAccount)` -> `void`
-- `setAttachBotUser(TLRPC.User user, int currentAccount)` -> `void`
+- `setAttachBot(TLGen_User user, TLGen_AttachMenuBot bot, int currentAccount)` -> `void`
+- `setAttachBotUser(TLGen_User user, int currentAccount)` -> `void`
 - `setAttachScale(float scale)` -> `void`
 - `setCounter(String text, boolean isError, boolean animated)` -> `void`
 - `setGestureSelectedOverride(float gestureSelectedOverride, boolean allow)` -> `void`
@@ -3389,8 +3502,8 @@
 ## `org.telegram.ui.PeerColorActivity$ChangeNameColorCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TLRPC.Chat chat, boolean divider)` -> `void`
-- `set(TLRPC.User user)` -> `void`
+- `set(TLGen_Chat chat, boolean divider)` -> `void`
+- `set(TLGen_User user)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.PeerColorActivity$ColoredActionBar`
@@ -3406,7 +3519,7 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.PeerColorActivity$GiftCell$Factory`
-- `static asGiftCell(TL_stars.SavedStarGift gift)` -> `UItem`
+- `static asGiftCell(TLGen_SavedStarGift gift)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `GiftCell`
 
@@ -3519,6 +3632,7 @@
 - `getColor(int key)` -> `int`
 - `getDrawable(String drawableKey)` -> `Drawable`
 - `getPaint(String paintKey)` -> `Paint`
+- `getServiceBackground()` -> `ServiceBackground`
 
 ## `org.telegram.ui.Stories.recorder.DominantColors`
 - `static getColors(boolean smart, Bitmap bitmap, boolean themeIsDark, Utilities.Callback<int[]> callback)` -> `void`
@@ -3603,11 +3717,11 @@
 ## `org.telegram.ui.ThemePreviewActivity$ThemeDelegate`
 - `applyChatServiceMessageColor()` -> `void`
 - `applyChatServiceMessageColor(int[] custom, Drawable wallpaperOverride, Drawable currentWallpaper, Float overrideIntensity)` -> `void`
-- `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `void`
 - `getColor(int key)` -> `int`
 - `getCurrentColor(int key)` -> `int`
 - `getDrawable(String drawableKey)` -> `Drawable`
 - `getPaint(String paintKey)` -> `Paint`
+- `getServiceBackground()` -> `ServiceBackground`
 
 ## `org.telegram.ui.ThemeSetUrlActivity`
 - `createView(Context context)` -> `View`
@@ -3800,11 +3914,10 @@
 ## `org.telegram.utils.glass.source.GlassSourceBitmap`
 - `beginRecording(int width, int height)` -> `Canvas`
 - `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
-- `drawRoundRect(@NonNull Canvas canvas, @NonNull RectF rect, float topRadius, float bottomRadius, float alpha)` -> `void`
 - `getMatrix()` -> `Matrix`
-- `setMatrix(Matrix matrix)` -> `void`
 
 ## `org.telegram.utils.glass.source.GlassSourceColor`
+- `applyTo(@NonNull Paint paint, float width, float height, float x, float y, float alpha)` -> `void`
 - `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
 - `getColor()` -> `int`
 - `setColor(int color)` -> `void`

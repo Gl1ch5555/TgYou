@@ -1,5 +1,7 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.Hooks;
 import com.tgyou.core.Plugin;
 import com.tgyou.core.PluginContext;
@@ -60,10 +62,10 @@ public final class AdBlockPlugin implements Plugin {
             if (blocked) {
                 return true;
             }
-            if (request instanceof TLRPC.TL_messages_getSponsoredMessages) {
+            if (request instanceof TLMethod_messages_getSponsoredMessages) {
                 return settings.getBoolean(CHATS, true);
             }
-            if (request instanceof TLRPC.TL_contacts_getSponsoredPeers) {
+            if (request instanceof TLMethod_contacts_getSponsoredPeers) {
                 return settings.getBoolean(SEARCH, true);
             }
             return false;

@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -37,7 +39,7 @@ public final class TgYouTweaks {
 
     // ---- last seen ----------------------------------------------------------------------
 
-    public static void userStatusUpdated(long userId, TLRPC.UserStatus status) {
+    public static void userStatusUpdated(long userId, TLGen_UserStatus status) {
         if (status == null || !TgYouPrefs.bool(SAVE_LAST_ONLINE, false) || status.expires <= 0) {
             return;
         }
@@ -59,7 +61,7 @@ public final class TgYouTweaks {
     }
 
     /** @return the status line to show instead of the stock one, or null to keep it */
-    public static String userStatus(int account, TLRPC.User user, boolean[] isOnline) {
+    public static String userStatus(int account, TLGen_User user, boolean[] isOnline) {
         if (user == null || user.status == null || user.bot) {
             return null;
         }

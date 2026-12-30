@@ -1,11 +1,13 @@
-# function / media (1972 методов)
+# function / media (1455 методов)
 
 ## `org.telegram.messenger.AudioRecorderV2Controller`
 - `cancel()` -> `void`
 - `detachPreviewOutput()` -> `boolean`
 - `finishWhenReady()` -> `void`
+- `isCapturing()` -> `boolean`
 - `isPreviewing()` -> `boolean`
 - `release()` -> `void`
+- `restorePreview(@NonNull File file, long durationMs)` -> `boolean`
 - `setTrimRange(long startMs, long endMs)` -> `boolean`
 - `start()` -> `boolean`
 - `togglePause()` -> `boolean`
@@ -42,19 +44,19 @@
 - `size()` -> `int`
 
 ## `org.telegram.messenger.GiftAuctionController`
-- `static filterAttributes(ArrayList<TL_stars.StarGiftAttribute> attrs, boolean crafting)` -> `ArrayList<TL_stars.StarGiftAttribute>`
+- `static filterAttributes(ArrayList<TLGen_StarGiftAttribute> attrs, boolean crafting)` -> `ArrayList<TLGen_StarGiftAttribute>`
 - `getActiveAuctions()` -> `ArrayList<Auction>`
 - `getAuction(long giftId)` -> `Auction`
 - `static getInstance(int num)` -> `GiftAuctionController`
-- `getOrRequestAcquiredGifts(long giftId, Utilities.Callback<List<TL_stars.TL_StarGiftAuctionAcquiredGift>> callback)` -> `void`
+- `getOrRequestAcquiredGifts(long giftId, Utilities.Callback<List<TLGen_StarGiftAuctionAcquiredGift>> callback)` -> `void`
 - `getOrRequestAuction(long giftId, Utilities.Callback2<Auction, TLRPC.TL_error> callback)` -> `void`
 - `hasActiveAuctions()` -> `boolean`
-- `static hasAllAttributes(ArrayList<TL_stars.StarGiftAttribute> attrs)` -> `boolean`
-- `processUpdate(TL_update.TL_updateStarGiftAuctionState update)` -> `void`
-- `processUpdate(TL_update.TL_updateStarGiftAuctionUserState update)` -> `void`
-- `requestAuctionUpgrades(long giftId, Utilities.Callback<ArrayList<TL_stars.StarGiftAttribute>> callback)` -> `void`
-- `requestGiftAuctionById(long giftId, Utilities.Callback2<TL_payments.TL_StarGiftAuctionState, TLRPC.TL_error> callback)` -> `int`
-- `requestGiftAuctionBySlug(String slug, Utilities.Callback2<TL_payments.TL_StarGiftAuctionState, TLRPC.TL_error> callback)` -> `int`
+- `static hasAllAttributes(ArrayList<TLGen_StarGiftAttribute> attrs)` -> `boolean`
+- `processUpdate(TLGen_Update_updateStarGiftAuctionState update)` -> `void`
+- `processUpdate(TLGen_Update_updateStarGiftAuctionUserState update)` -> `void`
+- `requestAuctionUpgrades(long giftId, Utilities.Callback<ArrayList<TLGen_StarGiftAttribute>> callback)` -> `void`
+- `requestGiftAuctionById(long giftId, Utilities.Callback2<TLGen_payments_StarGiftAuctionState, TLRPC.TL_error> callback)` -> `int`
+- `requestGiftAuctionBySlug(String slug, Utilities.Callback2<TLGen_payments_StarGiftAuctionState, TLRPC.TL_error> callback)` -> `int`
 - `requestUserAuctions()` -> `void`
 - `sendBid(long giftId, AuctionBidSheet.Params params, long amount, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
 - `subscribeToActiveAuctionsUpdates(OnActiveAuctionsUpdateListeners listener)` -> `void`
@@ -116,12 +118,14 @@
 - `getPlaylist()` -> `ArrayList<MessageObject>`
 - `getProgressMs(MessageObject messageObject)` -> `long`
 - `getRecordingGuid()` -> `int`
+- `getShownFrameMs(MessageObject messageObject)` -> `long`
 - `static getStickerExt(Uri uri)` -> `String`
 - `static getVideoBitrate(String path)` -> `int`
 - `getVideoPlayer()` -> `VideoPlayer`
 - `hasNoNextVoiceOrRoundVideoMessage()` -> `boolean`
 - `injectVideoPlayer(VideoPlayer player, MessageObject messageObject)` -> `void`
 - `isBuffering()` -> `boolean`
+- `isCapturingAudio()` -> `boolean`
 - `isCurrentPlayer(VideoPlayer player)` -> `boolean`
 - `isDownloadingCurrentMessage()` -> `boolean`
 - `static isGif(Uri uri)` -> `boolean`
@@ -162,6 +166,7 @@
 - `static saveFile(String fullPath, Context context, final int type, final String name, final String mime, final Utilities.Callback<Uri> onSaved, boolean showProgress)` -> `void`
 - `static saveFile(String fullPath, String liveVideoPath, Context context, final Utilities.Callback<Uri> onSaved)` -> `void`
 - `static saveFilesFromMessages(Context context, AccountInstance accountInstance, ArrayList<MessageObject> messageObjects, final MessagesStorage.IntCallback onSaved)` -> `void`
+- `static saveRoundVideo(Context context, MessageObject messageObject, String fullPath, final Utilities.Callback<Uri> onSaved)` -> `void`
 - `scheduleVideoConvert(MessageObject messageObject)` -> `void`
 - `scheduleVideoConvert(MessageObject messageObject, VideoEditedInfo videoEditedInfo)` -> `void`
 - `scheduleVideoConvert(MessageObject messageObject, boolean isEmpty, boolean withForeground, boolean forConversion)` -> `boolean`
@@ -175,7 +180,7 @@
 - `setCurrentVideoVisible(boolean visible)` -> `void`
 - `setFeedbackView(View view, boolean set)` -> `void`
 - `setInputFieldHasText(boolean value)` -> `void`
-- `setLastVisibleMessageIds(int account, long enterTime, long leaveTime, TLRPC.User user, TLRPC.EncryptedChat encryptedChat, ArrayList<Long> visibleMessages, int visibleMessage)` -> `void`
+- `setLastVisibleMessageIds(int account, long enterTime, long leaveTime, TLGen_User user, TLRPC.EncryptedChat encryptedChat, ArrayList<Long> visibleMessages, int visibleMessage)` -> `void`
 - `setPlaybackOrderType(int type)` -> `void`
 - `setPlaybackSpeed(boolean music, float speed)` -> `void`
 - `setPlaylist(ArrayList<MessageObject> messageObjects, MessageObject current, long mergeDialogId, PlaylistGlobalSearchParams globalSearchParams)` -> `boolean`
@@ -184,8 +189,8 @@
 - `setPlaylist(ArrayList<MessageObject> messageObjects, MessageObject current, long mergeDialogId, boolean loadMusic, PlaylistGlobalSearchParams params, long topicId)` -> `boolean`
 - `setReplyingMessage(MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem)` -> `void`
 - `setRoundPipHidden(boolean hidden)` -> `void`
+- `setSendAfterDoneTranscription(PendingTranscription t)` -> `void`
 - `setVoiceMessagesPlaylist(ArrayList<MessageObject> playlist, boolean unread)` -> `void`
-- `static shouldUseAudioRecorderV2(int account)` -> `boolean`
 - `startMediaObserver()` -> `void`
 - `startRaiseToEarSensors(ChatActivity chatActivity)` -> `void`
 - `startRecording(int currentAccount, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem replyStory, int guid, boolean manual, SendMessageChatArguments sendMessageChatArguments, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
@@ -229,7 +234,12 @@
 ## `org.telegram.messenger.MediaController$MusicListenReporter`
 - `destroy()` -> `void`
 - `getPlayerListener(ExoPlayer player)` -> `Player.Listener`
-- `setup(TLRPC.InputDocument document)` -> `void`
+- `setup(TLGen_InputDocument document)` -> `void`
+
+## `org.telegram.messenger.MediaController$PendingTranscription`
+- `apply(SendMessagesHelper.SendMessageParams params)` -> `void`
+- `set(String text, int[] timestamps)` -> `void`
+- `whenReady(Runnable r)` -> `void`
 
 ## `org.telegram.messenger.MediaController$PhotoEntry`
 - `cancelLoadLivePhoto(Runnable onLoaded)` -> `void`
@@ -277,7 +287,7 @@
 - `hashCode()` -> `int`
 
 ## `org.telegram.messenger.MediaDataController$SearchStickersResult`
-- `apply(TLRPC.TL_messages_foundStickers r)` -> `void`
+- `apply(TLGen_messages_FoundStickers_foundStickers r)` -> `void`
 
 ## `org.telegram.messenger.RichMessageLayout$RichAudioBlock`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -310,7 +320,7 @@
 - `toggle()` -> `void`
 
 ## `org.telegram.messenger.SendMessagesHelper$ImportingSticker`
-- `uploadMedia(int account, TLRPC.InputFile inputFile, Runnable onFinish)` -> `void`
+- `uploadMedia(int account, TLGen_InputFile inputFile, Runnable onFinish)` -> `void`
 
 ## `org.telegram.messenger.SendMessagesHelper$ImportingStickers`
 - `getTotalCount()` -> `long`
@@ -655,6 +665,10 @@
 - `static parseSize(String string)` -> `Size`
 - `toString()` -> `String`
 
+## `org.telegram.messenger.utils.tlutils.TLStarGiftAttributeHelper`
+- `static getRarityPermille(TLGen_StarGiftAttribute attribute)` -> `int`
+- `static ofPermille(int permille)` -> `TLGen_StarGiftAttributeRarity`
+
 ## `org.telegram.messenger.video.AudioBufferConverter`
 - `calculateRequiredOutputSize(int inputSize, int inputSampleRate, int inputChannelCount, int outputSampleRate, int outputChannelCount)` -> `int`
 - `convert(@NonNull ShortBuffer inputBuffer, int inputSampleRate, int inputChannelCount, int outputSampleRate, int outputChannelCount)` -> `ShortBuffer`
@@ -847,25 +861,8 @@
 ## `org.telegram.tgnet.TLRPC$Audio`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `Audio`
 
-## `org.telegram.tgnet.TLRPC$DisallowedGiftsSettings`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `DisallowedGiftsSettings`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$InputInvoice`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputInvoice`
-
-## `org.telegram.tgnet.TLRPC$InputStickerSet`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputStickerSet`
-
-## `org.telegram.tgnet.TLRPC$InputStickeredMedia`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputStickeredMedia`
-
 ## `org.telegram.tgnet.TLRPC$StickerSet`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StickerSet`
-
-## `org.telegram.tgnet.TLRPC$StickerSetCovered`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StickerSetCovered`
 
 ## `org.telegram.tgnet.TLRPC$TL_audioEmpty_layer45`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -884,30 +881,6 @@
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_audio_old2`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_botInlineMessageMediaInvoice`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionChangeEmojiStickerSet`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionChangeStickerSet`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channels_setEmojiStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channels_setStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_chatThemeUniqueGift`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -950,112 +923,11 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceChatInviteSubscription`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceMessage`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoicePremiumAuthCode`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoicePremiumGiftCode`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoicePremiumGiftStars`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceSlug`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGiftAuctionBid`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGiftDropOriginalDetails`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGiftPrepaidUpgrade`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGiftResale`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGiftTransfer`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStarGiftUpgrade`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputInvoiceStars`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_inputMediaInvoice`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_inputMessagesFilterGif`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputMessagesFilterRoundVoice`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputMessagesFilterVoice`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputPrivacyKeyStarGiftsAutoSave`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputPrivacyKeyVoiceMessages`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputShareThemeGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetAnimatedEmoji`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetDice`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_inputStickerSetDice_layer111`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetEmojiChannelDefaultStatuses`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetEmojiDefaultStatuses`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetEmojiDefaultTopicIcons`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetEmojiGenericAnimations`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetEmpty`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetID`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1064,54 +936,7 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetPremiumGifts`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetShortName`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetThumb`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickerSetTonGifts`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickeredMediaDocument`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStickeredMediaPhoto`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStorePaymentGiftPremium`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStorePaymentPremiumGiftCode`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputStorePaymentStarsGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_invoice`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_invoice`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_invoice_layer163`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_invoice_layer193`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionGiftCode`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1127,10 +952,6 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_messageActionGiftPremium`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_messageActionGiftPremium_layer189`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -1139,79 +960,11 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_messageActionGiftStars`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionGiftTon`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftOnchainOffer`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftPurchaseOffer`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftPurchaseOfferDeclined`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique_layer197`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique_layer202`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique_layer210`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique_layer214`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique_layer221`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGiftUnique_layer228`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift_layer192`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift_layer195`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift_layer197`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift_layer211`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift_layer217`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionStarGift_layer219`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1227,180 +980,8 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_messages_allStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_allStickersNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_archivedStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_archivedStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_clearRecentStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_faveSticker`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_favedStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_favedStickersNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_featuredStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_featuredStickersNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_foundStickerSets`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_foundStickerSetsNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_foundStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_foundStickersNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getAllStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getAttachedStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickerGroups`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getFavedStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getFeaturedEmojiStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getFeaturedStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getMaskStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getMyStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getOldFeaturedStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getRecentStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getSavedGifs`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getStickerSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_installStickerSet`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `messages_StickerSetInstallResult`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_myStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_myStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_rateTranscribedAudio`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_readFeaturedStickers`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_recentStickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_recentStickersNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_reorderStickerSets`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_saveGif`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_saveRecentSticker`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_savedGifs`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_savedGifsNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_searchEmojiStickerSets`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FoundStickerSets`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_searchStickerSets`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FoundStickerSets`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_searchStickers`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FoundStickers`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_messages_stickerSet`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_stickerSetInstallResultArchive`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_stickerSetInstallResultSuccess`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_messages_stickerSetNotModified`
@@ -1411,62 +992,8 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_messages_stickers`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_stickersNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_toggleStickerSets`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_transcribeAudio`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_transcribedAudio`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_transcribedAudio`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_uninstallStickerSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_payments_applyGiftCode`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_payments_checkGiftCode`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_payments_checkedGiftCode`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_checkedGiftCode`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_payments_exportInvoice`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_payments_exportedInvoice`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_exportedInvoice`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_payments_getPremiumGiftCodeOptions`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_payments_paymentFormStarGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_premiumGiftCodeOption`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_premiumGiftCodeOption`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1479,50 +1006,7 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_privacyKeyStarGiftsAutoSave`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_privacyKeyVoiceMessages`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_profileTabGifs`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_profileTabGifts`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_profileTabVoice`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_recentMeUrlStickerSet`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_sendMessageChooseStickerAction`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_sendMessageRecordAudioAction`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_sendMessageUploadAudioAction`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_sendMessageUploadAudioAction_old`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_shareThemeGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickerKeyword`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_stickerKeyword`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickerPack`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_stickerPack`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1530,23 +1014,7 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_stickerSetCovered`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickerSetFullCovered`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_stickerSetFullCovered_layer146`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickerSetMultiCovered`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickerSetNoCovered`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -1578,58 +1046,6 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_stickers_addStickerToSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_changeSticker`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_changeStickerPosition`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_checkShortName`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_createStickerSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_deleteStickerSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_removeStickerFromSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_renameStickerSet`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_replaceSticker`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_setStickerSetThumb`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_suggestShortName`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_stickers_suggestedShortName`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_stickers_suggestedShortName`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_storage_fileGif`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_videoSizeStickerMarkup`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -1654,43 +1070,8 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$Tl_inputChatThemeUniqueGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$messages_AllStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_AllStickers`
-
-## `org.telegram.tgnet.TLRPC$messages_FavedStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FavedStickers`
-
-## `org.telegram.tgnet.TLRPC$messages_FeaturedStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FeaturedStickers`
-
-## `org.telegram.tgnet.TLRPC$messages_FoundStickerSets`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FoundStickerSets`
-
-## `org.telegram.tgnet.TLRPC$messages_FoundStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_FoundStickers`
-
-## `org.telegram.tgnet.TLRPC$messages_RecentStickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_RecentStickers`
-
-## `org.telegram.tgnet.TLRPC$messages_SavedGifs`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_SavedGifs`
-
 ## `org.telegram.tgnet.TLRPC$messages_StickerSet`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_messages_stickerSet`
-
-## `org.telegram.tgnet.TLRPC$messages_StickerSetInstallResult`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_StickerSetInstallResult`
-
-## `org.telegram.tgnet.TLRPC$messages_Stickers`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `messages_Stickers`
-
-## `org.telegram.tgnet.tl.TL_account$Tl_getUniqueGiftChatThemes`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `ChatThemes`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_iv$pageBlockAudio`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -1700,194 +1081,11 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.tl.TL_payments$StarGiftActiveAuctions`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftActiveAuctions`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_StarGiftAuctionAcquiredGifts`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftAuctionAcquiredGifts`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_StarGiftAuctionState`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftAuctionState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_getStarGiftActiveAuctions`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftActiveAuctions`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_getStarGiftAuctionAcquiredGifts`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftAuctionAcquiredGifts`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_getStarGiftAuctionState`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftAuctionState`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_resolveStarGiftOffer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_sendStarGiftOffer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_starGiftActiveAuctions`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_payments$TL_starGiftActiveAuctionsNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$CheckCanSendGiftResult`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `CheckCanSendGiftResult`
-
-## `org.telegram.tgnet.tl.TL_stars$InputSavedStarGift`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputSavedStarGift`
-
-## `org.telegram.tgnet.tl.TL_stars$InputStarGiftAuction`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputStarGiftAuction`
-
-## `org.telegram.tgnet.tl.TL_stars$SavedStarGift`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `SavedStarGift`
-
 ## `org.telegram.tgnet.tl.TL_stars$StarGift`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGift`
 - `getDocument()` -> `TLRPC.Document`
 - `getResellAmount(AmountUtils.Currency currency)` -> `AmountUtils.Amount`
 - `getResellStars()` -> `long`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftAttribute`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftAttribute`
-- `getRarityPermille()` -> `int`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftAttributeId`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftAttributeId`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftAttributeRarity`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftAttributeRarity`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftAuctionRound`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftAuctionRound`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftAuctionState`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftAuctionState`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftCollections`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftCollections`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftOnchainSalePayload`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGiftUpgradePrice`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftUpgradePrice`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$StarGifts`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `StarGifts`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_StarGiftActiveAuctionState`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftActiveAuctionState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_StarGiftAuctionAcquiredGift`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftAuctionAcquiredGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_StarGiftAuctionUserState`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_StarGiftAuctionUserState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_inputSavedStarGiftChat`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_inputSavedStarGiftSlug`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_inputSavedStarGiftUser`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_inputStarGiftAuction`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_inputStarGiftAuctionSlug`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_getStarsGiftOptions`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_savedStarGifts`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_savedStarGifts`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainFixedSalePayload`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainOfferTx`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainOfferTxInitState`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTxInitState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainOfferTxMessage`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTxMessage`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainSalePayload`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_payments_uniqueStarGift`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_uniqueStarGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer202`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer209`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer211`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer214`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer219`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer221`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_stars$TL_savedStarGift_layer221_2`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -1895,63 +1093,6 @@
 
 ## `org.telegram.tgnet.tl.TL_stars$TL_starGift`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAttributeRarity`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAttributeRarityEpic`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAttributeRarityLegendary`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAttributeRarityRare`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAttributeRarityUncommon`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAuctionRound`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAuctionRoundExtendable`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAuctionState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAuctionStateFinished`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftAuctionStateNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftBackground`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_starGiftBackground`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftCollection`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_starGiftCollection`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftCollections`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftCollectionsNotModified`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique`
@@ -2014,6 +1155,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
+## `org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique_layer238`
+- `readParams(InputSerializedData stream, boolean exception)` -> `void`
+- `serializeToStream(OutputSerializedData stream)` -> `void`
+
 ## `org.telegram.tgnet.tl.TL_stars$TL_starGift_layer190`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2046,203 +1191,12 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.tl.TL_stars$TL_starGifts`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starGiftsNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$TL_starsGiftOption`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_starsGiftOption`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$UniqueStarGiftValueInfo`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `UniqueStarGiftValueInfo`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$acceptStarGiftOnchainOffer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$buyStarGiftOnchain`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$cancelStarGiftOnchainOffer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$cancelStarGiftOnchainSale`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$checkCanSendGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$checkCanSendGiftResultFail`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$checkCanSendGiftResultOk`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$convertStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$craftStarGift`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$createStarGiftCollection`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$declineStarGiftOnchainOffer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$deleteStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$deleteStarGiftCollection`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$depositStarGift`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `starGiftDepositPayload`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$displayStarGift`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getCraftStarGifts`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_savedStarGifts`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getResaleStarGifts`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getResaleStarGiftsMerged`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getSavedStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getSavedStarGifts`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_savedStarGifts`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getStarGiftCollections`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getStarGiftUpgradeAttributes`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `starGiftUpgradeAttributes`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getStarGiftUpgradePreview`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getStarGiftWithdrawalUrl`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getStarGifts`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getUniqueStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$getUniqueStarGiftValueInfo`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$reorderStarGiftCollections`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.tl.TL_stars$resaleStarGifts`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `resaleStarGifts`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.tl.TL_stars$saveStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$sendStarGiftOnchainOffer`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TL_payments_starGiftOnchainOfferTx`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeBackdrop`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeBackdrop_layer202`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeBackdrop_layer221`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeCounter`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `starGiftAttributeCounter`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeIdBackdrop`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeIdModel`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeIdPattern`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeModel`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeModel_layer221`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeOriginalDetails`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributeOriginalDetails_layer197`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributePattern`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftAttributePattern_layer221`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftDepositPayload`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `starGiftDepositPayload`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -2251,125 +1205,10 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.tl.TL_stars$starGiftUpgradePreview`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `starGiftUpgradePreview`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$starGiftWithdrawalUrl`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `starGiftWithdrawalUrl`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$toggleChatStarGiftNotifications`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$toggleStarGiftsPinnedToTop`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$transferStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$updateStarGiftCollection`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$updateStarGiftOnchainPrice`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `StarGiftOnchainSalePayload`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$updateStarGiftPrice`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$upgradeStarGift`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stars$withdrawStarGift`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `TLRPC.Bool`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_stories$TL_mediaAreaStarGift`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateFavedStickers`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateMoveStickerSetToTop`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateNewStickerSet`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateReadFeaturedEmojiStickers`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateReadFeaturedStickers`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateRecentStickers`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateSavedGifs`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateStarGiftAuctionState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateStarGiftAuctionUserState`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateStarGiftCraftFail`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateStickerSets`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateStickerSetsOrder`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateTranscribeAudio`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateTranscribedAudio`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateTranscribedAudioFile`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.tl.TL_wallet$WalletOnchainGiftAction`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `WalletOnchainGiftAction`
 - `equals(@Nullable Object obj)` -> `boolean`
 - `hashCode()` -> `int`
-
-## `org.telegram.tgnet.tl.TL_wallet$cardSticker`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `cardSticker`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_wallet$inputWalletCardSticker`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `inputWalletCardSticker`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_wallet$setCardStickers`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `card`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionBuy`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -2440,6 +1279,13 @@
 ## `org.telegram.ui.Cells.FeaturedStickerSetInfoCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 
+## `org.telegram.ui.Cells.Messages.ChatUniqueGiftActionCell`
+- `hasStarGiftLayout()` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.GiftCardActionLayout`
+- `hasBackdropStyle()` -> `boolean`
+- `hasButtonStars()` -> `boolean`
+
 ## `org.telegram.ui.Cells.StickerSetCell`
 - `addColorKeys(java.util.HashSet<Integer> colors)` -> `void`
 
@@ -2474,6 +1320,7 @@
 
 ## `org.telegram.ui.Components.InstantCameraViewBase$Delegate`
 - `isInScheduleMode()` -> `default boolean`
+- `isRecordLocked()` -> `default boolean`
 - `isSecretChat()` -> `default boolean`
 
 ## `org.telegram.ui.Components.Paint.Views.StickerMakerView`
@@ -2506,9 +1353,11 @@
 ## `org.telegram.ui.Components.RoundVideoPip`
 - `hasPlaybackControls()` -> `boolean`
 - `isCompleted()` -> `boolean`
+- `isMaskedByContent()` -> `boolean`
 - `isOverlayAllowed()` -> `boolean`
 - `isPlaying()` -> `boolean`
 - `isPrimaryVisible()` -> `boolean`
+- `isRoundShapeChanging()` -> `boolean`
 - `isSecure()` -> `boolean`
 
 ## `org.telegram.ui.Components.StickerMasksAlert`
@@ -2571,7 +1420,10 @@
 ## `org.telegram.ui.Components.VideoPlayerCaptions`
 - `isActive()` -> `boolean`
 - `isAvailable()` -> `boolean`
+- `static isChatAutoplayWanted()` -> `boolean`
+- `static isKept(MessageObject message, long document)` -> `boolean`
 - `static isWanted()` -> `boolean`
+- `static markAutoplayShown(int account, MessageObject message)` -> `void`
 
 ## `org.telegram.ui.Components.VideoPlayerSeekBar`
 - `isDragging()` -> `boolean`
@@ -2624,9 +1476,6 @@
 ## `org.telegram.ui.Dictation.DictationAudio`
 - `isStopped()` -> `boolean`
 
-## `org.telegram.ui.FeaturedStickersActivity`
-- `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-
 ## `org.telegram.ui.Gifts.ActiveAuctionsSheet`
 - `onActiveAuctionsUpdate(List<GiftAuctionController.Auction> auctions)` -> `void`
 
@@ -2639,11 +1488,32 @@
 ## `org.telegram.ui.Gifts.AuctionWearingSheet`
 - `onUpdate(GiftAuctionController.Auction auction)` -> `void`
 
+## `org.telegram.ui.Gifts.GiftMarketHeader`
+- `isSearchFocused()` -> `boolean`
+
+## `org.telegram.ui.Gifts.GiftMarketHeader$ChipMenuHost`
+- `hasButtonGlass()` -> `boolean`
+- `hasMenuGlassStroke()` -> `boolean`
+- `isMenuCentered()` -> `boolean`
+- `isMenuContentFadeByShape()` -> `boolean`
+
 ## `org.telegram.ui.Gifts.GiftMarketMorphMenu`
 - `addCheck(CharSequence text, boolean checked, Runnable action)` -> `GiftMarketMorphMenu`
 - `addGap()` -> `GiftMarketMorphMenu`
 - `addItems(ItemOptions o)` -> `GiftMarketMorphMenu`
 - `addRow(View row, int heightDp, Runnable action)` -> `GiftMarketMorphMenu`
+
+## `org.telegram.ui.Gifts.GiftMarketSearchSuggest$FlowLayout`
+- `addChip(View v, int index, boolean animated)` -> `void`
+- `removeChip(View v, boolean animated)` -> `void`
+
+## `org.telegram.ui.Gifts.GiftMarketSearchSuggest$History`
+- `addRecent(String query)` -> `void`
+- `removeCollection(long giftId)` -> `void`
+- `removeRecent(String query)` -> `void`
+
+## `org.telegram.ui.Gifts.GiftMarketSearchSuggest$Panel`
+- `hasContent()` -> `boolean`
 
 ## `org.telegram.ui.Gifts.GiftMessageBottomSheet`
 - `canDismissWithSwipe()` -> `boolean`
@@ -2658,14 +1528,14 @@
 ## `org.telegram.ui.Gifts.OnchainGiftOffers`
 - `static canOffer(int currentAccount, TL_stars.TL_starGiftUnique gift, boolean inMyWallet)` -> `boolean`
 - `static canOfferOffchain(TL_stars.TL_starGiftUnique gift)` -> `boolean`
-- `static canWithdraw(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
-- `static hasAction(int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static canWithdraw(TLGen_MessageAction_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static hasAction(int currentAccount, TLGen_MessageAction_messageActionStarGiftOnchainOffer action)` -> `boolean`
 - `static isAcceptSent(int currentAccount, long offerId)` -> `boolean`
 - `static isBusy(int currentAccount, long offerId)` -> `boolean`
-- `static isPending(int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static isPending(int currentAccount, TLGen_MessageAction_messageActionStarGiftOnchainOffer action)` -> `boolean`
 - `static isResolution(TLRPC.Message message)` -> `boolean`
 - `static isSent(int currentAccount, long offerId)` -> `boolean`
-- `static isSold(TLRPC.TL_messageActionStarGiftOnchainOffer action)` -> `boolean`
+- `static isSold(TLGen_MessageAction_messageActionStarGiftOnchainOffer action)` -> `boolean`
 - `static send(Context context, int currentAccount, TL_stars.TL_starGiftUnique gift, long ownerDialogId, long amount, int duration, long randomId, Theme.ResourcesProvider resourcesProvider, Utilities.Callback<Boolean> setLoading, BulletinFactory bulletins, Runnable onSent, Runnable onBroadcast)` -> `void`
 
 ## `org.telegram.ui.Gifts.OnchainGiftSale`
@@ -2694,14 +1564,9 @@
 - `canFilterStars()` -> `boolean`
 - `canFilterTon()` -> `boolean`
 - `cancel()` -> `void`
-- `hasListingFilters()` -> `boolean`
 - `hasSeveralCollections()` -> `boolean`
-- `hasSourceOffByDefault()` -> `boolean`
-- `isFragmentPicked()` -> `boolean`
 - `isMerged()` -> `boolean`
 - `isStarsOnly()` -> `boolean`
-- `isStarsPicked()` -> `boolean`
-- `isTonPicked()` -> `boolean`
 - `load()` -> `void`
 - `load(boolean force)` -> `void`
 - `removeGift(TL_stars.TL_starGiftUnique gift)` -> `void`
@@ -2725,7 +1590,7 @@
 - `static isPlayingMessageInPip(MessageObject object)` -> `boolean`
 - `static isShowingImage(MessageObject object)` -> `boolean`
 - `static isShowingImage(TLRPC.FileLocation object)` -> `boolean`
-- `static isShowingImage(TLRPC.BotInlineResult object)` -> `boolean`
+- `static isShowingImage(TLGen_BotInlineResult object)` -> `boolean`
 - `static isShowingImage(String object)` -> `boolean`
 - `isVisible()` -> `boolean`
 - `isVisibleOrAnimating()` -> `boolean`
@@ -2778,9 +1643,16 @@
 ## `org.telegram.ui.SecretMediaViewer$VideoPlayerControlFrameLayout`
 - `requestLayout()` -> `void`
 
+## `org.telegram.ui.Stars.ProfileGiftOrbit`
+- `cancelTouch()` -> `void`
+- `hasTouch()` -> `boolean`
+- `isMoving()` -> `boolean`
+- `isSpinning()` -> `boolean`
+
 ## `org.telegram.ui.Stars.StarGiftSheet`
 - `static addAddressRow(org.telegram.ui.Components.TableView tableView, CharSequence title, String address, Theme.ResourcesProvider resourcesProvider)` -> `android.widget.TableRow`
-- `static addAttributeRow(TableView tableView, TL_stars.StarGiftAttribute attr)` -> `void`
+- `static addAddressRow(org.telegram.ui.Components.TableView tableView, CharSequence title, String address, float textSizeDp, float lineSpacingDp, Theme.ResourcesProvider resourcesProvider)` -> `android.widget.TableRow`
+- `static addAttributeRow(TableView tableView, TLGen_StarGiftAttribute attr)` -> `void`
 - `static addressBlocks(String address, Theme.ResourcesProvider resourcesProvider)` -> `CharSequence`
 - `canCraft()` -> `boolean`
 - `canDismissWithSwipe()` -> `boolean`
@@ -2822,14 +1694,14 @@
 - `setOnMessageClickListener(Runnable onMessageClick)` -> `void`
 
 ## `org.telegram.ui.Stars.StarsController$GiftsCollections`
-- `addGift(int id, TL_stars.SavedStarGift gift, boolean insert)` -> `void`
-- `addGifts(int id, ArrayList<TL_stars.SavedStarGift> gifts, boolean insert)` -> `void`
+- `addGift(int id, TLGen_SavedStarGift gift, boolean insert)` -> `void`
+- `addGifts(int id, ArrayList<TLGen_SavedStarGift> gifts, boolean insert)` -> `void`
 - `isMine()` -> `boolean`
 - `load()` -> `void`
 - `removeCollection(int id)` -> `void`
-- `removeGift(int id, final TL_stars.SavedStarGift gift)` -> `void`
-- `removeGiftLocally(TL_stars.SavedStarGift gift)` -> `void`
-- `removeGifts(int id, final ArrayList<TL_stars.SavedStarGift> gifts)` -> `void`
+- `removeGift(int id, final TLGen_SavedStarGift gift)` -> `void`
+- `removeGiftLocally(TLGen_SavedStarGift gift)` -> `void`
+- `removeGifts(int id, final ArrayList<TLGen_SavedStarGift> gifts)` -> `void`
 - `sendOrder()` -> `void`
 
 ## `org.telegram.ui.Stars.StarsController$GiftsList`
@@ -2842,12 +1714,12 @@
 - `isInclude_unique()` -> `boolean`
 - `isInclude_unlimited()` -> `boolean`
 - `isInclude_upgradable()` -> `boolean`
-- `isOrderChanged(ArrayList<TL_stars.SavedStarGift> snapshot)` -> `boolean`
+- `isOrderChanged(ArrayList<TLGen_SavedStarGift> snapshot)` -> `boolean`
 - `load()` -> `void`
 - `processCrafting(ArrayList<TL_stars.StarGift> giftsToRemove, TL_stars.StarGift giftToAdd)` -> `void`
-- `removeGiftLocally(TL_stars.SavedStarGift gift)` -> `boolean`
+- `removeGiftLocally(TLGen_SavedStarGift gift)` -> `boolean`
 - `sendPinnedOrder()` -> `void`
-- `sendReorder(ArrayList<TL_stars.SavedStarGift> snapshot)` -> `void`
+- `sendReorder(ArrayList<TLGen_SavedStarGift> snapshot)` -> `void`
 
 ## `org.telegram.ui.StickersActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
@@ -2875,16 +1747,26 @@
 ## `org.telegram.ui.Stories.recorder.GallerySheet`
 - `canDismissWithSwipe()` -> `boolean`
 
+## `org.telegram.ui.Stories.recorder.StoryCaptions$AudioDecoder`
+- `hasAudio()` -> `boolean`
+- `read(float[] out, int off, int len)` -> `int`
+
+## `org.telegram.ui.Stories.recorder.StoryCaptions$ChunkAudioStream`
+- `read(float[] out, int off, int len)` -> `int`
+
 ## `org.telegram.ui.VoiceLive.VoiceFieldOverlay$Delegate`
+- `canSaveText()` -> `default boolean`
 - `hasEnhance()` -> `default boolean`
 - `hasLanguagePill()` -> `default boolean`
 - `isCovered()` -> `default boolean`
 - `isIconPlus()` -> `default boolean`
+- `isSaveText()` -> `default boolean`
 
 ## `org.telegram.ui.VoiceLive.VoiceLive`
 - `static isAvailable(long dialogId)` -> `boolean`
 - `static isEnabled()` -> `boolean`
 - `static isFieldMode()` -> `boolean`
+- `static isSaveText()` -> `boolean`
 
 ## `org.telegram.ui.VoiceLive.VoiceLiveController`
 - `isFieldActive()` -> `boolean`
@@ -2892,6 +1774,7 @@
 - `isReview()` -> `boolean`
 
 ## `org.telegram.ui.VoiceLive.VoiceLiveController$Host`
+- `canSaveTranscription()` -> `default boolean`
 - `isChatCovered()` -> `default boolean`
 - `isVoicePaused()` -> `default boolean`
 
@@ -2899,7 +1782,7 @@
 - `process(ByteBuffer buf, int len, int sampleRate)` -> `int`
 
 ## `org.telegram.ui.Wallet.WalletGiftPalette`
-- `static putBackdrop(float[] style, int side, TL_stars.starGiftAttributeBackdrop backdrop)` -> `void`
+- `static putBackdrop(float[] style, int side, TLGen_StarGiftAttribute_starGiftAttributeBackdrop backdrop)` -> `void`
 
 ## `org.telegram.ui.iv.RichAudioCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -3045,7 +1928,9 @@
 - `getPriority()` -> `default int`
 - `getSystemActions(@NonNull java.util.List<PipAction> out, int maxActions)` -> `default void`
 - `hasPlaybackControls()` -> `default boolean`
+- `isMaskedByContent()` -> `default boolean`
 - `isOverlayAllowed()` -> `default boolean`
+- `isRoundShapeChanging()` -> `default boolean`
 - `isSecure()` -> `default boolean`
 - `onSystemAction(int actionId)` -> `default void`
 - `onSystemEnter(@NonNull View systemView)` -> `default void`
@@ -3152,6 +2037,7 @@
 - `pauseRecording()` -> `boolean`
 - `playPreview()` -> `boolean`
 - `release()` -> `void`
+- `restorePreview(@NonNull File file, long durationMs)` -> `boolean`
 - `resumeRecording()` -> `boolean`
 - `seekPreview(long positionMs)` -> `boolean`
 - `setPreviewVolume(float volume)` -> `boolean`
@@ -3195,12 +2081,30 @@
 - `isPreviewPlaying()` -> `boolean`
 
 ## `org.telegram.utils.recorder.round.RoundVideoCameraController`
+- `armFlip()` -> `void`
+- `isDualActive()` -> `boolean`
+- `isDualRecordable()` -> `boolean`
+- `isDualRuledOut()` -> `boolean`
+- `static isDualRuledOutByDevice(@NonNull Context context)` -> `boolean`
+- `isPipCutShown()` -> `boolean`
+- `isShapeTurning()` -> `boolean`
 - `release()` -> `void`
 - `setCameraFacing(@NonNull RoundVideoSession.CameraFacing facing)` -> `boolean`
+- `setDisplay(@NonNull RoundVideoDisplayState state, @NonNull RoundVideoDisplayLog log)` -> `void`
+- `setDualPip(boolean on, float cx, float cy, float radius, float alpha, float swap)` -> `void`
+- `setDualSwapTimeline(float from, float to, long startUptimeMs)` -> `void`
+- `setPreviewShapeByView(boolean byView)` -> `void`
+- `setShapeRadii(float[] radii)` -> `void`
+- `setStandbyTorchEnabled(boolean enabled)` -> `boolean`
 - `setTorchEnabled(boolean enabled)` -> `boolean`
+- `setWindowFrameCost(long costNs)` -> `void`
 - `setZoom(float progress)` -> `boolean`
 - `startSegment(@NonNull RoundVideoMp4Writer writer, long timelineOffsetUs, @NonNull RoundVideoSession.CameraFacing facing)` -> `void`
 - `stopSegment()` -> `boolean`
+
+## `org.telegram.utils.recorder.round.RoundVideoCameraController$Callback`
+- `onKeyframe(long timelineUs, @NonNull Bitmap bitmap)` -> `default void`
+- `onLivePreviewFirstFrame()` -> `default void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoCameraController$OpenRequest`
 - `onClosed(@NonNull CameraDevice device)` -> `void`
@@ -3208,6 +2112,9 @@
 - `onError(@NonNull CameraDevice device, int error)` -> `void`
 - `onOpened(@NonNull CameraDevice device)` -> `void`
 - `settle()` -> `void`
+
+## `org.telegram.utils.recorder.round.RoundVideoPipRenderer`
+- `release()` -> `void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoSession$CameraCapabilities`
 - `getMaximumZoomRatio()` -> `float`

@@ -1,12 +1,12 @@
 # function / login (72 методов)
 
 ## `org.telegram.messenger.AuthTokensHelper`
-- `static addLogOutToken(TLRPC.TL_auth_loggedOut response)` -> `void`
+- `static addLogOutToken(TLGen_auth_LoggedOut response)` -> `void`
 - `static clearLogInTokens()` -> `void`
-- `static getSavedLogInTokens()` -> `ArrayList<TLRPC.TL_auth_authorization>`
-- `static getSavedLogOutTokens()` -> `ArrayList<TLRPC.TL_auth_loggedOut>`
-- `static saveLogInToken(TLRPC.TL_auth_authorization token)` -> `void`
-- `static saveLogOutTokens(ArrayList<TLRPC.TL_auth_loggedOut> tokens)` -> `void`
+- `static getSavedLogInTokens()` -> `ArrayList<TLGen_auth_Authorization_authorization>`
+- `static getSavedLogOutTokens()` -> `ArrayList<TLGen_auth_LoggedOut>`
+- `static saveLogInToken(TLGen_auth_Authorization_authorization token)` -> `void`
+- `static saveLogOutTokens(ArrayList<TLGen_auth_LoggedOut> tokens)` -> `void`
 
 ## `org.telegram.messenger.AuthenticatorService`
 - `getAuthenticator()` -> `Authenticator`
@@ -39,8 +39,8 @@
 - `cleanup()` -> `void`
 - `confirm(ArrayList<UnconfirmedAuth> list, Utilities.Callback<ArrayList<UnconfirmedAuth>> whenDone)` -> `void`
 - `deny(ArrayList<UnconfirmedAuth> list, Utilities.Callback<ArrayList<UnconfirmedAuth>> whenDone)` -> `void`
-- `processUpdate(TL_update.TL_updateNewAuthorization update)` -> `void`
-- `processUpdate(TL_update.TL_updateNewBotConnection update)` -> `void`
+- `processUpdate(TLGen_Update_updateNewAuthorization update)` -> `void`
+- `processUpdate(TLGen_Update_updateNewBotConnection update)` -> `void`
 - `putDebug()` -> `void`
 - `readCache()` -> `void`
 - `saveCache()` -> `void`
@@ -68,7 +68,7 @@
 - `processDone(boolean fingerprint)` -> `void`
 
 ## `org.telegram.ui.LoginActivity`
-- `cancelAccountDeletion(String phone, Bundle params, TLRPC.TL_auth_sentCode sentCode)` -> `LoginActivity`
+- `cancelAccountDeletion(String phone, Bundle params, TLGen_auth_SentCode_sentCode sentCode)` -> `LoginActivity`
 - `static loadCurrentState(boolean newAccount, int currentAccount)` -> `Bundle`
 - `saveSelfArgs(Bundle outState)` -> `void`
 

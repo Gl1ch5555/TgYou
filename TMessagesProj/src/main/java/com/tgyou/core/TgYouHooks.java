@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 import android.util.SparseArray;
 
 import org.telegram.messenger.MessageObject;
@@ -81,7 +83,7 @@ public final class TgYouHooks {
 
     /** Adds plugin entries to the sub menu {@code item} of a chat ({@link ItemMenu#CHAT}) or profile. */
     public static void extendItemMenu(String type, BaseFragment fragment, org.telegram.ui.ActionBar.ActionBarMenuItem item,
-                                      long dialogId, TLRPC.User user, TLRPC.Chat chat) {
+                                      long dialogId, TLGen_User user, TLGen_Chat chat) {
         PluginHost host = PluginHost.get();
         if (host == null || item == null) {
             return;
@@ -131,7 +133,7 @@ public final class TgYouHooks {
     }
 
     /** @return true when a plugin dropped the incoming updates */
-    public static boolean interceptUpdates(TLRPC.Updates updates) {
+    public static boolean interceptUpdates(TLGen_Updates updates) {
         PluginHost host = PluginHost.get();
         return host != null && updates != null && host.dispatch(Hooks.UPDATES, updates, false);
     }
@@ -177,9 +179,9 @@ public final class TgYouHooks {
         return host != null && host.dispatch(Hooks.KEEP_TTL_MEDIA, null, false);
     }
 
-    public static boolean keepKicked(TLRPC.Chat chat) {
+    public static boolean keepKicked(TLGen_Chat chat) {
         PluginHost host = PluginHost.get();
-        return host != null && chat != null && (chat.kicked || chat instanceof TLRPC.TL_channelForbidden || chat instanceof TLRPC.TL_chatForbidden)
+        return host != null && chat != null && (chat.kicked || chat instanceof TLGen_Chat_channelForbidden || chat instanceof TLGen_Chat_chatForbidden)
                 && host.dispatch(Hooks.KEEP_KICKED_CHAT, chat, false);
     }
 
@@ -258,12 +260,12 @@ public final class TgYouHooks {
         return TgYouTweaks.fullNumber(number, rounded);
     }
 
-    public static void userStatusUpdated(long userId, TLRPC.UserStatus status) {
+    public static void userStatusUpdated(long userId, TLGen_UserStatus status) {
         TgYouTweaks.userStatusUpdated(userId, status);
     }
 
     /** @return a replacement for the stock last-seen line, or null */
-    public static String userStatus(int account, TLRPC.User user, boolean[] isOnline) {
+    public static String userStatus(int account, TLGen_User user, boolean[] isOnline) {
         return TgYouTweaks.userStatus(account, user, isOnline);
     }
 
@@ -313,7 +315,7 @@ public final class TgYouHooks {
 
     // ---- список чатов -------------------------------------------------------------------
 
-    public static ArrayList<TLRPC.Dialog> dialogList(ArrayList<TLRPC.Dialog> dialogs, int folderId) {
+    public static ArrayList<TLGen_Dialog> dialogList(ArrayList<TLGen_Dialog> dialogs, int folderId) {
         return TgYouListTweaks.dialogList(dialogs, folderId);
     }
 

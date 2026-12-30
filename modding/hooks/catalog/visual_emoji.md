@@ -1,4 +1,4 @@
-# visual / emoji (1489 методов)
+# visual / emoji (1474 методов)
 
 ## `org.telegram.messenger.CompoundEmoji`
 - `static setPlaceholderColor(int color)` -> `void`
@@ -48,7 +48,7 @@
 - `translateY2(float y)` -> `void`
 
 ## `org.telegram.ui.Cells.AvailableReactionCell`
-- `bind(TLRPC.TL_availableReaction react, boolean checked, int currentAccount)` -> `void`
+- `bind(TLGen_AvailableReaction react, boolean checked, int currentAccount)` -> `void`
 - `isChecked()` -> `boolean`
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
@@ -93,7 +93,7 @@
 - `isSupportEdgeToEdge()` -> `boolean`
 - `onFragmentCreate()` -> `boolean`
 - `onFragmentDestroy()` -> `void`
-- `setInfo(TLRPC.ChatFull info)` -> `void`
+- `setInfo(TLGen_ChatFull info)` -> `void`
 - `useSimpleActionBar()` -> `boolean`
 
 ## `org.telegram.ui.Components.AnimatedArrowDrawable`
@@ -126,10 +126,9 @@
 - `clear()` -> `void`
 - `draw(@NonNull Canvas canvas)` -> `void`
 - `draw(Canvas canvas, Rect drawableBounds, float alpha)` -> `void`
-- `draw(Canvas canvas, ImageReceiver.BackgroundThreadDrawHolder backgroundThreadDrawHolder, boolean canTranslate)` -> `void`
 - `static dropGlobalEmojiCache()` -> `void`
 - `static findDocument(int account, long documentId)` -> `TLRPC.Document`
-- `static findStickerSet(int account, long documentId)` -> `TLRPC.InputStickerSet`
+- `static findStickerSet(int account, long documentId)` -> `TLGen_InputStickerSet`
 - `getAlpha()` -> `int`
 - `static getCacheTypeForEnterView()` -> `int`
 - `getColorFilter()` -> `ColorFilter`
@@ -161,7 +160,7 @@
 - `static updatePlaceholderPaintColor()` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedEmojiDrawable$EmojiDocumentFetcher`
-- `findStickerSet(long documentId)` -> `TLRPC.InputStickerSet`
+- `findStickerSet(long documentId)` -> `TLGen_InputStickerSet`
 - `setUiDbCallback(Runnable uiDbCallback)` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedEmojiDrawable$SwapAnimatedEmojiDrawable`
@@ -245,8 +244,6 @@
 - `draw(Canvas canvas, long time, float boundTop, float boundBottom, float alpha, ColorFilter colorFilter)` -> `void`
 - `invalidate()` -> `void`
 - `outOfBounds(float boundTop, float boundBottom)` -> `boolean`
-- `prepareForBackgroundDraw(long updateTime, int threadIndex)` -> `void`
-- `releaseDrawInBackground(int threadIndex)` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedEmojiSpan$EmojiGroupedSpans`
 - `clearPositions()` -> `void`
@@ -255,8 +252,9 @@
 - `replaceLayout(Layout newText, Layout oldText)` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedEmojiSpan$SpansChunk`
+- `add(AnimatedEmojiHolder holder)` -> `void`
 - `draw(Canvas canvas, List<SpoilerEffect> spoilers, long time, float boundTop, float boundBottom, float drawingYOffset, float alpha, ColorFilter colorFilter)` -> `void`
-- `release()` -> `void`
+- `remove(AnimatedEmojiHolder holder)` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedEmojiSpan$TextViewEmojis`
 - `onAttachedToWindow()` -> `void`
@@ -268,7 +266,7 @@
 - `setText(CharSequence text, TextView.BufferType type)` -> `void`
 
 ## `org.telegram.ui.Components.AnimatedFileBuffer`
-- `getShader(int index)` -> `BitmapShader`
+- `getShader()` -> `BitmapShader`
 - `static of(int width, int height)` -> `AnimatedFileBuffer`
 - `static of(Bitmap bitmap)` -> `AnimatedFileBuffer`
 - `recycle()` -> `void`
@@ -276,8 +274,7 @@
 ## `org.telegram.ui.Components.AnimatedFileDrawable`
 - `decoderFailed()` -> `boolean`
 - `draw(Canvas canvas)` -> `void`
-- `drawInBackground(Canvas canvas, float x, float y, float w, float h, int alpha, ColorFilter colorFilter, int threadIndex)` -> `void`
-- `drawInternal(Canvas canvas, boolean drawInBackground, long currentTime, int threadIndex)` -> `void`
+- `drawInternal(Canvas canvas, long currentTime)` -> `void`
 - `estimateSizeInCache()` -> `int`
 - `finalize()` -> `void`
 - `getAnimatedBitmap()` -> `Bitmap`
@@ -290,6 +287,7 @@
 - `getFps()` -> `int`
 - `getFrameAtTime(long ms)` -> `Bitmap`
 - `getFrameAtTime(long ms, boolean precise)` -> `Bitmap`
+- `getFramePainter()` -> `FramePainter`
 - `getIntrinsicHeight()` -> `int`
 - `getIntrinsicWidth()` -> `int`
 - `getLastFrameTimestamp()` -> `long`
@@ -300,6 +298,7 @@
 - `getOpacity()` -> `int`
 - `getOrientation()` -> `int`
 - `getProgressMs()` -> `int`
+- `getRenderingTimeMs()` -> `int`
 - `getStartTime()` -> `long`
 - `invalidateInternal()` -> `void`
 - `isLoadingStream()` -> `boolean`
@@ -317,6 +316,7 @@
 - `seekToSync(long ms)` -> `void`
 - `setActualDrawRect(float x, float y, float width, float height)` -> `void`
 - `setAllowDecodeSingleFrame(boolean value)` -> `void`
+- `setFramePainter(FramePainter painter)` -> `void`
 - `setInvalidateParentViewWithSecond(boolean value)` -> `void`
 - `setIsWebmSticker(boolean b)` -> `void`
 - `setLimitFps(boolean limitFps)` -> `void`
@@ -696,12 +696,8 @@
 - `setPreviewEmoji(TLRPC.Document document)` -> `void`
 - `updateEmojiDrawables()` -> `void`
 
-## `org.telegram.ui.Components.EmojiPacksAlert$ContentView$DrawingInBackgroundLine`
-- `draw(Canvas canvas, long time, int w, int h, float alpha)` -> `void`
-- `drawInBackground(Canvas canvas)` -> `void`
-- `drawInUiThread(Canvas canvas, float alpha)` -> `void`
-- `onFrameReady()` -> `void`
-- `prepareDraw(long time)` -> `void`
+## `org.telegram.ui.Components.EmojiPacksAlert$ContentView$EmojiLine`
+- `draw(Canvas canvas, long time, float alpha)` -> `void`
 
 ## `org.telegram.ui.Components.EmojiPacksAlert$EmojiImageView`
 - `getDocument()` -> `TLRPC.Document`
@@ -716,7 +712,7 @@
 ## `org.telegram.ui.Components.EmojiPacksAlert$EmojiPacksLoader`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `findEmoticon(long documentId)` -> `String`
-- `findEmoticon(TLRPC.InputStickerSet inputStickerSet, long documentId)` -> `String`
+- `findEmoticon(TLGen_InputStickerSet inputStickerSet, long documentId)` -> `String`
 - `findEmoticon(TLRPC.TL_messages_stickerSet stickerSet, long documentId)` -> `String`
 - `getItemsCount()` -> `int`
 - `getTitle(int index)` -> `String`
@@ -825,7 +821,7 @@
 - `setAllow(boolean allowEmoji, boolean allowStickers, boolean allowGifs, boolean animated)` -> `void`
 - `setBlurredBackgroundDrawableFactory(BlurredBackgroundDrawableViewFactory factory)` -> `void`
 - `setBottomInset(int bottomInset)` -> `void`
-- `setChatInfo(TLRPC.ChatFull chatInfo)` -> `void`
+- `setChatInfo(TLGen_ChatFull chatInfo)` -> `void`
 - `setDelegate(EmojiViewDelegate emojiViewDelegate)` -> `void`
 - `setDisableStickerEditor()` -> `void`
 - `setDragListener(DragListener listener)` -> `void`
@@ -871,22 +867,13 @@
 - `clearTouchesFor(View view)` -> `void`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
+- `drawAnimatedEmoji(Canvas canvas, ImageViewEmoji imageView, AnimatedEmojiDrawable drawable)` -> `void`
 - `drawDashedOutlines(Canvas canvas)` -> `void`
-- `onAttachedToWindow()` -> `void`
-- `onDetachedFromWindow()` -> `void`
 - `onInterceptTouchEvent(MotionEvent event)` -> `boolean`
 - `onLayout(boolean changed, int l, int t, int r, int b)` -> `void`
 - `onMeasure(int widthSpec, int heightSpec)` -> `void`
 - `onScrollStateChanged(int state)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `updateEmojiDrawables()` -> `void`
-
-## `org.telegram.ui.Components.EmojiView$EmojiGridView$DrawingInBackgroundLine`
-- `draw(Canvas canvas, long time, int w, int h, float alpha)` -> `void`
-- `drawInBackground(Canvas canvas)` -> `void`
-- `drawInUiThread(Canvas canvas, float alpha)` -> `void`
-- `onFrameReady()` -> `void`
-- `prepareDraw(long time)` -> `void`
 
 ## `org.telegram.ui.Components.EmojiView$EmojiPackButton`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -938,10 +925,10 @@
 - `onGifSelected(View view, Object gif, String query, Object parent, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `default void`
 - `onGifSelectedForAddCaption(View view, Object gif, String query, Object parent, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `default void`
 - `onSearchOpenClose(int type)` -> `default void`
-- `onShowStickerSet(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean edit)` -> `default void`
+- `onShowStickerSet(TLRPC.StickerSet stickerSet, TLGen_InputStickerSet inputStickerSet, boolean edit)` -> `default void`
 - `onStickerSelected(View view, TLRPC.Document sticker, String query, Object parent, MessageObject.SendAnimationData sendAnimationData, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `default void`
-- `onStickerSetAdd(TLRPC.StickerSetCovered stickerSet)` -> `default void`
-- `onStickerSetRemove(TLRPC.StickerSetCovered stickerSet)` -> `default void`
+- `onStickerSetAdd(TLGen_StickerSetCovered stickerSet)` -> `default void`
+- `onStickerSetRemove(TLGen_StickerSetCovered stickerSet)` -> `default void`
 - `onStickersGroupClick(long chatId)` -> `default void`
 - `onStickersSettingsClick()` -> `default void`
 - `onTabOpened(int type)` -> `default void`
@@ -949,12 +936,14 @@
 
 ## `org.telegram.ui.Components.EmojiView$ImageViewEmoji`
 - `getSpan()` -> `AnimatedEmojiSpan`
+- `onAttachedToWindow()` -> `void`
+- `onDetachedFromWindow()` -> `void`
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setImageDrawable(Drawable drawable, boolean recent)` -> `void`
 - `setPressed(boolean pressed)` -> `void`
-- `setSpan(AnimatedEmojiSpan span)` -> `void`
+- `setSpan(AnimatedEmojiSpan span, int cacheType)` -> `void`
 
 ## `org.telegram.ui.Components.EmojiView$SearchField`
 - `hideKeyboard()` -> `void`
@@ -1027,7 +1016,7 @@
 - `onAttachToWindow(View parentView, int i)` -> `void`
 - `onDetachFromWindow()` -> `void`
 - `select()` -> `void`
-- `set(TLRPC.TL_availableReaction reaction)` -> `void`
+- `set(TLGen_AvailableReaction reaction)` -> `void`
 
 ## `org.telegram.ui.Components.ReactionTabHolderView`
 - `addColorKeys(java.util.HashSet<Integer> colors)` -> `void`
@@ -1192,7 +1181,6 @@
 - `getDrawServiceShaderBackground()` -> `float`
 - `getImageReceiver()` -> `ImageReceiver`
 - `isOutOwner()` -> `boolean`
-- `removeImageReceiver()` -> `void`
 - `startAnimation()` -> `void`
 - `stopAnimation()` -> `void`
 - `supportsImageReceiverCache()` -> `boolean`
@@ -1210,10 +1198,10 @@
 - `equals(Object o)` -> `boolean`
 - `flatten()` -> `VisibleReaction`
 - `static fromCustomEmoji(Long documentId)` -> `VisibleReaction`
-- `static fromEmojicon(TLRPC.TL_availableReaction reaction)` -> `VisibleReaction`
+- `static fromEmojicon(TLGen_AvailableReaction reaction)` -> `VisibleReaction`
 - `static fromEmojicon(String reaction)` -> `VisibleReaction`
 - `static fromTL(TLRPC.Reaction reaction)` -> `VisibleReaction`
-- `static fromTL(TLRPC.TL_availableEffect effect)` -> `VisibleReaction`
+- `static fromTL(TLGen_AvailableEffect effect)` -> `VisibleReaction`
 - `toCharSequence(Paint.FontMetricsInt fontMetrics, int cacheType)` -> `CharSequence`
 - `toCharSequence(Paint.FontMetricsInt fontMetrics)` -> `CharSequence`
 - `toCharSequence(int textSizeDp)` -> `CharSequence`
@@ -1221,14 +1209,14 @@
 - `toTLReaction()` -> `TLRPC.Reaction`
 
 ## `org.telegram.ui.Components.Reactions.ReactionsUtils`
-- `static applyForStoryViews(TLRPC.Reaction oldReaction, TLRPC.Reaction newReaction, TL_stories.StoryViews views)` -> `void`
+- `static applyForStoryViews(TLRPC.Reaction oldReaction, TLRPC.Reaction newReaction, TLGen_StoryViews views)` -> `void`
 - `static compare(TLRPC.Reaction reaction, ReactionsLayoutInBubble.VisibleReaction visibleReaction)` -> `boolean`
 - `static compare(TLRPC.Reaction reaction, TLRPC.Reaction reaction2)` -> `boolean`
 - `static createAnimatedEmojiSpan(TLRPC.Document document, Long documentId, Paint.FontMetricsInt fontMetricsInt)` -> `AnimatedEmojiSpan`
 - `static createSpannableText(AnimatedEmojiSpan span, String key)` -> `SpannableString`
 - `static reactionToCharSequence(TLRPC.Reaction reaction)` -> `CharSequence`
-- `static showLimitReachedDialogForReactions(long dialogId, int lvl, TL_stories.TL_premium_boostsStatus boostsStatus)` -> `void`
-- `static startPreloadReactions(TLRPC.Chat currentChat, TLRPC.ChatFull chatFull)` -> `List<AnimatedEmojiDrawable>`
+- `static showLimitReachedDialogForReactions(long dialogId, int lvl, TLGen_premium_BoostsStatus boostsStatus)` -> `void`
+- `static startPreloadReactions(TLGen_Chat currentChat, TLGen_ChatFull chatFull)` -> `List<AnimatedEmojiDrawable>`
 - `static stopPreloadReactions(List<AnimatedEmojiDrawable> list)` -> `void`
 - `static toTLReaction(ReactionsLayoutInBubble.VisibleReaction visibleReaction)` -> `TLRPC.Reaction`
 
@@ -1282,7 +1270,7 @@
 - `setFlippedVertically(boolean flippedVertically)` -> `void`
 - `setFragment(BaseFragment lastFragment)` -> `void`
 - `setHint(CharSequence storyReactionsHint)` -> `void`
-- `setMessage(MessageObject message, TLRPC.ChatFull chatFull, boolean animated)` -> `void`
+- `setMessage(MessageObject message, TLGen_ChatFull chatFull, boolean animated)` -> `void`
 - `setMiniBubblesOffset(float miniBubblesOffset)` -> `void`
 - `setMirrorX(boolean mirrorX)` -> `void`
 - `setOnSwitchedToLoopView(Runnable onSwitchedToLoopView)` -> `void`
@@ -1600,13 +1588,8 @@
 - `onDetachedFromWindow()` -> `void`
 - `setAlpha(float alpha)` -> `void`
 
-## `org.telegram.ui.SelectAnimatedEmojiDialog$EmojiListView$DrawingInBackgroundLine`
-- `draw(Canvas canvas, long time, int w, int h, float alpha)` -> `void`
-- `drawBitmap(Canvas canvas, Bitmap bitmap, Paint paint)` -> `void`
-- `drawInBackground(Canvas canvas)` -> `void`
-- `drawInUiThread(Canvas canvas, float alpha)` -> `void`
-- `onFrameReady()` -> `void`
-- `prepareDraw(long time)` -> `void`
+## `org.telegram.ui.SelectAnimatedEmojiDialog$EmojiListView$EmojiRowDrawer`
+- `draw(Canvas canvas, float alpha)` -> `void`
 
 ## `org.telegram.ui.SelectAnimatedEmojiDialog$EmojiPackButton`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -1780,11 +1763,11 @@
 
 ## `org.telegram.ui.bots.SetupEmojiStatusSheet`
 - `static askPermission(int currentAccount, long botId, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
-- `static askPermission(int currentAccount, TLRPC.User bot, TLRPC.UserFull botFull, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
+- `static askPermission(int currentAccount, TLGen_User bot, TLGen_UserFull botFull, Utilities.Callback2<Boolean, String> whenDone)` -> `void`
 - `static clear()` -> `void`
 - `static getAccessRequested(Context context, int currentAccount, long botId)` -> `boolean`
-- `static show(int currentAccount, TLRPC.User bot, long document_id, int duration, Utilities.Callback2<String, TLRPC.Document> whenDone)` -> `void`
-- `static show(int currentAccount, TLRPC.User bot, TLRPC.Document document, int duration, Utilities.Callback<String> whenDone)` -> `void`
+- `static show(int currentAccount, TLGen_User bot, long document_id, int duration, Utilities.Callback2<String, TLRPC.Document> whenDone)` -> `void`
+- `static show(int currentAccount, TLGen_User bot, TLRPC.Document document, int duration, Utilities.Callback<String> whenDone)` -> `void`
 
 ## `org.telegram.ui.bots.SetupEmojiStatusSheet$UserEmojiStatusDrawable`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`

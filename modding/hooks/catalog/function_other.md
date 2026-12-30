@@ -1,4 +1,4 @@
-# function / other (6446 методов)
+# function / other (6783 методов)
 
 ## `org.telegram.DispatchQueuePriority`
 - `cancelRunnable(Runnable runnable)` -> `void`
@@ -109,17 +109,37 @@
 - `getStatsController()` -> `StatsController`
 - `getUserConfig()` -> `UserConfig`
 
+## `org.telegram.messenger.AgentController`
+- `addRecentModel(String provider, TLGen_agent_Model model)` -> `void`
+- `applySettings(TLGen_agent_Settings settings)` -> `void`
+- `connect(String provider, String key, Utilities.Callback<TLRPC.TL_error> done)` -> `void`
+- `disconnect(String provider)` -> `void`
+- `getEffort()` -> `String`
+- `static getInstance(int currentAccount)` -> `AgentController`
+- `getProvider(String id)` -> `TLGen_agent_Provider`
+- `getRecentModels(String provider)` -> `ArrayList<TLGen_agent_Model>`
+- `isAgentBot(long userId)` -> `boolean`
+- `isConnected(String provider)` -> `boolean`
+- `load()` -> `void`
+- `loadModels(String provider, String query, String offset, int limit, Utilities.Callback2<TLGen_agent_Models, TLRPC.TL_error> done)` -> `int`
+- `loadProviders()` -> `void`
+- `loadSettings()` -> `void`
+- `notifyUpdate()` -> `void`
+- `setActiveProvider(String provider)` -> `void`
+- `setEffort(String effort, Utilities.Callback<TLRPC.TL_error> done)` -> `void`
+- `setModel(TLGen_agent_Model model, Utilities.Callback<TLRPC.TL_error> done)` -> `void`
+
 ## `org.telegram.messenger.AiTonesController`
-- `add(TL_aicompose.AiComposeTone tone)` -> `void`
+- `add(TLGen_AiComposeTone tone)` -> `void`
 - `cancel()` -> `void`
-- `edit(TL_aicompose.TL_aiComposeTone tone)` -> `void`
+- `edit(TLGen_AiComposeTone_aiComposeTone tone)` -> `void`
 - `getSavedTonesCount()` -> `int`
 - `isLoading()` -> `boolean`
 - `load()` -> `void`
 - `notifyUpdate()` -> `void`
-- `remove(TL_aicompose.AiComposeTone tone)` -> `void`
+- `remove(TLGen_AiComposeTone tone)` -> `void`
 - `request()` -> `void`
-- `unsave(TL_aicompose.AiComposeTone tone)` -> `void`
+- `unsave(TLGen_AiComposeTone tone)` -> `void`
 
 ## `org.telegram.messenger.AndroidUtilities`
 - `static HSBtoRGB(float hue, float saturation, float brightness)` -> `int`
@@ -373,7 +393,7 @@
 - `static lerpCentered(Rect a, Rect b, float f, Rect to)` -> `void`
 - `static lerpColor(int a, int b, float t)` -> `int`
 - `static lerpColor3(int atMinusOne, int atZero, int atPlusOne, float t)` -> `int`
-- `static loadVCardFromStream(Uri uri, int currentAccount, boolean asset, ArrayList<VcardItem> items, String name)` -> `ArrayList<TLRPC.User>`
+- `static loadVCardFromStream(Uri uri, int currentAccount, boolean asset, ArrayList<VcardItem> items, String name)` -> `ArrayList<TLGen_User>`
 - `static lockOrientation(Activity activity)` -> `void`
 - `static lockOrientation(Activity activity, int orientation)` -> `void`
 - `static logFlagSecure()` -> `void`
@@ -507,11 +527,10 @@
 - `getValue(boolean format)` -> `String`
 
 ## `org.telegram.messenger.AppGlobalConfig`
-- `apply(SharedPreferences.Editor editor, TLRPC.TL_jsonObject object)` -> `boolean`
+- `apply(SharedPreferences.Editor editor, TLGen_JSONValue_jsonObject object)` -> `boolean`
 - `dispatchChanges()` -> `void`
 - `static getInstance(int num)` -> `AppGlobalConfig`
 - `load(SharedPreferences preferences)` -> `void`
-- `static mtprotoEngineAtStart(int account)` -> `boolean`
 - `static resaleFilterMode(ConfigString key)` -> `String`
 
 ## `org.telegram.messenger.AppStartReceiver`
@@ -573,11 +592,10 @@
 - `onSuggestionFill(String suggestion, CharSequence[] output, boolean[] closeable)` -> `boolean`
 - `openApkInstall(Activity activity, TLRPC.Document document)` -> `boolean`
 - `openSettings(int n)` -> `BaseFragment`
-- `parseTLUpdate(int constructor)` -> `TLRPC.Update`
 - `static postInitApplication()` -> `void`
-- `processUpdate(int currentAccount, TLRPC.Update update)` -> `void`
+- `processUpdate(int currentAccount, TLGen_Update update)` -> `void`
 - `showCustomUpdateAppPopup(Context context, BetaUpdate update, int account)` -> `boolean`
-- `showUpdateAppPopup(Context context, TLRPC.TL_help_appUpdate update, int account)` -> `boolean`
+- `showUpdateAppPopup(Context context, TLGen_help_AppUpdate_appUpdate update, int account)` -> `boolean`
 - `static startAppCenter(Activity context)` -> `void`
 - `startAppCenterInternal(Activity context)` -> `void`
 - `static startPushService()` -> `void`
@@ -623,7 +641,7 @@
 
 ## `org.telegram.messenger.BillingController`
 - `addResultListener(String productId, Consumer<BillingResult> listener)` -> `void`
-- `consumeGiftPurchase(Purchase purchase, TLRPC.InputStorePaymentPurpose purpose, Runnable onDone)` -> `void`
+- `consumeGiftPurchase(Purchase purchase, TLGen_InputStorePaymentPurpose purpose, Runnable onDone)` -> `void`
 - `formatCurrency(long amount, String currency)` -> `String`
 - `formatCurrency(long amount, String currency, int exp)` -> `String`
 - `formatCurrency(long amount, String currency, int exp, boolean rounded)` -> `String`
@@ -633,8 +651,8 @@
 - `getLastPremiumTransaction()` -> `String`
 - `static getResponseCodeString(int code)` -> `String`
 - `isReady()` -> `boolean`
-- `launchBillingFlow(Activity activity, AccountInstance accountInstance, TLRPC.InputStorePaymentPurpose paymentPurpose, List<BillingFlowParams.ProductDetailsParams> productDetails)` -> `void`
-- `launchBillingFlow(Activity activity, AccountInstance accountInstance, TLRPC.InputStorePaymentPurpose paymentPurpose, List<BillingFlowParams.ProductDetailsParams> productDetails, BillingFlowParams.SubscriptionUpdateParams subscriptionUpdateParams, boolean checkedConsume)` -> `void`
+- `launchBillingFlow(Activity activity, AccountInstance accountInstance, TLGen_InputStorePaymentPurpose paymentPurpose, List<BillingFlowParams.ProductDetailsParams> productDetails)` -> `void`
+- `launchBillingFlow(Activity activity, AccountInstance accountInstance, TLGen_InputStorePaymentPurpose paymentPurpose, List<BillingFlowParams.ProductDetailsParams> productDetails, BillingFlowParams.SubscriptionUpdateParams subscriptionUpdateParams, boolean checkedConsume)` -> `void`
 - `onBillingServiceDisconnected()` -> `void`
 - `onBillingSetupFinished(@NonNull BillingResult setupBillingResult)` -> `void`
 - `onPurchasesUpdated(@NonNull BillingResult billing, @Nullable List<Purchase> list)` -> `void`
@@ -654,12 +672,12 @@
 - `getState()` -> `BirthdayState`
 - `hide()` -> `void`
 - `isToday(long userId)` -> `boolean`
-- `static isToday(TLRPC.UserFull userFull)` -> `boolean`
-- `static isToday(TL_account.TL_birthday birthday)` -> `boolean`
+- `static isToday(TLGen_UserFull userFull)` -> `boolean`
+- `static isToday(TLGen_Birthday birthday)` -> `boolean`
 
 ## `org.telegram.messenger.BirthdayController$BirthdayState`
 - `contains(long did)` -> `boolean`
-- `static from(TL_account.contactBirthdays tl)` -> `BirthdayState`
+- `static from(TLGen_contacts_ContactBirthdays tl)` -> `BirthdayState`
 - `isTodayEmpty()` -> `boolean`
 
 ## `org.telegram.messenger.BirthdayController$TL_birthdays`
@@ -672,16 +690,16 @@
 
 ## `org.telegram.messenger.BotForumHelper`
 - `static applyTypingAnimationSpan(CharSequence text)` -> `CharSequence`
-- `beforeSendingFinalRequest(TLObject req, MessageObject msg, Runnable send)` -> `boolean`
-- `beforeSendingFinalRequest(TLObject req, List<MessageObject> messages, Runnable send)` -> `boolean`
+- `beforeSendingFinalRequest(TLMethod<?> req, MessageObject msg, Runnable send)` -> `boolean`
+- `beforeSendingFinalRequest(TLMethod<?> req, List<MessageObject> messages, Runnable send)` -> `boolean`
 - `static getInstance(final int num)` -> `BotForumHelper`
 - `getStreamingSendButtonState(long userId, int topicId)` -> `SteamingSendButtonState`
 - `hasBotForumDrafts(long userId, int topicId)` -> `boolean`
 - `static isBotForum(int currentAccount, long dialogId)` -> `boolean`
 - `isStreamingTopic(long dialogId, long topicId)` -> `boolean`
 - `onBotForumDraftCheckNewMessages(long userId, int topicId, int messageId, String message)` -> `MessageObject`
-- `onBotForumDraftUpdate(long userId, int topicId, TLRPC.TL_sendMessageTextDraftAction action)` -> `void`
-- `onBotForumDraftUpdate(long userId, int topicId, TLRPC.TL_sendMessageRichMessageDraftAction action)` -> `void`
+- `onBotForumDraftUpdate(long userId, int topicId, TLGen_SendMessageAction_sendMessageTextDraftAction action)` -> `void`
+- `onBotForumDraftUpdate(long userId, int topicId, TLGen_SendMessageAction_sendMessageRichMessageDraftAction action)` -> `void`
 - `removeAllMarkedAsRemovedMessages(long userId, int topicId)` -> `void`
 - `saveIsStreamingTopic(long dialogId, long topicId, boolean isStreaming)` -> `void`
 - `stopStreaming(long userId, long topicId)` -> `void`
@@ -698,7 +716,7 @@
 - `removeAll(long dialogId, long topicId)` -> `LongSparseArray<T>`
 
 ## `org.telegram.messenger.BotGuardHelper`
-- `closeGuardBotWebApp(long dialogId, long queryId, TLRPC.JoinChatBotResult result)` -> `void`
+- `closeGuardBotWebApp(long dialogId, long queryId, TLGen_JoinChatBotResult result)` -> `void`
 - `static getInstance(final int num)` -> `BotGuardHelper`
 - `openGuardBotWebApp(long dialogId, long guardBotId, long queryId)` -> `void`
 
@@ -767,13 +785,13 @@
 - `static request(int currentAccount, int requestToken, int generation, String action, String key_id)` -> `void`
 
 ## `org.telegram.messenger.ChannelBoostsController`
-- `applyBoost(long dialogId, int slot, Utilities.Callback<TL_stories.TL_premium_myBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
-- `getBoostsStats(long dialogId, Utilities.Callback<TL_stories.TL_premium_boostsStatus> consumer)` -> `void`
-- `userCanBoostChannel(long dialogId, TL_stories.TL_premium_boostsStatus boostsStatus, Utilities.Callback<CanApplyBoost> consumer)` -> `void`
+- `applyBoost(long dialogId, int slot, Utilities.Callback<TLGen_premium_MyBoosts> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
+- `getBoostsStats(long dialogId, Utilities.Callback<TLGen_premium_BoostsStatus> consumer)` -> `void`
+- `userCanBoostChannel(long dialogId, TLGen_premium_BoostsStatus boostsStatus, Utilities.Callback<CanApplyBoost> consumer)` -> `void`
 
 ## `org.telegram.messenger.ChannelBoostsController$CanApplyBoost`
 - `copy()` -> `CanApplyBoost`
-- `setMyBoosts(TL_stories.TL_premium_myBoosts myBoosts)` -> `void`
+- `setMyBoosts(TLGen_premium_MyBoosts myBoosts)` -> `void`
 
 ## `org.telegram.messenger.CharacterCompat`
 - `static highSurrogate(int codePoint)` -> `char`
@@ -790,115 +808,115 @@
 - `onFragmentDestroy()` -> `void`
 
 ## `org.telegram.messenger.ChatObject`
-- `static areTabsEnabled(TLRPC.Chat chat)` -> `boolean`
-- `static canAddAdmins(TLRPC.Chat chat)` -> `boolean`
-- `static canAddBotsToChat(TLRPC.Chat chat)` -> `boolean`
-- `static canAddChatToCommunity(TLRPC.Chat community)` -> `boolean`
-- `static canAddUsers(TLRPC.Chat chat)` -> `boolean`
-- `static canBlockUsers(TLRPC.Chat chat)` -> `boolean`
-- `static canChangeChatInfo(TLRPC.Chat chat)` -> `boolean`
-- `static canCreateTopic(TLRPC.Chat chat)` -> `boolean`
-- `static canDeleteTopic(int currentAccount, TLRPC.Chat chat, long topicId)` -> `boolean`
-- `static canDeleteTopic(int currentAccount, TLRPC.Chat chat, TLRPC.TL_forumTopic topic)` -> `boolean`
-- `static canManageCalls(TLRPC.Chat chat)` -> `boolean`
+- `static areTabsEnabled(TLGen_Chat chat)` -> `boolean`
+- `static canAddAdmins(TLGen_Chat chat)` -> `boolean`
+- `static canAddBotsToChat(TLGen_Chat chat)` -> `boolean`
+- `static canAddChatToCommunity(TLGen_Chat community)` -> `boolean`
+- `static canAddUsers(TLGen_Chat chat)` -> `boolean`
+- `static canBlockUsers(TLGen_Chat chat)` -> `boolean`
+- `static canChangeChatInfo(TLGen_Chat chat)` -> `boolean`
+- `static canCreateTopic(TLGen_Chat chat)` -> `boolean`
+- `static canDeleteTopic(int currentAccount, TLGen_Chat chat, long topicId)` -> `boolean`
+- `static canDeleteTopic(int currentAccount, TLGen_Chat chat, TLRPC.TL_forumTopic topic)` -> `boolean`
+- `static canManageCalls(TLGen_Chat chat)` -> `boolean`
 - `static canManageMonoForum(int currentAccount, long dialogId)` -> `boolean`
-- `static canManageMonoForum(int currentAccount, TLRPC.Chat chat)` -> `boolean`
-- `static canManageMyTag(TLRPC.Chat chat)` -> `boolean`
-- `static canManageTags(TLRPC.Chat chat)` -> `boolean`
-- `static canManageTopic(int currentAccount, TLRPC.Chat chat, TLRPC.TL_forumTopic topic)` -> `boolean`
-- `static canManageTopic(int currentAccount, TLRPC.Chat chat, long topicId)` -> `boolean`
-- `static canManageTopics(TLRPC.Chat chat)` -> `boolean`
-- `static canPinMessages(TLRPC.Chat chat)` -> `boolean`
-- `static canPost(TLRPC.Chat chat)` -> `boolean`
-- `static canRemoveBotFromCommunity(TLRPC.User user, TLRPC.Chat community)` -> `boolean`
-- `static canRemoveChatFromCommunity(TLRPC.Chat chat, TLRPC.Chat community)` -> `boolean`
-- `static canSendAnyMedia(TLRPC.Chat currentChat)` -> `boolean`
-- `static canSendAsPeers(TLRPC.Chat chat)` -> `boolean`
-- `static canSendDocument(TLRPC.Chat chat)` -> `boolean`
-- `static canSendEmbed(TLRPC.Chat chat)` -> `boolean`
-- `static canSendMessages(TLRPC.Chat chat)` -> `boolean`
-- `static canSendMusic(TLRPC.Chat chat)` -> `boolean`
-- `static canSendPhoto(TLRPC.Chat chat)` -> `boolean`
-- `static canSendPlain(TLRPC.Chat chat)` -> `boolean`
-- `static canSendPolls(TLRPC.Chat chat)` -> `boolean`
-- `static canSendRoundVideo(TLRPC.Chat chat)` -> `boolean`
-- `static canSendStickers(TLRPC.Chat chat)` -> `boolean`
-- `static canSendVideo(TLRPC.Chat chat)` -> `boolean`
-- `static canSendVoice(TLRPC.Chat chat)` -> `boolean`
-- `static canUserDoAction(TLRPC.Chat chat, TLRPC.ChannelParticipant participant, int action)` -> `boolean`
-- `static canUserDoAction(TLRPC.Chat chat, int action)` -> `boolean`
+- `static canManageMonoForum(int currentAccount, TLGen_Chat chat)` -> `boolean`
+- `static canManageMyTag(TLGen_Chat chat)` -> `boolean`
+- `static canManageTags(TLGen_Chat chat)` -> `boolean`
+- `static canManageTopic(int currentAccount, TLGen_Chat chat, TLRPC.TL_forumTopic topic)` -> `boolean`
+- `static canManageTopic(int currentAccount, TLGen_Chat chat, long topicId)` -> `boolean`
+- `static canManageTopics(TLGen_Chat chat)` -> `boolean`
+- `static canPinMessages(TLGen_Chat chat)` -> `boolean`
+- `static canPost(TLGen_Chat chat)` -> `boolean`
+- `static canRemoveBotFromCommunity(TLGen_User user, TLGen_Chat community)` -> `boolean`
+- `static canRemoveChatFromCommunity(TLGen_Chat chat, TLGen_Chat community)` -> `boolean`
+- `static canSendAnyMedia(TLGen_Chat currentChat)` -> `boolean`
+- `static canSendAsPeers(TLGen_Chat chat)` -> `boolean`
+- `static canSendDocument(TLGen_Chat chat)` -> `boolean`
+- `static canSendEmbed(TLGen_Chat chat)` -> `boolean`
+- `static canSendMessages(TLGen_Chat chat)` -> `boolean`
+- `static canSendMusic(TLGen_Chat chat)` -> `boolean`
+- `static canSendPhoto(TLGen_Chat chat)` -> `boolean`
+- `static canSendPlain(TLGen_Chat chat)` -> `boolean`
+- `static canSendPolls(TLGen_Chat chat)` -> `boolean`
+- `static canSendRoundVideo(TLGen_Chat chat)` -> `boolean`
+- `static canSendStickers(TLGen_Chat chat)` -> `boolean`
+- `static canSendVideo(TLGen_Chat chat)` -> `boolean`
+- `static canSendVoice(TLGen_Chat chat)` -> `boolean`
+- `static canUserDoAction(TLGen_Chat chat, TLRPC.ChannelParticipant participant, int action)` -> `boolean`
+- `static canUserDoAction(TLGen_Chat chat, int action)` -> `boolean`
 - `static canUserDoAdminAction(TLRPC.TL_chatAdminRights admin_rights, int action)` -> `boolean`
-- `static canUserDoAdminAction(TLRPC.Chat chat, int action)` -> `boolean`
+- `static canUserDoAdminAction(TLGen_Chat chat, int action)` -> `boolean`
 - `static canUserDoChannelDirectAdminAction(int currentAccount, long dialogId, int action)` -> `boolean`
-- `static canUserDoChannelDirectAdminAction(int currentAccount, TLRPC.Chat chat, int action)` -> `boolean`
-- `static canWriteToChat(TLRPC.Chat chat)` -> `boolean`
-- `static getAllowedSendString(TLRPC.Chat chat)` -> `String`
+- `static canUserDoChannelDirectAdminAction(int currentAccount, TLGen_Chat chat, int action)` -> `boolean`
+- `static canWriteToChat(TLGen_Chat chat)` -> `boolean`
+- `static getAllowedSendString(TLGen_Chat chat)` -> `String`
 - `static getBannedRightsString(TLRPC.TL_chatBannedRights bannedRights)` -> `String`
-- `static getColorId(TLRPC.Chat chat)` -> `int`
-- `static getEmojiId(TLRPC.Chat chat)` -> `long`
-- `static getOnlyProfileEmojiId(TLRPC.Chat chat)` -> `long`
-- `static getParticipantVolume(TLRPC.GroupCallParticipant participant)` -> `int`
-- `static getPeerColorForAvatar(int currentAccount, TLRPC.Chat chat)` -> `MessagesController.PeerColor`
-- `static getPhoto(TLRPC.Chat chat)` -> `TLRPC.ChatPhoto`
-- `static getProfileCollectibleId(TLRPC.Chat chat)` -> `long`
-- `static getProfileColorId(TLRPC.Chat chat)` -> `int`
-- `static getProfileEmojiId(TLRPC.Chat chat)` -> `long`
-- `static getPublicUsername(TLRPC.Chat chat)` -> `String`
-- `static getPublicUsername(TLRPC.Chat chat, boolean editable)` -> `String`
-- `static getRequirementToContact(TLRPC.Chat chat)` -> `TL_account.RequirementToContact`
-- `static getRestrictedErrorText(TLRPC.Chat chat, int action)` -> `String`
-- `static getSendAsPeerId(TLRPC.Chat chat, TLRPC.ChatFull chatFull)` -> `long`
-- `static getSendAsPeerId(TLRPC.Chat chat, TLRPC.ChatFull chatFull, boolean invertChannel)` -> `long`
-- `static hasAdminRights(TLRPC.Chat chat)` -> `boolean`
-- `static hasPhoto(TLRPC.Chat chat)` -> `boolean`
-- `static hasPublicLink(TLRPC.Chat chat, String username)` -> `boolean`
-- `static hasStories(TLRPC.Chat chat)` -> `boolean`
-- `static isActionBanned(TLRPC.Chat chat, int action)` -> `boolean`
-- `static isActionBannedByDefault(TLRPC.Chat chat, int action)` -> `boolean`
-- `static isBoostSupported(TLRPC.Chat chat)` -> `boolean`
-- `static isBoosted(TLRPC.ChatFull chatFull)` -> `boolean`
+- `static getColorId(TLGen_Chat chat)` -> `int`
+- `static getEmojiId(TLGen_Chat chat)` -> `long`
+- `static getOnlyProfileEmojiId(TLGen_Chat chat)` -> `long`
+- `static getParticipantVolume(TLGen_GroupCallParticipant participant)` -> `int`
+- `static getPeerColorForAvatar(int currentAccount, TLGen_Chat chat)` -> `MessagesController.PeerColor`
+- `static getPhoto(TLGen_Chat chat)` -> `TLRPC.ChatPhoto`
+- `static getProfileCollectibleId(TLGen_Chat chat)` -> `long`
+- `static getProfileColorId(TLGen_Chat chat)` -> `int`
+- `static getProfileEmojiId(TLGen_Chat chat)` -> `long`
+- `static getPublicUsername(TLGen_Chat chat)` -> `String`
+- `static getPublicUsername(TLGen_Chat chat, boolean editable)` -> `String`
+- `static getRequirementToContact(TLGen_Chat chat)` -> `TLGen_RequirementToContact`
+- `static getRestrictedErrorText(TLGen_Chat chat, int action)` -> `String`
+- `static getSendAsPeerId(TLGen_Chat chat, TLGen_ChatFull chatFull)` -> `long`
+- `static getSendAsPeerId(TLGen_Chat chat, TLGen_ChatFull chatFull, boolean invertChannel)` -> `long`
+- `static hasAdminRights(TLGen_Chat chat)` -> `boolean`
+- `static hasPhoto(TLGen_Chat chat)` -> `boolean`
+- `static hasPublicLink(TLGen_Chat chat, String username)` -> `boolean`
+- `static hasStories(TLGen_Chat chat)` -> `boolean`
+- `static isActionBanned(TLGen_Chat chat, int action)` -> `boolean`
+- `static isActionBannedByDefault(TLGen_Chat chat, int action)` -> `boolean`
+- `static isBoostSupported(TLGen_Chat chat)` -> `boolean`
+- `static isBoosted(TLGen_ChatFull chatFull)` -> `boolean`
 - `static isCanWriteToChannel(long chatId, int currentAccount)` -> `boolean`
-- `static isChannel(TLRPC.Chat chat)` -> `boolean`
+- `static isChannel(TLGen_Chat chat)` -> `boolean`
 - `static isChannel(long chatId, int currentAccount)` -> `boolean`
-- `static isChannelAndNotMegaGroup(TLRPC.Chat chat)` -> `boolean`
+- `static isChannelAndNotMegaGroup(TLGen_Chat chat)` -> `boolean`
 - `static isChannelAndNotMegaGroup(long chatId, int currentAccount)` -> `boolean`
-- `static isChannelOrGiga(TLRPC.Chat chat)` -> `boolean`
-- `static isChatCollapsedInCommunity(LongSparseArray<TLRPC.Chat> chats, TLRPC.Chat chat)` -> `boolean`
-- `static isChatCollapsedInCommunity(int currentAccount, TLRPC.Chat chat)` -> `boolean`
+- `static isChannelOrGiga(TLGen_Chat chat)` -> `boolean`
+- `static isChatCollapsedInCommunity(LongSparseArray<TLGen_Chat> chats, TLGen_Chat chat)` -> `boolean`
+- `static isChatCollapsedInCommunity(int currentAccount, TLGen_Chat chat)` -> `boolean`
 - `static isCollapsedInCommunity(int currentAccount, long dialogId)` -> `boolean`
-- `static isCommunity(TLRPC.Chat chat)` -> `boolean`
+- `static isCommunity(TLGen_Chat chat)` -> `boolean`
 - `static isCommunity(int currentAccount, long dialogId)` -> `boolean`
 - `static isCommunity(long chatId, int currentAccount)` -> `boolean`
-- `static isCommunityPeerHidden(TL_communities.CommunityPeer communityPeer)` -> `boolean`
-- `static isCreator(TLRPC.Chat chat)` -> `boolean`
+- `static isCommunityPeerHidden(TLGen_CommunityPeer communityPeer)` -> `boolean`
+- `static isCreator(TLGen_Chat chat)` -> `boolean`
 - `static isDiscussionGroup(int currentAccount, long chatId)` -> `boolean`
-- `static isDiscussionGroup(TLRPC.Chat chat, TLRPC.ChatFull chatFull)` -> `boolean`
+- `static isDiscussionGroup(TLGen_Chat chat, TLGen_ChatFull chatFull)` -> `boolean`
 - `static isForum(int currentAccount, long dialogId)` -> `boolean`
-- `static isForum(TLRPC.Chat chat)` -> `boolean`
+- `static isForum(TLGen_Chat chat)` -> `boolean`
 - `static isHiddenInCommunity(int currentAccount, long dialogId)` -> `boolean`
-- `static isHiddenInCommunity(int currentAccount, TLRPC.User user)` -> `boolean`
-- `static isHiddenInCommunity(int currentAccount, TLRPC.Chat chat)` -> `boolean`
-- `static isIgnoredChatRestrictionsForBoosters(TLRPC.ChatFull chatFull)` -> `boolean`
-- `static isIgnoredChatRestrictionsForBoosters(TLRPC.Chat chat)` -> `boolean`
-- `static isInChat(TLRPC.Chat chat)` -> `boolean`
-- `static isKickedFromChat(TLRPC.Chat chat)` -> `boolean`
-- `static isLeftFromChat(TLRPC.Chat chat)` -> `boolean`
-- `static isMegagroup(TLRPC.Chat chat)` -> `boolean`
+- `static isHiddenInCommunity(int currentAccount, TLGen_User user)` -> `boolean`
+- `static isHiddenInCommunity(int currentAccount, TLGen_Chat chat)` -> `boolean`
+- `static isIgnoredChatRestrictionsForBoosters(TLGen_ChatFull chatFull)` -> `boolean`
+- `static isIgnoredChatRestrictionsForBoosters(TLGen_Chat chat)` -> `boolean`
+- `static isInChat(TLGen_Chat chat)` -> `boolean`
+- `static isKickedFromChat(TLGen_Chat chat)` -> `boolean`
+- `static isLeftFromChat(TLGen_Chat chat)` -> `boolean`
+- `static isMegagroup(TLGen_Chat chat)` -> `boolean`
 - `static isMegagroup(int currentAccount, long chatId)` -> `boolean`
 - `static isMonoForum(int currentAccount, long dialogId)` -> `boolean`
-- `static isMonoForum(TLRPC.Chat chat)` -> `boolean`
+- `static isMonoForum(TLGen_Chat chat)` -> `boolean`
 - `static isMyTopic(int currentAccount, TLRPC.TL_forumTopic topic)` -> `boolean`
-- `static isMyTopic(int currentAccount, TLRPC.Chat chat, long topicId)` -> `boolean`
+- `static isMyTopic(int currentAccount, TLGen_Chat chat, long topicId)` -> `boolean`
 - `static isMyTopic(int currentAccount, long chatId, long topicId)` -> `boolean`
-- `static isNotInChat(TLRPC.Chat chat)` -> `boolean`
-- `static isPossibleRemoveChatRestrictionsByBoosts(TLRPC.Chat chat)` -> `boolean`
-- `static isPossibleRemoveChatRestrictionsByBoosts(TLRPC.ChatFull chatFull)` -> `boolean`
-- `static isPublic(TLRPC.Chat chat)` -> `boolean`
-- `static isSidebarEnabled(TLRPC.Chat chat)` -> `boolean`
-- `static isUserCollapsedInCommunity(LongSparseArray<TLRPC.Chat> chats, TLRPC.User user)` -> `boolean`
-- `static isUserCollapsedInCommunity(int currentAccount, TLRPC.User user)` -> `boolean`
-- `static reactionIsAvailable(TLRPC.ChatFull chatInfo, String reaction)` -> `boolean`
-- `static shouldSendAnonymously(TLRPC.Chat chat)` -> `boolean`
+- `static isNotInChat(TLGen_Chat chat)` -> `boolean`
+- `static isPossibleRemoveChatRestrictionsByBoosts(TLGen_Chat chat)` -> `boolean`
+- `static isPossibleRemoveChatRestrictionsByBoosts(TLGen_ChatFull chatFull)` -> `boolean`
+- `static isPublic(TLGen_Chat chat)` -> `boolean`
+- `static isSidebarEnabled(TLGen_Chat chat)` -> `boolean`
+- `static isUserCollapsedInCommunity(LongSparseArray<TLGen_Chat> chats, TLGen_User user)` -> `boolean`
+- `static isUserCollapsedInCommunity(int currentAccount, TLGen_User user)` -> `boolean`
+- `static reactionIsAvailable(TLGen_ChatFull chatInfo, String reaction)` -> `boolean`
+- `static shouldSendAnonymously(TLGen_Chat chat)` -> `boolean`
 
 ## `org.telegram.messenger.ChatObject$Call$InvitedUser`
 - `isCalling()` -> `boolean`
@@ -927,9 +945,9 @@
 - `static updateWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId)` -> `void`
 
 ## `org.telegram.messenger.ContactsController`
-- `addContact(TLRPC.User user, boolean exception)` -> `void`
-- `addContact(TLRPC.User user, TLRPC.TL_textWithEntities note, boolean exception)` -> `void`
-- `addContactToPhoneBook(TLRPC.User user, boolean check)` -> `long`
+- `addContact(TLGen_User user, boolean exception)` -> `void`
+- `addContact(TLGen_User user, TLRPC.TL_textWithEntities note, boolean exception)` -> `void`
+- `addContactToPhoneBook(TLGen_User user, boolean check)` -> `long`
 - `checkAppAccount()` -> `void`
 - `checkContacts()` -> `void`
 - `checkInviteText()` -> `void`
@@ -937,25 +955,25 @@
 - `createOrUpdateConnectionServiceContact(long id, String firstName, String lastName)` -> `void`
 - `deleteAllContacts(final Runnable runnable)` -> `void`
 - `deleteConnectionServiceContact()` -> `void`
-- `deleteContact(final ArrayList<TLRPC.User> users, boolean showBulletin)` -> `void`
-- `deleteContactsUndoable(Context context, BaseFragment fragment, final ArrayList<TLRPC.User> users)` -> `void`
+- `deleteContact(final ArrayList<TLGen_User> users, boolean showBulletin)` -> `void`
+- `deleteContactsUndoable(Context context, BaseFragment fragment, final ArrayList<TLGen_User> users)` -> `void`
 - `deleteUnknownAppAccounts()` -> `void`
-- `static findRule(ArrayList<TLRPC.PrivacyRule> rules, Class<T> clazz)` -> `T`
+- `static findRule(ArrayList<TLGen_PrivacyRule> rules, Class<T> clazz)` -> `T`
 - `forceImportContacts()` -> `void`
 - `static formatName(TLObject object)` -> `String`
-- `static formatName(TLRPC.User user)` -> `String`
+- `static formatName(TLGen_User user)` -> `String`
 - `static formatName(String firstName, String lastName)` -> `String`
 - `static formatName(String firstName, String lastName, int maxLength)` -> `String`
 - `getContactsCopy(HashMap<String, Contact> original)` -> `HashMap<String, Contact>`
 - `getDeleteAccountTTL()` -> `int`
-- `getGlobalPrivacySettings()` -> `TLRPC.GlobalPrivacySettings`
+- `getGlobalPrivacySettings()` -> `TLGen_GlobalPrivacySettings`
 - `static getInstance(int num)` -> `ContactsController`
 - `getInviteText(int contacts)` -> `String`
 - `getLoadingDeleteInfo()` -> `boolean`
 - `getLoadingGlobalSettings()` -> `boolean`
 - `getLoadingPrivacyInfo(int type)` -> `boolean`
 - `static getLocaleCollator()` -> `Collator`
-- `getPrivacyRules(int type)` -> `ArrayList<TLRPC.PrivacyRule>`
+- `getPrivacyRules(int type)` -> `ArrayList<TLGen_PrivacyRule>`
 - `static hasContactsPermission()` -> `boolean`
 - `static hasContactsWritePermission()` -> `boolean`
 - `isContact(long userId)` -> `boolean`
@@ -967,14 +985,14 @@
 - `markAsContacted(final String contactId)` -> `void`
 - `migratePhoneBookToV7(final SparseArray<Contact> contactHashMap)` -> `void`
 - `performSyncPhoneBook(final HashMap<String, Contact> contactHashMap, final boolean request, final boolean first, final boolean schedule, final boolean force, final boolean checkCount, final boolean canceled)` -> `void`
-- `processContactsUpdates(ArrayList<Long> ids, ConcurrentHashMap<Long, TLRPC.User> userDict)` -> `void`
-- `processLoadedContacts(final ArrayList<TLRPC.TL_contact> contactsArr, final ArrayList<TLRPC.User> usersArr, final int from)` -> `void`
+- `processContactsUpdates(ArrayList<Long> ids, ConcurrentHashMap<Long, TLGen_User> userDict)` -> `void`
+- `processLoadedContacts(final ArrayList<TLGen_Contact> contactsArr, final ArrayList<TLGen_User> usersArr, final int from)` -> `void`
 - `readContacts()` -> `void`
 - `readContactsFromPhoneBook()` -> `HashMap<String, Contact>`
 - `reloadContactsStatusesMaybe(boolean force)` -> `void`
 - `resetImportedContacts()` -> `void`
 - `setDeleteAccountTTL(int ttl)` -> `void`
-- `setPrivacyRules(ArrayList<TLRPC.PrivacyRule> rules, int type)` -> `void`
+- `setPrivacyRules(ArrayList<TLGen_PrivacyRule> rules, int type)` -> `void`
 - `syncPhoneBookByAlert(final HashMap<String, Contact> contacts, final boolean first, final boolean schedule, final boolean cancel)` -> `void`
 
 ## `org.telegram.messenger.ContactsController$Contact`
@@ -1029,10 +1047,10 @@
 - `static editDistance(String s1, String s2)` -> `int`
 - `static emojiStatusesEqual(TLRPC.EmojiStatus a, TLRPC.EmojiStatus b)` -> `boolean`
 - `static filterEmojiStatus(TLRPC.EmojiStatus emojiStatus)` -> `TLRPC.EmojiStatus`
-- `static findUsername(String username, TLRPC.User user)` -> `TLRPC.TL_username`
-- `static findUsername(String username, TLRPC.Chat chat)` -> `TLRPC.TL_username`
-- `static findUsername(String username, ArrayList<TLRPC.TL_username> usernames)` -> `TLRPC.TL_username`
-- `static getBotVerification(TLObject object)` -> `TL_bots.BotVerification`
+- `static findUsername(String username, TLGen_User user)` -> `TLGen_Username`
+- `static findUsername(String username, TLGen_Chat chat)` -> `TLGen_Username`
+- `static findUsername(String username, ArrayList<TLGen_Username> usernames)` -> `TLGen_Username`
+- `static getBotVerification(TLObject object)` -> `TLGen_BotVerification`
 - `static getBotVerificationIcon(TLObject object)` -> `long`
 - `static getDialogId(TLObject obj)` -> `long`
 - `static getDialogTitle(TLObject dialog)` -> `String`
@@ -1042,34 +1060,34 @@
 - `static getEmojiStatusUntil(TLRPC.EmojiStatus emojiStatus)` -> `int`
 - `static getEncryptedChatId(long dialogId)` -> `int`
 - `static getFolderId(long dialogId)` -> `int`
-- `static getLastMessageOrDraftDate(TLRPC.Dialog dialog, TLRPC.DraftMessage draftMessage)` -> `long`
-- `static getMessagesStarsPrice(TL_account.RequirementToContact value)` -> `long`
+- `static getLastMessageOrDraftDate(TLGen_Dialog dialog, TLGen_DraftMessage draftMessage)` -> `long`
+- `static getMessagesStarsPrice(TLGen_RequirementToContact value)` -> `long`
 - `static getName(long dialogId)` -> `String`
 - `static getName(int currentAccount, long dialogId)` -> `String`
 - `static getName(TLObject obj)` -> `String`
-- `static getPeerDialogId(TLRPC.Peer peer)` -> `long`
-- `static getPeerDialogId(TLRPC.InputPeer peer)` -> `long`
+- `static getPeerDialogId(TLGen_Peer peer)` -> `long`
+- `static getPeerDialogId(TLGen_InputPeer peer)` -> `long`
 - `static getPublicUsername(TLObject dialog)` -> `String`
 - `static getPublicUsername(TLObject dialog, String query)` -> `String`
-- `static getPublicUsername(String username, ArrayList<TLRPC.TL_username> usernames, boolean editable)` -> `String`
+- `static getPublicUsername(String username, ArrayList<TLGen_Username> usernames, boolean editable)` -> `String`
 - `static getShortName(int currentAccount, long dialogId)` -> `String`
 - `static getShortName(long dialogId)` -> `String`
 - `static getShortName(TLObject obj)` -> `String`
 - `static getShortTitle(TLObject dialog)` -> `String`
-- `static getSimilarPublicUsername(String obj_username, ArrayList<TLRPC.TL_username> obj_usernames, String query)` -> `String`
+- `static getSimilarPublicUsername(String obj_username, ArrayList<TLGen_Username> obj_usernames, String query)` -> `String`
 - `static getStatus(long dialogId)` -> `String`
 - `static getStatus(int currentAccount, long dialogId)` -> `String`
 - `static getStatus(int currentAccount, TLObject obj)` -> `String`
 - `static hasPhoto(TLObject obj)` -> `boolean`
-- `static initDialog(TLRPC.Dialog dialog)` -> `void`
-- `static isChannel(TLRPC.Dialog dialog)` -> `boolean`
+- `static initDialog(TLGen_Dialog dialog)` -> `void`
+- `static isChannel(TLGen_Dialog dialog)` -> `boolean`
 - `static isChatDialog(long dialogId)` -> `boolean`
 - `static isEmojiStatusCollectible(long dialogId)` -> `boolean`
 - `static isEmojiStatusCollectible(TLRPC.EmojiStatus emojiStatus)` -> `boolean`
-- `static isEmpty(TL_account.RequirementToContact value)` -> `boolean`
+- `static isEmpty(TLGen_RequirementToContact value)` -> `boolean`
 - `static isEncryptedDialog(long dialogId)` -> `boolean`
 - `static isFolderDialogId(long dialogId)` -> `boolean`
-- `static isPremiumBlocked(TL_account.RequirementToContact value)` -> `boolean`
+- `static isPremiumBlocked(TLGen_RequirementToContact value)` -> `boolean`
 - `static isUserDialog(long dialogId)` -> `boolean`
 - `static makeEncryptedDialogId(long chatId)` -> `long`
 - `static makeFolderDialogId(int folderId)` -> `long`
@@ -1170,7 +1188,7 @@
 - `equals(Preset obj)` -> `boolean`
 - `isEnabled()` -> `boolean`
 - `set(Preset preset)` -> `void`
-- `set(TLRPC.TL_autoDownloadSettings settings)` -> `void`
+- `set(TLGen_AutoDownloadSettings settings)` -> `void`
 - `toString()` -> `String`
 
 ## `org.telegram.messenger.DownloadRequestPacer`
@@ -1197,7 +1215,7 @@
 
 ## `org.telegram.messenger.FactCheckController`
 - `applyFactCheck(MessageObject messageObject, TLRPC.TL_textWithEntities text, boolean created)` -> `void`
-- `getFactCheck(MessageObject messageObject)` -> `TLRPC.TL_factCheck`
+- `getFactCheck(MessageObject messageObject)` -> `TLGen_FactCheck`
 - `static getInstance(int num)` -> `FactCheckController`
 - `openFactCheckEditor(Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject, boolean forceNotAdaptive)` -> `void`
 
@@ -1222,6 +1240,7 @@
 - `static closeChat(int account, Object screen)` -> `void`
 - `static connectionChanged(int account, int state)` -> `void`
 - `static event(int account, FeedTelemetry.Event event)` -> `void`
+- `static event(int account, FeedTelemetry.Event event, Runnable answered)` -> `void`
 - `static hasDialog(BaseFragment screen)` -> `boolean`
 - `static hold(int account, FeedTelemetry.Event event, String url)` -> `void`
 - `static instantViewAnswered(String url, boolean shown)` -> `void`
@@ -1386,9 +1405,9 @@
 - `changePriority(int priority, final TLRPC.Document document, final SecureDocument secureDocument, final WebFile webDocument, final TLRPC.FileLocation location, final String locationExt, String name)` -> `void`
 - `checkCurrentDownloadsFiles()` -> `void`
 - `static checkDirectory(int type)` -> `File`
-- `checkLoadCaughtPremiumFloodWait(final String filename)` -> `boolean`
+- `checkLoadCaughtPremiumFloodWait(final String filename)` -> `int`
 - `checkMediaExistance(ArrayList<MessageObject> messageObjects)` -> `void`
-- `checkUploadCaughtPremiumFloodWait(final String filename)` -> `boolean`
+- `checkUploadCaughtPremiumFloodWait(final String filename)` -> `int`
 - `static checkUploadFileSize(int currentAccount, long length)` -> `boolean`
 - `checkUploadNewDataAvailable(final String location, final boolean encrypted, final long newAvailableSize, final long finalSize)` -> `void`
 - `checkUploadNewDataAvailable(final String location, final boolean encrypted, final long newAvailableSize, final long finalSize, final Float progress)` -> `void`
@@ -1466,7 +1485,7 @@
 - `startVideoStream(TLRPC.Document document, Object parentObject)` -> `void`
 - `uploadFile(final String location, final boolean encrypted, final boolean small, final int type)` -> `void`
 - `uploadFile(final String location, final boolean encrypted, final boolean small, final long estimatedSize, final int type, boolean forceSmallFile)` -> `void`
-- `uploadFile(final String path, Utilities.Callback<TLRPC.InputFile> done)` -> `void`
+- `uploadFile(final String path, Utilities.Callback<TLGen_InputFile> done)` -> `void`
 
 ## `org.telegram.messenger.FileLoaderPriorityQueue`
 - `add(FileLoadOperation operation)` -> `void`
@@ -1483,7 +1502,7 @@
 - `static disableGson(boolean disable)` -> `void`
 - `static dumpANR()` -> `void`
 - `dumpMemory(boolean force)` -> `void`
-- `static dumpResponseAndRequest(int account, TLObject request, TLObject response, TLRPC.TL_error error, long requestMsgId, long startRequestTimeInMillis, int requestToken)` -> `void`
+- `static dumpResponseAndRequest(int account, TLMethod<?> request, TLObject response, TLRPC.TL_error error, long requestMsgId, long startRequestTimeInMillis, int requestToken)` -> `void`
 - `static dumpUnparsedMessage(TLObject message, long messageId, int account)` -> `void`
 - `static e(final String message, final Throwable exception)` -> `void`
 - `static e(final String message)` -> `void`
@@ -1525,7 +1544,7 @@
 - `static getFileRefErrorIndex(String error)` -> `int`
 - `static getInstance(int num)` -> `FileRefController`
 - `static getKeyForParentObject(Object parentObject)` -> `String`
-- `getLocationAndKey(Object parentObject, Object... args)` -> `Pair<TLRPC.InputFileLocation, String>`
+- `getLocationAndKey(Object parentObject, Object... args)` -> `Pair<TLGen_InputFileLocation, String>`
 - `static isFileRefError(String error)` -> `boolean`
 - `static isFileRefErrorCover(String error)` -> `boolean`
 - `requestReference(Object parentObject, Object... args)` -> `void`
@@ -1548,6 +1567,7 @@
 ## `org.telegram.messenger.FileUploadOperation`
 - `cancel()` -> `void`
 - `checkNewDataAvailable(final long newAvailableSize, final long finalSize, final Float progress)` -> `void`
+- `getKnownSize()` -> `long`
 - `getTotalFileSize()` -> `long`
 - `onNetworkChanged(final boolean slow)` -> `void`
 - `setDelegate(FileUploadOperationDelegate fileUploadOperationDelegate)` -> `void`
@@ -1576,7 +1596,7 @@
 ## `org.telegram.messenger.FirebasePhoneNumberVerificationHelper`
 - `static getSimInfo(Context context, VerificationSupportResult result)` -> `SimInfo`
 - `static getVerificationSupportInfo(Utilities.Callback<List<VerificationSupportResult>> callback)` -> `void`
-- `static loginViaFirebasePhoneNumberVerification(Context context, int currentAccount, CancellationToken cancellationToken, @Nullable Runnable onVerifying)` -> `Task<TLRPC.auth_Authorization>`
+- `static loginViaFirebasePhoneNumberVerification(Context context, int currentAccount, CancellationToken cancellationToken, @Nullable Runnable onVerifying)` -> `Task<TLGen_auth_Authorization>`
 
 ## `org.telegram.messenger.FlagSecureReason`
 - `attach()` -> `void`
@@ -1841,8 +1861,8 @@
 - `run()` -> `void`
 
 ## `org.telegram.messenger.ImageLocation`
-- `static getForChat(TLRPC.Chat chat, int type)` -> `ImageLocation`
-- `static getForChat(int currentAccount, TLRPC.Chat chat, int type)` -> `ImageLocation`
+- `static getForChat(TLGen_Chat chat, int type)` -> `ImageLocation`
+- `static getForChat(int currentAccount, TLGen_Chat chat, int type)` -> `ImageLocation`
 - `static getForDocument(TLRPC.Document document)` -> `ImageLocation`
 - `static getForDocument(TLRPC.VideoSize videoSize, TLRPC.Document document)` -> `ImageLocation`
 - `static getForDocument(TLRPC.PhotoSize photoSize, TLRPC.Document document)` -> `ImageLocation`
@@ -1856,8 +1876,8 @@
 - `static getForSecureDocument(SecureDocument secureDocument)` -> `ImageLocation`
 - `static getForSticker(TLRPC.PhotoSize photoSize, TLRPC.Document sticker, int thumbVersion)` -> `ImageLocation`
 - `static getForStickerSet(TLRPC.StickerSet set)` -> `ImageLocation`
-- `static getForUser(TLRPC.User user, int type)` -> `ImageLocation`
-- `static getForUser(int currentAccount, TLRPC.User user, int type)` -> `ImageLocation`
+- `static getForUser(TLGen_User user, int type)` -> `ImageLocation`
+- `static getForUser(int currentAccount, TLGen_User user, int type)` -> `ImageLocation`
 - `static getForUserOrChat(TLObject object, int type)` -> `ImageLocation`
 - `static getForUserOrChat(int currentAccount, TLObject object, int type)` -> `ImageLocation`
 - `static getForVideoPath(String path)` -> `ImageLocation`
@@ -1962,6 +1982,7 @@
 - `onAttachedToWindow()` -> `boolean`
 - `onDetachedFromWindow()` -> `void`
 - `recycleBitmap(String newKey, int type)` -> `void`
+- `releaseOldImageIfReplaced()` -> `void`
 - `setAllowDecodeSingleFrame(boolean value)` -> `void`
 - `setAllowDrawWhileCacheGenerating(boolean allow)` -> `void`
 - `setAllowLoadingOnAttachedOnly(boolean b)` -> `void`
@@ -1980,7 +2001,6 @@
 - `setCurrentAccount(int value)` -> `void`
 - `setCurrentTime(long time)` -> `void`
 - `setDelegate(ImageReceiverDelegate delegate)` -> `void`
-- `setDrawInBackgroundThread(BackgroundThreadDrawHolder holder, int threadIndex)` -> `BackgroundThreadDrawHolder`
 - `setEmojiPaused(boolean paused)` -> `void`
 - `setFileLoadingPriority(int fileLoadingPriority)` -> `void`
 - `setForUserOrChat(TLObject object, Drawable avatarDrawable)` -> `void`
@@ -2044,12 +2064,6 @@
 - `updateStaticDrawableThump(Bitmap bitmap)` -> `void`
 - `updateThumbShaderMatrix()` -> `boolean`
 
-## `org.telegram.messenger.ImageReceiver$BackgroundThreadDrawHolder`
-- `getBounds(RectF out)` -> `void`
-- `getBounds(Rect out)` -> `void`
-- `release()` -> `void`
-- `setBounds(Rect bounds)` -> `void`
-
 ## `org.telegram.messenger.ImageReceiver$BitmapHolder`
 - `getHeight()` -> `int`
 - `getKey()` -> `String`
@@ -2100,7 +2114,7 @@
 - `static setPowerSaverLevel(int value)` -> `void`
 - `static toggleFlag(int flag)` -> `void`
 - `static toggleFlag(int flag, boolean enabled)` -> `void`
-- `static updatePresets(TLRPC.TL_jsonObject json)` -> `void`
+- `static updatePresets(TLGen_JSONValue_jsonObject json)` -> `void`
 
 ## `org.telegram.messenger.LiteMode$BatteryReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -2177,9 +2191,9 @@
 - `static formatStringSimple(String string, Object... args)` -> `String`
 - `static formatTTLString(int ttl)` -> `String`
 - `static formatTodoCompletedDate(long date)` -> `String`
-- `static formatUserStatus(int currentAccount, TLRPC.User user)` -> `String`
-- `static formatUserStatus(int currentAccount, TLRPC.User user, boolean[] isOnline)` -> `String`
-- `static formatUserStatus(int currentAccount, TLRPC.User user, boolean[] isOnline, boolean[] madeShorter)` -> `String`
+- `static formatUserStatus(int currentAccount, TLGen_User user)` -> `String`
+- `static formatUserStatus(int currentAccount, TLGen_User user, boolean[] isOnline)` -> `String`
+- `static formatUserStatus(int currentAccount, TLGen_User user, boolean[] isOnline, boolean[] madeShorter)` -> `String`
 - `static formatYearMont(long date, boolean alwaysShowYear)` -> `String`
 - `static formatYearMonthDay(long date, boolean alwaysShowYear)` -> `String`
 - `getBuiltinLanguageByPlural(String plural)` -> `LocaleInfo`
@@ -2241,8 +2255,8 @@
 - `recreateFormatters()` -> `void`
 - `reloadCurrentRemoteLocale(int currentAccount, String langCode, boolean force, Runnable onDone)` -> `void`
 - `static resetImperialSystemType()` -> `void`
-- `saveRemoteLocaleStrings(LocaleInfo localeInfo, final TLRPC.TL_langPackDifference difference, int currentAccount, Runnable onDone)` -> `void`
-- `saveRemoteLocaleStringsForCurrentLocale(final TLRPC.TL_langPackDifference difference, int currentAccount)` -> `void`
+- `saveRemoteLocaleStrings(LocaleInfo localeInfo, final TLGen_LangPackDifference difference, int currentAccount, Runnable onDone)` -> `void`
+- `saveRemoteLocaleStringsForCurrentLocale(final TLGen_LangPackDifference difference, int currentAccount)` -> `void`
 - `static stringForMessageListDate(long date)` -> `String`
 
 ## `org.telegram.messenger.LocaleController$LangpackRequest`
@@ -2396,11 +2410,11 @@
 - `addStyle(int flags, int spanStart, int spanEnd, ArrayList<TLRPC.MessageEntity> entities)` -> `void`
 - `static addStyleToText(TextStyleSpan span, int start, int end, Spannable editable, boolean allowIntersection)` -> `void`
 - `static addTextStyleRuns(MessageObject msg, Spannable text)` -> `void`
-- `static addTextStyleRuns(TLRPC.DraftMessage msg, Spannable text, int allowedFlags)` -> `void`
+- `static addTextStyleRuns(TLGen_DraftMessage msg, Spannable text, int allowedFlags)` -> `void`
 - `static addTextStyleRuns(MessageObject msg, Spannable text, int allowedFlags)` -> `void`
 - `static addTextStyleRuns(ArrayList<TLRPC.MessageEntity> entities, CharSequence messageText, Spannable text)` -> `void`
 - `static addTextStyleRuns(ArrayList<TLRPC.MessageEntity> entities, CharSequence messageText, Spannable text, int allowedFlags)` -> `void`
-- `applyAttachMenuBot(TLRPC.TL_attachMenuBotsBot attachMenuBot)` -> `void`
+- `applyAttachMenuBot(TLGen_AttachMenuBotsBot attachMenuBot)` -> `void`
 - `areAllTrendingStickerSetsUnread(boolean emoji)` -> `boolean`
 - `areStickersLoaded(int type)` -> `boolean`
 - `beginTransaction()` -> `void`
@@ -2413,8 +2427,8 @@
 - `static canAddMessageToMedia(TLRPC.Message message)` -> `boolean`
 - `canAddStickerToFavorites()` -> `boolean`
 - `canCreateAttachedMenuBotShortcut(long botId)` -> `boolean`
-- `static canShowAttachMenuBot(TLRPC.TL_attachMenuBot bot, TLObject peer)` -> `boolean`
-- `static canShowAttachMenuBotForTarget(TLRPC.TL_attachMenuBot bot, String target)` -> `boolean`
+- `static canShowAttachMenuBot(TLGen_AttachMenuBot bot, TLObject peer)` -> `boolean`
+- `static canShowAttachMenuBotForTarget(TLGen_AttachMenuBot bot, String target)` -> `boolean`
 - `cancelRemovingStickerSet(long id)` -> `boolean`
 - `cancelSearchStickers(SearchStickersKey key)` -> `void`
 - `checkAllMedia(boolean force)` -> `void`
@@ -2448,25 +2462,25 @@
 - `fetchNewEmojiKeywords(String[] langCodes)` -> `void`
 - `fetchNewEmojiKeywords(String[] langCodes, boolean doNotFetchTwice)` -> `void`
 - `fillWithAnimatedEmoji(ArrayList<KeywordResult> result, Integer maxAnimatedPerEmojiInput, boolean allowTopicIcons, boolean forcePremium, boolean includeOnlyTextColor, Runnable onDone)` -> `void`
-- `findBotInAttachMenu(long id)` -> `TLRPC.TL_attachMenuBot`
+- `findBotInAttachMenu(long id)` -> `TLGen_AttachMenuBot`
 - `findStickerSetByNameInCache(String name, Utilities.Callback<TLRPC.TL_messages_stickerSet> whenFound)` -> `void`
 - `generateEmojiPreviewThemes(final ArrayList<TLRPC.TL_theme> emojiPreviewThemes, int currentAccount)` -> `void`
-- `getAiChatStyle(long dialogId)` -> `TL_aicompose.inputAiComposeStyle`
+- `getAiChatStyle(long dialogId)` -> `TLGen_InputAiComposeStyle`
 - `getAllStickers()` -> `HashMap<String, ArrayList<TLRPC.Document>>`
 - `getAllStickersFeatured()` -> `HashMap<String, ArrayList<TLRPC.Document>>`
-- `static getAnimatedAttachMenuBotIcon(@NonNull TLRPC.TL_attachMenuBot bot, boolean selected)` -> `TLRPC.TL_attachMenuBotIcon`
+- `static getAnimatedAttachMenuBotIcon(@NonNull TLGen_AttachMenuBot bot, boolean selected)` -> `TLGen_AttachMenuBotIcon`
 - `getAnimatedEmojiByKeywords(String query, Utilities.Callback<ArrayList<Long>> onResult)` -> `void`
 - `getArchivedStickersCount(int type)` -> `int`
-- `getAttachMenuBots()` -> `TLRPC.TL_attachMenuBots`
-- `getBotInfoCached(long uid, long dialogId)` -> `TL_bots.BotInfo`
+- `getAttachMenuBots()` -> `TLGen_AttachMenuBots_attachMenuBots`
+- `getBotInfoCached(long uid, long dialogId)` -> `TLGen_BotInfo`
 - `getDefaultChannelEmojiStatuses()` -> `ArrayList<TLRPC.EmojiStatus>`
 - `getDefaultEmojiStatuses()` -> `ArrayList<TLRPC.EmojiStatus>`
 - `getDoubleTapReaction()` -> `String`
-- `getDraft(long dialogId, long threadId)` -> `TLRPC.DraftMessage`
+- `getDraft(long dialogId, long threadId)` -> `TLGen_DraftMessage`
 - `getDraftFolderId(long dialogId)` -> `int`
 - `getDraftMessage(long dialogId, long threadId)` -> `TLRPC.Message`
 - `getDraftVoice(long dialog_id, long topic_id)` -> `DraftVoice`
-- `getDrafts()` -> `LongSparseArray<LongSparseArray<TLRPC.DraftMessage>>`
+- `getDrafts()` -> `LongSparseArray<LongSparseArray<TLGen_DraftMessage>>`
 - `getEmojiAnimatedSticker(CharSequence message)` -> `TLRPC.Document`
 - `getEmojiForSticker(long id)` -> `String`
 - `getEmojiNames(String[] langCodes, String emoji, Utilities.Callback<ArrayList<String>> whenDone)` -> `void`
@@ -2474,17 +2488,17 @@
 - `getEmojiSuggestions(String[] langCodes, String keyword, boolean fullMatch, KeywordResultCallback callback, final CountDownLatch sync, boolean allowAnimated)` -> `void`
 - `getEmojiSuggestions(String[] langCodes, String keyword, boolean fullMatch, KeywordResultCallback callback, final CountDownLatch sync, boolean allowAnimated, boolean allowTopicIcons, boolean includeSingleEmoji, Integer maxAnimatedPerEmoji)` -> `void`
 - `getEmojiSuggestions(String[] langCodes, String keyword, boolean fullMatch, KeywordResultCallback callback, final CountDownLatch sync, boolean allowAnimated, boolean allowTopicIcons, boolean includeSingleEmoji, boolean forcePremium, Integer maxAnimatedPerEmoji, boolean includeOnlyTextColor)` -> `void`
-- `getEnabledReactionsList()` -> `List<TLRPC.TL_availableReaction>`
+- `getEnabledReactionsList()` -> `List<TLGen_AvailableReaction>`
 - `getEntities(CharSequence[] message, boolean allowStrike)` -> `ArrayList<TLRPC.MessageEntity>`
 - `getEntities(CharSequence[] message, boolean allowStrike, boolean parseMarkdown)` -> `ArrayList<TLRPC.MessageEntity>`
-- `getFeaturedEmojiSets()` -> `ArrayList<TLRPC.StickerSetCovered>`
-- `getFeaturedStickerSets()` -> `ArrayList<TLRPC.StickerSetCovered>`
+- `getFeaturedEmojiSets()` -> `ArrayList<TLGen_StickerSetCovered>`
+- `getFeaturedStickerSets()` -> `ArrayList<TLGen_StickerSetCovered>`
 - `getFeaturedStickersHashWithoutUnread(boolean emoji)` -> `long`
 - `getFoundMessageObjects()` -> `ArrayList<MessageObject>`
 - `getGreetingsSticker()` -> `TLRPC.Document`
 - `getGroupStickerSetById(TLRPC.StickerSet stickerSet)` -> `TLRPC.TL_messages_stickerSet`
-- `static getInputStickerSet(TLRPC.StickerSet set)` -> `TLRPC.InputStickerSet`
-- `static getInputStickerSet(TLRPC.Document document)` -> `TLRPC.InputStickerSet`
+- `static getInputStickerSet(TLRPC.StickerSet set)` -> `TLGen_InputStickerSet`
+- `static getInputStickerSet(TLRPC.Document document)` -> `TLGen_InputStickerSet`
 - `static getInputStickerSetItem(TLRPC.Document document, String emoji)` -> `TLRPC.TL_inputStickerSetItem`
 - `static getInstance(int num)` -> `MediaDataController`
 - `getLastSearchQuery()` -> `String`
@@ -2492,12 +2506,12 @@
 - `getMediaCount(long dialogId, long topicId, int type, int classGuid, boolean fromCache)` -> `void`
 - `getMediaCounts(long dialogId, long topicId, int classGuid)` -> `void`
 - `static getMediaType(TLRPC.Message message)` -> `int`
-- `getOneThreadDraft(long dialogId)` -> `Pair<Long, TLRPC.DraftMessage>`
-- `static getPlaceholderStaticAttachMenuBotIcon(@NonNull TLRPC.TL_attachMenuBot bot)` -> `TLRPC.TL_attachMenuBotIcon`
+- `getOneThreadDraft(long dialogId)` -> `Pair<Long, TLGen_DraftMessage>`
+- `static getPlaceholderStaticAttachMenuBotIcon(@NonNull TLGen_AttachMenuBot bot)` -> `TLGen_AttachMenuBotIcon`
 - `getPremiumHintAnnualDiscount(boolean checkTransaction)` -> `Integer`
 - `getPremiumPromo()` -> `TLRPC.TL_help_premiumPromo`
-- `getReactionsList()` -> `List<TLRPC.TL_availableReaction>`
-- `getReactionsMap()` -> `HashMap<String, TLRPC.TL_availableReaction>`
+- `getReactionsList()` -> `List<TLGen_AvailableReaction>`
+- `getReactionsMap()` -> `HashMap<String, TLGen_AvailableReaction>`
 - `getRecentEmojiStatuses()` -> `ArrayList<TLRPC.EmojiStatus>`
 - `getRecentGifs()` -> `ArrayList<TLRPC.Document>`
 - `getRecentReactions()` -> `ArrayList<TLRPC.Reaction>`
@@ -2507,15 +2521,15 @@
 - `getSavedReactions()` -> `ArrayList<TLRPC.Reaction>`
 - `getSearchCount()` -> `int`
 - `getSearchPosition()` -> `int`
-- `static getSideAttachMenuBotIcon(@NonNull TLRPC.TL_attachMenuBot bot)` -> `TLRPC.TL_attachMenuBotIcon`
-- `static getSideMenuBotIcon(@NonNull TLRPC.TL_attachMenuBot bot)` -> `TLRPC.TL_attachMenuBotIcon`
-- `static getStaticAttachMenuBotIcon(@NonNull TLRPC.TL_attachMenuBot bot)` -> `TLRPC.TL_attachMenuBotIcon`
+- `static getSideAttachMenuBotIcon(@NonNull TLGen_AttachMenuBot bot)` -> `TLGen_AttachMenuBotIcon`
+- `static getSideMenuBotIcon(@NonNull TLGen_AttachMenuBot bot)` -> `TLGen_AttachMenuBotIcon`
+- `static getStaticAttachMenuBotIcon(@NonNull TLGen_AttachMenuBot bot)` -> `TLGen_AttachMenuBotIcon`
 - `getStickerByIds(int type)` -> `LongSparseArray<TLRPC.Document>`
 - `getStickerSet(TLRPC.StickerSet set, boolean cacheOnly)` -> `TLRPC.TL_messages_stickerSet`
-- `getStickerSet(TLRPC.InputStickerSet inputStickerSet, boolean cacheOnly)` -> `TLRPC.TL_messages_stickerSet`
-- `getStickerSet(TLRPC.InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly)` -> `TLRPC.TL_messages_stickerSet`
-- `getStickerSet(TLRPC.InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse)` -> `TLRPC.TL_messages_stickerSet`
-- `getStickerSet(TLRPC.InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly, boolean runWhenRemote, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse)` -> `TLRPC.TL_messages_stickerSet`
+- `getStickerSet(TLGen_InputStickerSet inputStickerSet, boolean cacheOnly)` -> `TLRPC.TL_messages_stickerSet`
+- `getStickerSet(TLGen_InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly)` -> `TLRPC.TL_messages_stickerSet`
+- `getStickerSet(TLGen_InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse)` -> `TLRPC.TL_messages_stickerSet`
+- `getStickerSet(TLGen_InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly, boolean runWhenRemote, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse)` -> `TLRPC.TL_messages_stickerSet`
 - `getStickerSetByEmojiOrName(String emoji)` -> `TLRPC.TL_messages_stickerSet`
 - `getStickerSetById(long id)` -> `TLRPC.TL_messages_stickerSet`
 - `getStickerSetByName(String name)` -> `TLRPC.TL_messages_stickerSet`
@@ -2531,7 +2545,7 @@
 - `increaseInlineRating(long uid)` -> `void`
 - `increasePeerRaiting(long dialogId)` -> `void`
 - `increaseWebappRating(long uid)` -> `void`
-- `static inputSetKey(TLRPC.InputStickerSet i)` -> `String`
+- `static inputSetKey(TLGen_InputStickerSet i)` -> `String`
 - `installShortcut(long dialogId, int type)` -> `void`
 - `installShortcut(long dialogId, int type, Utilities.Callback<Boolean> callback)` -> `void`
 - `isLoadingStickers(int type)` -> `boolean`
@@ -2549,7 +2563,7 @@
 - `loadAttachMenuBots(boolean cache, boolean force)` -> `void`
 - `loadAttachMenuBots(boolean cache, boolean force, Runnable onDone)` -> `void`
 - `loadBotInfo(long uid, long dialogId, boolean cache, int classGuid)` -> `void`
-- `loadBotInfo(long uid, long dialogId, boolean cache, int classGuid, Utilities.Callback<TL_bots.BotInfo> whenReceived)` -> `void`
+- `loadBotInfo(long uid, long dialogId, boolean cache, int classGuid, Utilities.Callback<TLGen_BotInfo> whenReceived)` -> `void`
 - `loadBotKeyboard(MessagesStorage.TopicKey topicKey)` -> `void`
 - `loadBotKeyboard(MessagesStorage.TopicKey topicKey, boolean postNotificationIfNotFound)` -> `void`
 - `loadDraftsIfNeed()` -> `void`
@@ -2587,17 +2601,17 @@
 - `preloadImage(ImageReceiver imageReceiver, ImageLocation location, String filter)` -> `void`
 - `preloadPremiumPreviewStickers()` -> `void`
 - `preloadStickerSetThumb(TLRPC.TL_messages_stickerSet stickerSet)` -> `void`
-- `preloadStickerSetThumb(TLRPC.StickerSetCovered stickerSet)` -> `void`
+- `preloadStickerSetThumb(TLGen_StickerSetCovered stickerSet)` -> `void`
 - `processDeletedMessage(int id, long[] topic_id)` -> `boolean`
-- `processLoadedMenuBots(TLRPC.TL_attachMenuBots bots, long hash, int date, boolean cache)` -> `void`
+- `processLoadedMenuBots(TLGen_AttachMenuBots_attachMenuBots bots, long hash, int date, boolean cache)` -> `void`
 - `processLoadedPremiumPromo(TLRPC.TL_help_premiumPromo premiumPromo, int date, boolean cache)` -> `void`
-- `processLoadedReactions(List<TLRPC.TL_availableReaction> reactions, int hash, int date, boolean cache)` -> `void`
+- `processLoadedReactions(List<TLGen_AvailableReaction> reactions, int hash, int date, boolean cache)` -> `void`
 - `processLoadedRecentDocuments(int type, ArrayList<TLRPC.Document> documents, boolean gif, int date, boolean replace)` -> `void`
-- `processServerAiChatStyle(long dialogId, long threadId, TLRPC.DraftMessage draft)` -> `void`
-- `processStickerSetInstallResultArchive(BaseFragment baseFragment, boolean showSettings, int type, TLRPC.TL_messages_stickerSetInstallResultArchive response)` -> `void`
+- `processServerAiChatStyle(long dialogId, long threadId, TLGen_DraftMessage draft)` -> `void`
+- `processStickerSetInstallResultArchive(BaseFragment baseFragment, boolean showSettings, int type, TLGen_messages_StickerSetInstallResult_stickerSetInstallResultArchive response)` -> `void`
 - `pushDraftVoiceMessage(long dialog_id, long topic_id, DraftVoice draft)` -> `void`
 - `pushRecentEmojiStatus(TLRPC.EmojiStatus status)` -> `void`
-- `putBotInfo(long dialogId, TL_bots.BotInfo botInfo)` -> `void`
+- `putBotInfo(long dialogId, TLGen_BotInfo botInfo)` -> `void`
 - `putBotKeyboard(MessagesStorage.TopicKey topicKey, TLRPC.Message message)` -> `void`
 - `putGroupStickerSet(TLRPC.TL_messages_stickerSet stickerSet)` -> `void`
 - `putStickerSet(TLRPC.TL_messages_stickerSet set)` -> `void`
@@ -2611,18 +2625,18 @@
 - `reorderStickers(int type, ArrayList<Long> order, boolean forceUpdateUi)` -> `void`
 - `replaceStickerSet(TLRPC.TL_messages_stickerSet set)` -> `void`
 - `saveDraft(long dialogId, int threadId, CharSequence message, ArrayList<TLRPC.MessageEntity> entities, TLRPC.Message replyToMessage, boolean noWebpage, long effectId)` -> `void`
-- `saveDraft(long dialogId, long threadId, CharSequence message, ArrayList<TLRPC.MessageEntity> entities, TLRPC.Message replyToMessage, ChatActivity.ReplyQuote quote, TLRPC.SuggestedPost suggestedPost, long effectId, boolean noWebpage, boolean clean)` -> `void`
-- `saveDraft(long dialogId, long threadId, CharSequence message, ArrayList<TLRPC.MessageEntity> entities, TLRPC.Message replyToMessage, ChatActivity.ReplyQuote quote, TLRPC.SuggestedPost suggestedPost, long effectId, boolean noWebpage, boolean clean, TL_iv.RichMessage richMessage)` -> `void`
-- `saveDraft(long dialogId, long threadId, TLRPC.DraftMessage draft, TLRPC.Message replyToMessage, boolean fromServer)` -> `void`
+- `saveDraft(long dialogId, long threadId, CharSequence message, ArrayList<TLRPC.MessageEntity> entities, TLRPC.Message replyToMessage, ChatActivity.ReplyQuote quote, TLGen_SuggestedPost suggestedPost, long effectId, boolean noWebpage, boolean clean)` -> `void`
+- `saveDraft(long dialogId, long threadId, CharSequence message, ArrayList<TLRPC.MessageEntity> entities, TLRPC.Message replyToMessage, ChatActivity.ReplyQuote quote, TLGen_SuggestedPost suggestedPost, long effectId, boolean noWebpage, boolean clean, TLGen_RichMessage richMessage)` -> `void`
+- `saveDraft(long dialogId, long threadId, TLGen_DraftMessage draft, TLRPC.Message replyToMessage, boolean fromServer)` -> `void`
 - `static saveReactionsToPref(SharedPreferences preferences, long hash, ArrayList<? extends TLObject> object)` -> `void`
 - `saveToRingtones(TLRPC.Document document)` -> `boolean`
 - `searchEndReached()` -> `boolean`
-- `searchMessagesInChat(String query, long dialogId, long mergeDialogId, int guid, int direction, long replyMessageId, TLRPC.User user, TLRPC.Chat chat, ReactionsLayoutInBubble.VisibleReaction reaction)` -> `void`
-- `searchMessagesInChat(String query, long dialogId, long mergeDialogId, int guid, int direction, long replyMessageId, boolean internal, TLRPC.User user, TLRPC.Chat chat, boolean jumpToMessage, ReactionsLayoutInBubble.VisibleReaction reaction)` -> `void`
-- `searchStickerSets(boolean emojis, String query, Utilities.Callback<ArrayList<TLRPC.StickerSetCovered>> callback)` -> `void`
+- `searchMessagesInChat(String query, long dialogId, long mergeDialogId, int guid, int direction, long replyMessageId, TLGen_User user, TLGen_Chat chat, ReactionsLayoutInBubble.VisibleReaction reaction)` -> `void`
+- `searchMessagesInChat(String query, long dialogId, long mergeDialogId, int guid, int direction, long replyMessageId, boolean internal, TLGen_User user, TLGen_Chat chat, boolean jumpToMessage, ReactionsLayoutInBubble.VisibleReaction reaction)` -> `void`
+- `searchStickerSets(boolean emojis, String query, Utilities.Callback<ArrayList<TLGen_StickerSetCovered>> callback)` -> `void`
 - `searchStickers(boolean emojis, String lang_code, String q, Utilities.Callback<ArrayList<TLRPC.Document>> whenDone)` -> `SearchStickersKey`
 - `searchStickers(boolean emojis, String lang_code, String q, Utilities.Callback<ArrayList<TLRPC.Document>> whenDone, boolean next)` -> `SearchStickersKey`
-- `setAiChatStyle(long dialogId, TL_aicompose.inputAiComposeStyle style)` -> `void`
+- `setAiChatStyle(long dialogId, TLGen_InputAiComposeStyle style)` -> `void`
 - `setDoubleTapReaction(String reaction)` -> `void`
 - `setDraftFolderId(long dialogId, int folderId)` -> `void`
 - `setDraftVoiceRegion(long dialog_id, long topic_id, float left, float right)` -> `void`
@@ -2640,16 +2654,16 @@
 - `toggleStickerSets(ArrayList<TLRPC.StickerSet> stickerSetList, int type, int toggle, BaseFragment baseFragment, boolean showSettings)` -> `void`
 - `uninstallShortcut(long dialogId, int type)` -> `void`
 - `updateAttachMenuBotsInCache()` -> `void`
-- `updateBotInfo(long dialogId, TL_update.TL_updateBotCommands update)` -> `void`
+- `updateBotInfo(long dialogId, TLGen_Update_updateBotCommands update)` -> `void`
 - `uploadRingtone(String filePath)` -> `void`
 - `verifyAnimatedStickerMessage(TLRPC.Message message)` -> `void`
 - `verifyAnimatedStickerMessage(TLRPC.Message message, boolean safe)` -> `void`
 
 ## `org.telegram.messenger.MemberRequestsController`
-- `getCachedImporters(long chatId)` -> `TLRPC.TL_messages_chatInviteImporters`
-- `getImporters(final long chatId, final String query, TLRPC.TL_chatInviteImporter lastImporter, LongSparseArray<TLRPC.User> users, RequestDelegate onComplete)` -> `int`
+- `getCachedImporters(long chatId)` -> `TLGen_messages_ChatInviteImporters`
+- `getImporters(final long chatId, final String query, TLGen_ChatInviteImporter lastImporter, LongSparseArray<TLGen_User> users, RequestDelegate onComplete)` -> `int`
 - `static getInstance(int accountNum)` -> `MemberRequestsController`
-- `onPendingRequestsUpdated(TL_update.TL_updatePendingJoinRequests update)` -> `void`
+- `onPendingRequestsUpdated(TLGen_Update_updatePendingJoinRequests update)` -> `void`
 
 ## `org.telegram.messenger.MessageCustomParamsHelper`
 - `static copyParams(TLRPC.Message fromMessage, TLRPC.Message toMessage)` -> `void`
@@ -2673,7 +2687,7 @@
 - `hasLink(CharSequence text, String url)` -> `boolean`
 - `isEmpty()` -> `boolean`
 - `updateForward(ArrayList<MessageObject> forwardMessages, long dialogId)` -> `void`
-- `updateLink(int currentAccount, TLRPC.WebPage foundWebpage, CharSequence messageText, MessageObject replyMessageObject, ChatActivity.ReplyQuote replyQuote, MessageObject inherit)` -> `void`
+- `updateLink(int currentAccount, TLGen_WebPage foundWebpage, CharSequence messageText, MessageObject replyMessageObject, ChatActivity.ReplyQuote replyQuote, MessageObject inherit)` -> `void`
 - `updateLinkInvertMedia(boolean invertMedia)` -> `void`
 - `updateReply(MessageObject replyMessageObject, MessageObject.GroupedMessages group, long dialogId, ChatActivity.ReplyQuote replyQuote)` -> `void`
 
@@ -2684,8 +2698,8 @@
 ## `org.telegram.messenger.MessageSuggestionParams`
 - `static empty()` -> `MessageSuggestionParams`
 - `isEmpty()` -> `boolean`
-- `static of(TLRPC.SuggestedPost suggestedPost)` -> `MessageSuggestionParams`
-- `static of(TLRPC.TL_messageActionSuggestedPostApproval approval)` -> `MessageSuggestionParams`
+- `static of(TLGen_SuggestedPost suggestedPost)` -> `MessageSuggestionParams`
+- `static of(TLGen_MessageAction_messageActionSuggestedPostApproval approval)` -> `MessageSuggestionParams`
 - `static of(AmountUtils.Amount amount, long time)` -> `MessageSuggestionParams`
 
 ## `org.telegram.messenger.MrzRecognizer`
@@ -2735,10 +2749,10 @@
 
 ## `org.telegram.messenger.PasskeysController`
 - `static bytesToHex(byte[] bytes)` -> `String`
-- `static create(Context context, int currentAccount, Utilities.Callback2<TL_account.Passkey, String> done)` -> `void`
+- `static create(Context context, int currentAccount, Utilities.Callback2<TLGen_Passkey, String> done)` -> `void`
 - `static ktxCallback(Utilities.Callback2<T, Throwable> done)` -> `Continuation<T>`
 - `static ktxCallback(CoroutineContext ctx, Utilities.Callback2<T, Throwable> done)` -> `Continuation<T>`
-- `static login(Context context, int currentAccount, boolean clickedButton, Utilities.Callback3<Long, TLRPC.auth_Authorization, String> done)` -> `Runnable`
+- `static login(Context context, int currentAccount, boolean clickedButton, Utilities.Callback3<Long, TLGen_auth_Authorization, String> done)` -> `Runnable`
 
 ## `org.telegram.messenger.PopupReplyReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -2769,7 +2783,7 @@
 
 ## `org.telegram.messenger.RichMessageLayout`
 - `attach(View view)` -> `void`
-- `checkQuoteLine(TLRPC.User currentUser, TLRPC.Chat currentChat)` -> `void`
+- `checkQuoteLine(TLGen_User currentUser, TLGen_Chat currentChat)` -> `void`
 - `collectMediaBlocks(List<TL_iv.PageBlock> out)` -> `void`
 - `static computeGrouped(float[] ratios)` -> `MessageObject.GroupedMessagePosition[]`
 - `static createEditorButtonSpan(int currentAccount, int maxWidth, Theme.ResourcesProvider resourcesProvider, TL_iv.textButton textButton)` -> `RichButtonSpan`
@@ -2812,7 +2826,7 @@
 - `isRtl()` -> `boolean`
 - `isSameWidget(RichMessageLayout other)` -> `boolean`
 - `isTranslating()` -> `boolean`
-- `needsUpdate(TL_iv.RichMessage newRichMessage, int maxWidth)` -> `boolean`
+- `needsUpdate(TLGen_RichMessage newRichMessage, int maxWidth)` -> `boolean`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 - `openDetails(List<RichDetailsBlock> details)` -> `void`
 - `reposition()` -> `void`
@@ -3046,7 +3060,7 @@
 
 ## `org.telegram.messenger.RichMessageLayout$RichTableBlock`
 - `appendAccessibilityText(SpannableStringBuilder sb)` -> `void`
-- `createTextLayout(TL_iv.pageTableCell cell, int maxWidth)` -> `Text`
+- `createTextLayout(TLGen_PageTableCell cell, int maxWidth)` -> `Text`
 - `findLink(CharacterStyle link, int blockY, FoundLink out)` -> `boolean`
 - `getText()` -> `TextSelectionHelper.TextLayoutBlock[]`
 - `isHorizontallyDragging()` -> `boolean`
@@ -3146,8 +3160,8 @@
 
 ## `org.telegram.messenger.RichQuote`
 - `static canQuote(MessageObject messageObject)` -> `boolean`
-- `static collectNodes(TL_iv.RichMessage message)` -> `ArrayList<TL_iv.RichText>`
-- `static containsQuote(TL_iv.RichMessage message, String quote)` -> `boolean`
+- `static collectNodes(TLGen_RichMessage message)` -> `ArrayList<TL_iv.RichText>`
+- `static containsQuote(TLGen_RichMessage message, String quote)` -> `boolean`
 - `static copyList(ArrayList<TL_iv.RichText> list)` -> `ArrayList<TL_iv.RichText>`
 - `static equals(ArrayList<TL_iv.RichText> a, ArrayList<TL_iv.RichText> b)` -> `boolean`
 - `static fillFlat(TLRPC.MessageReplyHeader header)` -> `void`
@@ -3179,10 +3193,10 @@
 
 ## `org.telegram.messenger.SRPHelper`
 - `static getBigIntegerBytes(BigInteger value)` -> `byte[]`
-- `static getV(byte[] passwordBytes, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `BigInteger`
-- `static getVBytes(byte[] passwordBytes, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `byte[]`
-- `static getX(byte[] passwordBytes, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `byte[]`
-- `static startCheck(byte[] x_bytes, long srp_id, byte[] srp_B, TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `TLRPC.TL_inputCheckPasswordSRP`
+- `static getV(byte[] passwordBytes, TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `BigInteger`
+- `static getVBytes(byte[] passwordBytes, TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `byte[]`
+- `static getX(byte[] passwordBytes, TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `byte[]`
+- `static startCheck(byte[] x_bytes, long srp_id, byte[] srp_B, TLGen_PasswordKdfAlgo_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow algo)` -> `TLGen_InputCheckPasswordSRP_inputCheckPasswordSRP`
 
 ## `org.telegram.messenger.ScreenReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -3193,16 +3207,16 @@
 - `cleanup()` -> `void`
 - `declineSecretChat(int chat_id, boolean revoke)` -> `void`
 - `declineSecretChat(int chat_id, boolean revoke, long taskId)` -> `void`
-- `decryptMessage(TLRPC.EncryptedMessage message)` -> `ArrayList<TLRPC.Message>`
+- `decryptMessage(TLGen_EncryptedMessage message)` -> `ArrayList<TLRPC.Message>`
 - `static getInstance(int num)` -> `SecretChatHelper`
 - `static isSecretInvisibleMessage(TLRPC.Message message)` -> `boolean`
 - `static isSecretVisibleMessage(TLRPC.Message message)` -> `boolean`
 - `performSendEncryptedRequest(TLRPC.TL_messages_sendEncryptedMultiMedia req, SendMessagesHelper.DelayedMessage message)` -> `void`
-- `performSendEncryptedRequest(TLRPC.DecryptedMessage req, TLRPC.Message newMsgObj, TLRPC.EncryptedChat chat, TLRPC.InputEncryptedFile encryptedFile, String originalPath, MessageObject newMsg)` -> `void`
+- `performSendEncryptedRequest(TLRPC.DecryptedMessage req, TLRPC.Message newMsgObj, TLRPC.EncryptedChat chat, TLGen_InputEncryptedFile encryptedFile, String originalPath, MessageObject newMsg)` -> `void`
 - `processAcceptedSecretChat(TLRPC.EncryptedChat encryptedChat)` -> `void`
-- `processDecryptedObject(TLRPC.EncryptedChat chat, TLRPC.EncryptedFile file, int date, TLObject object, boolean new_key_used)` -> `TLRPC.Message`
+- `processDecryptedObject(TLRPC.EncryptedChat chat, TLGen_EncryptedFile file, int date, TLObject object, boolean new_key_used)` -> `TLRPC.Message`
 - `processPendingEncMessages()` -> `void`
-- `processUpdateEncryption(TL_update.TL_updateEncryption update, ConcurrentHashMap<Long, TLRPC.User> usersDict)` -> `void`
+- `processUpdateEncryption(TLGen_Update_updateEncryption update, ConcurrentHashMap<Long, TLGen_User> usersDict)` -> `void`
 - `requestNewSecretChatKey(TLRPC.EncryptedChat encryptedChat)` -> `void`
 - `sendAbortKeyMessage(TLRPC.EncryptedChat encryptedChat, TLRPC.Message resendMessage, long excange_id)` -> `void`
 - `sendAcceptKeyMessage(TLRPC.EncryptedChat encryptedChat, TLRPC.Message resendMessage)` -> `void`
@@ -3216,7 +3230,7 @@
 - `sendResendMessage(TLRPC.EncryptedChat encryptedChat, int start, int end, TLRPC.Message resendMessage)` -> `void`
 - `sendScreenshotMessage(TLRPC.EncryptedChat encryptedChat, ArrayList<Long> random_ids, TLRPC.Message resendMessage)` -> `void`
 - `sendTTLMessage(TLRPC.EncryptedChat encryptedChat, TLRPC.Message resendMessage)` -> `void`
-- `startSecretChat(Context context, TLRPC.User user)` -> `void`
+- `startSecretChat(Context context, TLGen_User user)` -> `void`
 
 ## `org.telegram.messenger.SecretChatHelper$TL_decryptedMessageHolder`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
@@ -3236,18 +3250,18 @@
 
 ## `org.telegram.messenger.SendMessagesHelper`
 - `addPollOption(MessageObject messageObject, CharSequence caption, PollAttachedMedia attachedMedia)` -> `void`
-- `static canSendMessageToChat(TLRPC.Chat chat, MessageObject msgObj)` -> `int`
+- `static canSendMessageToChat(TLGen_Chat chat, MessageObject msgObj)` -> `int`
 - `cancelSendingMessage(MessageObject object)` -> `void`
 - `cancelSendingMessage(ArrayList<MessageObject> objects)` -> `void`
 - `checkUnsentMessages()` -> `void`
 - `static checkUpdateStickersOrder(CharSequence text)` -> `boolean`
 - `cleanup()` -> `void`
-- `completeSendingGramTransfer(MessageObject object, TLRPC.Updates updates, boolean success)` -> `void`
-- `createReplyInput(TL_stories.StoryItem storyItem)` -> `TLRPC.InputReplyTo`
-- `createReplyInput(int replyToMsgId)` -> `TLRPC.InputReplyTo`
-- `createReplyInput(TLRPC.InputPeer sendToPeer, int replyToMsgId, int topMessageId, ChatActivity.ReplyQuote replyQuote)` -> `TLRPC.InputReplyTo`
-- `createReplyInput(TLRPC.TL_messageReplyHeader replyHeader)` -> `TLRPC.InputReplyTo`
-- `createSendingGramTransfer(TLRPC.User user, String address, long amount, String comment, boolean commentEncrypted, boolean commentEncryptedPreparing, long randomId)` -> `MessageObject`
+- `completeSendingGramTransfer(MessageObject object, TLGen_Updates updates, boolean success)` -> `void`
+- `createReplyInput(TL_stories.StoryItem storyItem)` -> `TLGen_InputReplyTo`
+- `createReplyInput(int replyToMsgId)` -> `TLGen_InputReplyTo`
+- `createReplyInput(TLGen_InputPeer sendToPeer, int replyToMsgId, int topMessageId, ChatActivity.ReplyQuote replyQuote)` -> `TLGen_InputReplyTo`
+- `createReplyInput(TLRPC.TL_messageReplyHeader replyHeader)` -> `TLGen_InputReplyTo`
+- `createSendingGramTransfer(TLGen_User user, String address, long amount, String comment, boolean commentEncrypted, boolean commentEncryptedPreparing, long randomId)` -> `MessageObject`
 - `static createVideoThumbnail(String filePath, int kind)` -> `Bitmap`
 - `static createVideoThumbnailAtTime(String filePath, long time)` -> `Bitmap`
 - `static createVideoThumbnailAtTime(String filePath, long time, int[] orientation, boolean precise)` -> `Bitmap`
@@ -3256,7 +3270,7 @@
 - `editMessage(MessageObject messageObject, TLRPC.TL_photo photo, VideoEditedInfo videoEditedInfo, TLRPC.TL_document document, String path, TLRPC.PhotoSize cover, HashMap<String, String> params, boolean retry, boolean hasMediaSpoilers, Object parentObject)` -> `void`
 - `editMessage(MessageObject messageObject, TLRPC.TL_inputPollAnswer pollToAddOptionMessageObject, TLRPC.TL_photo photo, VideoEditedInfo videoEditedInfo, TLRPC.TL_document document, String path, TLRPC.PhotoSize cover, HashMap<String, String> params, boolean retry, boolean hasMediaSpoilers, Object parentObject)` -> `void`
 - `editMessage(MessageObject messageObject, String message, boolean searchLinks, final BaseFragment fragment, ArrayList<TLRPC.MessageEntity> entities, int scheduleDate, int scheduleRepeatPeriod)` -> `int`
-- `editRichMessage(MessageObject messageObject, TL_iv.RichMessage rich, ArrayList<TLRPC.InputUser> users, final BaseFragment fragment, boolean onlyCheckbox)` -> `int`
+- `editRichMessage(MessageObject messageObject, TLGen_RichMessage rich, ArrayList<TLGen_InputUser> users, final BaseFragment fragment, boolean onlyCheckbox)` -> `int`
 - `static ensureMediaThumbExists(AccountInstance accountInstance, boolean isEncrypted, TLObject object, String path, Uri uri, long startTime)` -> `void`
 - `static ensureMediaThumbExists(AccountInstance accountInstance, boolean isEncrypted, TLObject object, String path, Uri uri, long startTime, boolean highQuality)` -> `void`
 - `static fillVideoAttribute(String videoPath, TLRPC.TL_documentAttributeVideo attributeVideo, VideoEditedInfo videoEditedInfo)` -> `void`
@@ -3269,7 +3283,7 @@
 - `static getKeyForPhotoSize(AccountInstance accountInstance, TLRPC.PhotoSize photoSize, Bitmap[] bitmap, boolean blur, boolean forceCache)` -> `String`
 - `getNextRandomId()` -> `long`
 - `getSendingMessageId(long did)` -> `int`
-- `getSendingTodoValue(final MessageObject messageObject, final TLRPC.TodoItem task)` -> `Boolean`
+- `getSendingTodoValue(final MessageObject messageObject, final TLGen_TodoItem task)` -> `Boolean`
 - `static getTrimmedString(String src)` -> `String`
 - `static getTrimmedString(CharSequence src)` -> `CharSequence`
 - `getVoteSendTime(long pollId)` -> `long`
@@ -3283,17 +3297,17 @@
 - `isSendingVote(MessageObject messageObject)` -> `byte[]`
 - `isUploadingMessageIdDialog(long did)` -> `boolean`
 - `onMessageEdited(TLRPC.Message message)` -> `void`
-- `performSendMessageRequest(final TLObject req, final MessageObject msgObj, final String originalPath, DelayedMessage parentMessage, boolean check, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled)` -> `void`
-- `performSendMessageRequestMulti(final TLObject request, final ArrayList<MessageObject> msgObjs, final ArrayList<String> originalPaths, final ArrayList<Object> parentObjects, DelayedMessage delayedMessage, boolean scheduled)` -> `void`
-- `static prepareEditingArticle(AccountInstance accountInstance, MessageObject editingMessageObject, ArrayList<TL_iv.PageBlock> blocks, ArrayList<TLRPC.Photo> photos, ArrayList<TLRPC.Document> documents, ArrayList<TLRPC.InputUser> users, boolean rtl, BaseFragment fragment)` -> `void`
+- `performSendMessageRequest(final TLMethod<?> req, final MessageObject msgObj, final String originalPath, DelayedMessage parentMessage, boolean check, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled)` -> `void`
+- `performSendMessageRequestMulti(final TLMethod<?> request, final ArrayList<MessageObject> msgObjs, final ArrayList<String> originalPaths, final ArrayList<Object> parentObjects, DelayedMessage delayedMessage, boolean scheduled)` -> `void`
+- `static prepareEditingArticle(AccountInstance accountInstance, MessageObject editingMessageObject, ArrayList<TL_iv.PageBlock> blocks, ArrayList<TLRPC.Photo> photos, ArrayList<TLRPC.Document> documents, ArrayList<TLGen_InputUser> users, boolean rtl, BaseFragment fragment)` -> `void`
 - `prepareImportHistory(long dialogId, Uri uri, ArrayList<Uri> mediaUris, MessagesStorage.LongCallback onStartImport)` -> `void`
 - `prepareImportStickers(String title, String shortName, String sofrware, ArrayList<ImportingSticker> paths, MessagesStorage.StringCallback onStartImport)` -> `void`
 - `static prepareSendingArticle(AccountInstance accountInstance, ArrayList<TL_iv.PageBlock> blocks, boolean rtl, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long effectId, long monoForumPeerId, long payStars)` -> `void`
-- `static prepareSendingArticle(AccountInstance accountInstance, ArrayList<TL_iv.PageBlock> blocks, ArrayList<TLRPC.Photo> photos, ArrayList<TLRPC.Document> documents, ArrayList<TLRPC.InputUser> users, boolean rtl, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long effectId, long monoForumPeerId, long payStars)` -> `void`
+- `static prepareSendingArticle(AccountInstance accountInstance, ArrayList<TL_iv.PageBlock> blocks, ArrayList<TLRPC.Photo> photos, ArrayList<TLRPC.Document> documents, ArrayList<TLGen_InputUser> users, boolean rtl, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long effectId, long monoForumPeerId, long payStars)` -> `void`
 - `static prepareSendingAudioDocuments(AccountInstance accountInstance, ArrayList<MessageObject> messageObjects, CharSequence caption, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, boolean notify, int scheduleDate, int scheduledRepeatPeriod, MessageObject editingMessageObject, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars)` -> `void`
 - `static prepareSendingAudioDocuments(AccountInstance accountInstance, ArrayList<MessageObject> messageObjects, CharSequence caption, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, boolean notify, int scheduleDate, int scheduledRepeatPeriod, MessageObject editingMessageObject, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, PollSendParams pollSendParams, ArrayList<Integer> pollSendIndexes, boolean forcedPollDoNotSendFinal, Runnable afterCommandsDone)` -> `void`
-- `static prepareSendingBotContextResult(BaseFragment fragment, AccountInstance accountInstance, TLRPC.BotInlineResult result, HashMap<String, String> params, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long stars)` -> `void`
-- `static prepareSendingBotContextResult(BaseFragment fragment, AccountInstance accountInstance, TLRPC.BotInlineResult result, HashMap<String, String> params, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long stars, long monoForumPeerId)` -> `void`
+- `static prepareSendingBotContextResult(BaseFragment fragment, AccountInstance accountInstance, TLGen_BotInlineResult result, HashMap<String, String> params, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long stars)` -> `void`
+- `static prepareSendingBotContextResult(BaseFragment fragment, AccountInstance accountInstance, TLGen_BotInlineResult result, HashMap<String, String> params, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, int scheduleRepeatPeriod, SendMessageChatArguments sendMessageChatArguments, long stars, long monoForumPeerId)` -> `void`
 - `static prepareSendingDocument(AccountInstance accountInstance, String path, String originalPath, Uri uri, String caption, String mine, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject editingMessageObject, boolean notify, int scheduleDate, InputContentInfoCompat inputContent, SendMessageChatArguments sendMessageChatArguments, boolean invertMedia)` -> `void`
 - `static prepareSendingDocuments(AccountInstance accountInstance, ArrayList<String> paths, ArrayList<String> originalPaths, ArrayList<Uri> uris, String caption, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject editingMessageObject, boolean notify, int scheduleDate, InputContentInfoCompat inputContent, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars)` -> `void`
 - `static prepareSendingDocuments(AccountInstance accountInstance, ArrayList<String> paths, ArrayList<String> originalPaths, ArrayList<Uri> uris, CharSequence caption, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject editingMessageObject, boolean notify, int scheduleDate, InputContentInfoCompat inputContent, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars)` -> `void`
@@ -3302,9 +3316,9 @@
 - `static prepareSendingMedia(AccountInstance accountInstance, ArrayList<SendingMediaInfo> media, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean forceDocument, boolean groupMedia, MessageObject editingMessageObject, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int mode, boolean updateStikcersOrder, InputContentInfoCompat inputContent, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `static prepareSendingMedia(AccountInstance accountInstance, ArrayList<SendingMediaInfo> media, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean forceDocument, boolean groupMedia, MessageObject editingMessageObject, TLRPC.TL_inputPollAnswer pollToAddOptionMessageObject, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int mode, boolean updateStikcersOrder, InputContentInfoCompat inputContent, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `static prepareSendingMedia(AccountInstance accountInstance, ArrayList<SendingMediaInfo> media, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean forceDocument, boolean groupMedia, MessageObject editingMessageObject, TLRPC.TL_inputPollAnswer pollToAddOptionMessageObject, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int mode, boolean updateStikcersOrder, InputContentInfoCompat inputContent, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, boolean forcedPollDoNotSendFinal)` -> `void`
-- `static prepareSendingPhoto(AccountInstance accountInstance, String imageFilePath, Uri imageUri, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, ChatActivity.ReplyQuote quote, CharSequence caption, ArrayList<TLRPC.MessageEntity> entities, ArrayList<TLRPC.InputDocument> stickers, InputContentInfoCompat inputContent, int ttl, MessageObject editingMessageObject, boolean notify, int scheduleDate, int mode, SendMessageChatArguments sendMessageChatArguments)` -> `void`
-- `static prepareSendingPhoto(AccountInstance accountInstance, String imageFilePath, String thumbFilePath, Uri imageUri, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, ArrayList<TLRPC.MessageEntity> entities, ArrayList<TLRPC.InputDocument> stickers, InputContentInfoCompat inputContent, int ttl, MessageObject editingMessageObject, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int mode, boolean forceDocument, CharSequence caption, SendMessageChatArguments sendMessageChatArguments, long effectId, long payStars)` -> `void`
-- `static prepareSendingPhoto(AccountInstance accountInstance, String imageFilePath, String thumbFilePath, Uri imageUri, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, ArrayList<TLRPC.MessageEntity> entities, ArrayList<TLRPC.InputDocument> stickers, InputContentInfoCompat inputContent, int ttl, MessageObject editingMessageObject, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int mode, boolean forceDocument, CharSequence caption, SendMessageChatArguments sendMessageChatArguments, long effectId, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
+- `static prepareSendingPhoto(AccountInstance accountInstance, String imageFilePath, Uri imageUri, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, ChatActivity.ReplyQuote quote, CharSequence caption, ArrayList<TLRPC.MessageEntity> entities, ArrayList<TLGen_InputDocument> stickers, InputContentInfoCompat inputContent, int ttl, MessageObject editingMessageObject, boolean notify, int scheduleDate, int mode, SendMessageChatArguments sendMessageChatArguments)` -> `void`
+- `static prepareSendingPhoto(AccountInstance accountInstance, String imageFilePath, String thumbFilePath, Uri imageUri, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, ArrayList<TLRPC.MessageEntity> entities, ArrayList<TLGen_InputDocument> stickers, InputContentInfoCompat inputContent, int ttl, MessageObject editingMessageObject, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int mode, boolean forceDocument, CharSequence caption, SendMessageChatArguments sendMessageChatArguments, long effectId, long payStars)` -> `void`
+- `static prepareSendingPhoto(AccountInstance accountInstance, String imageFilePath, String thumbFilePath, Uri imageUri, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, ArrayList<TLRPC.MessageEntity> entities, ArrayList<TLGen_InputDocument> stickers, InputContentInfoCompat inputContent, int ttl, MessageObject editingMessageObject, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int mode, boolean forceDocument, CharSequence caption, SendMessageChatArguments sendMessageChatArguments, long effectId, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `static prepareSendingPoll(AccountInstance accountInstance, @NonNull PollSendParams pollSendParams, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, boolean notify, int scheduleDate, SendMessageChatArguments sendMessageChatArguments, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `static prepareSendingText(AccountInstance accountInstance, CharSequence text, long dialogId, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId)` -> `void`
 - `static prepareSendingText(AccountInstance accountInstance, CharSequence text, long dialogId, long topicId, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId)` -> `void`
@@ -3313,7 +3327,7 @@
 - `static prepareSendingVideo(AccountInstance accountInstance, String videoPath, VideoEditedInfo info, String coverPath, TLRPC.Photo coverPhoto, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, ArrayList<TLRPC.MessageEntity> entities, int ttl, MessageObject editingMessageObject, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean forceDocument, boolean hasMediaSpoilers, CharSequence caption, SendMessageChatArguments sendMessageChatArguments, long effectId, long stars, long monoForumPeerId, MessageSuggestionParams suggestionParams, boolean invertMedia)` -> `void`
 - `processForwardFromMyName(MessageObject messageObject, long did, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `processSentMessage(int id)` -> `void`
-- `processUnsentMessages(final ArrayList<TLRPC.Message> messages, final ArrayList<TLRPC.Message> scheduledMessages, final ArrayList<TLRPC.User> users, final ArrayList<TLRPC.Chat> chats, final ArrayList<TLRPC.EncryptedChat> encryptedChats)` -> `void`
+- `processUnsentMessages(final ArrayList<TLRPC.Message> messages, final ArrayList<TLRPC.Message> scheduledMessages, final ArrayList<TLGen_User> users, final ArrayList<TLGen_Chat> chats, final ArrayList<TLRPC.EncryptedChat> encryptedChats)` -> `void`
 - `putToSendingMessages(TLRPC.Message message, boolean scheduled)` -> `void`
 - `putToSendingMessages(TLRPC.Message message, boolean scheduled, boolean notify)` -> `void`
 - `putToUploadingMessages(MessageObject obj)` -> `void`
@@ -3322,28 +3336,28 @@
 - `requestUrlAuth(String url, ChatActivity parentFragment, boolean ask)` -> `void`
 - `retrySendMessage(MessageObject messageObject, boolean unsent, long payStars)` -> `boolean`
 - `sendCallback(final boolean cache, final MessageObject messageObject, final TL_keyboard.KeyboardButtonProto button, final ChatActivity parentFragment)` -> `void`
-- `sendCallback(final boolean cache, final MessageObject messageObject, final TL_keyboard.KeyboardButtonProto button, TLRPC.InputCheckPasswordSRP srp, TwoStepVerificationActivity passwordFragment, final ChatActivity parentFragment)` -> `void`
+- `sendCallback(final boolean cache, final MessageObject messageObject, final TL_keyboard.KeyboardButtonProto button, TLGen_InputCheckPasswordSRP srp, TwoStepVerificationActivity passwordFragment, final ChatActivity parentFragment)` -> `void`
 - `sendCurrentLocation(final MessageObject messageObject, final TL_keyboard.KeyboardButtonProto button)` -> `void`
-- `sendGame(TLRPC.InputPeer peer, TLRPC.TL_inputMediaGame game, long random_id, final long taskId)` -> `void`
+- `sendGame(TLGen_InputPeer peer, TLRPC.TL_inputMediaGame game, long random_id, final long taskId)` -> `void`
 - `sendMessage(ArrayList<MessageObject> messages, final long peer, boolean forwardFromMyName, boolean hideCaption, boolean notify, int scheduleDate, long payStars)` -> `int`
 - `sendMessage(ArrayList<MessageObject> messages, final long peer, boolean forwardFromMyName, boolean hideCaption, boolean notify, int scheduleDate, MessageObject replyToTopMsg, int video_timestamp, long payStars)` -> `int`
 - `sendMessage(ArrayList<MessageObject> messages, final long peer, boolean forwardFromMyName, boolean hideCaption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, MessageObject replyToTopMsg, int video_timestamp, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `int`
 - `sendMessage(SendMessageParams sendMessageParams)` -> `void`
 - `sendNotificationCallback(long dialogId, int msgId, byte[] data)` -> `void`
 - `sendReaction(MessageObject messageObject, ArrayList<ReactionsLayoutInBubble.VisibleReaction> visibleReactions, ReactionsLayoutInBubble.VisibleReaction addedReaction, boolean big, boolean addToRecent, BaseFragment parentFragment, Runnable callback)` -> `void`
-- `sendScreenshotMessage(TLRPC.User user, int messageId, TLRPC.Message resendMessage)` -> `void`
+- `sendScreenshotMessage(TLGen_User user, int messageId, TLRPC.Message resendMessage)` -> `void`
 - `sendSticker(TLRPC.Document document, String query, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject.SendAnimationData sendAnimationData, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean updateStickersOrder, Object parentObject, SendMessageChatArguments sendMessageChatArguments, long stars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `sendSticker(TLRPC.Document document, String query, long peer, CharSequence caption, VideoEditedInfo videoEditedInfo, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject.SendAnimationData sendAnimationData, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean updateStickersOrder, Object parentObject, SendMessageChatArguments sendMessageChatArguments, long stars, long monoForumPeerId, MessageSuggestionParams suggestionParams)` -> `void`
 - `sendSticker(TLRPC.Document document, String query, long peer, CharSequence caption, VideoEditedInfo videoEditedInfo, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, MessageObject.SendAnimationData sendAnimationData, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean updateStickersOrder, Object parentObject, SendMessageChatArguments sendMessageChatArguments, long stars, long monoForumPeerId, MessageSuggestionParams suggestionParams, boolean invertMedia)` -> `void`
 - `sendVote(final MessageObject messageObject, final ArrayList<TLRPC.PollAnswer> answers, final Runnable finishRunnable)` -> `int`
 - `static shouldSendWebPAsSticker(String path, Uri uri)` -> `boolean`
 - `static toInputPageBlock(TL_iv.PageBlock block)` -> `TL_iv.PageBlock`
-- `toggleTodo(final long send_as, final MessageObject messageObject, final TLRPC.TodoItem task, final boolean enabled, final Runnable finishRunnable)` -> `int`
+- `toggleTodo(final long send_as, final MessageObject messageObject, final TLGen_TodoItem task, final boolean enabled, final Runnable finishRunnable)` -> `int`
 - `updateSendingGramTransferComment(MessageObject object, String comment, boolean encrypted)` -> `void`
 
 ## `org.telegram.messenger.SendMessagesHelper$DelayedMessage`
-- `addDelayedRequest(final TLObject req, final MessageObject msgObj, final String originalPath, Object parentObject, DelayedMessage delayedMessage, boolean scheduled)` -> `void`
-- `addDelayedRequest(final TLObject req, final ArrayList<MessageObject> msgObjs, final ArrayList<String> originalPaths, ArrayList<Object> parentObjects, DelayedMessage delayedMessage, boolean scheduled)` -> `void`
+- `addDelayedRequest(final TLMethod<?> req, final MessageObject msgObj, final String originalPath, Object parentObject, DelayedMessage delayedMessage, boolean scheduled)` -> `void`
+- `addDelayedRequest(final TLMethod<?> req, final ArrayList<MessageObject> msgObjs, final ArrayList<String> originalPaths, ArrayList<Object> parentObjects, DelayedMessage delayedMessage, boolean scheduled)` -> `void`
 - `getRetriedToSend(int index)` -> `boolean`
 - `initForGroup(long id)` -> `void`
 - `markAsError()` -> `void`
@@ -3364,18 +3378,18 @@
 ## `org.telegram.messenger.SendMessagesHelper$SendMessageParams`
 - `static of(String string, long dialogId)` -> `SendMessageParams`
 - `static of(MessageObject retryMessageObject)` -> `SendMessageParams`
-- `static of(TLRPC.User user, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
+- `static of(TLGen_User user, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
 - `static of(TLRPC.TL_messageMediaInvoice invoice, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
 - `static of(TLRPC.TL_document document, VideoEditedInfo videoEditedInfo, String path, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, String caption, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, Object parentObject, MessageObject.SendAnimationData sendAnimationData, boolean updateStickersOrder)` -> `SendMessageParams`
 - `static of(TLRPC.TL_document document, VideoEditedInfo videoEditedInfo, String path, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, String caption, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, Object parentObject, MessageObject.SendAnimationData sendAnimationData, boolean updateStickersOrder, boolean hasMediaSpoilers)` -> `SendMessageParams`
-- `static of(String message, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.WebPage webPage, boolean searchLinks, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod, MessageObject.SendAnimationData sendAnimationData, boolean updateStickersOrder)` -> `SendMessageParams`
+- `static of(String message, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLGen_WebPage webPage, boolean searchLinks, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod, MessageObject.SendAnimationData sendAnimationData, boolean updateStickersOrder)` -> `SendMessageParams`
 - `static of(TLRPC.MessageMedia location, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
 - `static of(TLRPC.TL_messageMediaPoll poll, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
-- `static of(TLRPC.TL_game game, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
+- `static of(TLGen_Game game, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
 - `static of(TLRPC.TL_photo photo, String path, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, String caption, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, Object parentObject, boolean updateStickersOrder, boolean hasMediaSpoilers)` -> `SendMessageParams`
 - `static of(TLRPC.TL_photo photo, String path, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, String caption, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, Object parentObject, boolean updateStickersOrder)` -> `SendMessageParams`
-- `static of(String message, String caption, TLRPC.MessageMedia location, TLRPC.TL_photo photo, VideoEditedInfo videoEditedInfo, TLRPC.User user, TLRPC.TL_document document, TLRPC.TL_game game, TLRPC.TL_messageMediaPoll poll, TLRPC.TL_messageMediaInvoice invoice, long peer, String path, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.WebPage webPage, boolean searchLinks, MessageObject retryMessageObject, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> messageParams, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, Object parentObject, MessageObject.SendAnimationData sendAnimationData, boolean updateStickersOrder, boolean hasMediaSpoilers)` -> `SendMessageParams`
-- `static ofRichMessage(TL_iv.RichMessage richMessage, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
+- `static of(String message, String caption, TLRPC.MessageMedia location, TLRPC.TL_photo photo, VideoEditedInfo videoEditedInfo, TLGen_User user, TLRPC.TL_document document, TLGen_Game game, TLRPC.TL_messageMediaPoll poll, TLRPC.TL_messageMediaInvoice invoice, long peer, String path, MessageObject replyToMsg, MessageObject replyToTopMsg, TLGen_WebPage webPage, boolean searchLinks, MessageObject retryMessageObject, ArrayList<TLRPC.MessageEntity> entities, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> messageParams, boolean notify, int scheduleDate, int scheduleRepeatPeriod, int ttl, Object parentObject, MessageObject.SendAnimationData sendAnimationData, boolean updateStickersOrder, boolean hasMediaSpoilers)` -> `SendMessageParams`
+- `static ofRichMessage(TLGen_RichMessage richMessage, long peer, MessageObject replyToMsg, MessageObject replyToTopMsg, TLRPC.ReplyMarkup replyMarkup, HashMap<String, String> params, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `SendMessageParams`
 
 ## `org.telegram.messenger.ShareBroadcastReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
@@ -3392,6 +3406,8 @@
 
 ## `org.telegram.messenger.SmsReceiver`
 - `onReceive(Context context, Intent intent)` -> `void`
+- `static onRetrieverError(Throwable e)` -> `void`
+- `static onRetrieverStart()` -> `void`
 
 ## `org.telegram.messenger.StatsController`
 - `getCallsTotalTime(int networkType)` -> `int`
@@ -3468,11 +3484,11 @@
 - `getCurrentAccount()` -> `int`
 - `getFrameworkSessionToken()` -> `android.media.session.MediaSession.Token`
 - `static getInstance(Context context)` -> `TelegramMediaSession`
-- `getMusicChat(long chatId)` -> `TLRPC.Chat`
+- `getMusicChat(long chatId)` -> `TLGen_Chat`
 - `getMusicDialogs()` -> `ArrayList<Long>`
 - `getMusicDialogsSortedByVisibleOrder()` -> `ArrayList<Long>`
 - `getMusicMessages(long dialogId)` -> `ArrayList<MessageObject>`
-- `getMusicUser(long userId)` -> `TLRPC.User`
+- `getMusicUser(long userId)` -> `TLGen_User`
 - `getRoundedAvatar(File path)` -> `Bitmap`
 - `getSession()` -> `MediaSessionCompat`
 - `getSessionToken()` -> `MediaSessionCompat.Token`
@@ -3518,8 +3534,8 @@
 - `getForumUnreadCount(long chatId)` -> `int[]`
 - `getLoadOffset(long chatId)` -> `TopicsLoadOffset`
 - `getTopIcons(long chatId)` -> `ArrayList<Long>`
-- `getTopicIconName(TLRPC.Chat chat, MessageObject message, TextPaint paint, Drawable[] drawableToSet)` -> `CharSequence`
-- `getTopicName(TLRPC.Chat chat, MessageObject message)` -> `String`
+- `getTopicIconName(TLGen_Chat chat, MessageObject message, TextPaint paint, Drawable[] drawableToSet)` -> `CharSequence`
+- `getTopicName(TLGen_Chat chat, MessageObject message)` -> `String`
 - `getTopicRepliesCount(long dialogId, long topicId)` -> `void`
 - `getTopics(long chatId)` -> `ArrayList<TLRPC.TL_forumTopic>`
 - `getTopicsCount(long chatId)` -> `int`
@@ -3532,9 +3548,10 @@
 - `markAllPollVotesAsRead(long chatId)` -> `void`
 - `markAllReactionsAsRead(long chatId, long topicId)` -> `void`
 - `markAllReactionsAsRead(long chatId)` -> `void`
+- `onDialogDeleted(long chatId)` -> `void`
 - `onTopicCreated(long dialogId, TLRPC.TL_forumTopic forumTopic, boolean saveInDatabase)` -> `void`
 - `onTopicEdited(long dialogId, TLRPC.TL_forumTopic forumTopic)` -> `void`
-- `onTopicEditedServerSide(long dialogId, TL_update.TL_updateEditForumTopic update)` -> `void`
+- `onTopicEditedServerSide(long dialogId, TLGen_Update_updateEditForumTopic update)` -> `void`
 - `onTopicFragmentPause(long chatId)` -> `void`
 - `onTopicFragmentResume(long chatId)` -> `void`
 - `onTopicsDeletedServerSide(long chatId, long topicId)` -> `void`
@@ -3584,6 +3601,7 @@
 - `static getLanguages()` -> `ArrayList<Language>`
 - `static getLocales()` -> `ArrayList<LocaleController.LocaleInfo>`
 - `static getSuggestedLanguages(String except)` -> `ArrayList<Language>`
+- `hasDialogAccess(long dialogId)` -> `boolean`
 - `isChatTranslateEnabled()` -> `boolean`
 - `isContextTranslateEnabled()` -> `boolean`
 - `isDialogTranslatable(long dialogId)` -> `boolean`
@@ -3628,7 +3646,7 @@
 - `static getActivatedAccountsCount()` -> `int`
 - `getClientPhone()` -> `String`
 - `getClientUserId()` -> `long`
-- `getCurrentUser()` -> `TLRPC.User`
+- `getCurrentUser()` -> `TLGen_User`
 - `getDialogLoadOffsets(int folderId)` -> `long[]`
 - `getEmojiStatus()` -> `Long`
 - `getGlobalTTl()` -> `int`
@@ -3650,7 +3668,7 @@
 - `resetSavedPassword()` -> `void`
 - `saveConfig(boolean withFile)` -> `void`
 - `savePassword(byte[] hash, byte[] salted)` -> `void`
-- `setCurrentUser(TLRPC.User user)` -> `void`
+- `setCurrentUser(TLGen_User user)` -> `void`
 - `setDialogsLoadOffset(int folderId, int dialogsLoadOffsetId, int dialogsLoadOffsetDate, long dialogsLoadOffsetUserId, long dialogsLoadOffsetChatId, long dialogsLoadOffsetChannelId, long dialogsLoadOffsetAccess)` -> `void`
 - `setGlobalTtl(int ttl)` -> `void`
 - `setPinnedDialogsLoaded(int folderId, boolean loaded)` -> `void`
@@ -3662,50 +3680,50 @@
 - `resolve(String username, Utilities.Callback<Long> resolveConsumer)` -> `Runnable`
 - `resolve(String username, String referrer, Utilities.Callback<Long> resolveConsumer)` -> `Runnable`
 - `resolve(String username, String referrer, boolean force, Utilities.Callback<Long> resolveConsumer)` -> `Runnable`
-- `update(TLRPC.User oldUser, TLRPC.User user)` -> `void`
-- `update(TLRPC.Chat oldChat, TLRPC.Chat chat)` -> `void`
+- `update(TLGen_User oldUser, TLGen_User user)` -> `void`
+- `update(TLGen_Chat oldChat, TLGen_Chat chat)` -> `void`
 
 ## `org.telegram.messenger.UserObject`
-- `static applyRequirementToContact(TLRPC.User user, TL_account.RequirementToContact value)` -> `boolean`
-- `static applyRequirementToContact(TLRPC.UserFull userFull, TL_account.RequirementToContact value)` -> `boolean`
+- `static applyRequirementToContact(TLGen_User user, TLGen_RequirementToContact value)` -> `boolean`
+- `static applyRequirementToContact(TLGen_UserFull userFull, TLGen_RequirementToContact value)` -> `boolean`
 - `static areGiftsDisabled(long userId)` -> `boolean`
-- `static areGiftsDisabled(TLRPC.UserFull userFull)` -> `boolean`
-- `static eq(TL_account.RequirementToContact a, TL_account.RequirementToContact b)` -> `boolean`
-- `static getBotStatus(TLRPC.User user)` -> `String`
-- `static getColorId(TLRPC.User user)` -> `int`
-- `static getEmojiId(TLRPC.User user)` -> `long`
-- `static getEmojiStatusDocumentId(TLRPC.User user)` -> `Long`
+- `static areGiftsDisabled(TLGen_UserFull userFull)` -> `boolean`
+- `static eq(TLGen_RequirementToContact a, TLGen_RequirementToContact b)` -> `boolean`
+- `static getBotStatus(TLGen_User user)` -> `String`
+- `static getColorId(TLGen_User user)` -> `int`
+- `static getEmojiId(TLGen_User user)` -> `long`
+- `static getEmojiStatusDocumentId(TLGen_User user)` -> `Long`
 - `static getEmojiStatusDocumentId(TLRPC.EmojiStatus emojiStatus)` -> `Long`
-- `static getFirstName(TLRPC.User user)` -> `String`
-- `static getFirstName(TLRPC.User user, boolean allowShort)` -> `String`
-- `static getForcedFirstName(TLRPC.User user)` -> `String`
-- `static getOnlyProfileEmojiId(TLRPC.User user)` -> `long`
-- `static getPeerColorForAvatar(int currentAccount, TLRPC.User user)` -> `MessagesController.PeerColor`
-- `static getPhoto(TLRPC.User user)` -> `TLRPC.UserProfilePhoto`
-- `static getProfileCollectibleId(TLRPC.User user)` -> `long`
-- `static getProfileColorId(TLRPC.User user)` -> `int`
-- `static getProfileEmojiId(TLRPC.User user)` -> `long`
-- `static getPublicUsername(TLRPC.User user, boolean editable)` -> `String`
-- `static getPublicUsername(TLRPC.User user)` -> `String`
-- `static getRequirementToContact(TLRPC.User user)` -> `TL_account.RequirementToContact`
-- `static getRequirementToContact(TLRPC.UserFull user)` -> `TL_account.RequirementToContact`
-- `static getUserName(TLRPC.User user)` -> `String`
-- `static hasFallbackPhoto(TLRPC.UserFull userInfo)` -> `boolean`
-- `static hasPhoto(TLRPC.User user)` -> `boolean`
-- `static hasPublicUsername(TLRPC.User user, String username)` -> `boolean`
-- `static isAnonymous(TLRPC.User user)` -> `boolean`
-- `static isBot(TLRPC.User user)` -> `boolean`
+- `static getFirstName(TLGen_User user)` -> `String`
+- `static getFirstName(TLGen_User user, boolean allowShort)` -> `String`
+- `static getForcedFirstName(TLGen_User user)` -> `String`
+- `static getOnlyProfileEmojiId(TLGen_User user)` -> `long`
+- `static getPeerColorForAvatar(int currentAccount, TLGen_User user)` -> `MessagesController.PeerColor`
+- `static getPhoto(TLGen_User user)` -> `TLRPC.UserProfilePhoto`
+- `static getProfileCollectibleId(TLGen_User user)` -> `long`
+- `static getProfileColorId(TLGen_User user)` -> `int`
+- `static getProfileEmojiId(TLGen_User user)` -> `long`
+- `static getPublicUsername(TLGen_User user, boolean editable)` -> `String`
+- `static getPublicUsername(TLGen_User user)` -> `String`
+- `static getRequirementToContact(TLGen_User user)` -> `TLGen_RequirementToContact`
+- `static getRequirementToContact(TLGen_UserFull user)` -> `TLGen_RequirementToContact`
+- `static getUserName(TLGen_User user)` -> `String`
+- `static hasFallbackPhoto(TLGen_UserFull userInfo)` -> `boolean`
+- `static hasPhoto(TLGen_User user)` -> `boolean`
+- `static hasPublicUsername(TLGen_User user, String username)` -> `boolean`
+- `static isAnonymous(TLGen_User user)` -> `boolean`
+- `static isBot(TLGen_User user)` -> `boolean`
 - `static isBotForum(int currentAccount, long userId)` -> `boolean`
-- `static isBotForum(TLRPC.User user)` -> `boolean`
-- `static isBotForumSidebar(TLRPC.User user)` -> `boolean`
+- `static isBotForum(TLGen_User user)` -> `boolean`
+- `static isBotForumSidebar(TLGen_User user)` -> `boolean`
 - `static isBotForumWithEditableTopics(int currentAccount, long userId)` -> `boolean`
-- `static isBotForumWithEditableTopics(TLRPC.User user)` -> `boolean`
-- `static isContact(TLRPC.User user)` -> `boolean`
-- `static isDeleted(TLRPC.User user)` -> `boolean`
-- `static isReplyUser(TLRPC.User user)` -> `boolean`
+- `static isBotForumWithEditableTopics(TLGen_User user)` -> `boolean`
+- `static isContact(TLGen_User user)` -> `boolean`
+- `static isDeleted(TLGen_User user)` -> `boolean`
+- `static isReplyUser(TLGen_User user)` -> `boolean`
 - `static isReplyUser(long did)` -> `boolean`
 - `static isService(long user_id)` -> `boolean`
-- `static isUserSelf(TLRPC.User user)` -> `boolean`
+- `static isUserSelf(TLGen_User user)` -> `boolean`
 
 ## `org.telegram.messenger.Utilities`
 - `static MD5(String md5)` -> `String`
@@ -3788,9 +3806,9 @@
 - `onReceive(Context context, Intent intent)` -> `void`
 
 ## `org.telegram.messenger.WebFile`
-- `static createWithGeoPoint(TLRPC.GeoPoint point, int w, int h, int zoom, int scale)` -> `WebFile`
+- `static createWithGeoPoint(TLGen_GeoPoint point, int w, int h, int zoom, int scale)` -> `WebFile`
 - `static createWithGeoPoint(double lat, double _long, long access_hash, int w, int h, int zoom, int scale)` -> `WebFile`
-- `static createWithWebDocument(TLRPC.WebDocument webDocument)` -> `WebFile`
+- `static createWithWebDocument(TLGen_WebDocument webDocument)` -> `WebFile`
 
 ## `org.telegram.messenger.XiaomiUtilities`
 - `static getMIUIMajorVersion()` -> `int`
@@ -4097,39 +4115,80 @@
 - `createDataSource()` -> `ExtendedDefaultDataSource`
 - `putDocumentUri(long docId, Uri uri)` -> `void`
 
+## `org.telegram.messenger.simbinding.SimBindActivity`
+- `static requestNewCode(BaseFragment codeScreen)` -> `void`
+
 ## `org.telegram.messenger.simbinding.SimBindController`
 - `beforeLogout(Runnable sendLogOut)` -> `void`
+- `static canBindOnThisDevice()` -> `boolean`
+- `canTryNative()` -> `boolean`
 - `cleanup()` -> `void`
+- `debugSendReport(int kind, Utilities.Callback<Boolean> done)` -> `void`
 - `static getInstance(int num)` -> `SimBindController`
-- `getState()` -> `TL_account.simBindState`
+- `getState()` -> `TLGen_account_SimBindState`
+- `static hasNumberPermission()` -> `boolean`
+- `isEnabled()` -> `boolean`
+- `static isFrozen(int account)` -> `boolean`
+- `isFrozen()` -> `boolean`
+- `isLimited()` -> `boolean`
+- `isLoginStatusNeeded(String phone)` -> `boolean`
+- `isPrimary()` -> `boolean`
+- `isSecondary()` -> `boolean`
+- `loadState()` -> `void`
+- `makeLoginStatus(String phone)` -> `TLGen_InputSimStatus`
+- `markPrompted()` -> `void`
+- `static numberPermission()` -> `String`
 - `static onAppBackground()` -> `void`
 - `onAppConfig()` -> `void`
 - `static onAppForeground()` -> `void`
-- `onLogin()` -> `void`
+- `onBindFailed(TLRPC.TL_error error, String codeEntry)` -> `void`
+- `onBound(TLGen_Updates updates, int subId, String codeEntry)` -> `void`
+- `onLimitedError()` -> `void`
+- `onLogin(boolean signedUp, boolean simCheckRequired)` -> `void`
+- `onPermissionResult(boolean granted)` -> `void`
+- `onRequiredError()` -> `void`
 - `onTimerTick()` -> `void`
-- `processUpdate(TL_account.updateSimBindState update)` -> `void`
+- `onVerificationPush()` -> `void`
+- `onVerifyShown()` -> `void`
+- `prepareFlowA(String phoneCodeHash, String code, int smsSubId, Utilities.Callback2<TLGen_InputSimInfo, TLGen_InputSimStatus> done)` -> `void`
+- `processUpdate(TLGen_Update_updateSimBindState update)` -> `void`
+- `promptToShow()` -> `int`
+- `verifyNow(Utilities.Callback<Integer> done)` -> `void`
 
 ## `org.telegram.messenger.simbinding.SimBindDiagnostics`
-- `add(TL_account.inputSimBindDiagnosticEvent event)` -> `void`
-- `beforeLogout(boolean enabled, TL_account.inputSimBindDiagnosticEvent event, Runnable proceed)` -> `void`
+- `add(TLGen_InputSimBindDiagnosticEvent event)` -> `void`
+- `beforeLogout(boolean enabled, TLGen_InputSimBindDiagnosticEvent event, Runnable proceed)` -> `void`
 - `cleanup()` -> `void`
 - `isEnabled()` -> `boolean`
 - `static newId()` -> `String`
 - `onConfigChanged()` -> `void`
 - `onTick()` -> `void`
 - `static outcomeOf(TLRPC.TL_error error)` -> `String`
-- `setPendingLogin(TL_account.inputSimBindDiagnosticEvent event)` -> `void`
+- `setPendingLogin(TLGen_InputSimBindDiagnosticEvent event)` -> `void`
 
 ## `org.telegram.messenger.simbinding.SimInfoReader`
 - `static hasPhoneStatePermission(Context context)` -> `boolean`
 - `static hasTelephony(Context context)` -> `boolean`
 - `static read(Context context)` -> `Snapshot`
-- `static readSubscriptions(Context context, int[] outReady)` -> `ArrayList<TL_account.inputSimBindDiagnosticSubscription>`
+- `static readSubscriptions(Context context, int[] outReady)` -> `ArrayList<TLGen_InputSimBindDiagnosticSubscription>`
+- `static subscriptionIdOfSlot(Context context, int slot)` -> `int`
 
 ## `org.telegram.messenger.simbinding.SimInfoReader$Snapshot`
 - `carrierOf(int subId)` -> `String`
 - `hasSubId(int subId)` -> `boolean`
 - `toString()` -> `String`
+
+## `org.telegram.messenger.simbinding.SimStatusReader`
+- `static hasNumberPermission(Context context)` -> `boolean`
+- `static numberPermission()` -> `String`
+- `static numbersMatch(String simNumber, String accountPhone)` -> `boolean`
+- `static read(Context context, String accountPhone, int anchorSubId)` -> `Result`
+- `static readEnvironment(Context context)` -> `TLGen_InputSimEnvironment`
+- `static unknown(Context context)` -> `TLGen_InputSimStatus`
+
+## `org.telegram.messenger.simbinding.SimStatusReader$Result`
+- `isMatched()` -> `boolean`
+- `matchedSubscriptionId()` -> `int`
 
 ## `org.telegram.messenger.support.ArrayUtils`
 - `static appendElement(Class<T> kind, T[] array, T element)` -> `T[]`
@@ -4563,12 +4622,12 @@
 ## `org.telegram.messenger.utils.BillingUtilities`
 - `static cleanupPurchase(Purchase purchase)` -> `void`
 - `static clearPurpose(String data_hex)` -> `void`
-- `static createDeveloperPayload(TLRPC.InputStorePaymentPurpose paymentPurpose, AccountInstance accountInstance)` -> `Pair<String, String>`
+- `static createDeveloperPayload(TLGen_InputStorePaymentPurpose paymentPurpose, AccountInstance accountInstance)` -> `Pair<String, String>`
 - `static extractCurrencyExp(Map<String, Integer> currencyExpMap)` -> `void`
-- `static extractDeveloperPayload(Purchase purchase)` -> `Pair<AccountInstance, TLRPC.InputStorePaymentPurpose>`
-- `static fillTitles(TL_wallet.currencyRates rates)` -> `void`
-- `static getPurpose(String data_hex)` -> `TLRPC.InputStorePaymentPurpose`
-- `static savePurpose(TLRPC.InputStorePaymentPurpose paymentPurpose)` -> `String`
+- `static extractDeveloperPayload(Purchase purchase)` -> `Pair<AccountInstance, TLGen_InputStorePaymentPurpose>`
+- `static fillTitles(TLGen_payments_CurrencyRates rates)` -> `void`
+- `static getPurpose(String data_hex)` -> `TLGen_InputStorePaymentPurpose`
+- `static savePurpose(TLGen_InputStorePaymentPurpose paymentPurpose)` -> `String`
 
 ## `org.telegram.messenger.utils.BillingUtilities$TL_savedPurpose`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_savedPurpose`
@@ -4702,25 +4761,25 @@
 - `static setBoundsIncreasePadding(Drawable drawable, int left, int top, int right, int bottom)` -> `void`
 
 ## `org.telegram.messenger.utils.EphemeralMessagesHelper`
-- `beforeSendingFinalRequest(TLObject req, MessageObject msg, Utilities.Callback<TLObject> send)` -> `boolean`
-- `beforeSendingFinalRequest(TLObject req, List<MessageObject> messages, Utilities.Callback<TLObject> send)` -> `boolean`
-- `static convertEphemeralToFakeDefault(TL_ephemeral.EphemeralMessage ephemeralMessage)` -> `TLRPC.TL_message`
-- `static convertFakeDefaultToEphemeral(TLRPC.Message message, int topicId)` -> `TL_ephemeral.EphemeralMessage`
+- `beforeSendingFinalRequest(TLMethod<?> req, MessageObject msg, Utilities.Callback<TLMethod<?>> send)` -> `boolean`
+- `beforeSendingFinalRequest(TLMethod<?> req, List<MessageObject> messages, Utilities.Callback<TLMethod<?>> send)` -> `boolean`
+- `static convertEphemeralToFakeDefault(TLGen_EphemeralMessage ephemeralMessage)` -> `TLRPC.TL_message`
+- `static convertFakeDefaultToEphemeral(TLRPC.Message message, int topicId)` -> `TLGen_EphemeralMessage`
 - `getEphemeralCommandBotId(String text, long dialogId)` -> `long`
-- `getEphemeralCommandBotId(String text, List<TL_bots.BotInfo> botInfo)` -> `long`
-- `getEphemeralCommandBotId(String text, LongSparseArray<TL_bots.BotInfo> botInfo)` -> `long`
+- `getEphemeralCommandBotId(String text, List<TLGen_BotInfo> botInfo)` -> `long`
+- `getEphemeralCommandBotId(String text, LongSparseArray<TLGen_BotInfo> botInfo)` -> `long`
 - `static getInstance(final int num)` -> `EphemeralMessagesHelper`
-- `isEphemeralCommand(String text, LongSparseArray<TL_bots.BotInfo> botInfo)` -> `boolean`
+- `isEphemeralCommand(String text, LongSparseArray<TLGen_BotInfo> botInfo)` -> `boolean`
 
 ## `org.telegram.messenger.utils.EphemeralMessagesHelper$EphemeralUpdates`
-- `apply(TL_update.TL_updateNewEphemeralMessage update, int currentAccount, AbstractMap<Long, TLRPC.User> usersDict, AbstractMap<Long, TLRPC.Chat> chatsDict)` -> `void`
-- `apply(TL_update.TL_updateEditEphemeralMessage update, int currentAccount, AbstractMap<Long, TLRPC.User> usersDict, AbstractMap<Long, TLRPC.Chat> chatsDict)` -> `void`
-- `apply(TL_update.TL_updateDeleteEphemeralMessages update)` -> `void`
+- `apply(TLGen_Update_updateNewEphemeralMessage update, int currentAccount, AbstractMap<Long, TLGen_User> usersDict, AbstractMap<Long, TLGen_Chat> chatsDict)` -> `void`
+- `apply(TLGen_Update_updateEditEphemeralMessage update, int currentAccount, AbstractMap<Long, TLGen_User> usersDict, AbstractMap<Long, TLGen_Chat> chatsDict)` -> `void`
+- `apply(TLGen_Update_updateDeleteEphemeralMessages update)` -> `void`
 
 ## `org.telegram.messenger.utils.EphemeralMessagesHelper$EphemeralUpdates$StructBuilder`
-- `build(int currentAccount, AbstractMap<Long, TLRPC.User> usersDict, AbstractMap<Long, TLRPC.Chat> chatsDict, int editDate)` -> `void`
+- `build(int currentAccount, AbstractMap<Long, TLGen_User> usersDict, AbstractMap<Long, TLGen_Chat> chatsDict, int editDate)` -> `void`
 - `isEmpty()` -> `boolean`
-- `put(TL_ephemeral.EphemeralMessage ephemeralMessage)` -> `void`
+- `put(TLGen_EphemeralMessage ephemeralMessage)` -> `void`
 
 ## `org.telegram.messenger.utils.EphemeralMessagesHelper$WelcomeAnchorsState`
 - `getAnchorBindings(long dialogId)` -> `SparseIntArray`
@@ -4746,8 +4805,8 @@
 - `stop()` -> `void`
 
 ## `org.telegram.messenger.utils.PhotoUtilities`
-- `static applyPhotoToUser(TLRPC.Photo photo, TLRPC.User user, boolean personal)` -> `void`
-- `static applyPhotoToUser(TLRPC.PhotoSize smallSize, TLRPC.PhotoSize bigSize, boolean hasVideo, TLRPC.User user, boolean personal)` -> `void`
+- `static applyPhotoToUser(TLRPC.Photo photo, TLGen_User user, boolean personal)` -> `void`
+- `static applyPhotoToUser(TLRPC.PhotoSize smallSize, TLRPC.PhotoSize bigSize, boolean hasVideo, TLGen_User user, boolean personal)` -> `void`
 - `static replacePhotoImagesInCache(int currentAccount, TLRPC.Photo photo, TLRPC.Photo photoToReplace)` -> `void`
 - `static setImageAsAvatar(MediaController.PhotoEntry entry, BaseFragment baseFragment, Runnable onDone)` -> `void`
 - `static showAvatartConstructorForUpdateUserPhoto(ChatActivity chatActivity, TLRPC.VideoSize emojiMarkup)` -> `void`
@@ -4830,26 +4889,40 @@
 - `setAsDecimal(Currency currency, long decimalMin, long decimalMax)` -> `void`
 - `setAsNano(Currency currency, long nanoMin, long nanoMax)` -> `void`
 
+## `org.telegram.messenger.utils.tlutils.TLInputAiComposeToneHelper`
+- `static equals(TLGen_InputAiComposeTone a, TLGen_InputAiComposeTone b)` -> `boolean`
+- `static of(TLGen_AiComposeTone tone)` -> `TLGen_InputAiComposeTone`
+- `static ofDefault(String tone)` -> `TLGen_InputAiComposeTone_inputAiComposeToneDefault`
+
 ## `org.telegram.messenger.utils.tlutils.TLKeyboardHelper`
 - `static getType(TL_keyboard.KeyboardButtonProto button, Class<T> tClass)` -> `T`
 - `static isButtonWebView(TL_keyboard.KeyboardButtonProto button)` -> `boolean`
 - `static isForceReply(TLRPC.ReplyMarkup replyMarkup)` -> `boolean`
 - `static isType(TL_keyboard.KeyboardButtonProto button, Class<T> tClass)` -> `boolean`
 
+## `org.telegram.messenger.utils.tlutils.TLMessageMediaHelper`
+- `static getDocument(TLRPC.MessageMedia media)` -> `TLRPC.Document`
+
+## `org.telegram.messenger.utils.tlutils.TLPeerHelper`
+- `static ofUser(long userId)` -> `TLGen_Peer`
+
+## `org.telegram.messenger.utils.tlutils.TLWebDomainExceptionHelper`
+- `static equalsByDomain(TLGen_WebDomainException a, TLGen_WebDomainException b)` -> `boolean`
+
 ## `org.telegram.messenger.utils.tlutils.TlUtils`
-- `static applyGroupCallUpdate(TLRPC.GroupCall oldGroupCall, TLRPC.GroupCall newGroupCall)` -> `TLRPC.GroupCall`
-- `static calculateAnswerShuffleHash(TLRPC.Poll poll, long userId)` -> `void`
+- `static applyGroupCallUpdate(TLGen_GroupCall oldGroupCall, TLGen_GroupCall newGroupCall)` -> `TLGen_GroupCall`
+- `static calculateAnswerShuffleHash(TLGen_Poll poll, long userId)` -> `void`
 - `static findAllInstances(List<?> list, Class<T> tClass)` -> `ArrayList<T>`
 - `static findFirstInstance(List<?> list, Class<T> tClass)` -> `T`
 - `static getGiftDocument(TL_stars.StarGift gift)` -> `TLRPC.Document`
 - `static getGiftDocumentPattern(TL_stars.StarGift gift)` -> `TLRPC.Document`
-- `static getInputPeerFromSendMessageRequest(TLObject request)` -> `TLRPC.InputPeer`
-- `static getInputReplyToFromSendMessageRequest(TLObject request)` -> `TLRPC.InputReplyTo`
+- `static getInputPeerFromSendMessageRequest(TLObject request)` -> `TLGen_InputPeer`
+- `static getInputReplyToFromSendMessageRequest(TLObject request)` -> `TLGen_InputReplyTo`
 - `static getMessageFromSendMessageRequest(TLObject request)` -> `String`
 - `static getOrCalculateRandomIdFromSendMessageRequest(TLObject request)` -> `long`
-- `static getThemeEmoticonOrGiftTitle(TLRPC.ChatTheme chatTheme)` -> `String`
+- `static getThemeEmoticonOrGiftTitle(TLGen_ChatTheme chatTheme)` -> `String`
 - `static isInstance(Object obj, final Class<?>... classes)` -> `boolean`
-- `static setInputReplyToFromSendMessageRequest(TLObject request, TLRPC.InputReplyTo replyTo)` -> `void`
+- `static setInputReplyToFromSendMessageRequest(TLObject request, TLGen_InputReplyTo replyTo)` -> `void`
 - `static tlEquals(TLObject object1, TLObject object2)` -> `boolean`
 - `static toInputMediaGeo(TLRPC.MessageMedia location)` -> `TLRPC.InputMedia`
 - `static validateEntities(ArrayList<TLRPC.MessageEntity> entities, String text)` -> `void`
@@ -5002,11 +5075,23 @@
 - `finish()` -> `void`
 - `run()` -> `void`
 
+## `org.telegram.messenger.video.MediaCodecVideoConvertor$EncoderDrainer`
+- `finish()` -> `void`
+- `rethrowError()` -> `void`
+- `run()` -> `void`
+
+## `org.telegram.messenger.video.MediaCodecVideoConvertor$EncoderOutput`
+- `discardFromNowOn()` -> `void`
+- `drain(long timeoutUs)` -> `boolean`
+- `getTrackIndex()` -> `int`
+- `isDone()` -> `boolean`
+
 ## `org.telegram.messenger.video.MediaCodecVideoConvertor$Muxer`
 - `addTrack(MediaFormat format, boolean isAudio)` -> `int`
 - `finishMovie()` -> `void`
 - `getLastFrameTimestamp(int trackIndex, MediaCodec.BufferInfo bufferInfo)` -> `long`
 - `start()` -> `void`
+- `writeSampleAndReport(int trackIndex, ByteBuffer byteBuf, MediaCodec.BufferInfo bufferInfo, boolean writeLength, long ptsFromStart, MediaController.VideoConvertorListener callback, float durationS)` -> `void`
 - `writeSampleData(int trackIndex, ByteBuffer byteBuf, MediaCodec.BufferInfo bufferInfo, boolean writeLength)` -> `long`
 
 ## `org.telegram.messenger.video.Mp4Movie`
@@ -5070,8 +5155,8 @@
 ## `org.telegram.messenger.video.VideoAds`
 - `static dropCache()` -> `void`
 - `isPopupShown()` -> `boolean`
-- `logSponsoredClicked(TLRPC.TL_sponsoredMessage ad)` -> `void`
-- `logSponsoredShown(TLRPC.TL_sponsoredMessage ad)` -> `void`
+- `logSponsoredClicked(TLGen_SponsoredMessage ad)` -> `void`
+- `logSponsoredShown(TLGen_SponsoredMessage ad)` -> `void`
 - `static make(int currentAccount, long dialogId, int msg_id, BulletinFactory bulletinFactory)` -> `VideoAds`
 - `setPauseOnPopupCallback(Runnable onPopupCallback)` -> `void`
 - `setWaitingPaused(boolean paused)` -> `void`
@@ -5096,7 +5181,7 @@
 - `setBreakStrategy(EditTextOutline editText)` -> `void`
 
 ## `org.telegram.ui.AccountFrozenAlert`
-- `static isSpamBot(int currentAccount, TLRPC.User user)` -> `boolean`
+- `static isSpamBot(int currentAccount, TLGen_User user)` -> `boolean`
 
 ## `org.telegram.ui.Adapters.BaseLocationAdapter`
 - `isSearching()` -> `boolean`
@@ -5109,14 +5194,14 @@
 - `static loadRecentSearch(int currentAccount, int dialogsType, OnRecentSearchLoaded callback)` -> `void`
 - `putRecentSearch(final long did, TLObject object)` -> `void`
 - `static putRecentSearch(int currentAccount, long did)` -> `void`
-- `removeAd(TLRPC.TL_sponsoredPeer peer)` -> `void`
+- `removeAd(TLGen_SponsoredPeer peer)` -> `void`
 - `removeAllAds()` -> `void`
 - `removeRecentSearch(long did)` -> `void`
 
 ## `org.telegram.ui.Adapters.LocationActivityAdapter`
 - `fetchLocationAddress()` -> `void`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
-- `setChatLocation(TLRPC.TL_channelLocation location)` -> `void`
+- `setChatLocation(TLGen_ChannelLocation_channelLocation location)` -> `void`
 - `setMessageObject(MessageObject messageObject)` -> `void`
 
 ## `org.telegram.ui.Adapters.LocationActivitySearchAdapter`
@@ -5136,7 +5221,7 @@
 
 ## `org.telegram.ui.Adapters.SearchAdapterHelper$SearchAdapterHelperDelegate`
 - `canApplySearchResults(int searchId)` -> `default boolean`
-- `getExcludeUsers()` -> `default LongSparseArray<TLRPC.User>`
+- `getExcludeUsers()` -> `default LongSparseArray<TLGen_User>`
 
 ## `org.telegram.ui.ArticleViewer`
 - `static addBookmark(String url, int currentAccount, FrameLayout container, Sheet sheet, Theme.ResourcesProvider resourcesProvider)` -> `void`
@@ -5144,7 +5229,7 @@
 - `static checkLayoutForLinks(IArticleViewer parent, WebpageAdapter adapter, MotionEvent event, View parentView, DrawingText drawingText, int layoutX, int layoutY)` -> `boolean`
 - `checkLayoutForLinks(MotionEvent event, View parentView)` -> `void`
 - `static hasInstance()` -> `boolean`
-- `static loadChannel(IArticleViewer parent, final BlockChannelCell cell, WebpageAdapter adapter, TLRPC.Chat channel)` -> `void`
+- `static loadChannel(IArticleViewer parent, final BlockChannelCell cell, WebpageAdapter adapter, TLGen_Chat channel)` -> `void`
 
 ## `org.telegram.ui.ArticleViewer$BlockChannelCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -5177,8 +5262,8 @@
 
 ## `org.telegram.ui.ArticleViewer$WebPageUtils`
 - `static isVideo(TLObject page, long id)` -> `boolean`
-- `static isVideo(TL_iv.RichMessage richMessage, TL_iv.PageBlock block)` -> `boolean`
-- `static isVideo(TLRPC.WebPage page, TL_iv.PageBlock block)` -> `boolean`
+- `static isVideo(TLGen_RichMessage richMessage, TL_iv.PageBlock block)` -> `boolean`
+- `static isVideo(TLGen_WebPage page, TL_iv.PageBlock block)` -> `boolean`
 
 ## `org.telegram.ui.ArticleViewer$WindowView`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -5204,8 +5289,8 @@
 
 ## `org.telegram.ui.AvatarSpan`
 - `static checkSpansParent(CharSequence cs, View parent)` -> `void`
-- `setChat(TLRPC.Chat chat)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setChat(TLGen_Chat chat)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
 
 ## `org.telegram.ui.BasePermissionsActivity`
 - `checkPermissionsResult(int requestCode, String[] permissions, int[] grantResults)` -> `boolean`
@@ -5217,7 +5302,7 @@
 - `hasChanges()` -> `boolean`
 
 ## `org.telegram.ui.Business.BusinessChatbotController`
-- `load(Utilities.Callback<TL_account.connectedBots> callback)` -> `void`
+- `load(Utilities.Callback<TLGen_account_ConnectedBots> callback)` -> `void`
 
 ## `org.telegram.ui.Business.BusinessIntroActivity`
 - `hasChanges()` -> `boolean`
@@ -5264,7 +5349,7 @@
 - `isNameBusy(String name, int exceptId)` -> `boolean`
 - `static isSpecial(String name)` -> `boolean`
 - `load()` -> `void`
-- `processUpdate(TLRPC.Update update, String quick_reply_shortcut, int quick_reply_shortcut_id)` -> `boolean`
+- `processUpdate(TLGen_Update update, String quick_reply_shortcut, int quick_reply_shortcut_id)` -> `boolean`
 - `removeReply(long topicId)` -> `void`
 - `sendQuickReplyTo(long dialogId, QuickRepliesController.QuickReply reply)` -> `void`
 
@@ -5331,15 +5416,22 @@
 - `setMessageObject(MessageObject messageObject)` -> `void`
 
 ## `org.telegram.ui.Cells.ChatActionCell`
-- `canSwipeGramTransferReply(float x, float y)` -> `boolean`
 - `checkUnreadReactions(float clipTop, int clipBottom)` -> `boolean`
 - `hasButton()` -> `boolean`
-- `hasStarGiftLayout()` -> `boolean`
+- `hasCard()` -> `boolean`
+- `hasGradientService()` -> `boolean`
+- `hasNoPill()` -> `boolean`
 - `markReactionsAsRead()` -> `void`
 
 ## `org.telegram.ui.Cells.ChatActionCell$ChatActionCellDelegate`
 - `canDrawOutboundsContent()` -> `default boolean`
 - `getDialogId()` -> `default long`
+
+## `org.telegram.ui.Cells.ChatCells`
+- `static getMessageObject(View view)` -> `MessageObject`
+- `static getPrimaryMessageObject(View view)` -> `MessageObject`
+- `static isMessageCell(View view)` -> `boolean`
+- `static isUngroupedMessageCell(View view)` -> `boolean`
 
 ## `org.telegram.ui.Cells.ChatLoadingCell`
 - `hasGradientService()` -> `boolean`
@@ -5385,6 +5477,35 @@
 
 ## `org.telegram.ui.Cells.IMessageCell`
 - `shouldDrawAlphaLayer()` -> `default boolean`
+
+## `org.telegram.ui.Cells.Messages.ButtonCardActionLayout`
+- `hasBackdropStyle()` -> `boolean`
+- `hasButton()` -> `boolean`
+- `hasButtonStars()` -> `boolean`
+- `isButtonBusy()` -> `boolean`
+- `isCardPressable(float x, float y)` -> `boolean`
+- `isTextFullWidth()` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.ChatButtonCardActionCell`
+- `cancelCardLongPress()` -> `void`
+- `hasButton()` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.ChatCardActionCell`
+- `hasCard()` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.ChatItemType`
+- `isAction()` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.ChatWalletActionCell`
+- `canSwipeGramTransferReply(float x, float y)` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.NoticeCardActionLayout`
+- `hasBackdropStyle()` -> `boolean`
+- `hasButtonStars()` -> `boolean`
+
+## `org.telegram.ui.Cells.Messages.OfferCardActionLayout`
+- `hasBackdropStyle()` -> `boolean`
+- `hasButtonStars()` -> `boolean`
 
 ## `org.telegram.ui.Cells.PhotoAttachPhotoCell`
 - `canRevealSpoiler()` -> `boolean`
@@ -5455,9 +5576,6 @@
 ## `org.telegram.ui.Cells.UserInfoCell`
 - `hasGradientService()` -> `boolean`
 
-## `org.telegram.ui.ChangeBioActivity`
-- `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-
 ## `org.telegram.ui.ChangeNameActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 
@@ -5490,7 +5608,7 @@
 - `saveState(Bundle outState)` -> `void`
 
 ## `org.telegram.ui.ChatBackgroundDrawable`
-- `static hash(TLRPC.WallPaperSettings settings)` -> `String`
+- `static hash(TLGen_WallPaperSettings settings)` -> `String`
 
 ## `org.telegram.ui.ChatEditActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
@@ -5499,13 +5617,14 @@
 ## `org.telegram.ui.ChatEditTypeActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 - `hasActiveLink()` -> `boolean`
+- `static hasCollectibleLinks(TLGen_Chat chat)` -> `boolean`
 
 ## `org.telegram.ui.ChatLinkActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
 
 ## `org.telegram.ui.ChatPullingDownDrawable`
-- `static getNextUnreadDialog(long currentDialogId, int folderId, int filterId)` -> `TLRPC.Dialog`
-- `static getNextUnreadDialog(long currentDialogId, int folderId, int filterId, boolean searchNext, int[] params)` -> `TLRPC.Dialog`
+- `static getNextUnreadDialog(long currentDialogId, int folderId, int filterId)` -> `TLGen_Dialog`
+- `static getNextUnreadDialog(long currentDialogId, int folderId, int filterId, boolean searchNext, int[] params)` -> `TLGen_Dialog`
 
 ## `org.telegram.ui.ChatRightsEditActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
@@ -5531,7 +5650,7 @@
 ## `org.telegram.ui.Components.AIEditorAlert$Tabs`
 - `addTab(int iconResId, CharSequence text, Utilities.Callback<Integer> onClick)` -> `Tab`
 - `addTab(String emoji, CharSequence text, Long documentId, Utilities.Callback<Integer> onClick)` -> `Tab`
-- `addTab(TL_aicompose.AiComposeTone tone, Utilities.Callback<TL_aicompose.AiComposeTone> onClick)` -> `Tab`
+- `addTab(TLGen_AiComposeTone tone, Utilities.Callback<TLGen_AiComposeTone> onClick)` -> `Tab`
 
 ## `org.telegram.ui.Components.AdminLogFilterAlert2`
 - `canDismissWithSwipe()` -> `boolean`
@@ -5547,7 +5666,7 @@
 ## `org.telegram.ui.Components.AlertsCreator`
 - `static checkFormattedDateInput(ButtonWithCounterView button, NumberPicker dayPicker, NumberPicker monthPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `long`
 - `static checkPollCloseCustomDeadline(TextView button, NumberPicker dayPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `void`
-- `static checkRestrictedInviteUsers(int currentAccount, TLRPC.Chat currentChat, TLRPC.TL_messages_invitedUsers invitedUsers)` -> `void`
+- `static checkRestrictedInviteUsers(int currentAccount, TLGen_Chat currentChat, TLGen_messages_InvitedUsers invitedUsers)` -> `void`
 - `static checkScheduleDate(TextView button, TextView infoText, int type, NumberPicker dayPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `boolean`
 - `static checkScheduleDate(TextView button, TextView infoText, long maxDate, int type, NumberPicker dayPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `boolean`
 - `static checkScheduleDate(TextView button, TextView infoText, long minDateSeconds, long maxDate, int type, NumberPicker dayPicker, NumberPicker hourPicker, NumberPicker minutePicker)` -> `boolean`
@@ -5578,7 +5697,7 @@
 - `setShowSavedMessages(boolean showSavedMessages)` -> `void`
 
 ## `org.telegram.ui.Components.BackButtonMenu`
-- `static addToPulledDialogs(BaseFragment thisFragment, int stackIndex, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic topic, long dialogId, int folderId, int filterId)` -> `void`
+- `static addToPulledDialogs(BaseFragment thisFragment, int stackIndex, TLGen_Chat chat, TLGen_User user, TLRPC.TL_forumTopic topic, long dialogId, int folderId, int filterId)` -> `void`
 - `static getStackedHistoryDialogs(BaseFragment thisFragment, long ignoreDialogId)` -> `ArrayList<PulledDialog>`
 
 ## `org.telegram.ui.Components.BottomSheetWithRecyclerListView`
@@ -5691,7 +5810,7 @@
 
 ## `org.telegram.ui.Components.DialogsChannelsAdapter`
 - `checkBottom()` -> `void`
-- `getChat(int position)` -> `TLRPC.Chat`
+- `getChat(int position)` -> `TLGen_Chat`
 
 ## `org.telegram.ui.Components.DialogsItemAnimator`
 - `canReuseUpdatedViewHolder(ViewHolder viewHolder, List<Object> payloads)` -> `boolean`
@@ -5854,7 +5973,7 @@
 - `isCanceled()` -> `boolean`
 - `isUploadingImage()` -> `boolean`
 - `processEntry(MediaController.PhotoEntry photoEntry)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
 
 ## `org.telegram.ui.Components.ImageUpdater$ImageUpdaterDelegate`
 - `canFinishFragment()` -> `default boolean`
@@ -5896,7 +6015,7 @@
 - `add(CharSequence text, CharSequence subtext, Runnable onClickListener)` -> `ItemOptions`
 - `addAccount(int account, boolean checked, Runnable onClickListener)` -> `ItemOptions`
 - `static addAlbumsItemOptions(ItemOptions options, StoriesController.StoriesCollections collections, HashSet<Integer> checkedSet, boolean canAddNewAlbum, Runnable onAlbumAdd, Utilities.Callback<StoriesController.StoryAlbum> onChange)` -> `void`
-- `addBot(TLRPC.TL_attachMenuBot bot, Runnable onClickListener, Runnable onLongClickRunnable)` -> `ItemOptions`
+- `addBot(TLGen_AttachMenuBot bot, Runnable onClickListener, Runnable onLongClickRunnable)` -> `ItemOptions`
 - `addChat(TLObject obj, boolean checked, Runnable onClickListener)` -> `ItemOptions`
 - `addChecked(boolean checked, CharSequence text, Runnable onClickListener)` -> `ItemOptions`
 - `addChecked(boolean checked, int iconResId, CharSequence text, Runnable onClickListener)` -> `ItemOptions`
@@ -5928,7 +6047,7 @@
 - `putPremiumLock(Runnable onLockClick)` -> `ItemOptions`
 
 ## `org.telegram.ui.Components.LinkActionView`
-- `loadUsers(TLRPC.TL_chatInviteExported invite, long chatId)` -> `void`
+- `loadUsers(TLGen_ExportedChatInvite invite, long chatId)` -> `void`
 
 ## `org.telegram.ui.Components.LinkActionView$Delegate`
 - `editLink()` -> `default void`
@@ -5974,7 +6093,7 @@
 
 ## `org.telegram.ui.Components.MentionsContainerView$Delegate`
 - `addEmojiToRecent(String code)` -> `default void`
-- `sendBotInlineResult(TLRPC.BotInlineResult botInlineResult, boolean notify, int scheduleDate)` -> `default void`
+- `sendBotInlineResult(TLGen_BotInlineResult botInlineResult, boolean notify, int scheduleDate)` -> `default void`
 
 ## `org.telegram.ui.Components.MentionsContainerView$MentionsListView`
 - `requestLayout()` -> `void`
@@ -6194,8 +6313,8 @@
 - `checkIconColors()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.BoostDialogs`
-- `static checkReduceQuantity(List<Integer> sliderValues, Context context, Theme.ResourcesProvider resourcesProvider, List<TLRPC.TL_premiumGiftCodeOption> list, TLRPC.TL_premiumGiftCodeOption selected, Utilities.Callback<TLRPC.TL_premiumGiftCodeOption> onSuccess)` -> `boolean`
-- `static checkReduceUsers(Context context, Theme.ResourcesProvider resourcesProvider, List<TLRPC.TL_premiumGiftCodeOption> list, TLRPC.TL_premiumGiftCodeOption selected)` -> `boolean`
+- `static checkReduceQuantity(List<Integer> sliderValues, Context context, Theme.ResourcesProvider resourcesProvider, List<TLGen_PremiumGiftCodeOption> list, TLGen_PremiumGiftCodeOption selected, Utilities.Callback<TLGen_PremiumGiftCodeOption> onSuccess)` -> `boolean`
+- `static checkReduceUsers(Context context, Theme.ResourcesProvider resourcesProvider, List<TLGen_PremiumGiftCodeOption> list, TLGen_PremiumGiftCodeOption selected)` -> `boolean`
 - `static processApplyGiftCodeError(TLRPC.TL_error error, FrameLayout containerLayout, Theme.ResourcesProvider resourcesProvider, Runnable share)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.BoostPagerBottomSheet`
@@ -6205,12 +6324,12 @@
 - `static checkGiftCode(String slug, Utilities.Callback<TLRPC.TL_payments_checkedGiftCode> onDone, Utilities.Callback<TLRPC.TL_error> onError)` -> `void`
 - `static isGoogleBillingAvailable()` -> `boolean`
 - `static isMultiBoostsAvailable()` -> `boolean`
-- `static loadChatParticipants(long chatId, int guid, String query, int offset, int count, Utilities.Callback<List<TLRPC.InputPeer>> onDone)` -> `void`
-- `static loadCountries(Utilities.Callback<Pair<Map<String, List<TLRPC.TL_help_country>>, List<String>>> onDone)` -> `void`
-- `static loadCountriesForPolls(Utilities.Callback<Pair<Map<String, List<TLRPC.TL_help_country>>, List<String>>> onDone)` -> `void`
-- `static loadGiftOptions(int currentAccount, TLRPC.Chat chat, Utilities.Callback<List<TLRPC.TL_premiumGiftCodeOption>> onDone)` -> `int`
+- `static loadChatParticipants(long chatId, int guid, String query, int offset, int count, Utilities.Callback<List<TLGen_InputPeer>> onDone)` -> `void`
+- `static loadCountries(Utilities.Callback<Pair<Map<String, List<TLGen_help_Country>>, List<String>>> onDone)` -> `void`
+- `static loadCountriesForPolls(Utilities.Callback<Pair<Map<String, List<TLGen_help_Country>>, List<String>>> onDone)` -> `void`
+- `static loadGiftOptions(int currentAccount, TLGen_Chat chat, Utilities.Callback<List<TLGen_PremiumGiftCodeOption>> onDone)` -> `int`
 - `static loadParticipantsCount(Utilities.Callback<HashMap<Long, Integer>> callback)` -> `void`
-- `static saveGiftOptionsToCache(int currentAccount, List<TLRPC.TL_premiumGiftCodeOption> options)` -> `void`
+- `static saveGiftOptionsToCache(int currentAccount, List<TLGen_PremiumGiftCodeOption> options)` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet`
 - `hasChanges()` -> `boolean`
@@ -6331,7 +6450,7 @@
 - `removeView(View view)` -> `void`
 
 ## `org.telegram.ui.Components.ReplyMessageLine`
-- `check(MessageObject messageObject, TLRPC.User currentUser, TLRPC.Chat currentChat, Theme.ResourcesProvider resourcesProvider, final int type)` -> `int`
+- `check(MessageObject messageObject, TLGen_User currentUser, TLGen_Chat currentChat, Theme.ResourcesProvider resourcesProvider, final int type)` -> `int`
 - `hasSticker()` -> `boolean`
 
 ## `org.telegram.ui.Components.ScamDrawable`
@@ -6341,7 +6460,7 @@
 - `addEmojiTab(int id, Emoji.EmojiDrawable emojiDrawable, TLRPC.Document emojiSticker)` -> `View`
 - `addIconTab(int id, Drawable drawable)` -> `FrameLayout`
 - `addStickerIconTab(int id, Drawable drawable)` -> `StickerTabView`
-- `addStickerTab(TLRPC.Chat chat)` -> `void`
+- `addStickerTab(TLGen_Chat chat)` -> `void`
 - `addStickerTab(TLObject thumb, TLRPC.Document sticker, TLRPC.TL_messages_stickerSet parentObject)` -> `View`
 - `cancelLongPress()` -> `void`
 - `cancelPositionAnimation()` -> `void`
@@ -6413,7 +6532,6 @@
 - `canShowSearchItem()` -> `boolean`
 - `canZoomIn()` -> `boolean`
 - `canZoomOut()` -> `boolean`
-- `checkPinchToZoom(MotionEvent ev)` -> `boolean`
 - `checkTabsAnimationInProgress()` -> `boolean`
 - `hasInternet()` -> `boolean`
 - `hasReorderChanges()` -> `boolean`
@@ -6429,6 +6547,11 @@
 ## `org.telegram.ui.Components.SharedMediaLayout$GroupUsersSearchAdapter`
 - `removeUserId(long userId)` -> `void`
 
+## `org.telegram.ui.Components.SharedMediaLayout$MediaGridZoom`
+- `canZoom(float x, float y)` -> `boolean`
+- `cancelClicks()` -> `void`
+- `isCellsTopFixed()` -> `boolean`
+
 ## `org.telegram.ui.Components.SharedMediaLayout$MoreRecommendationsCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 
@@ -6439,6 +6562,9 @@
 - `addMessage(MessageObject messageObject, int loadIndex, boolean isNew, boolean enc)` -> `boolean`
 - `deleteMessage(int mid, int loadIndex)` -> `MessageObject`
 - `getMessages()` -> `ArrayList<MessageObject>`
+
+## `org.telegram.ui.Components.SharedMediaLayout$SharedMediaListView`
+- `checkHighlightCell(SharedPhotoVideoCell2 cell)` -> `void`
 
 ## `org.telegram.ui.Components.SharedMediaLayout$SharedMediaPreloader`
 - `addDelegate(SharedMediaPreloaderDelegate delegate)` -> `void`
@@ -6486,7 +6612,7 @@
 
 ## `org.telegram.ui.Components.TableLayout`
 - `addChild(int x, int y, int colspan, int rowspan)` -> `void`
-- `addChild(TL_iv.pageTableCell cell, int x, int y, int colspan)` -> `void`
+- `addChild(TLGen_PageTableCell cell, int x, int y, int colspan)` -> `void`
 - `static canStretch(int flexibility)` -> `boolean`
 - `removeAllChildrens()` -> `void`
 - `requestLayout()` -> `void`
@@ -6547,6 +6673,16 @@
 
 ## `org.telegram.ui.Components.ThanosEffect$DrawingThread$Animation`
 - `isDead()` -> `boolean`
+
+## `org.telegram.ui.Components.TimelineDetailFrames`
+- `isLoading()` -> `boolean`
+- `load(int index)` -> `void`
+
+## `org.telegram.ui.Components.TimelinePrecisionZoom`
+- `isActive()` -> `boolean`
+- `isZoomed()` -> `boolean`
+- `static markTipShown()` -> `void`
+- `static shouldShowTip()` -> `boolean`
 
 ## `org.telegram.ui.Components.TopViewCell`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -6622,6 +6758,16 @@
 ## `org.telegram.ui.Components.VideoForwardDrawable`
 - `addTime(long time)` -> `void`
 
+## `org.telegram.ui.Components.VideoMessageTrimDust`
+- `hasPicture()` -> `boolean`
+- `isFlying()` -> `boolean`
+- `isSweeping()` -> `boolean`
+
+## `org.telegram.ui.Components.VideoMessageViewOnce`
+- `isAnimating()` -> `boolean`
+- `isOn()` -> `boolean`
+- `islandFire(float heat)` -> `float3`
+
 ## `org.telegram.ui.Components.ViewPagerFixed`
 - `addMoreTabs()` -> `void`
 - `addOnScrollListener(@NonNull OnScrollListener listener)` -> `void`
@@ -6652,7 +6798,7 @@
 - `canReorder(int position)` -> `default boolean`
 
 ## `org.telegram.ui.Components.WebPagePreviewView`
-- `static hasPreview(TLRPC.WebPage webPage)` -> `boolean`
+- `static hasPreview(TLGen_WebPage webPage)` -> `boolean`
 
 ## `org.telegram.ui.Components.WebPlayerView`
 - `canHandleUrl(String url)` -> `boolean`
@@ -6705,7 +6851,7 @@
 - `checkMotionPressed(int x, int y)` -> `int`
 
 ## `org.telegram.ui.Components.poll.sheets.PollStatisticsBottomSheet`
-- `static loadStatistics(int currentAccount, long dialogId, int messageId, Utilities.Callback<TL_stats.TL_statsPollStats> onResult)` -> `int`
+- `static loadStatistics(int currentAccount, long dialogId, int messageId, Utilities.Callback<TLGen_stats_PollStats> onResult)` -> `int`
 
 ## `org.telegram.ui.Components.quickforward.QuickShareAvatarCell`
 - `onAnimationUpdate(@NonNull ValueAnimator animation)` -> `void`
@@ -6782,15 +6928,12 @@
 ## `org.telegram.ui.DataUsage2Activity$ListView$Adapter`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
 
-## `org.telegram.ui.DataUsageActivity`
-- `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-
 ## `org.telegram.ui.Delegates.MemberRequestsDelegate`
 - `hasAllImporters()` -> `boolean`
 - `loadMembers()` -> `void`
 
 ## `org.telegram.ui.Delegates.MemberRequestsDelegate$Adapter`
-- `removeItem(TLRPC.TL_chatInviteImporter item)` -> `void`
+- `removeItem(TLGen_ChatInviteImporter item)` -> `void`
 
 ## `org.telegram.ui.DialogCacheBottomSheet`
 - `canDismissWithSwipe()` -> `boolean`
@@ -6820,6 +6963,7 @@
 - `static isLanguageEnabled(String lang)` -> `boolean`
 - `static isLanguageUserDownloaded(String lang)` -> `boolean`
 - `static isLanguageUserDownloading(String lang)` -> `boolean`
+- `static isLidPicking()` -> `boolean`
 - `static isLoaded(Model m)` -> `boolean`
 - `static isLocalTranscription(int account)` -> `boolean`
 - `static isLocalTranscriptionAvailable(int account)` -> `boolean`
@@ -6831,6 +6975,9 @@
 - `static markLanguageDownloaded(String lang)` -> `void`
 - `static pinToFastCores()` -> `void`
 - `static removeListener(Runnable r)` -> `void`
+
+## `org.telegram.ui.Dictation.DictationAsr$Context`
+- `isEmpty()` -> `boolean`
 
 ## `org.telegram.ui.Dictation.DictationAsr$Session`
 - `cancel()` -> `void`
@@ -6865,8 +7012,8 @@
 ## `org.telegram.ui.Dictation.DictationModels`
 - `static canAutoDownload()` -> `boolean`
 - `static hasModels()` -> `boolean`
-- `static hasUpdate(TLRPC.TL_transcriptionModel m, File f)` -> `boolean`
-- `static isModel(TLRPC.TL_transcriptionModel m)` -> `boolean`
+- `static hasUpdate(TLGen_TranscriptionModel m, File f)` -> `boolean`
+- `static isModel(TLGen_TranscriptionModel m)` -> `boolean`
 
 ## `org.telegram.ui.Dictation.DictationOverlay`
 - `addMenu(org.telegram.ui.Gifts.GiftMarketMorphMenu menu)` -> `void`
@@ -6914,7 +7061,7 @@
 
 ## `org.telegram.ui.FilterCreateActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-- `static canAddToFolder(TLRPC.Chat chat)` -> `boolean`
+- `static canAddToFolder(TLGen_Chat chat)` -> `boolean`
 - `canBeginSlide()` -> `boolean`
 - `hasAnimatedEmojis(CharSequence cs)` -> `boolean`
 - `loadInvites()` -> `void`
@@ -7035,8 +7182,8 @@
 
 ## `org.telegram.ui.ManageLinksActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-- `deleteLink(TLRPC.TL_chatInviteExported invite)` -> `void`
-- `editLink(TLRPC.TL_chatInviteExported invite)` -> `void`
+- `deleteLink(TLGen_ExportedChatInvite invite)` -> `void`
+- `editLink(TLGen_ExportedChatInvite invite)` -> `void`
 
 ## `org.telegram.ui.MessageSeenView`
 - `requestLayout()` -> `void`
@@ -7094,7 +7241,7 @@
 - `requestPortrait()` -> `Request`
 
 ## `org.telegram.ui.PasskeysActivity`
-- `added(TL_account.Passkey passkey)` -> `void`
+- `added(TLGen_Passkey passkey)` -> `void`
 
 ## `org.telegram.ui.PassportActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
@@ -7203,7 +7350,7 @@
 - `loadAdminedBots()` -> `void`
 - `loadAdminedChannels()` -> `void`
 - `loadTransactions(long did, int type)` -> `void`
-- `onUpdate(TL_update.TL_updateStarsRevenueStatus update)` -> `void`
+- `onUpdate(TLGen_Update_updateStarsRevenueStatus update)` -> `void`
 
 ## `org.telegram.ui.Stars.BotStarsController$ChannelConnectedBots`
 - `cancel()` -> `void`
@@ -7219,11 +7366,11 @@
 - `remove(long did)` -> `void`
 
 ## `org.telegram.ui.Stars.StarsController`
-- `canBuy(TLRPC.InputPeer purposePeer)` -> `boolean`
+- `canBuy(TLGen_InputPeer purposePeer)` -> `boolean`
 - `canUseTon()` -> `boolean`
 - `getPaidReactionsDialogId(MessageObject messageObject)` -> `long`
-- `getPaidReactionsDialogId(MessageId id, TLRPC.MessageReactions reactions)` -> `long`
-- `getUserStarGift(TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback<TL_stars.SavedStarGift> got)` -> `void`
+- `getPaidReactionsDialogId(MessageId id, TLGen_MessageReactions reactions)` -> `long`
+- `getUserStarGift(TLGen_InputSavedStarGift inputSavedStarGift, Utilities.Callback<TLGen_SavedStarGift> got)` -> `void`
 - `hasInsufficientSubscriptions()` -> `boolean`
 - `hasPendingPaidReactions(MessageObject messageObject)` -> `boolean`
 - `hasSubscriptions()` -> `boolean`
@@ -7237,7 +7384,7 @@
 - `loadSubscriptions()` -> `void`
 - `loadTransactions(int type)` -> `void`
 - `processUpdateMonoForumNoPaidException(long channelId, long userId, boolean nopaidMessagesException)` -> `void`
-- `removeProfileGiftLocally(long dialogId, TL_stars.SavedStarGift gift)` -> `void`
+- `removeProfileGiftLocally(long dialogId, TLGen_SavedStarGift gift)` -> `void`
 - `sendPaidReaction(MessageObject messageObject, ChatActivity chatActivity)` -> `StarsController.PendingPaidReactions`
 - `sendPaidReaction(MessageObject messageObject, ChatActivity chatActivity, long amount, boolean affect, boolean checkBalance, Long peer)` -> `StarsController.PendingPaidReactions`
 
@@ -7309,12 +7456,11 @@
 
 ## `org.telegram.ui.TwoStepVerificationActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-- `static canHandleCurrentPassword(TL_account.Password password, boolean login)` -> `boolean`
+- `static canHandleCurrentPassword(TLGen_account_Password password, boolean login)` -> `boolean`
 
 ## `org.telegram.ui.TwoStepVerificationSetupActivity`
 - `addFragmentToClose(BaseFragment fragment)` -> `void`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
-- `hasForceLightStatusBar()` -> `boolean`
 
 ## `org.telegram.ui.UserInfoActivity`
 - `hasChanges()` -> `boolean`
@@ -7322,6 +7468,18 @@
 
 ## `org.telegram.ui.UserInfoActivity$AdminedChannelsFetcher`
 - `fetch()` -> `void`
+
+## `org.telegram.ui.UsernameAssign`
+- `static isInWallet(int currentAccount, String username)` -> `boolean`
+- `static isOwnedByWallet(int currentAccount, String username, TLGen_fragment_CollectibleInfo info)` -> `boolean`
+- `static loadTargets(int currentAccount, BottomSheet card)` -> `OwnTargets`
+- `static requestAssign(int currentAccount, String username, TLObject target, Utilities.Callback2<TLObject, TLRPC.TL_error> done)` -> `int`
+
+## `org.telegram.ui.UsernameAssign$Targets`
+- `add(OwnTargets own)` -> `void`
+
+## `org.telegram.ui.UsernameBotPayment`
+- `static isPending(int currentAccount, String username)` -> `boolean`
 
 ## `org.telegram.ui.UsersSelectActivity`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
@@ -7356,21 +7514,24 @@
 - `hasWaltBalance()` -> `boolean`
 - `isBackupEnabled()` -> `boolean`
 - `static isCancelled(String error)` -> `boolean`
+- `static isCraftable(TL_wallet.nftItem nft)` -> `boolean`
 - `isGaslessAvailable()` -> `boolean`
+- `isMissing()` -> `boolean`
 - `isReady()` -> `boolean`
-- `onUpdate(TL_update.TL_updateWalletState update)` -> `void`
-- `onUpdate(TL_update.TL_updateWalletGaslessInfo update)` -> `void`
-- `onUpdate(TL_update.TL_updateSentWalletTransaction update)` -> `void`
+- `isStateLoaded()` -> `boolean`
+- `onUpdate(TLGen_Update_updateWalletState update)` -> `void`
+- `onUpdate(TLGen_Update_updateWalletGaslessInfo update)` -> `void`
+- `onUpdate(TLGen_Update_updateSentWalletTransaction update)` -> `void`
 - `send(String address, long amount, String comment, Utilities.Callback<String> whenSent)` -> `void`
 - `send(String address, long amount, String comment, byte[] comment_recipient_public_key, Utilities.Callback<String> whenSent)` -> `void`
-- `send(TLRPC.User user, String address, long amount, Utilities.Callback<String> whenSent)` -> `void`
-- `send(TLRPC.User user, String address, long amount, String comment, Utilities.Callback<String> whenSent)` -> `void`
-- `send(TLRPC.User user, String address, long amount, String comment, byte[] comment_recipient_public_key, Utilities.Callback<String> whenSent)` -> `void`
-- `send(TLRPC.User user, String address, long amount, String comment, byte[] commentPublicKey, String domain, Utilities.Callback<String> whenSent)` -> `void`
-- `send(TLRPC.User user, String address, long amount, String comment, byte[] commentPublicKey, String domain, Utilities.Callback<String> whenSent, Utilities.Callback<TL_wallet.walletTransaction> whenQueued)` -> `void`
+- `send(TLGen_User user, String address, long amount, Utilities.Callback<String> whenSent)` -> `void`
+- `send(TLGen_User user, String address, long amount, String comment, Utilities.Callback<String> whenSent)` -> `void`
+- `send(TLGen_User user, String address, long amount, String comment, byte[] comment_recipient_public_key, Utilities.Callback<String> whenSent)` -> `void`
+- `send(TLGen_User user, String address, long amount, String comment, byte[] commentPublicKey, String domain, Utilities.Callback<String> whenSent)` -> `void`
+- `send(TLGen_User user, String address, long amount, String comment, byte[] commentPublicKey, String domain, Utilities.Callback<String> whenSent, Utilities.Callback<TL_wallet.walletTransaction> whenQueued)` -> `void`
 - `sendNFT(String address, TL_wallet.nftItem collectible, Utilities.Callback<String> whenSent)` -> `void`
-- `sendNFT(TLRPC.User user, String address, TL_wallet.nftItem collectible, Utilities.Callback<String> whenSent)` -> `void`
-- `sendNFT(TLRPC.User user, String address, TL_wallet.nftItem collectible, String comment, Utilities.Callback<String> whenSent)` -> `void`
+- `sendNFT(TLGen_User user, String address, TL_wallet.nftItem collectible, Utilities.Callback<String> whenSent)` -> `void`
+- `sendNFT(TLGen_User user, String address, TL_wallet.nftItem collectible, String comment, Utilities.Callback<String> whenSent)` -> `void`
 - `sendPreparedMessage(PreparedMessage message, Utilities.Callback<String> whenSent, Utilities.Callback<Boolean> whenCompleted)` -> `void`
 - `sendPreparedMessage(PreparedMessage message, Utilities.Callback<String> whenSent, Utilities.Callback<Boolean> whenCompleted, Runnable whenBroadcast)` -> `void`
 
@@ -7404,6 +7565,7 @@
 - `isRunning()` -> `boolean`
 
 ## `org.telegram.ui.Wallet.GramWalletStaking`
+- `cancelPrepare()` -> `boolean`
 - `hasPendingPayout()` -> `boolean`
 - `hasPosition()` -> `boolean`
 - `isAwaitingPayout(TL_wallet.walletTransaction t)` -> `boolean`
@@ -7424,7 +7586,7 @@
 - `isLoadingSessions()` -> `boolean`
 - `load(long sessionId, int messageId, Utilities.Callback2<Pending, String> callback)` -> `void`
 - `markProcessed(long sessionId, int messageId)` -> `void`
-- `onSessionUpdate(TL_wallet.tonConnectSession session)` -> `void`
+- `onSessionUpdate(TLGen_TonConnectSession session)` -> `void`
 - `static requestText(Context context, CharSequence text, int size, Theme.ResourcesProvider provider)` -> `TextView`
 - `requestsProof(ConnectRequest context)` -> `boolean`
 
@@ -7538,6 +7700,19 @@
 ## `org.telegram.ui.bots.AffiliateProgramFragment`
 - `isSupportEdgeToEdge()` -> `boolean`
 
+## `org.telegram.ui.bots.AgentChipMenu`
+- `hasButtonGlass()` -> `boolean`
+- `hasMenuGlassStroke()` -> `boolean`
+- `isMenuAlignedStart()` -> `boolean`
+- `isMenuFromPillBelow()` -> `boolean`
+- `isShowing()` -> `boolean`
+
+## `org.telegram.ui.bots.AgentModelBar`
+- `static shouldShow(int currentAccount, long dialogId)` -> `boolean`
+
+## `org.telegram.ui.bots.AgentModelMenu$Content`
+- `checkLoadMore()` -> `void`
+
 ## `org.telegram.ui.bots.BotBiometry`
 - `load()` -> `void`
 - `static removeBot(Context context, int currentAccount, long botId)` -> `void`
@@ -7560,7 +7735,7 @@
 - `isOver()` -> `boolean`
 
 ## `org.telegram.ui.bots.BotInvite`
-- `static canInvite(TLRPC.User bot)` -> `boolean`
+- `static canInvite(TLGen_User bot)` -> `boolean`
 
 ## `org.telegram.ui.bots.BotLocation`
 - `checkObject()` -> `JSONObject`
@@ -7570,7 +7745,7 @@
 - `save()` -> `void`
 
 ## `org.telegram.ui.bots.BotShareSheet`
-- `static loadWebPagePreview(int currentAccount, String url, Utilities.Callback<TLRPC.WebPage> whenLoaded)` -> `Runnable`
+- `static loadWebPagePreview(int currentAccount, String url, Utilities.Callback<TLGen_WebPage> whenLoaded)` -> `Runnable`
 
 ## `org.telegram.ui.bots.BotStorage`
 - `static isSecuredSupported()` -> `boolean`
@@ -7579,8 +7754,8 @@
 - `checkNavBarColor()` -> `void`
 - `static deleteBot(int currentAccount, long botId, Runnable onDone)` -> `void`
 - `static hasPrivacy(int currentAccount, long botId, Utilities.Callback<Boolean> whenDone)` -> `void`
-- `static hasPrivacy(TLRPC.UserFull userFull)` -> `boolean`
-- `static hasPrivacyCommand(TLRPC.UserFull userFull)` -> `boolean`
+- `static hasPrivacy(TLGen_UserFull userFull)` -> `boolean`
+- `static hasPrivacyCommand(TLGen_UserFull userFull)` -> `boolean`
 - `isAttachedLightStatusBar()` -> `boolean`
 - `isFullSize()` -> `boolean`
 - `isFullyVisible()` -> `boolean`
@@ -7615,7 +7790,7 @@
 
 ## `org.telegram.ui.community.CommunityUtils`
 - `static getCommunityChatType(int currentAccount, long dialogId)` -> `CommunityChatType`
-- `static getCommunityChatType(TLRPC.Chat chat, TLRPC.User user, TLRPC.Dialog dialog, TL_communities.CommunityPeer peer)` -> `CommunityChatType`
+- `static getCommunityChatType(TLGen_Chat chat, TLGen_User user, TLGen_Dialog dialog, TLGen_CommunityPeer peer)` -> `CommunityChatType`
 
 ## `org.telegram.ui.community.CommunityUtils$PendingRequests`
 - `checkLoadNext(UniversalRecyclerView listView)` -> `void`
@@ -7689,7 +7864,7 @@
 ## `org.telegram.ui.iv.RichEditorListView`
 - `addBlock(TL_iv.PageBlock block)` -> `void`
 - `addMediaToRow(BlockRow row, MediaController.PhotoEntry entry)` -> `void`
-- `addRichMessage(TL_iv.RichMessage richMessage)` -> `void`
+- `addRichMessage(TLGen_RichMessage richMessage)` -> `void`
 - `canCreateInlineButtonOnSelection()` -> `boolean`
 - `canIndentRow(int idx)` -> `boolean`
 - `canIndentSelection()` -> `boolean`
@@ -7703,7 +7878,7 @@
 - `hasPendingUploads()` -> `boolean`
 - `loadHtml(String html)` -> `void`
 - `loadHtml(CharSequence before, String html, CharSequence after)` -> `void`
-- `loadRichMessage(TL_iv.RichMessage richMessage)` -> `void`
+- `loadRichMessage(TLGen_RichMessage richMessage)` -> `void`
 - `onLayoutUpdate()` -> `void`
 
 ## `org.telegram.ui.iv.RichEditorListView$BlockButtonEdit`
@@ -7744,7 +7919,7 @@
 - `static isLossy(List<BlockRow> rows, Map<Long, TL_iv.RichText> quoteAuthors)` -> `boolean`
 
 ## `org.telegram.ui.iv.RichTableCell`
-- `addCellToSelection(TL_iv.pageTableCell cell)` -> `void`
+- `addCellToSelection(TLGen_PageTableCell cell)` -> `void`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
 - `addColumn()` -> `void`
 - `addRow()` -> `void`
@@ -7773,8 +7948,8 @@
 - `deleteColumns(java.util.Set<Integer> colsToDelete)` -> `boolean`
 - `deleteRows(java.util.Set<Integer> rowsToDelete)` -> `boolean`
 - `isAnchor(int r, int c)` -> `boolean`
-- `static readPlainText(TL_iv.pageTableCell cell)` -> `String`
-- `static readStyledText(TL_iv.pageTableCell cell)` -> `CharSequence`
+- `static readPlainText(TLGen_PageTableCell cell)` -> `String`
+- `static readStyledText(TLGen_PageTableCell cell)` -> `CharSequence`
 
 ## `org.telegram.ui.web.AddressBarList$BookmarkView`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -7785,8 +7960,8 @@
 
 ## `org.telegram.ui.web.BookmarksFragment`
 - `deleteSelectedMessages()` -> `void`
-- `isLightStatusBar()` -> `boolean`
 - `isSelected(MessageObject msg)` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`
 
 ## `org.telegram.ui.web.BotWebViewContainer`
 - `checkCreateWebView()` -> `void`
@@ -7939,6 +8114,103 @@
 ## `org.telegram.utils.file.pkpass.PkPassParser`
 - `static parse(File file, String lang, float density)` -> `PkPass`
 
+## `org.telegram.utils.grid.GridSpacing`
+- `getCellLeft(int column)` -> `int`
+- `getCellSize()` -> `int`
+- `getColumns()` -> `int`
+- `getContentWidth()` -> `int`
+- `getGap()` -> `int`
+- `getPaddingLeft()` -> `int`
+- `getPaddingRight()` -> `int`
+- `static scaledGap(int width, int sidePadding, int columns, int maxGap, float share)` -> `int`
+- `update(int width, int sidePadding, int columns, int gap)` -> `boolean`
+
+## `org.telegram.utils.grid.GridZoomController`
+- `canStartPinch(float focusX, float focusY)` -> `boolean`
+- `cancel()` -> `void`
+- `finishNow()` -> `void`
+- `getGesture()` -> `GridZoomGesture`
+- `getModel()` -> `GridZoomModel`
+- `isActive()` -> `boolean`
+- `isHoldingList()` -> `boolean`
+- `onListLayout()` -> `void`
+- `onPinch(float scale, float focusX, float focusY)` -> `void`
+- `onPinchBegin(float focusX, float focusY)` -> `boolean`
+- `onPinchCandidate()` -> `void`
+- `onPinchEnd(float velocity)` -> `void`
+- `onTouchDown()` -> `boolean`
+- `onTouchReleased()` -> `void`
+- `syncContent()` -> `void`
+
+## `org.telegram.utils.grid.GridZoomGesture`
+- `isTracking()` -> `boolean`
+- `onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e)` -> `boolean`
+- `onRequestDisallowInterceptTouchEvent(boolean disallowIntercept)` -> `void`
+- `onTouchEvent(@NonNull RecyclerView rv, @NonNull MotionEvent e)` -> `void`
+- `reset()` -> `void`
+
+## `org.telegram.utils.grid.GridZoomModel`
+- `alphaOf(int draw)` -> `float`
+- `cellsTopOf(int grid)` -> `float`
+- `columnsOf(int grid)` -> `int`
+- `firstRowOf(int grid, float[] out)` -> `void`
+- `focusKey()` -> `int`
+- `getCell()` -> `float`
+- `getCellHeight(int columns)` -> `int`
+- `getCellHeight()` -> `float`
+- `getCellSize(int columns)` -> `int`
+- `getCellsTop()` -> `float`
+- `getContentLeft()` -> `float`
+- `getContentWidth()` -> `float`
+- `getCounts()` -> `int[]`
+- `getGap()` -> `float`
+- `getHeaderHeight()` -> `int`
+- `getItemCount()` -> `int`
+- `getLargeColumns()` -> `int`
+- `getLeadCount()` -> `int`
+- `getMaxCell()` -> `float`
+- `getMinCell()` -> `float`
+- `getPitch()` -> `float`
+- `getProgress()` -> `float`
+- `getRowPitch()` -> `float`
+- `getSmallColumns()` -> `int`
+- `hasTile()` -> `boolean`
+- `isCount(int columns)` -> `boolean`
+- `itemsBetween(float top, float bottom, int[] out)` -> `boolean`
+- `static leadKey(int index)` -> `int`
+- `nearestColumns()` -> `int`
+- `nearestColumns(float size)` -> `int`
+- `nextCount(int columns)` -> `int`
+- `pairRowsOf(int key, int[] out)` -> `void`
+- `placeOf(int grid, int key, float[] out)` -> `boolean`
+- `previousCount(int columns)` -> `int`
+- `rebase(int key, int[] rows)` -> `void`
+- `rowsAt(int columns)` -> `int`
+- `setCell(float size)` -> `void`
+- `setColumnState(int columns, int cellSize, int gap, int left, int contentWidth, int footerHeight)` -> `void`
+- `setColumnState(int columns, int cellSize, int cellHeight, int gap, int left, int contentWidth, int footerHeight)` -> `void`
+- `setContent(boolean hasTile, int leadCount, int itemCount, int headerHeight, int bottomPadding)` -> `void`
+- `setFocus(float x, float y)` -> `void`
+- `setFrame(boolean topFixed, float maxTop, float height)` -> `void`
+- `slotOf(int key)` -> `int`
+- `start(int columns, float cellsTop)` -> `void`
+- `tileHeightOf(int grid)` -> `float`
+- `wholeColumns()` -> `int`
+- `wholeGrid()` -> `int`
+- `wholeOffsetOf(int key, int columns)` -> `float`
+
+## `org.telegram.utils.grid.GridZoomRenderer`
+- `isActive()` -> `boolean`
+
+## `org.telegram.utils.grid.GridZoomRenderer$Host`
+- `getBackgroundColor()` -> `default int`
+- `getFirstRowCornerRadius()` -> `default int`
+
+## `org.telegram.utils.json.SafeJson`
+- `static nestsDeeper(String json, int maxDepth)` -> `boolean`
+- `static parseArray(String json)` -> `JSONArray`
+- `static parseObject(String json)` -> `JSONObject`
+
 ## `org.telegram.utils.localization.Localization`
 - `get(int resNameHash)` -> `String`
 - `getByResId(Context context, @StringRes int resId)` -> `String`
@@ -7967,7 +8239,7 @@
 - `static stopConnectionCheck()` -> `void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoCodecRecorder`
-- `static createVideoEncoderFormat(int outputSize, int videoBitrate, int videoFrameRate)` -> `MediaFormat`
+- `static createVideoEncoderFormat(int outputWidth, int outputHeight, int videoBitrate, int videoFrameRate)` -> `MediaFormat`
 - `static getPrependedHeaderSize(@NonNull MediaFormat format)` -> `int`
 - `getTimeOriginNs()` -> `long`
 - `getVideoFrameRate()` -> `int`
@@ -7975,24 +8247,51 @@
 - `onFrameSubmitted(long presentationTimeUs, long submittedNs)` -> `void`
 - `prepare()` -> `Surface`
 - `requestStop()` -> `long`
+- `requestSyncFrame()` -> `void`
 - `startRecording(@NonNull Runnable audioReadyListener, @NonNull Runnable videoReadyListener)` -> `void`
 - `stop()` -> `void`
+- `static supportsSize(int width, int height, int frameRate)` -> `boolean`
 
 ## `org.telegram.utils.recorder.round.RoundVideoDiagnostics`
 - `error(@NonNull String message, @NonNull Throwable error)` -> `void`
 - `isEnabled()` -> `boolean`
 - `log(@NonNull String message)` -> `void`
 
+## `org.telegram.utils.recorder.round.RoundVideoDisplayLog`
+- `add(long frameUs, boolean instant, TLGen_VideoMessageTrackEventData data)` -> `void`
+- `build(int timescale, int frameWidth, int frameHeight)` -> `TLGen_VideoMessageDisplayMetadata`
+- `keepRange(long startUs, long endUs)` -> `void`
+- `onVideoSample(long sourceUs, long outputUs)` -> `void`
+- `startFile()` -> `void`
+- `startSegment()` -> `void`
+
+## `org.telegram.utils.recorder.round.RoundVideoFramePacking`
+- `static frameHeight(int side)` -> `int`
+- `static slot(int slot, int side, int frameHeight, int[] out)` -> `void`
+- `static track(int left, int top, int side)` -> `TLGen_VideoMessageMappedTrack`
+
 ## `org.telegram.utils.recorder.round.RoundVideoGlProcessor`
+- `armFlip()` -> `void`
 - `beginCameraSwitch(@NonNull RoundVideoSession.CameraFacing from, @NonNull RoundVideoSession.CameraFacing to)` -> `void`
 - `configureSecondaryInput(@NonNull Size size, int cropSize, boolean timestampRealtime)` -> `void`
 - `getCameraSurface()` -> `Surface`
 - `getSecondaryCameraSurface()` -> `Surface`
+- `isPipCutShown()` -> `boolean`
+- `isShapeTurning()` -> `boolean`
 - `onCameraSessionConfigured()` -> `void`
+- `onPreviewShown(long timestampNs)` -> `void`
+- `setDisplay(int frameHeight, @NonNull RoundVideoDisplayState state, @NonNull RoundVideoDisplayLog log, @NonNull Runnable syncFrameRequest)` -> `void`
 - `setDisplayRotation(int degrees)` -> `void`
+- `setDualPip(boolean on, float cx, float cy, float radius, float alpha, float swap)` -> `void`
+- `setDualSwapTimeline(float from, float to, long startUptimeMs)` -> `void`
 - `setFirstFrameListener(@Nullable Runnable listener)` -> `void`
+- `setKeyframeListener(int size, @Nullable KeyframeListener listener)` -> `void`
+- `setPreviewReveal(boolean enabled)` -> `void`
+- `setPreviewShapeByView(boolean byView)` -> `void`
 - `setSecondaryInputActive(boolean secondary)` -> `void`
 - `setSecondaryInputActive(boolean secondary, @Nullable Runnable firstSelectedFrameListener)` -> `void`
+- `setShapeRadii(@Nullable float[] radii)` -> `void`
+- `setWindowFrameCost(long costNs)` -> `void`
 - `start()` -> `Surface`
 - `startRecording(long timeOriginNs)` -> `void`
 - `stop()` -> `void`
@@ -8006,7 +8305,10 @@
 - `getDurationMs()` -> `long`
 - `getEncoderFrameRate()` -> `int`
 - `getFile()` -> `File`
+- `getFrameHeight()` -> `int`
+- `getFrameWidth()` -> `int`
 - `static sameCodecSpecificData(@Nullable MediaFormat first, @NonNull MediaFormat second, @NonNull String... keys)` -> `boolean`
+- `setDisplayLog(@Nullable RoundVideoDisplayLog log)` -> `void`
 - `setEncoderFrameRate(int frameRate)` -> `void`
 - `setTrackFormat(boolean video, @NonNull MediaFormat format)` -> `void`
 - `writeSample(boolean video, @NonNull ByteBuffer source, @NonNull MediaCodec.BufferInfo sourceInfo, long timelineOffsetUs)` -> `void`
@@ -8017,14 +8319,23 @@
 - `startSegment()` -> `void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoOverlayRenderer`
+- `captureFlipFace(int cameraTexture, @NonNull float[] textureMatrix, boolean newFace)` -> `void`
 - `captureSwitchFrame(int cameraTexture, @NonNull float[] textureMatrix, boolean newFrame)` -> `void`
+- `static createCameraTextureBuffer(Size inputSize, int sourceCropSize, boolean swapAxes, int displayRotation)` -> `FloatBuffer`
+- `static createProgram(int vertexShader, int fragmentShader)` -> `int`
+- `static createShader(int type, @NonNull String source)` -> `int`
 - `finishCameraSwitch(long frameTimeNs)` -> `void`
 - `getSwitchTargetBlurRadiusPx()` -> `float`
+- `probeCameraFrameMax(int cameraTexture, @NonNull float[] textureMatrix)` -> `int`
 - `release()` -> `void`
 - `render(int cameraTexture, @NonNull float[] textureMatrix, long frameTimeNs, int outputWidth, int outputHeight)` -> `void`
+- `renderCameraSlot(int cameraTexture, @NonNull float[] textureMatrix, @NonNull FloatBuffer coordinates, int x, int y, int side)` -> `void`
 - `renderPreview(int cameraTexture, @NonNull float[] textureMatrix, int outputWidth, int outputHeight)` -> `void`
+- `renderPreviewReveal(int cameraTexture, @NonNull float[] textureMatrix, float radiusPx, float alpha, int outputWidth, int outputHeight)` -> `void`
 - `renderSwitch(float oldBlurRadius, float newBlur, float mix, int outputWidth, int outputHeight)` -> `void`
+- `renderTurn(@NonNull RoundVideoTurnRenderer turn, float g, float oldBlur, float newShown, int radiiTexture, int outputWidth, int outputHeight, boolean file)` -> `void`
 - `setDisplayRotation(int degrees)` -> `void`
+- `static swapsTextureAxes(float[] matrix)` -> `boolean`
 - `updateInputConfiguration(@NonNull Size inputSize, int sourceCropSize)` -> `void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoOverlayRenderer$Program`
@@ -8035,20 +8346,39 @@
 - `static erase(@NonNull File file)` -> `void`
 
 ## `org.telegram.utils.recorder.round.RoundVideoSession`
+- `armFlip()` -> `void`
 - `cancel()` -> `boolean`
 - `finish(boolean includeAudio)` -> `boolean`
+- `static flushPendingPlayerRelease()` -> `void`
 - `getRecordedDurationMs()` -> `long`
 - `getVideoBitrate()` -> `int`
+- `isDualPipAvailable()` -> `boolean`
+- `isDualRuledOut()` -> `boolean`
+- `static isDualRuledOutByDevice(@NonNull Context context)` -> `boolean`
+- `isPipCutShown()` -> `boolean`
+- `isPreviewComposed()` -> `boolean`
+- `isShapeTurning()` -> `boolean`
 - `pausePreview()` -> `boolean`
 - `pauseRecording()` -> `boolean`
+- `pauseWhenRecordingStarts()` -> `boolean`
 - `playPreview()` -> `boolean`
 - `release()` -> `void`
 - `resumeRecording()` -> `boolean`
 - `seekPreview(long positionMs)` -> `boolean`
 - `setCameraFacing(@NonNull CameraFacing facing)` -> `boolean`
+- `setDisplayDual(boolean dual, boolean swapped)` -> `void`
+- `setDisplayPipCorner(int corner)` -> `void`
+- `setDisplayPipDrag(boolean dragging, float x, float y)` -> `void`
+- `setDisplayShape(int shape)` -> `void`
+- `setDualPip(boolean on, float cx, float cy, float radius, float alpha, float swap)` -> `void`
+- `setDualSwapTimeline(float from, float to, long startUptimeMs)` -> `void`
 - `setFlashEnabled(boolean enabled)` -> `boolean`
+- `setMainFacing(@Nullable CameraFacing facing)` -> `void`
 - `setPreviewMuted(boolean muted)` -> `boolean`
+- `setPreviewShapeByView(boolean byView)` -> `void`
+- `setShapeRadii(@Nullable float[] radii)` -> `void`
 - `setTrimRange(long startMs, long endMs)` -> `boolean`
+- `setWindowFrameCost(long costNs)` -> `void`
 - `setZoom(float progress)` -> `boolean`
 - `start()` -> `boolean`
 
@@ -8062,6 +8392,7 @@
 - `onCameraSwitchStarted(@NonNull CameraFacing facing)` -> `default void`
 - `onCompleted(@NonNull Result result)` -> `default void`
 - `onError(@NonNull Exception error)` -> `default void`
+- `onLivePreviewFirstFrame()` -> `default void`
 - `onPreviewFirstFrame()` -> `default void`
 - `onPreviewPlaybackChanged(boolean playing)` -> `default void`
 - `onPreviewProgress(long positionMs, long durationMs)` -> `default void`
@@ -8080,6 +8411,8 @@
 
 ## `org.telegram.utils.recorder.round.RoundVideoSession$Result`
 - `getDurationMs()` -> `long`
+- `getFrameHeight()` -> `int`
+- `getFrameWidth()` -> `int`
 - `getOutputId()` -> `long`
 - `hasAudio()` -> `boolean`
 
@@ -8099,12 +8432,18 @@
 - `isFlashEnabled()` -> `boolean`
 - `isPreviewPlaying()` -> `boolean`
 
+## `org.telegram.utils.recorder.round.RoundVideoShapeRenderer`
+- `cut(int width, int height)` -> `void`
+- `radiiTextureId()` -> `int`
+- `release()` -> `void`
+- `uploadRadii(@NonNull float[] radii)` -> `void`
+
 ## `org.telegram.utils.recorder.round.RoundVideoSwitchTimingStore`
 - `static getAverageMs(@NonNull RoundVideoSession.CameraFacing from, @NonNull RoundVideoSession.CameraFacing to)` -> `int`
 - `static recordAndGetAverageMs(@NonNull RoundVideoSession.CameraFacing from, @NonNull RoundVideoSession.CameraFacing to, int durationMs)` -> `int`
 
 ## `org.telegram.utils.recorder.round.RoundVideoTranscoder`
-- `static transcode(@NonNull File source, long decodeFromUs, long startUs, long endUs, int outputSize, int videoBitrate, int videoFrameRate, @NonNull Sink sink)` -> `int`
+- `static transcode(@NonNull File source, long decodeFromUs, long startUs, long endUs, int outputWidth, int outputHeight, int videoBitrate, int videoFrameRate, @NonNull Sink sink)` -> `int`
 
 ## `org.telegram.utils.recorder.round.RoundVideoTranscoder$CollectingSink`
 - `onFormat(@NonNull MediaFormat format)` -> `void`
@@ -8115,6 +8454,111 @@
 - `getInputSurface()` -> `Surface`
 - `release()` -> `void`
 
+## `org.telegram.utils.recorder.round.RoundVideoTurnRenderer`
+- `static ease(float g)` -> `float`
+- `release()` -> `void`
+
+## `org.telegram.utils.roundvideo.Mp4Timescale`
+- `static read(File file)` -> `int`
+- `static readTrack(File file)` -> `long[]`
+
+## `org.telegram.utils.roundvideo.RoundVideoDualLayout`
+- `static corner(boolean left, boolean bottom)` -> `int`
+- `static cornerX(int corner, float distance)` -> `float`
+- `static cornerY(int corner, float distance)` -> `float`
+- `static isBottom(int corner)` -> `boolean`
+- `static isLeft(int corner)` -> `boolean`
+- `static swap(float k, float pipX, float pipY, float pipRadius, float[] grower, float[] shrinker)` -> `void`
+- `static swapEase(float s)` -> `float`
+- `static swapLayerFade(float k)` -> `float`
+- `static window(float x, float y, float out, float[] result)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoEffect`
+- `static forMessage(MessageObject messageObject, File file)` -> `RoundVideoEffect`
+- `static outputSide(int inputWidth, int inputHeight, float trackScale)` -> `int`
+- `setTrack(RoundVideoTimeline timeline, long trackDurationMs)` -> `void`
+- `toGlShaderProgram(Context context, boolean useHdr)` -> `GlShaderProgram`
+
+## `org.telegram.utils.roundvideo.RoundVideoEffect$Program`
+- `configure(int inputWidth, int inputHeight)` -> `Size`
+- `release()` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoExport`
+- `static export(MessageObject message, File source, AtomicBoolean cancelled, @Nullable Utilities.Callback<Float> onProgress)` -> `File`
+- `static isNeeded(MessageObject message)` -> `boolean`
+
+## `org.telegram.utils.roundvideo.RoundVideoRadii`
+- `release()` -> `void`
+- `texture(float[] shape)` -> `int`
+
+## `org.telegram.utils.roundvideo.RoundVideoRenderer`
+- `getInsetOutline(float x, float y, float size, float inset)` -> `Path`
+- `getState()` -> `RoundVideoState`
+- `getTrack(float x, float y, float size, float inset)` -> `Path`
+- `isPlainCircle()` -> `boolean`
+- `static layerMatrix(RoundVideoState.Layer layer, int frameWidth, int frameHeight, float x, float y, float size, Matrix out)` -> `void`
+- `layerPath(RoundVideoState.Layer layer, float x, float y, float size, Path out)` -> `void`
+- `static offsetInwards(float[] edge, float cx, float cy, float inset, float[] scratch, float[] out)` -> `void`
+- `static orientFrame(int width, int height, int orientation, int invert, Matrix out)` -> `boolean`
+- `radiusAt(float angle)` -> `float`
+- `setDefault(int frameWidth, int frameHeight)` -> `void`
+- `setTime(RoundVideoTimeline timeline, long timeMs)` -> `void`
+- `static toPath(float[] points, Path out)` -> `void`
+- `trackPoint(float x, float y, float size, float inset, float progress, float[] out)` -> `void`
+- `trackProgress(float x, float y, float size, float inset, float progress, Path out)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoRenderer$InsetContour`
+- `update(float[] weights, float x, float y, float size, float inset)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoShapes`
+- `static contour(float[] weights, float cx, float cy, float size, float[] out)` -> `void`
+- `static cos(int i)` -> `float`
+- `static mixedRadius(float[] weights, int i)` -> `float`
+- `static outline(Path path, float[] radii, float cx, float cy, float r)` -> `void`
+- `static profile(int shape)` -> `float[]`
+- `static radius(int shape, int i)` -> `float`
+- `static sin(int i)` -> `float`
+
+## `org.telegram.utils.roundvideo.RoundVideoState`
+- `addDraw(int layer, float alpha)` -> `void`
+- `clearDraws()` -> `void`
+- `isDrawn(int layer)` -> `boolean`
+- `same(RoundVideoState o)` -> `boolean`
+- `set(RoundVideoState o)` -> `void`
+- `setDefault(int frameWidth, int frameHeight)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoState$Layer`
+- `cropSquare(float width, float height, float seamInset, float[] out)` -> `void`
+- `hasSource()` -> `boolean`
+- `same(Layer o)` -> `boolean`
+- `set(Layer o)` -> `void`
+- `setShape(float[] weights, float amount)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoTimebase`
+- `static get(long documentId)` -> `int`
+- `static getDurationMs(long documentId)` -> `long`
+- `static request(long documentId, File file, Runnable onReady)` -> `void`
+
+## `org.telegram.utils.roundvideo.RoundVideoTimeline`
+- `static centredSquare(int frameWidth, int frameHeight, RoundVideoState.Layer out)` -> `void`
+- `static compile(TLGen_VideoMessageDisplayMetadata metadata, int frameWidth, int frameHeight, int timebase)` -> `RoundVideoTimeline`
+- `static cubicBezier(float t, float x1, float y1, float x2, float y2)` -> `float`
+- `static ease(float t)` -> `float`
+- `evaluate(long timeMs, RoundVideoState out)` -> `void`
+- `getLastEventMs()` -> `long`
+- `getTrackScale()` -> `float`
+- `ptsToMs(long pts)` -> `long`
+
+## `org.telegram.utils.roundvideo.RoundVideoTimeline$Channel`
+- `add(long time, long dur, float[] target)` -> `void`
+- `target(float[] out)` -> `float[]`
+- `valueAt(long time, float[] out)` -> `float[]`
+
+## `org.telegram.utils.roundvideo.ShownFrameClock`
+- `getShownFrameMs(long nowNs)` -> `long`
+- `onVideoFrameAboutToBeRendered(long presentationTimeUs, long releaseTimeNs, Format format, @Nullable MediaFormat mediaFormat)` -> `void`
+- `reset()` -> `void`
+
 ## `org.telegram.utils.server.config.ConfigBoolean`
 - `static builder()` -> `Builder`
 
@@ -8123,7 +8567,7 @@
 - `defaultValue(boolean defaultValue)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigBooleanImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `boolean`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
@@ -8148,7 +8592,7 @@
 - `range(double min, double max)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigDoubleImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `double`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
@@ -8171,7 +8615,7 @@
 - `range(float min, float max)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigFloatImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `float`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
@@ -8188,7 +8632,7 @@
 - `range(int min, int max)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigIntImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `int`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
@@ -8215,14 +8659,14 @@
 - `defaultValue(@NonNull Set<Long> defaultValue)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigLongSetImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `Set<Long>`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
 - `toString()` -> `String`
 
 ## `org.telegram.utils.server.config.ConfigRegistry`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.TL_jsonObject object)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue_jsonObject object)` -> `boolean`
 - `dispatchChanges()` -> `void`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
 - `register(@NonNull ConfigEntry entry)` -> `void`
@@ -8236,7 +8680,7 @@
 - `defaultValue(@Nullable String defaultValue)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigStringImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `String`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
@@ -8251,7 +8695,7 @@
 - `defaultValue(@NonNull Set<String> defaultValue)` -> `Builder`
 
 ## `org.telegram.utils.server.config.ConfigStringSetImpl`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `get()` -> `Set<String>`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
@@ -8274,7 +8718,7 @@
 - `toString()` -> `String`
 
 ## `org.telegram.utils.server.config.LongValueEntry`
-- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLRPC.JSONValue json)` -> `boolean`
+- `apply(@NonNull SharedPreferences.Editor editor, @NonNull TLGen_JSONValue json)` -> `boolean`
 - `applyAbsent(@NonNull SharedPreferences.Editor editor)` -> `boolean`
 - `load(@NonNull SharedPreferences preferences)` -> `void`
 - `value()` -> `long`
@@ -8472,13 +8916,13 @@
 - `static onProfileDataEdited(int account, long botId, String chatData)` -> `void`
 - `static onShown(WidgetSandboxMessage message)` -> `void`
 - `static onStateCleared(int account)` -> `void`
-- `static previewRichMessage(int account, TLRPC.BotInlineResult result)` -> `TL_iv.RichMessage`
-- `static previewUrl(int account, TLRPC.BotInlineResult result)` -> `String`
-- `static profileWidget(int account, long botId, TL_bots.TL_botProfileWidget widget)` -> `WidgetSandboxMessage`
+- `static previewRichMessage(int account, TLGen_BotInlineResult result)` -> `TLGen_RichMessage`
+- `static previewUrl(int account, TLGen_BotInlineResult result)` -> `String`
+- `static profileWidget(int account, long botId, TLGen_BotProfileWidget widget)` -> `WidgetSandboxMessage`
 - `static register(String url, RichWidgetBlock block)` -> `void`
 - `static registered(String url)` -> `RichWidgetBlock`
 - `static releasePage(WidgetSandboxMessage message)` -> `void`
-- `static richMessage(MessageObject object, TLRPC.TL_messageMediaWidget media)` -> `TL_iv.RichMessage`
+- `static richMessage(MessageObject object, TLRPC.TL_messageMediaWidget media)` -> `TLGen_RichMessage`
 - `static setPage(WidgetSandboxMessage message, PageHost host)` -> `void`
 - `static whenShownHeightsKnown(Runnable then, long limitMs)` -> `void`
 - `static widgetWidthPx(String url, int bubbleWidthPx)` -> `int`
@@ -8772,8 +9216,8 @@
 
 ## `org.telegram.utils.wallpaper.WallpaperMaskLoader`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `static getPatternName(TLRPC.WallPaper wallPaper)` -> `String`
-- `static load(int account, TLRPC.WallPaper wallPaper, Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
+- `static getPatternName(TLGen_WallPaper wallPaper)` -> `String`
+- `static load(int account, TLGen_WallPaper wallPaper, Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
 - `static load(int account, String slug, @Nullable TLRPC.Document document, @Nullable Object parentObject, @Nullable Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
 
 ## `org.telegram.utils.wallpaper.WallpaperMaskStore`
@@ -8817,6 +9261,7 @@
 - `static light()` -> `WallpaperRenderer`
 
 ## `org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable`
+- `static addPixelsListener(@NonNull PixelsListener listener)` -> `void`
 - `hasPattern()` -> `boolean`
 
 ## `org.telegram.utils.wallpaper.drawable.ShaderCache`

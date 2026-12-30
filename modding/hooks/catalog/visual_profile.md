@@ -1,4 +1,4 @@
-# visual / profile (687 методов)
+# visual / profile (684 методов)
 
 ## `org.telegram.tgnet.tl.TL_keyboard$TL_inlineButtonTypeUserProfile`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
@@ -52,7 +52,7 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `set(TL_account.TL_businessWorkHours value, boolean expanded, boolean showInMyTimezone, boolean divider)` -> `void`
+- `set(TLGen_BusinessWorkHours value, boolean expanded, boolean showInMyTimezone, boolean divider)` -> `void`
 - `setOnTimezoneSwitchClick(View.OnClickListener onClickListener)` -> `void`
 - `updateColors()` -> `void`
 
@@ -61,20 +61,20 @@
 - `contentsEquals(UItem a, UItem b)` -> `boolean`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `ProfileHoursCell`
 - `equals(UItem a, UItem b)` -> `boolean`
-- `static of(int id, TL_account.TL_businessWorkHours value, boolean expanded, boolean showInMyTimezone, View.OnClickListener onTimezoneClick)` -> `UItem`
+- `static of(int id, TLGen_BusinessWorkHours value, boolean expanded, boolean showInMyTimezone, View.OnClickListener onTimezoneClick)` -> `UItem`
 
 ## `org.telegram.ui.Business.ProfileLocationCell`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `static openLocation(Activity activity, TLRPC.TL_businessLocation location)` -> `void`
-- `set(TLRPC.TL_businessLocation value, boolean divider)` -> `void`
+- `static openLocation(Activity activity, TLGen_BusinessLocation location)` -> `void`
+- `set(TLGen_BusinessLocation value, boolean divider)` -> `void`
 - `updateColors()` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Business.ProfileLocationCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `ProfileLocationCell`
-- `static of(int id, TLRPC.TL_businessLocation value)` -> `UItem`
+- `static of(int id, TLGen_BusinessLocation value)` -> `UItem`
 
 ## `org.telegram.ui.CacheControlActivity$UserCell`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -101,14 +101,14 @@
 
 ## `org.telegram.ui.Cells.CheckBoxUserCell`
 - `getCheckBox()` -> `Switch`
-- `getCurrentUser()` -> `TLRPC.User`
+- `getCurrentUser()` -> `TLGen_User`
 - `getTextView()` -> `SimpleTextView`
 - `isChecked()` -> `boolean`
 - `onDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setTextColor(int color)` -> `void`
-- `setUser(TLRPC.User user, boolean checked, boolean divider)` -> `void`
+- `setUser(TLGen_User user, boolean checked, boolean divider)` -> `void`
 
 ## `org.telegram.ui.Cells.GroupCreateUserCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
@@ -122,7 +122,7 @@
 - `onDraw(Canvas canvas)` -> `void`
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `overridePremiumBlocked(TL_account.RequirementToContact blocked, boolean animated)` -> `void`
+- `overridePremiumBlocked(TLGen_RequirementToContact blocked, boolean animated)` -> `void`
 - `recycle()` -> `void`
 - `setCheckBoxEnabled(boolean enabled)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
@@ -147,7 +147,7 @@
 ## `org.telegram.ui.Cells.JoinSheetUserCell`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setCount(int count)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
 
 ## `org.telegram.ui.Cells.ManageChatUserCell`
 - `getAvatarImageView()` -> `BackupImageView`
@@ -175,7 +175,7 @@
 ## `org.telegram.ui.Cells.ProfileChannelCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(TLRPC.Chat channel, ArrayList<MessageObject> messageObjects)` -> `void`
+- `set(TLGen_Chat channel, ArrayList<MessageObject> messageObjects)` -> `void`
 - `updateColors()` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
@@ -183,12 +183,12 @@
 - `subscribe(Runnable callback)` -> `void`
 
 ## `org.telegram.ui.Cells.ProfileSearchCell`
-- `allowBotOpenButton(boolean allow, Utilities.Callback<TLRPC.User> onOpenClick)` -> `ProfileSearchCell`
+- `allowBotOpenButton(boolean allow, Utilities.Callback<TLGen_User> onOpenClick)` -> `ProfileSearchCell`
 - `buildLayout()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
-- `getChat()` -> `TLRPC.Chat`
+- `getChat()` -> `TLGen_Chat`
 - `getDialogId()` -> `long`
-- `getUser()` -> `TLRPC.User`
+- `getUser()` -> `TLGen_User`
 - `isBlocked()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
@@ -198,13 +198,13 @@
 - `onLayout(boolean changed, int left, int top, int right, int bottom)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent event)` -> `boolean`
-- `setAd(TLRPC.TL_sponsoredPeer sponsoredPeer)` -> `void`
+- `setAd(TLGen_SponsoredPeer sponsoredPeer)` -> `void`
 - `setAllowEmojiStatus(boolean allowEmojiStatus)` -> `void`
 - `setCallCellStyle()` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setData(Object object, TLRPC.EncryptedChat ec, CharSequence n, CharSequence s, boolean needCount, boolean saved)` -> `void`
 - `setException(NotificationsSettingsActivity.NotificationException exception, CharSequence name)` -> `void`
-- `setOnSponsoredOptionsClick(Utilities.Callback2<ProfileSearchCell, TLRPC.TL_sponsoredPeer> onOptionsClick)` -> `void`
+- `setOnSponsoredOptionsClick(Utilities.Callback2<ProfileSearchCell, TLGen_SponsoredPeer> onOptionsClick)` -> `void`
 - `setOpenBotButton(boolean show)` -> `void`
 - `setRectangularAvatar(boolean value)` -> `void`
 - `setSubLabel(CharSequence subLabel)` -> `void`
@@ -212,7 +212,7 @@
 - `showPremiumBlock(boolean show)` -> `ProfileSearchCell`
 - `update(int mask)` -> `void`
 - `updateColors()` -> `void`
-- `updateStatus(boolean verified, TLRPC.User user, TLRPC.Chat chat, boolean animated)` -> `void`
+- `updateStatus(boolean verified, TLGen_User user, TLGen_Chat chat, boolean animated)` -> `void`
 - `useCustomPaints()` -> `ProfileSearchCell`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
@@ -290,7 +290,7 @@
 - `setChromeTop(int px)` -> `void`
 - `setCursor(String cursor)` -> `void`
 - `setInsets(int left, int top, int right, int bottom)` -> `void`
-- `setWidget(@NonNull TL_bots.TL_botProfileWidget widget)` -> `void`
+- `setWidget(@NonNull TLGen_BotProfileWidget widget)` -> `void`
 - `updateState()` -> `void`
 
 ## `org.telegram.ui.Components.BotProfileWidgetPage$Delegate`
@@ -303,7 +303,7 @@
 - `onTouchEvent(MotionEvent event)` -> `boolean`
 
 ## `org.telegram.ui.Components.InviteLinkBottomSheet$RevenueUserCell`
-- `setRevenue(TL_stars.TL_starsSubscriptionPricing pricing, int joined_date)` -> `void`
+- `setRevenue(TLGen_StarsSubscriptionPricing pricing, int joined_date)` -> `void`
 
 ## `org.telegram.ui.Components.PollVotesAlert$UserCell`
 - `getPlaceholderAlpha()` -> `float`
@@ -324,28 +324,28 @@
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorUserCell`
 - `static buildCountDownTime(long diff)` -> `String`
-- `getBoost()` -> `TL_stories.TL_myBoost`
-- `getChat()` -> `TLRPC.Chat`
-- `getUser()` -> `TLRPC.User`
+- `getBoost()` -> `TLGen_MyBoost`
+- `getChat()` -> `TLGen_Chat`
+- `getUser()` -> `TLGen_User`
 - `needCheck()` -> `boolean`
 - `onAttachedToWindow()` -> `void`
 - `onDetachedFromWindow()` -> `void`
-- `setBoost(TL_stories.TL_myBoost boost)` -> `void`
+- `setBoost(TLGen_MyBoost boost)` -> `void`
 - `setCallButtons(View.OnClickListener audio, View.OnClickListener video)` -> `void`
 - `setCallButtonsVisible(boolean visible, boolean animated)` -> `void`
-- `setChat(TLRPC.Chat chat, int participants_count)` -> `void`
+- `setChat(TLGen_Chat chat, int participants_count)` -> `void`
 - `setCheckboxAlpha(float alpha, boolean animated)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setCustomUser(Drawable icon, CharSequence title, CharSequence subtitle)` -> `void`
 - `setOptions(View.OnClickListener listener)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
 - `updateColors()` -> `void`
 - `updateTimer()` -> `void`
 
 ## `org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorUserCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `SelectorUserCell`
-- `static make(TLRPC.User user)` -> `UItem`
+- `static make(TLGen_User user)` -> `UItem`
 
 ## `org.telegram.ui.Components.ProfileActionsView`
 - `applyCallTransition(View callView, boolean isOpen, float maxBottom, float fraction)` -> `void`
@@ -380,13 +380,6 @@
 - `updateDrawable(@RawRes int animatedRes, @DrawableRes int filledRes, @DrawableRes int outlineRes)` -> `void`
 - `updatePosition()` -> `void`
 
-## `org.telegram.ui.Components.ProfileBackdrop`
-- `draw(@NonNull Canvas canvas, float alpha)` -> `void`
-- `drawSection(@NonNull Canvas canvas, @NonNull RectF rect, float topRadius, float bottomRadius, float alpha, float offsetX, float offsetY)` -> `void`
-- `getSectionsSource()` -> `GlassSource`
-- `getTopColor()` -> `int`
-- `update(int width, int height, int centerColor, int edgeColor, boolean dark)` -> `boolean`
-
 ## `org.telegram.ui.Components.ProfileBalanceView`
 - `drawContent(Canvas canvas, float alpha)` -> `void`
 - `getContentWidth(float maxWidth)` -> `float`
@@ -395,10 +388,7 @@
 
 ## `org.telegram.ui.Components.ProfileButtonsGlass`
 - `getButtonColor()` -> `int`
-- `invalidateColoredSource()` -> `void`
 - `setButtonColor(int color, boolean hasColorById)` -> `void`
-- `setColoredProgress(float progress)` -> `void`
-- `setColoredSource(@Nullable GlassSource source)` -> `void`
 - `setPhotoProgress(float progress)` -> `void`
 - `setSimpleProgress(float progress)` -> `void`
 
@@ -416,9 +406,6 @@
 - `getDownsample()` -> `int`
 - `getDownsampleOffsetX()` -> `int`
 - `getDownsampleOffsetY()` -> `int`
-
-## `org.telegram.ui.Components.ProfileButtonsGlass$TabsSource`
-- `draw(@NonNull Canvas canvas, float left, float top, float right, float bottom)` -> `void`
 
 ## `org.telegram.ui.Components.ProfileGooeyView`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -520,13 +507,13 @@
 - `didReceivedNotification(int id, int account, final Object... args)` -> `void`
 - `didSelectDialogs(DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message, boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment)` -> `boolean`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `dismissCurrentDialog()` -> `void`
 - `dismissDialogOnPause(Dialog dialog)` -> `boolean`
 - `drawEdgeNavigationBar()` -> `boolean`
 - `getAvatarAnimationProgress()` -> `float`
-- `getChatInfo()` -> `TLRPC.ChatFull`
-- `getCurrentChat()` -> `TLRPC.Chat`
+- `getChatInfo()` -> `TLGen_ChatFull`
+- `getCurrentChat()` -> `TLGen_Chat`
 - `getDialogId()` -> `long`
 - `getEmojiStatusLocation(Rect rect)` -> `void`
 - `getFrostedGlassSource()` -> `GlassSourceRenderNode`
@@ -543,7 +530,7 @@
 - `getThemedDrawable(String drawableKey)` -> `Drawable`
 - `getTopicId()` -> `long`
 - `getUndoView()` -> `UndoView`
-- `getUserInfo()` -> `TLRPC.UserFull`
+- `getUserInfo()` -> `TLGen_UserFull`
 - `goToForum()` -> `void`
 - `isActionBarCrossfadeEnabled()` -> `boolean`
 - `isChat()` -> `boolean`
@@ -582,12 +569,12 @@
 - `scrollToSharedMedia()` -> `void`
 - `scrollToSharedMedia(boolean animated)` -> `void`
 - `setAvatarAnimationProgress(float progress)` -> `void`
-- `setChatInfo(TLRPC.ChatFull value)` -> `void`
+- `setChatInfo(TLGen_ChatFull value)` -> `void`
 - `setCollectibleGiftStatus(TLRPC.TL_emojiStatusCollectible status)` -> `void`
 - `setLoadingSpan(CharacterStyle span)` -> `void`
 - `setParentLayout(INavigationLayout layout)` -> `void`
 - `setPlayProfileAnimation(int type)` -> `void`
-- `setUserInfo(TLRPC.UserFull value, ProfileChannelCell.ChannelMessageFetcher channelMessageFetcher, ProfileBirthdayEffect.BirthdayEffectFetcher birthdayAssetsFetcher)` -> `void`
+- `setUserInfo(TLGen_UserFull value, ProfileChannelCell.ChannelMessageFetcher channelMessageFetcher, ProfileBirthdayEffect.BirthdayEffectFetcher birthdayAssetsFetcher)` -> `void`
 - `showStatusSelect()` -> `void`
 - `startTabsReorder()` -> `void`
 - `updateCollectibleHint()` -> `void`
@@ -625,20 +612,11 @@
 ## `org.telegram.ui.ProfileActivity$ClippedListView`
 - `updateClip(int[] clip)` -> `void`
 
-## `org.telegram.ui.ProfileActivity$ContentResourcesProvider`
-- `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `void`
-- `getAnimatedEmojiColorFilter()` -> `ColorFilter`
-- `getCardColor()` -> `int`
-- `getColor(int key)` -> `int`
-- `getDrawable(String drawableKey)` -> `Drawable`
-- `getPaint(String paintKey)` -> `Paint`
-- `getWindowsProvider()` -> `Theme.ResourcesProvider`
-
 ## `org.telegram.ui.ProfileActivity$ListAdapter`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
-- `makeUsernameLinkSpan(TLRPC.TL_username usernameObj)` -> `ClickableSpan`
+- `makeUsernameLinkSpan(TLGen_Username usernameObj)` -> `ClickableSpan`
 - `onBindViewHolder(RecyclerView.ViewHolder holder, int position)` -> `void`
 - `onCreateViewHolder(ViewGroup parent, int viewType)` -> `RecyclerView.ViewHolder`
 - `onViewAttachedToWindow(RecyclerView.ViewHolder holder)` -> `void`
@@ -730,8 +708,8 @@
 
 ## `org.telegram.ui.ProfileBirthdayEffect$BirthdayEffectFetcher`
 - `detach(boolean force)` -> `void`
-- `static of(int currentAccount, TLRPC.UserFull userInfo)` -> `BirthdayEffectFetcher`
-- `static of(int currentAccount, TLRPC.UserFull userInfo, BirthdayEffectFetcher old)` -> `BirthdayEffectFetcher`
+- `static of(int currentAccount, TLGen_UserFull userInfo)` -> `BirthdayEffectFetcher`
+- `static of(int currentAccount, TLGen_UserFull userInfo, BirthdayEffectFetcher old)` -> `BirthdayEffectFetcher`
 - `subscribe(Runnable callback)` -> `void`
 
 ## `org.telegram.ui.ProfileBirthdayEffect$ImageReceiverAsset`
@@ -794,6 +772,23 @@
 - `getItemTitle(int position)` -> `CharSequence`
 - `getItemViewType(int position)` -> `int`
 
+## `org.telegram.ui.Stars.ProfileMusicAnalysis`
+- `append(double time, float bassLevel, float level, float spectralFlux)` -> `void`
+- `reset()` -> `void`
+- `sample(double t, Pulse out)` -> `boolean`
+
+## `org.telegram.ui.Stars.ProfileMusicAnalysis$Pulse`
+- `clear()` -> `void`
+
+## `org.telegram.ui.Stars.ProfileMusicPulseSource`
+- `acquire()` -> `void`
+- `needsFrames()` -> `boolean`
+- `onPcm(ByteBuffer buffer)` -> `void`
+- `onPcmFlush(int sampleRate, int channelCount, int encoding)` -> `void`
+- `release()` -> `void`
+- `ripple(double delay)` -> `double`
+- `step(double dt, int account, long dialogId)` -> `void`
+
 ## `org.telegram.ui.Stories.ProfileStoriesView`
 - `animateNewStory()` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
@@ -811,7 +806,7 @@
 - `setExpandProgress(float progress)` -> `void`
 - `setFragmentTransitionProgress(float fragmentTransitionProgress)` -> `void`
 - `setProgressToStoriesInsets(float progressToInsets)` -> `void`
-- `setStories(TL_stories.PeerStories peerStories)` -> `void`
+- `setStories(TLGen_PeerStories peerStories)` -> `void`
 - `update()` -> `void`
 - `updateColors()` -> `void`
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
@@ -826,17 +821,21 @@
 - `onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo info)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `set(Object object)` -> `void`
-- `setChat(TLRPC.Chat chat, int participants_count)` -> `void`
+- `setChat(TLGen_Chat chat, int participants_count)` -> `void`
 - `setCheckboxAlpha(float alpha, boolean animated)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setDivider(boolean divider)` -> `void`
 - `setIsSendAs(boolean isSendAs, boolean needsCheck)` -> `void`
 - `setRedCheckbox(boolean red)` -> `void`
-- `setType(int type, int count, TLRPC.User singleUser)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setType(int type, int count, TLGen_User singleUser)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Wallet.ProfileWalletCardDialog`
 - `dismiss()` -> `void`
 - `onCreate(Bundle savedInstanceState)` -> `void`
 - `show()` -> `void`
+
+## `org.telegram.ui.bots.AgentEffortSlider$RimProfiles`
+- `linear(Curve c, float h)` -> `Shader`
+- `radial(Curve c, float cx, float cy, float r)` -> `Shader`

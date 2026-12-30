@@ -82,7 +82,7 @@
 - `onThemeColorsChanged()` -> `void`
 - `onTransitionAnimationStart(boolean isOpen, boolean backward)` -> `void`
 - `static openCreateCall(BaseFragment parent)` -> `void`
-- `static showCallLinkSheet(Context context, int currentAccount, TLRPC.InputGroupCall inputGroupCall, String link, Theme.ResourcesProvider resourcesProvider, boolean withJoinButton, boolean creator)` -> `void`
+- `static showCallLinkSheet(Context context, int currentAccount, TLGen_InputGroupCall inputGroupCall, String link, Theme.ResourcesProvider resourcesProvider, boolean withJoinButton, boolean creator)` -> `void`
 - `useFadeDrawableForActionBar()` -> `boolean`
 - `useSimpleActionBar()` -> `boolean`
 
@@ -100,13 +100,13 @@
 - `showTextView()` -> `void`
 
 ## `org.telegram.ui.CallLogActivity$GroupCallCell`
-- `setChat(TLRPC.Chat chat, View.OnClickListener onJoinClick)` -> `void`
+- `setChat(TLGen_Chat chat, View.OnClickListener onJoinClick)` -> `void`
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.CallLogActivity$GroupCallCell$Factory`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `GroupCallCell`
-- `static of(TLRPC.Chat chat, View.OnClickListener onJoinClick)` -> `UItem`
+- `static of(TLGen_Chat chat, View.OnClickListener onJoinClick)` -> `UItem`
 
 ## `org.telegram.ui.Cells.ChatMessagePhoneCall`
 - `drawCall(Canvas canvas)` -> `void`
@@ -115,7 +115,7 @@
 ## `org.telegram.ui.Cells.GroupCallInvitedCell`
 - `dispatchDraw(Canvas canvas)` -> `void`
 - `getName()` -> `CharSequence`
-- `getUser()` -> `TLRPC.User`
+- `getUser()` -> `TLGen_User`
 - `hasOverlappingRendering()` -> `boolean`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setData(int account, Long uid, boolean calling, boolean isShadyJoin, boolean isShadyLeft)` -> `void`
@@ -152,7 +152,7 @@
 - `getAvatarWavesDrawable()` -> `AvatarWavesDrawable`
 - `getClipHeight()` -> `int`
 - `getName()` -> `CharSequence`
-- `getParticipant()` -> `TLRPC.GroupCallParticipant`
+- `getParticipant()` -> `TLGen_GroupCallParticipant`
 - `getPeerId()` -> `long`
 - `hasOverlappingRendering()` -> `boolean`
 - `isHandRaised()` -> `boolean`
@@ -165,7 +165,7 @@
 - `setAboutVisible(boolean visible)` -> `void`
 - `setAboutVisibleProgress(int color, float progress)` -> `void`
 - `setAmplitude(double value)` -> `void`
-- `setData(AccountInstance account, TLRPC.GroupCallParticipant groupCallParticipant, ChatObject.Call call, long self, TLRPC.FileLocation uploadingAvatar, boolean animated)` -> `void`
+- `setData(AccountInstance account, TLGen_GroupCallParticipant groupCallParticipant, ChatObject.Call call, long self, TLRPC.FileLocation uploadingAvatar, boolean animated)` -> `void`
 - `setDrawAvatar(boolean draw)` -> `void`
 - `setDrawDivider(boolean draw)` -> `void`
 - `setGrayIconColor(int key, int value)` -> `void`
@@ -244,7 +244,7 @@
 - `createAdapter(RecyclerListView listView)` -> `RecyclerListView.SelectionAdapter`
 - `dismissInternal()` -> `void`
 - `getTitle()` -> `CharSequence`
-- `static show(ArrayList<TLRPC.Peer> peers, BaseFragment fragment, long dialogId, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate)` -> `void`
+- `static show(ArrayList<TLGen_Peer> peers, BaseFragment fragment, long dialogId, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate)` -> `void`
 
 ## `org.telegram.ui.Components.EditTextBoldCursor$ActionModeCallback2Wrapper`
 - `onActionItemClicked(ActionMode mode, MenuItem item)` -> `boolean`
@@ -280,7 +280,7 @@
 - `drawChild(Canvas canvas, View child, long drawingTime)` -> `boolean`
 - `drawOverlays(Canvas canvas)` -> `void`
 - `getAvatarImageView()` -> `BackupImageView`
-- `getParticipant()` -> `TLRPC.GroupCallParticipant`
+- `getParticipant()` -> `TLGen_GroupCallParticipant`
 - `getPeerId()` -> `long`
 - `getProgressToFullscreen()` -> `float`
 - `getRenderer()` -> `GroupCallMiniTextureView`
@@ -293,7 +293,7 @@
 - `onStatusChanged()` -> `void`
 - `setAlpha(float alpha)` -> `void`
 - `setAmplitude(double value)` -> `void`
-- `setParticipant(ChatObject.VideoParticipant videoParticipant, TLRPC.GroupCallParticipant participant)` -> `void`
+- `setParticipant(ChatObject.VideoParticipant videoParticipant, TLGen_GroupCallParticipant participant)` -> `void`
 - `setProgressToFullscreen(float progress)` -> `void`
 - `setRenderer(GroupCallMiniTextureView renderer)` -> `void`
 - `updateColors()` -> `void`
@@ -339,7 +339,7 @@
 ## `org.telegram.ui.Components.JoinCallAlert`
 - `dismissInternal()` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `static open(Context context, long did, AccountInstance accountInstance, BaseFragment fragment, int type, TLRPC.Peer scheduledPeer, JoinCallAlertDelegate delegate)` -> `void`
+- `static open(Context context, long did, AccountInstance accountInstance, BaseFragment fragment, int type, TLGen_Peer scheduledPeer, JoinCallAlertDelegate delegate)` -> `void`
 - `static resetCache()` -> `void`
 
 ## `org.telegram.ui.Components.JoinCallAlert$BottomSheetCell`
@@ -442,7 +442,7 @@
 - `onCreateViewHolder(@NonNull ViewGroup parent, int viewType)` -> `GroupCallMessageCell.VH`
 - `onNewGroupCallMessage(long callId, GroupCallMessage message)` -> `void`
 - `onPopGroupCallMessage()` -> `void`
-- `setGroupCall(int currentAccount, TLRPC.InputGroupCall call)` -> `void`
+- `setGroupCall(int currentAccount, TLGen_InputGroupCall call)` -> `void`
 
 ## `org.telegram.ui.Components.conference.message.GroupCallMessagesListView`
 - `dispatchDraw(@NonNull Canvas canvas)` -> `void`
@@ -453,7 +453,7 @@
 - `setBlurRoot(View blurRoot)` -> `void`
 - `setClickCellDelegate(GroupCallMessageCell.Delegate delegate)` -> `void`
 - `setDelegate(Delegate delegate)` -> `void`
-- `setGroupCall(int currentAccount, TLRPC.InputGroupCall call)` -> `void`
+- `setGroupCall(int currentAccount, TLGen_InputGroupCall call)` -> `void`
 - `setRenderNode(RenderNode renderNode, float scale)` -> `void`
 - `setTranslationY(float translationY)` -> `void`
 - `setVisibleHeight(int visibleHeight)` -> `void`
@@ -609,14 +609,14 @@
 - `hideUi()` -> `void`
 - `isAnimating()` -> `boolean`
 - `isUiVisible()` -> `boolean`
-- `isVisible(TLRPC.GroupCallParticipant participant)` -> `boolean`
+- `isVisible(TLGen_GroupCallParticipant participant)` -> `boolean`
 - `onBackPressed()` -> `void`
 - `onFullScreenModeChanged(boolean startAnimaion)` -> `void`
 - `onInterceptTouchEvent(MotionEvent ev)` -> `boolean`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `onTouchEvent(MotionEvent ev)` -> `boolean`
 - `onUiVisibilityChanged()` -> `void`
-- `setAmplitude(TLRPC.GroupCallParticipant participant, float v)` -> `void`
+- `setAmplitude(TLGen_GroupCallParticipant participant, float v)` -> `void`
 - `setGroupCall(ChatObject.Call call)` -> `void`
 - `setIsTablet(boolean tablet)` -> `void`
 - `setProgressToHideUi(float progressToHideUi)` -> `void`
@@ -627,7 +627,7 @@
 - `setAmplitude(double value)` -> `void`
 - `setCallback(Callback callback)` -> `void`
 - `setImageView(RLottieImageView iconView)` -> `void`
-- `setParticipant(TLRPC.GroupCallParticipant participant, boolean animated)` -> `void`
+- `setParticipant(TLGen_GroupCallParticipant participant, boolean animated)` -> `void`
 - `updateIcon(boolean animated)` -> `void`
 
 ## `org.telegram.ui.Components.voip.HideEmojiTextView`
@@ -795,16 +795,16 @@
 - `static getLogFilePath(String name)` -> `String`
 - `static getLogFilePath(String callId, boolean stats)` -> `String`
 - `static getLogsDir()` -> `File`
-- `static joinConference(Activity activity, int account, TLRPC.InputGroupCall inputGroupCall, boolean videoCall, TLRPC.GroupCall preloadedCall)` -> `void`
-- `static joinConference(Activity activity, int account, TLRPC.InputGroupCall inputGroupCall, boolean videoCall, TLRPC.GroupCall preloadedCall, HashSet<Long> inviteUsers)` -> `void`
+- `static joinConference(Activity activity, int account, TLGen_InputGroupCall inputGroupCall, boolean videoCall, TLGen_GroupCall preloadedCall)` -> `void`
+- `static joinConference(Activity activity, int account, TLGen_InputGroupCall inputGroupCall, boolean videoCall, TLGen_GroupCall preloadedCall, HashSet<Long> inviteUsers)` -> `void`
 - `static permissionDenied(final Activity activity, final Runnable onFinish, int code)` -> `void`
 - `static showCallDebugSettings(final Context context)` -> `void`
-- `static showGroupCallAlert(BaseFragment fragment, TLRPC.Chat currentChat, TLRPC.InputPeer peer, boolean recreate, AccountInstance accountInstance)` -> `void`
-- `static showRateAlert(Context context, TLRPC.TL_messageActionPhoneCall call)` -> `void`
+- `static showGroupCallAlert(BaseFragment fragment, TLGen_Chat currentChat, TLGen_InputPeer peer, boolean recreate, AccountInstance accountInstance)` -> `void`
+- `static showRateAlert(Context context, TLGen_MessageAction_messageActionPhoneCall call)` -> `void`
 - `static showRateAlert(final Context context, final Runnable onDismiss, boolean isVideo, final long callID, final long accessHash, final int account, final boolean userInitiative)` -> `void`
-- `static startCall(TLRPC.User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLRPC.UserFull userFull, AccountInstance accountInstance)` -> `void`
-- `static startCall(TLRPC.Chat chat, TLRPC.InputPeer peer, String hash, boolean createCall, Activity activity, BaseFragment fragment, AccountInstance accountInstance)` -> `void`
-- `static startCall(TLRPC.Chat chat, TLRPC.InputPeer peer, String hash, boolean createCall, Boolean checkJoiner, Activity activity, BaseFragment fragment, AccountInstance accountInstance)` -> `void`
+- `static startCall(TLGen_User user, boolean videoCall, boolean canVideoCall, final Activity activity, TLGen_UserFull userFull, AccountInstance accountInstance)` -> `void`
+- `static startCall(TLGen_Chat chat, TLGen_InputPeer peer, String hash, boolean createCall, Activity activity, BaseFragment fragment, AccountInstance accountInstance)` -> `void`
+- `static startCall(TLGen_Chat chat, TLGen_InputPeer peer, String hash, boolean createCall, Boolean checkJoiner, Activity activity, BaseFragment fragment, AccountInstance accountInstance)` -> `void`
 
 ## `org.telegram.ui.Components.voip.VoIPNotificationsLayout`
 - `animateLayoutChanges()` -> `void`
@@ -981,7 +981,7 @@
 - `onSwiped(RecyclerView.ViewHolder viewHolder, int direction)` -> `void`
 
 ## `org.telegram.ui.GroupCallActivity`
-- `static create(LaunchActivity activity, AccountInstance account, TLRPC.Chat scheduleChat, TLRPC.InputPeer schedulePeer, boolean hasFewPeers, String scheduledHash)` -> `void`
+- `static create(LaunchActivity activity, AccountInstance account, TLGen_Chat scheduleChat, TLGen_InputPeer schedulePeer, boolean hasFewPeers, String scheduledHash)` -> `void`
 - `didReceivedNotification(int id, int account, Object... args)` -> `void`
 - `dismiss()` -> `void`
 - `dismissInternal()` -> `void`
@@ -1026,7 +1026,7 @@
 
 ## `org.telegram.ui.GroupCallActivity$AvatarUpdaterDelegate`
 - `didStartUpload(boolean fromAvatarConstructor, boolean isVideo)` -> `void`
-- `didUploadPhoto(TLRPC.InputFile photo, TLRPC.InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(TLGen_InputFile photo, TLGen_InputFile video, double videoStartTimestamp, String videoPath, TLRPC.PhotoSize bigSize, TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `onUploadProgressChanged(float progress)` -> `void`
 - `updateAvatarUploadingProgress(float progress)` -> `void`
 
@@ -1113,8 +1113,8 @@
 
 ## `org.telegram.ui.GroupCallSheet`
 - `static show(Context context, int currentAccount, long dialogId, String slug, Browser.Progress progress)` -> `void`
-- `static show(Context context, int currentAccount, long dialogId, TLRPC.InputGroupCall inputGroupCall, Browser.Progress progress)` -> `void`
-- `static show(Context context, int currentAccount, long dialogId, TLRPC.InputGroupCall inputGroupCall, TLRPC.GroupCall groupCall, ArrayList<TLRPC.GroupCallParticipant> participants)` -> `void`
+- `static show(Context context, int currentAccount, long dialogId, TLGen_InputGroupCall inputGroupCall, Browser.Progress progress)` -> `void`
+- `static show(Context context, int currentAccount, long dialogId, TLGen_InputGroupCall inputGroupCall, TLGen_GroupCall groupCall, ArrayList<TLGen_GroupCallParticipant> participants)` -> `void`
 
 ## `org.telegram.ui.GroupCallSheet$UserView`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
@@ -1224,7 +1224,7 @@
 ## `org.telegram.ui.VoIPFragment$ConferenceParticipantsView`
 - `onDraw(@NonNull Canvas canvas)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
-- `set(int currentAccount, long dialogId, ArrayList<TLRPC.GroupCallParticipant> participants, int totalCount)` -> `void`
+- `set(int currentAccount, long dialogId, ArrayList<TLGen_GroupCallParticipant> participants, int totalCount)` -> `void`
 
 ## `org.telegram.ui.VoIPPermissionActivity`
 - `onCreate(Bundle savedInstanceState)` -> `void`

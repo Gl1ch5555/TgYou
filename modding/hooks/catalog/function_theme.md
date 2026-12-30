@@ -1,43 +1,43 @@
-# function / theme (601 методов)
+# function / theme (522 методов)
 
 ## `org.telegram.messenger.ChatThemeController`
 - `clearCache()` -> `void`
 - `clearWallpaper(long dialogId, boolean notify)` -> `void`
 - `clearWallpaper(long dialogId, boolean notify, boolean onlyRevert)` -> `void`
 - `clearWallpaperThumbImages()` -> `void`
-- `static equals(TLRPC.WallPaper wallPaper, TLRPC.WallPaper oldWallpaper)` -> `boolean`
+- `static equals(TLGen_WallPaper wallPaper, TLGen_WallPaper oldWallpaper)` -> `boolean`
 - `getDialogTheme(long dialogId)` -> `EmojiThemes`
-- `getDialogWallpaper(long dialogId)` -> `TLRPC.WallPaper`
+- `getDialogWallpaper(long dialogId)` -> `TLGen_WallPaper`
 - `getEmojiThemes(int flags)` -> `List<EmojiThemes>`
 - `getGiftThemeUser(String slug)` -> `long`
 - `static getInstance(int accountNum)` -> `ChatThemeController`
 - `getTheme(ThemeKey themeKey)` -> `EmojiThemes`
-- `static getWallpaperEmoticon(TLRPC.WallPaper a)` -> `String`
+- `static getWallpaperEmoticon(TLGen_WallPaper a)` -> `String`
 - `getWallpaperThumbBitmap(long themeId)` -> `Bitmap`
 - `isAllThemesFullyLoaded()` -> `boolean`
 - `isGiftThemesFullyLoaded()` -> `boolean`
-- `static isNotEmoticonWallpaper(TLRPC.WallPaper a)` -> `boolean`
+- `static isNotEmoticonWallpaper(TLGen_WallPaper a)` -> `boolean`
 - `loadNextChatThemes(ResultCallback<Void> callback)` -> `void`
 - `loadWallpaperBitmap(long wallpaperId, int mode, Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
 - `preloadAllWallpaperImages(boolean isDark)` -> `void`
 - `preloadAllWallpaperThumbs(boolean isDark)` -> `void`
-- `processUpdate(TL_update.TL_updatePeerWallpaper update)` -> `void`
-- `putThemeIfNeeded(TLRPC.ChatTheme theme)` -> `void`
+- `processUpdate(TLGen_Update_updatePeerWallpaper update)` -> `void`
+- `putThemeIfNeeded(TLGen_ChatTheme theme)` -> `void`
 - `requestAllChatThemes(final ResultCallback<List<EmojiThemes>> callback, boolean withDefault)` -> `void`
 - `requestChatTheme(final ThemeKey key, final ResultCallback<EmojiThemes> callback)` -> `void`
-- `saveChatWallpaper(long dialogId, TLRPC.WallPaper wallPaper)` -> `void`
+- `saveChatWallpaper(long dialogId, TLGen_WallPaper wallPaper)` -> `void`
 - `saveWallpaperBitmap(WallpaperBitmapHolder wallpaper, long wallpaperId)` -> `void`
-- `setDialogTheme(final long dialogId, final @Nullable TLRPC.ChatTheme theme, final boolean sendRequest)` -> `void`
+- `setDialogTheme(final long dialogId, final @Nullable TLGen_ChatTheme theme, final boolean sendRequest)` -> `void`
 - `setDialogTheme(final long dialogId, final @Nullable ThemeKey themeKey)` -> `void`
 - `setWallpaperToPeer(long dialogId, String wallpaperLocalPath, Theme.OverrideWallpaperInfo wallpaperInfo, MessageObject serverWallpaper, Runnable callback)` -> `int`
-- `static wallpaperEquals(TLRPC.WallPaper a, TLRPC.WallPaper b)` -> `boolean`
+- `static wallpaperEquals(TLGen_WallPaper a, TLGen_WallPaper b)` -> `boolean`
 
 ## `org.telegram.messenger.MessagesController$PeerColor`
 - `appendString(StringBuilder sb)` -> `void`
 - `static fromCollectible(TLRPC.EmojiStatus status)` -> `PeerColor`
 - `static fromPeerCollectible(TLRPC.PeerColor peer_color)` -> `PeerColor`
 - `static fromString(String string)` -> `PeerColor`
-- `static fromTL(TLRPC.TL_help_peerColorOption tl)` -> `PeerColor`
+- `static fromTL(TLGen_help_PeerColorOption tl)` -> `PeerColor`
 - `getAvatarColor1()` -> `int`
 - `getAvatarColor2()` -> `int`
 - `getBgColor1(boolean isDark)` -> `int`
@@ -61,13 +61,13 @@
 - `hasColor3()` -> `boolean`
 - `hasColor3(boolean isDark)` -> `boolean`
 - `hasColor6(boolean isDark)` -> `boolean`
-- `static optionToColors(TLRPC.help_PeerColorSet set)` -> `int[]`
+- `static optionToColors(TLGen_help_PeerColorSet set)` -> `int[]`
 
 ## `org.telegram.messenger.MessagesController$PeerColors`
 - `colorsAvailable(int lvl, boolean isGroup)` -> `int`
-- `static fromJSON(int type, TLRPC.TL_jsonObject peer_colors, TLRPC.TL_jsonObject dark_peer_colors, TLRPC.TL_jsonArray peer_colors_available)` -> `PeerColors`
+- `static fromJSON(int type, TLGen_JSONValue_jsonObject peer_colors, TLGen_JSONValue_jsonObject dark_peer_colors, TLGen_JSONValue_jsonArray peer_colors_available)` -> `PeerColors`
 - `static fromString(int type, String str)` -> `PeerColors`
-- `static fromTL(int type, TLRPC.TL_help_peerColors tl)` -> `PeerColors`
+- `static fromTL(int type, TLGen_help_PeerColors_peerColors tl)` -> `PeerColors`
 - `maxLevel()` -> `int`
 - `maxLevel(boolean isGroup)` -> `int`
 - `minLevel()` -> `int`
@@ -75,86 +75,14 @@
 - `needUpdate()` -> `boolean`
 - `toString()` -> `String`
 
-## `org.telegram.tgnet.TLRPC$BaseTheme`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `BaseTheme`
-
-## `org.telegram.tgnet.TLRPC$ChatTheme`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ChatTheme`
-- `static ofEmoticon(String emoticon)` -> `ChatTheme`
-
-## `org.telegram.tgnet.TLRPC$InputChatTheme`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputChatTheme`
-
-## `org.telegram.tgnet.TLRPC$InputTheme`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `InputTheme`
+## `org.telegram.messenger.utils.tlutils.TLChatThemeHelper`
+- `static getEmoticon(TLGen_ChatTheme theme)` -> `String`
+- `static ofEmoticon(String emoticon)` -> `TLGen_ChatTheme`
 
 ## `org.telegram.tgnet.TLRPC$PeerColor`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `PeerColor`
 
-## `org.telegram.tgnet.TLRPC$ShareTheme`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ShareTheme`
-
-## `org.telegram.tgnet.TLRPC$ShareThemeBackdrops`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ShareThemeBackdrops`
-
-## `org.telegram.tgnet.TLRPC$TL_attachMenuBotIconColor`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_attachMenuBotIconColor`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_baseThemeArctic`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_baseThemeClassic`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_baseThemeDay`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_baseThemeNight`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_baseThemeTinted`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionChangeColor`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionChangePeerColor`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_channelAdminLogEventActionChangeTheme`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_channels_updateColor`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_chatTheme`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_help_getPeerColors`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_help_peerColorOption`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_help_peerColorOption`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_help_peerColorSet`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_help_peerColors`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_help_peerColorsNotModified`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -162,62 +90,11 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
-## `org.telegram.tgnet.TLRPC$TL_inputTheme`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_inputThemeSlug`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionSetChatTheme`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messageActionSetChatTheme_layer213`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getShareTheme`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `ShareTheme`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_getShareThemeBackdrops`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `ShareThemeBackdrops`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_setChatTheme`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Updates`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_messages_setShareTheme`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Bool`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
 ## `org.telegram.tgnet.TLRPC$TL_peerColor`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.tgnet.TLRPC$TL_peerColorCollectible`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_shareThemeBackdropOption`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_shareThemeBackdropOption`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_shareThemeBackdrops`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_shareThemeBackdropsNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_shareThemeDefault`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$TL_shareThemeEmojiBackdrop`
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 - `serializeToStream(OutputSerializedData stream)` -> `void`
 
@@ -246,81 +123,6 @@
 
 ## `org.telegram.tgnet.TLRPC$Theme`
 - `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `TL_theme`
-
-## `org.telegram.tgnet.TLRPC$Tl_inputChatTheme`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$Tl_inputChatThemeEmpty`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.TLRPC$help_PeerColorSet`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `help_PeerColorSet`
-
-## `org.telegram.tgnet.TLRPC$help_PeerColors`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `help_PeerColors`
-
-## `org.telegram.tgnet.tl.TL_account$ChatThemes`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `ChatThemes`
-
-## `org.telegram.tgnet.tl.TL_account$TL_chatThemesNotModified`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$TL_themes`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$TL_themesNotModified`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$Themes`
-- `static TLdeserialize(InputSerializedData stream, int constructor, boolean exception)` -> `Themes`
-
-## `org.telegram.tgnet.tl.TL_account$Tl_chatThemes`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$createTheme`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getChatThemes`
-- `deserializeResponseT(InputSerializedData stream, int constructor, boolean exception)` -> `Themes`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getTheme`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$getThemes`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$installTheme`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$saveTheme`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$updateColor`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$updateTheme`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_account$uploadTheme`
-- `deserializeResponse(InputSerializedData stream, int constructor, boolean exception)` -> `TLObject`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
-
-## `org.telegram.tgnet.tl.TL_update$TL_updateTheme`
-- `readParams(InputSerializedData stream, boolean exception)` -> `void`
-- `serializeToStream(OutputSerializedData stream)` -> `void`
 
 ## `org.telegram.ui.ActionBar.ActionBar`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -416,6 +218,16 @@
 - `setMessage(CharSequence message)` -> `Builder`
 - `setMessageTextViewClickable(boolean value)` -> `Builder`
 
+## `org.telegram.ui.ActionBar.AlertDialog$CardWindow`
+- `cancelDim()` -> `void`
+
+## `org.telegram.ui.ActionBar.AlertDialog$ScreenWindow`
+- `cancelDim()` -> `void`
+
+## `org.telegram.ui.ActionBar.AlertDialog$WindowPresenter`
+- `cancel()` -> `void`
+- `isExiting()` -> `boolean`
+
 ## `org.telegram.ui.ActionBar.BaseFragment`
 - `addSheet(BaseFragment.AttachedSheet sheet)` -> `void`
 - `addThemeColorKeys(HashSet<Integer> keys)` -> `void`
@@ -501,7 +313,7 @@
 
 ## `org.telegram.ui.ActionBar.EmojiThemes`
 - `getBusyByUserId()` -> `long`
-- `getChatTheme()` -> `TLRPC.ChatTheme`
+- `getChatTheme()` -> `TLGen_ChatTheme`
 - `isAnyStub()` -> `boolean`
 - `isGiftTheme()` -> `boolean`
 - `isWallpaperCached(int index)` -> `boolean`
@@ -509,7 +321,7 @@
 - `loadWallpaper(int index, ResultCallback<Pair<Long, WallpaperBitmapHolder>> callback)` -> `void`
 - `loadWallpaperGiftPattern(int index, ResultCallback<Pair<Long, Bitmap>> callback)` -> `void`
 - `static loadWallpaperGiftPattern(int currentAccount, long hash, TL_stars.StarGift gift, ResultCallback<Pair<Long, Bitmap>> callback)` -> `void`
-- `static loadWallpaperImage(int currentAccount, long hash, TLRPC.WallPaper wallPaper, Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
+- `static loadWallpaperImage(int currentAccount, long hash, TLGen_WallPaper wallPaper, Utilities.Callback<WallpaperBitmapHolder> callback)` -> `void`
 - `loadWallpaperThumb(int index, ResultCallback<Pair<Long, Bitmap>> callback)` -> `void`
 - `static saveCustomTheme(Theme.ThemeInfo themeInfo, int accentId)` -> `void`
 
@@ -583,6 +395,9 @@
 - `hasMenuGlassStroke()` -> `boolean`
 - `isMenuFromPillBelow()` -> `boolean`
 - `isShown()` -> `boolean`
+
+## `org.telegram.ui.ActionBar.SimpleCellMenuHost`
+- `hasGlassUnderMenu(@Nullable ActionBarMenuItem item)` -> `boolean`
 
 ## `org.telegram.ui.ActionBar.SimpleTextView`
 - `hasOverlappingRendering()` -> `boolean`
@@ -905,11 +720,24 @@
 - `getGenerationId()` -> `default long`
 
 ## `org.telegram.utils.glass.source.GlassSourceBitmap`
+- `applyTo(@NonNull Paint paint, float width, float height, float x, float y, float alpha)` -> `void`
 - `beginRecording(int width, int height, float scale)` -> `Canvas`
 - `endRecording()` -> `void`
 - `inRecording()` -> `boolean`
 - `setBitmap(Bitmap bitmap)` -> `void`
-- `setParentSize(int width, int height, int actionBarHeight)` -> `void`
+- `setMatrix(Matrix matrix)` -> `void`
+- `setParentSize(int width, int height)` -> `void`
+- `setPlacement(@Nullable Placement placement)` -> `void`
+
+## `org.telegram.utils.glass.source.GlassSourceBitmap$FixedPlacement`
+- `getGenerationId()` -> `long`
+- `getMatrix(int bitmapWidth, int bitmapHeight, float width, float height, @NonNull Matrix out)` -> `void`
+
+## `org.telegram.utils.glass.source.GlassSourceBitmap$PlacedMatrix`
+- `get(@NonNull Placement placement, @NonNull Bitmap bitmap, float width, float height)` -> `Matrix`
+
+## `org.telegram.utils.glass.source.GlassSourceBitmap$Placement`
+- `getGenerationId()` -> `default long`
 
 ## `org.telegram.utils.glass.source.GlassSourceColor`
 - `getGenerationId()` -> `long`
@@ -921,6 +749,9 @@
 
 ## `org.telegram.utils.glass.source.GlassSourceEmpty`
 - `getGenerationId()` -> `long`
+
+## `org.telegram.utils.glass.source.GlassSourcePaint`
+- `static alpha(int alpha, float multiplier)` -> `int`
 
 ## `org.telegram.utils.glass.source.GlassSourceRenderNode`
 - `attachDrawable(BlurredBackgroundDrawable drawable)` -> `void`

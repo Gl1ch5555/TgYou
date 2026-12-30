@@ -1,4 +1,4 @@
-# function / stories (302 методов)
+# function / stories (303 методов)
 
 ## `org.telegram.messenger.SendMessagesHelper$ImportingHistory`
 - `getTotalCount()` -> `long`
@@ -105,10 +105,10 @@
 - `canCreateNewAlbum(long dialogId)` -> `boolean`
 - `canDeleteStory(TL_stories.StoryItem storyItem)` -> `boolean`
 - `canEditStories(long dialogId)` -> `boolean`
-- `canEditStories(TLRPC.Chat chat)` -> `boolean`
+- `canEditStories(TLGen_Chat chat)` -> `boolean`
 - `canEditStory(TL_stories.StoryItem storyItem)` -> `boolean`
 - `canEditStoryAlbums(long dialogId)` -> `boolean`
-- `canPostStories(TLRPC.Chat chat)` -> `boolean`
+- `canPostStories(TLGen_Chat chat)` -> `boolean`
 - `canPostStories(long dialogId)` -> `boolean`
 - `canSendStoryFor(long dialogId, Utilities.Callback<Boolean> consumer, boolean showLimitsBottomSheet, Theme.ResourcesProvider resourcesProvider)` -> `void`
 - `checkExpiredStories()` -> `void`
@@ -118,7 +118,7 @@
 - `checkUnsupportedStory(long dialogId, int storyId)` -> `void`
 - `deleteStories(long dialogId, ArrayList<TL_stories.StoryItem> storyItems)` -> `void`
 - `deleteStory(long dialogId, TL_stories.StoryItem storyItem)` -> `void`
-- `getDialogListStories()` -> `ArrayList<TL_stories.PeerStories>`
+- `getDialogListStories()` -> `ArrayList<TLGen_PeerStories>`
 - `hasHiddenStories()` -> `boolean`
 - `hasLiveStory(long dialogId)` -> `boolean`
 - `hasLoadingStories()` -> `boolean`
@@ -131,7 +131,7 @@
 - `hasUnreadStories(long dialogId)` -> `boolean`
 - `hasUnreadStoriesLive(long dialogId)` -> `int`
 - `hasUploadingStories(long dialogId)` -> `boolean`
-- `isBlocked(TL_stories.StoryView storyView)` -> `boolean`
+- `isBlocked(TLGen_StoryView storyView)` -> `boolean`
 - `isBlocked(long did)` -> `boolean`
 - `isLastUploadingFailed(long dialogId)` -> `boolean`
 - `isLoading(long dialogId)` -> `boolean`
@@ -142,13 +142,13 @@
 - `loadNextStories(boolean hidden)` -> `void`
 - `loadSendAs()` -> `void`
 - `loadSkippedStories(long dialogId)` -> `void`
-- `loadSkippedStories(TL_stories.PeerStories userStories, boolean profile)` -> `void`
+- `loadSkippedStories(TLGen_PeerStories userStories, boolean profile)` -> `void`
 - `loadStories()` -> `void`
 - `markStoriesAsReadFromServer(long dialogId, int maxStoryId)` -> `void`
 - `markStoryAsRead(long dialogId, TL_stories.StoryItem storyItem)` -> `boolean`
-- `markStoryAsRead(TL_stories.PeerStories userStories, TL_stories.StoryItem storyItem, boolean profile)` -> `boolean`
-- `processUpdate(TL_stories.TL_updateStory updateStory)` -> `void`
-- `putStories(long dialogId, TL_stories.PeerStories stories)` -> `void`
+- `markStoryAsRead(TLGen_PeerStories userStories, TL_stories.StoryItem storyItem, boolean profile)` -> `boolean`
+- `processUpdate(TLGen_Update_updateStory updateStory)` -> `void`
+- `putStories(long dialogId, TLGen_PeerStories stories)` -> `void`
 - `putUploadingDrafts(ArrayList<StoryEntry> entries)` -> `void`
 - `removeAlbum(long dialogId, int albumId)` -> `void`
 - `removeContact(long dialogId)` -> `void`
@@ -158,7 +158,7 @@
 ## `org.telegram.ui.Stories.StoriesController$BotPreviewsList`
 - `delete(ArrayList<TLRPC.MessageMedia> medias)` -> `void`
 - `delete(TLRPC.MessageMedia media)` -> `void`
-- `edit(TLRPC.InputMedia old_media, TL_bots.botPreviewMedia new_media)` -> `void`
+- `edit(TLRPC.InputMedia old_media, TLGen_BotPreviewMedia new_media)` -> `void`
 - `isLoading()` -> `boolean`
 - `isOnlyCache()` -> `boolean`
 - `load(boolean force, int count, List<Integer> ids)` -> `boolean`
@@ -216,11 +216,11 @@
 - `deleteAllUserStories(long dialogId)` -> `void`
 - `deleteStories(long dialogId, ArrayList<Integer> storyIds)` -> `void`
 - `deleteStory(long dialogId, int storyId)` -> `void`
-- `processUpdate(TL_stories.TL_updateStory updateStory)` -> `void`
-- `putPeerStories(TL_stories.PeerStories userStories)` -> `void`
-- `putStoriesInternal(long dialogId, TL_stories.PeerStories userStories)` -> `void`
+- `processUpdate(TLGen_Update_updateStory updateStory)` -> `void`
+- `putPeerStories(TLGen_PeerStories userStories)` -> `void`
+- `putStoriesInternal(long dialogId, TLGen_PeerStories userStories)` -> `void`
 - `putStoryInternal(long dialogId, TL_stories.StoryItem storyItem)` -> `void`
-- `saveAllStories(ArrayList<TL_stories.PeerStories> user_stories, boolean isNext, boolean hidden, Runnable callback)` -> `void`
+- `saveAllStories(ArrayList<TLGen_PeerStories> user_stories, boolean isNext, boolean hidden, Runnable callback)` -> `void`
 
 ## `org.telegram.ui.Stories.StoriesUtilities`
 - `static hasExpiredViews(TL_stories.StoryItem storyItem)` -> `boolean`
@@ -228,14 +228,14 @@
 
 ## `org.telegram.ui.Stories.StoriesUtilities$AvatarStoryParams`
 - `checkOnTouchEvent(MotionEvent event, View view)` -> `boolean`
-- `isAvatarClickable(long dialogId, TLRPC.Chat chat, TLRPC.User user)` -> `boolean`
+- `isAvatarClickable(long dialogId, TLGen_Chat chat, TLGen_User user)` -> `boolean`
 
 ## `org.telegram.ui.Stories.StoriesUtilities$EnsureStoryFileLoadedObject`
 - `cancel()` -> `void`
 
 ## `org.telegram.ui.Stories.StoriesUtilities$StoryGradientTools`
-- `setChat(TLRPC.Chat chat, boolean animated)` -> `void`
-- `setUser(TLRPC.User user, boolean animated)` -> `void`
+- `setChat(TLGen_Chat chat, boolean animated)` -> `void`
+- `setUser(TLGen_User user, boolean animated)` -> `void`
 
 ## `org.telegram.ui.Stories.StoriesUtilities$UserStoriesLoadOperation`
 - `cancel()` -> `void`
@@ -255,7 +255,7 @@
 - `load()` -> `void`
 
 ## `org.telegram.ui.Stories.StoryContainsEmojiButton`
-- `load(int currentAccount, boolean requestStickers, TLObject obj, ArrayList<TLRPC.InputStickerSet> additionalEmojiSets, Object parentObject)` -> `void`
+- `load(int currentAccount, boolean requestStickers, TLObject obj, ArrayList<TLGen_InputStickerSet> additionalEmojiSets, Object parentObject)` -> `void`
 
 ## `org.telegram.ui.Stories.StoryCustomParamsHelper`
 - `static isEmpty(TL_stories.StoryItem storyItem)` -> `boolean`
@@ -292,12 +292,14 @@
 ## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer`
 - `addTranslation()` -> `void`
 - `canScroll(boolean forward)` -> `boolean`
-- `checkPinchToZoom(MotionEvent ev)` -> `boolean`
+- `cancelGridZoom()` -> `void`
 - `deleteLang(String lang)` -> `void`
-- `static edit(int currentAccount, long did, String lang_code, TLRPC.InputMedia old_media, TL_bots.botPreviewMedia media)` -> `void`
+- `static edit(int currentAccount, long did, String lang_code, TLRPC.InputMedia old_media, TLGen_BotPreviewMedia media)` -> `void`
 
-## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer$BotPreviewsEditLangContainer`
-- `checkPinchToZoom(MotionEvent ev)` -> `boolean`
+## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer$BotPreviewsEditLangContainer$GridZoom`
+- `canZoom(float x, float y)` -> `boolean`
+- `cancelClicks()` -> `void`
+- `isCellsTopFixed()` -> `boolean`
 
 ## `org.telegram.ui.Stories.bots.BotPreviewsEditContainer$BotPreviewsEditLangContainer$StoriesAdapter`
 - `canReorder(int position)` -> `boolean`
@@ -448,7 +450,7 @@
 - `hasDoubleTap(MotionEvent e)` -> `boolean`
 
 ## `org.telegram.ui.Stories.recorder.TimelineView$WaveformPath`
-- `check(float start, float left, float right, float audioSelected, long scrollDuration, float audioHeight, float maxBar, float bottom, AudioWaveformLoader waveform)` -> `void`
+- `check(float start, float left, float right, float audioSelected, float barScale, float audioHeight, float maxBar, float bottom, AudioWaveformLoader waveform)` -> `void`
 - `check(float start, float left, float right, float audioSelected, float audioHeight, float maxBar, float bottom, ArrayList<AudioWaveformLoader> waveforms)` -> `void`
 
 ## `org.telegram.ui.Stories.recorder.Weather`
@@ -465,5 +467,4 @@
 - `readParams(InputSerializedData stream, boolean exception)` -> `void`
 
 ## `org.telegram.ui.web.HistoryFragment`
-- `isLightStatusBar()` -> `boolean`
-- `isSelected(MessageObject msg)` -> `boolean`
+- `isSupportEdgeToEdge()` -> `boolean`

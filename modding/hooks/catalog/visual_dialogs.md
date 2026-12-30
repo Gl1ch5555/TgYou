@@ -14,7 +14,7 @@
 - `fixPosition(int position)` -> `int`
 - `fixScrollGap(RecyclerListView animationSupportListView, int p, int offset, boolean hasHiddenArchive, boolean hasStories, boolean hasTabs, boolean oppened)` -> `int`
 - `getArchiveHintCellPager()` -> `ViewPager`
-- `getChatlistUpdate()` -> `TL_chatlists.TL_chatlists_chatlistUpdates`
+- `getChatlistUpdate()` -> `TLGen_chatlists_ChatlistUpdates`
 - `getCurrentCount()` -> `int`
 - `getDialogsCount()` -> `int`
 - `getDialogsListIsFrozen()` -> `boolean`
@@ -36,7 +36,7 @@
 - `onButtonLongPress(DialogCell dialogCell)` -> `void`
 - `onCreateGroupForThisClick()` -> `void`
 - `onCreateViewHolder(ViewGroup viewGroup, int viewType)` -> `RecyclerView.ViewHolder`
-- `onOpenBot(TLRPC.User user)` -> `void`
+- `onOpenBot(TLGen_User user)` -> `void`
 - `onReorderStateChanged(boolean reordering)` -> `void`
 - `onViewAttachedToWindow(RecyclerView.ViewHolder holder)` -> `void`
 - `openHiddenStories()` -> `void`
@@ -112,7 +112,7 @@
 - `update()` -> `void`
 
 ## `org.telegram.ui.Cells.DialogCell`
-- `allowBotOpenButton(boolean allow, Utilities.Callback<TLRPC.User> onOpenClick)` -> `DialogCell`
+- `allowBotOpenButton(boolean allow, Utilities.Callback<TLGen_User> onOpenClick)` -> `DialogCell`
 - `animateArchiveAvatar()` -> `void`
 - `buildLayout()` -> `void`
 - `dispatchTouchEvent(MotionEvent ev)` -> `boolean`
@@ -162,7 +162,7 @@
 - `setCurrentDialogId(long dialogId)` -> `void`
 - `setCustomMessage(String message)` -> `void`
 - `setCustomMessageWithoutRebuild(String message)` -> `void`
-- `setDialog(TLRPC.Dialog dialog, int type, int folder)` -> `void`
+- `setDialog(TLGen_Dialog dialog, int type, int folder)` -> `void`
 - `setDialog(CustomDialog dialog)` -> `void`
 - `setDialog(long dialog_id, MessageObject messageObject, int date, boolean useMe, boolean animated)` -> `void`
 - `setDialog(long dialog_id, MessageObject messageObject, ArrayList<MessageObject> groupMessageObject, int date, boolean useMe, boolean animated)` -> `void`
@@ -274,7 +274,7 @@
 - `verifyDrawable(@NonNull Drawable who)` -> `boolean`
 
 ## `org.telegram.ui.Components.ShareAlert$ShareDialogsAdapter`
-- `getItem(int position)` -> `TLRPC.Dialog`
+- `getItem(int position)` -> `TLGen_Dialog`
 - `getItemCount()` -> `int`
 - `getItemViewType(int position)` -> `int`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
@@ -313,7 +313,7 @@
 - `getCommunityId()` -> `long`
 - `getContactsAlpha()` -> `float`
 - `getCustomSlideTransition(boolean topFragment, boolean backAnimation, float distanceToMove)` -> `Animator`
-- `getDialogsArray(int currentAccount, int dialogsType, int folderId, boolean frozen)` -> `ArrayList<TLRPC.Dialog>`
+- `getDialogsArray(int currentAccount, int dialogsType, int folderId, boolean frozen)` -> `ArrayList<TLGen_Dialog>`
 - `getFrostedGlassSource()` -> `GlassSourceRenderNode`
 - `getGlassSource()` -> `GlassSourceRenderNode`
 - `getListView()` -> `RecyclerListView`
@@ -321,7 +321,7 @@
 - `getSearchListView()` -> `RecyclerListView`
 - `getSharedMediaCaption()` -> `CharSequence`
 - `getSharedMediaEntries()` -> `ArrayList<MediaController.PhotoEntry>`
-- `getSharedWebPage()` -> `TLRPC.WebPage`
+- `getSharedWebPage()` -> `TLGen_WebPage`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `getTopPanelAnimatedHeight()` -> `float`
 - `getTopPanelAnimatedHeight(int padding)` -> `float`
@@ -386,7 +386,7 @@
 - `showSelectStatusDialog()` -> `void`
 - `switchToCurrentSelectedMode(boolean animated)` -> `void`
 - `updateSpeedItem(boolean visibleByPosition)` -> `void`
-- `updateStatus(TLRPC.User user, boolean animated)` -> `void`
+- `updateStatus(TLGen_User user, boolean animated)` -> `void`
 - `updateStoriesVisibility(boolean animated)` -> `void`
 
 ## `org.telegram.ui.DialogsActivity$ContentView`
@@ -466,8 +466,8 @@
 
 ## `org.telegram.ui.community.CommunityUtils$DialogCellFactory`
 - `static asCell(MessagesController.CommunityPeerDialog peerDialog, DialogCell.DialogCellDelegate delegate)` -> `UItem`
-- `static asCell(TLRPC.User user, DialogCell.DialogCellDelegate delegate)` -> `UItem`
-- `static asCell(TLRPC.Chat chat, DialogCell.DialogCellDelegate delegate)` -> `UItem`
+- `static asCell(TLGen_User user, DialogCell.DialogCellDelegate delegate)` -> `UItem`
+- `static asCell(TLGen_Chat chat, DialogCell.DialogCellDelegate delegate)` -> `UItem`
 - `bindView(View view, UItem item, boolean divider, UniversalAdapter adapter, UniversalRecyclerView listView)` -> `void`
 - `contentsEquals(UItem a, UItem b)` -> `boolean`
 - `createView(Context context, RecyclerListView listView, int currentAccount, int classGuid, Theme.ResourcesProvider resourcesProvider)` -> `DialogCell`

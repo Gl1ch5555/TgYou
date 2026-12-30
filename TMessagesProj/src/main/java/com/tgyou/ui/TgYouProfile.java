@@ -1,5 +1,7 @@
 package com.tgyou.ui;
 
+import org.telegram.tlgen.*;
+
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -24,34 +26,34 @@ public final class TgYouProfile {
     private TgYouProfile() {
     }
 
-    public static boolean isDeveloper(TLRPC.User user) {
+    public static boolean isDeveloper(TLGen_User user) {
         return user != null && DEVELOPER_USERNAME.equalsIgnoreCase(user.username);
     }
 
-    public static String idValue(TLRPC.User user) {
+    public static String idValue(TLGen_User user) {
         return String.valueOf(user.id);
     }
 
     /** "DC 2" for the data center that stores the profile photo; Telegram gives no DC for users without one. */
-    public static String dcValue(TLRPC.User user) {
+    public static String dcValue(TLGen_User user) {
         int dc = user.photo != null ? user.photo.dc_id : 0;
         return dc != 0 ? "DC " + dc : "DC неизвестен (нет фото)";
     }
 
     /** Bot API form: -100... for channels and supergroups, -... for basic groups. */
-    public static String chatIdValue(TLRPC.Chat chat) {
+    public static String chatIdValue(TLGen_Chat chat) {
         if (com.tgyou.core.TgYouHooks.showId() == 1) {
             return String.valueOf(chat.id);
         }
         return org.telegram.messenger.ChatObject.isChannel(chat) ? "-100" + chat.id : "-" + chat.id;
     }
 
-    public static String chatDcValue(TLRPC.Chat chat) {
+    public static String chatDcValue(TLGen_Chat chat) {
         int dc = chat.photo != null ? chat.photo.dc_id : 0;
         return dc != 0 ? "DC " + dc : "DC неизвестен (нет фото)";
     }
 
-    public static String rowTitle(TLRPC.User user) {
+    public static String rowTitle(TLGen_User user) {
         return "ID " + idValue(user) + " · " + dcValue(user);
     }
 

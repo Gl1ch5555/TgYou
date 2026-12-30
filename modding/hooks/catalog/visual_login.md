@@ -1,4 +1,4 @@
-# visual / login (263 методов)
+# visual / login (264 методов)
 
 ## `org.telegram.messenger.RichMessageLayout$RichTextWithAuthorBlock`
 - `forcesTimeToNewLine()` -> `boolean`
@@ -112,9 +112,10 @@
 - `onRequestPermissionsResultFragment(int requestCode, String[] permissions, int[] grantResults)` -> `void`
 - `onResume()` -> `void`
 - `onThemeColorsChanged()` -> `void`
-- `open(String phone, TLRPC.auth_SentCode res)` -> `void`
+- `open(String phone, TLGen_auth_SentCode res)` -> `void`
 - `setIntroView(View intro, TextView startButton)` -> `LoginActivity`
 - `setPage(@ViewNumber int page, boolean animated, Bundle params, boolean back)` -> `void`
+- `simBind(String phone, Bundle params, TLGen_auth_SentCode_sentCode sentCode)` -> `LoginActivity`
 
 ## `org.telegram.ui.LoginActivity$LoadingTextView`
 - `isResendingCode()` -> `boolean`
@@ -185,7 +186,7 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.LoginActivity$LoginActivityRegisterView`
-- `didUploadPhoto(final TLRPC.InputFile photo, final TLRPC.InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
+- `didUploadPhoto(final TLGen_InputFile photo, final TLGen_InputFile video, double videoStartTimestamp, String videoPath, final TLRPC.PhotoSize bigSize, final TLRPC.PhotoSize smallSize, boolean isVideo, TLRPC.VideoSize emojiMarkup)` -> `void`
 - `getHeaderName()` -> `String`
 - `needBackButton()` -> `boolean`
 - `onBackPressed(boolean force)` -> `boolean`
@@ -271,8 +272,8 @@
 
 ## `org.telegram.ui.OAuthSheet`
 - `static getBulletinFactory()` -> `BulletinFactory`
-- `static handle(boolean external, int currentAccount, TLRPC.TL_messages_requestUrlAuth request, TLRPC.UrlAuthResult result)` -> `void`
-- `static handle(boolean external, int currentAccount, TLRPC.TL_messages_requestUrlAuth request, TLRPC.UrlAuthResult result, String originUrl, TLRPC.UrlAuthResult prevResult, String matchCode, boolean sentPhoneNumber, BotWebViewContainer webView)` -> `void`
+- `static handle(boolean external, int currentAccount, TLMethod_messages_requestUrlAuth request, TLGen_UrlAuthResult result)` -> `void`
+- `static handle(boolean external, int currentAccount, TLMethod_messages_requestUrlAuth request, TLGen_UrlAuthResult result, String originUrl, TLGen_UrlAuthResult prevResult, String matchCode, boolean sentPhoneNumber, BotWebViewContainer webView)` -> `void`
 - `static showMatchCodeSheet(Context context, int currentAccount, ArrayList<String> match_codes, String domain, Utilities.Callback<String> onSelected, boolean cancel, Runnable onCancel, Theme.ResourcesProvider resourcesProvider)` -> `BottomSheet`
 
 ## `org.telegram.ui.PasscodeActivity`

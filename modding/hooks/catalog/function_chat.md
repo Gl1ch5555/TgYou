@@ -1,4 +1,4 @@
-# function / chat (787 методов)
+# function / chat (812 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `addEntitiesToText(CharSequence text, boolean photoViewer, boolean useManualParse)` -> `boolean`
@@ -8,13 +8,14 @@
 - `static addLinks(boolean isOut, CharSequence messageText, boolean botCommands, boolean check)` -> `void`
 - `static addLinks(boolean isOut, CharSequence messageText, boolean botCommands, boolean check, boolean internalOnly)` -> `void`
 - `addPaidReactions(int amount, boolean chosen, long peer)` -> `void`
-- `static addPaidReactions(int currentAccount, TLRPC.MessageReactions reactions, int amount, long peer, boolean chosen)` -> `void`
+- `static addPaidReactions(int currentAccount, TLGen_MessageReactions reactions, int amount, long peer, boolean chosen)` -> `void`
 - `static addPhoneLinks(CharSequence messageText)` -> `void`
 - `static addUrlsByPattern(boolean isOut, CharSequence charSequence, boolean botCommands, int patternType, int duration, boolean check)` -> `void`
 - `applyMediaExistanceFlags(int flags)` -> `void`
 - `applyNewText()` -> `void`
 - `applyNewText(CharSequence text)` -> `void`
 - `applyQuickReply(String name, int id)` -> `void`
+- `static applySavedTranscription(TLRPC.Message message)` -> `void`
 - `applyTimestampsHighlightForReplyMsg()` -> `void`
 - `applyTimestampsHighlightForReplyMsg(CharSequence text)` -> `void`
 - `areTags()` -> `boolean`
@@ -23,21 +24,23 @@
 - `canBeSensitive()` -> `boolean`
 - `canCompleteTodo()` -> `boolean`
 - `static canCreateStripedThubms()` -> `boolean`
-- `canDeleteMessage(boolean inScheduleMode, TLRPC.Chat chat)` -> `boolean`
-- `static canDeleteMessage(int currentAccount, boolean inScheduleMode, TLRPC.Message message, TLRPC.Chat chat)` -> `boolean`
+- `canDeleteMessage(boolean inScheduleMode, TLGen_Chat chat)` -> `boolean`
+- `static canDeleteMessage(int currentAccount, boolean inScheduleMode, TLRPC.Message message, TLGen_Chat chat)` -> `boolean`
 - `canEditMedia()` -> `boolean`
-- `canEditMessage(TLRPC.Chat chat)` -> `boolean`
-- `static canEditMessage(int currentAccount, TLRPC.Message message, TLRPC.Chat chat, boolean scheduled)` -> `boolean`
-- `canEditMessageAnytime(TLRPC.Chat chat)` -> `boolean`
-- `static canEditMessageAnytime(int currentAccount, TLRPC.Message message, TLRPC.Chat chat)` -> `boolean`
-- `canEditMessageScheduleTime(TLRPC.Chat chat)` -> `boolean`
-- `static canEditMessageScheduleTime(int currentAccount, TLRPC.Message message, TLRPC.Chat chat)` -> `boolean`
+- `canEditMessage(TLGen_Chat chat)` -> `boolean`
+- `static canEditMessage(int currentAccount, TLRPC.Message message, TLGen_Chat chat, boolean scheduled)` -> `boolean`
+- `canEditMessageAnytime(TLGen_Chat chat)` -> `boolean`
+- `static canEditMessageAnytime(int currentAccount, TLRPC.Message message, TLGen_Chat chat)` -> `boolean`
+- `canEditMessageScheduleTime(TLGen_Chat chat)` -> `boolean`
+- `static canEditMessageScheduleTime(int currentAccount, TLRPC.Message message, TLGen_Chat chat)` -> `boolean`
 - `canForwardMessage()` -> `boolean`
 - `canPreviewDocument()` -> `boolean`
 - `static canPreviewDocument(TLRPC.Document document)` -> `boolean`
+- `canQuoteTranscription()` -> `boolean`
 - `canSetReaction()` -> `boolean`
 - `static canShowVotersList(TLRPC.TL_messageMediaPoll mediaPoll)` -> `boolean`
 - `canStreamVideo()` -> `boolean`
+- `canTranscriptionPreview()` -> `boolean`
 - `canUnvote()` -> `boolean`
 - `static canUnvote(TLRPC.TL_messageMediaPoll mediaPoll)` -> `boolean`
 - `canViewThread()` -> `boolean`
@@ -48,6 +51,7 @@
 - `checkMediaExistance()` -> `void`
 - `checkMediaExistance(boolean useFileDatabaseQueue)` -> `void`
 - `static checkboxSpan(boolean enabled)` -> `SpannableStringBuilder`
+- `compileRoundVideoTimeline(int timebase)` -> `RoundVideoTimeline`
 - `static containsUrls(CharSequence message)` -> `boolean`
 - `copyStableParams(MessageObject old)` -> `void`
 - `createMediaThumbs()` -> `void`
@@ -66,29 +70,29 @@
 - `static findAnimatedEmojiEmoticon(TLRPC.Document document)` -> `String`
 - `static findAnimatedEmojiEmoticon(TLRPC.Document document, String fallback)` -> `String`
 - `static findAnimatedEmojiEmoticon(TLRPC.Document document, String fallback, Integer currentAccountForFull)` -> `String`
-- `static findAudio(TL_iv.RichMessage rich_message)` -> `TLRPC.Document`
-- `static findAudio(ArrayList<TL_iv.PageBlock> blocks, TL_iv.RichMessage rich_message)` -> `TLRPC.Document`
-- `static findPhoto(TL_iv.RichMessage rich_message)` -> `TLRPC.Photo`
-- `static findPhoto(ArrayList<TL_iv.PageBlock> blocks, TL_iv.RichMessage rich_message)` -> `TLRPC.Photo`
+- `static findAudio(TLGen_RichMessage rich_message)` -> `TLRPC.Document`
+- `static findAudio(ArrayList<TL_iv.PageBlock> blocks, TLGen_RichMessage rich_message)` -> `TLRPC.Document`
+- `static findPhoto(TLGen_RichMessage rich_message)` -> `TLRPC.Photo`
+- `static findPhoto(ArrayList<TL_iv.PageBlock> blocks, TLGen_RichMessage rich_message)` -> `TLRPC.Photo`
 - `static findPollItem(MessageObject messageObject, byte[] task_id)` -> `TLRPC.PollAnswer`
 - `static findQuoteStart(String text, String quote, int quote_offset)` -> `int`
 - `static findStickerEmoticons(TLRPC.Document document, Integer currentAccountForFull)` -> `ArrayList<String>`
-- `static findTodoItem(MessageObject messageObject, int task_id)` -> `TLRPC.TodoItem`
-- `static findVideo(TL_iv.RichMessage rich_message)` -> `TLRPC.Document`
-- `static findVideo(ArrayList<TL_iv.PageBlock> blocks, TL_iv.RichMessage rich_message)` -> `TLRPC.Document`
+- `static findTodoItem(MessageObject messageObject, int task_id)` -> `TLGen_TodoItem`
+- `static findVideo(TLGen_RichMessage rich_message)` -> `TLRPC.Document`
+- `static findVideo(ArrayList<TL_iv.PageBlock> blocks, TLGen_RichMessage rich_message)` -> `TLRPC.Document`
 - `static fixMessagePeer(ArrayList<TLRPC.Message> messages, long channelId)` -> `void`
-- `static formatRichBlock(TL_iv.PageBlock block, boolean isOut, boolean photoViewer, int maxLength, SpannableStringBuilder out, TL_iv.RichMessage richMessage)` -> `CharSequence`
-- `static formatRichMessage(TL_iv.RichMessage richMessage, boolean isOut)` -> `CharSequence`
-- `static formatRichMessage(TL_iv.RichMessage richMessage, boolean isOut, boolean photoViewer, int maxLength)` -> `CharSequence`
+- `static formatRichBlock(TL_iv.PageBlock block, boolean isOut, boolean photoViewer, int maxLength, SpannableStringBuilder out, TLGen_RichMessage richMessage)` -> `CharSequence`
+- `static formatRichMessage(TLGen_RichMessage richMessage, boolean isOut)` -> `CharSequence`
+- `static formatRichMessage(TLGen_RichMessage richMessage, boolean isOut, boolean photoViewer, int maxLength)` -> `CharSequence`
 - `static formatRichText(TL_iv.RichText text, boolean isOut, boolean photoViewer, int maxLength, SpannableStringBuilder out, int flags)` -> `CharSequence`
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text, boolean out, boolean photoViewer, TextPaint paint)` -> `CharSequence`
 - `generateCaption()` -> `void`
 - `generateExplanation()` -> `void`
-- `generateGameMessageText(TLRPC.User fromUser)` -> `void`
-- `generateLayout(TLRPC.User fromUser)` -> `void`
+- `generateGameMessageText(TLGen_User fromUser)` -> `void`
+- `generateLayout(TLGen_User fromUser)` -> `void`
 - `generateLinkDescription()` -> `void`
-- `generatePaymentSentMessageText(TLRPC.User fromUser, boolean me)` -> `void`
-- `generatePinMessageText(TLRPC.User fromUser, TLRPC.Chat chat)` -> `void`
+- `generatePaymentSentMessageText(TLGen_User fromUser, boolean me)` -> `void`
+- `generatePinMessageText(TLGen_User fromUser, TLGen_Chat chat)` -> `void`
 - `generateSuggestionApprovalMessageText()` -> `void`
 - `generateThumbs(boolean update)` -> `void`
 - `getApproximateHeight()` -> `int`
@@ -102,13 +106,15 @@
 - `static getChatId(TLRPC.Message message)` -> `long`
 - `getChatMode()` -> `int`
 - `getChoosenReactions()` -> `ArrayList<ReactionsLayoutInBubble.VisibleReaction>`
+- `getCompactAvatarColumnWidth()` -> `int`
+- `getCompactWideInset()` -> `int`
 - `static getCompletionsCount(TLRPC.TL_messageMediaToDo media)` -> `int`
 - `getDialogId()` -> `long`
 - `static getDialogId(TLRPC.Message message)` -> `long`
 - `getDiceEmoji()` -> `String`
 - `getDiceEmoji(TLRPC.TL_messageMediaDice dice)` -> `String`
 - `getDiceValue()` -> `int`
-- `getDisplayRichMessage()` -> `TL_iv.RichMessage`
+- `getDisplayRichMessage()` -> `TLGen_RichMessage`
 - `getDocument()` -> `TLRPC.Document`
 - `static getDocument(TLRPC.Message message)` -> `TLRPC.Document`
 - `static getDocumentDuration(TLRPC.Document document)` -> `double`
@@ -117,7 +123,7 @@
 - `static getDocumentVideoThumb(TLRPC.Document document)` -> `TLRPC.VideoSize`
 - `getDuration()` -> `double`
 - `getEditedSuggestionFlags()` -> `int`
-- `getEffect()` -> `TLRPC.TL_availableEffect`
+- `getEffect()` -> `TLGen_AvailableEffect`
 - `getEffectId()` -> `long`
 - `static getEmoji(TLRPC.Document document)` -> `String`
 - `getEmojiOnlyCount()` -> `int`
@@ -125,7 +131,7 @@
 - `getEphemeralId()` -> `int`
 - `getEphemeralReceiverBotId()` -> `long`
 - `getExtension()` -> `String`
-- `getFactCheck()` -> `TLRPC.TL_factCheck`
+- `getFactCheck()` -> `TLGen_FactCheck`
 - `getFactCheckText()` -> `CharSequence`
 - `getFileName()` -> `String`
 - `static getFileName(TLRPC.Message messageOwner)` -> `String`
@@ -137,17 +143,18 @@
 - `getForwardedName()` -> `String`
 - `static getFromChatId(TLRPC.Message message)` -> `long`
 - `getFromChatId()` -> `long`
-- `getFromPeer()` -> `TLRPC.Peer`
+- `getFromPeer()` -> `TLGen_Peer`
 - `getFromPeerObject()` -> `TLObject`
+- `static getGiftPremiumMonths(TLGen_MessageAction action)` -> `int`
 - `getGroupId()` -> `long`
 - `getGroupIdForUse()` -> `long`
 - `getId()` -> `int`
 - `getInlineBotButtons()` -> `BotInlineKeyboard.Source`
-- `static getInlineResultDuration(TLRPC.BotInlineResult inlineResult)` -> `int`
-- `static getInlineResultWidthAndHeight(TLRPC.BotInlineResult inlineResult)` -> `int[]`
-- `static getInputStickerSet(TLRPC.Message message)` -> `TLRPC.InputStickerSet`
-- `static getInputStickerSet(TLRPC.Document document)` -> `TLRPC.InputStickerSet`
-- `getInputStickerSet()` -> `TLRPC.InputStickerSet`
+- `static getInlineResultDuration(TLGen_BotInlineResult inlineResult)` -> `int`
+- `static getInlineResultWidthAndHeight(TLGen_BotInlineResult inlineResult)` -> `int[]`
+- `static getInputStickerSet(TLRPC.Message message)` -> `TLGen_InputStickerSet`
+- `static getInputStickerSet(TLRPC.Document document)` -> `TLGen_InputStickerSet`
+- `getInputStickerSet()` -> `TLGen_InputStickerSet`
 - `getLastLineWidth()` -> `int`
 - `static getMedia(MessageObject messageObject)` -> `TLRPC.MessageMedia`
 - `static getMedia(TLRPC.Message messageOwner)` -> `TLRPC.MessageMedia`
@@ -168,16 +175,16 @@
 - `getMusicTitle(boolean unknown)` -> `String`
 - `static getMusicTitle(TLRPC.Document document, boolean unknown)` -> `String`
 - `getMyPaidReactionPeer()` -> `Long`
-- `static getMyPaidReactionPeer(TLRPC.MessageReactions reactions)` -> `Long`
+- `static getMyPaidReactionPeer(TLGen_MessageReactions reactions)` -> `Long`
 - `static getObjectPeerId(TLObject peer)` -> `long`
-- `static getPeerId(TLRPC.Peer peer)` -> `long`
+- `static getPeerId(TLGen_Peer peer)` -> `long`
 - `getPeerObject()` -> `TLObject`
 - `static getPeerObjectName(TLObject object)` -> `String`
 - `getPhoto()` -> `TLRPC.Photo`
 - `static getPhoto(TLRPC.Message message)` -> `TLRPC.Photo`
 - `getPollHash()` -> `long`
 - `getPollId()` -> `long`
-- `static getPollResult(TLRPC.TL_messageMediaPoll mediaPoll, byte[] option)` -> `TLRPC.PollAnswerVoters`
+- `static getPollResult(TLRPC.TL_messageMediaPoll mediaPoll, byte[] option)` -> `TLGen_PollAnswerVoters`
 - `getPremiumStickerAnimation()` -> `TLRPC.VideoSize`
 - `static getPremiumStickerAnimation(TLRPC.Document document)` -> `TLRPC.VideoSize`
 - `getProgress()` -> `float`
@@ -187,7 +194,7 @@
 - `getQuickReplyId()` -> `int`
 - `static getQuickReplyName(TLRPC.Message message)` -> `String`
 - `getQuickReplyName()` -> `String`
-- `getRandomUnreadReaction()` -> `TLRPC.MessagePeerReaction`
+- `getRandomUnreadReaction()` -> `TLGen_MessagePeerReaction`
 - `getRealId()` -> `int`
 - `getRepliesCount()` -> `int`
 - `getReplyAnyMsgId()` -> `int`
@@ -196,9 +203,10 @@
 - `static getReplyToDialogId(TLRPC.Message message)` -> `long`
 - `getReplyTopMsgId()` -> `int`
 - `getReplyTopMsgId(boolean sureIsForum)` -> `int`
+- `getRoundVideoTimeline(int timebase)` -> `RoundVideoTimeline`
 - `getSavedDialogId()` -> `long`
 - `static getSavedDialogId(long self, TLRPC.Message message)` -> `long`
-- `static getSavedDialogPeer(long self, TLRPC.Message message)` -> `TLRPC.Peer`
+- `static getSavedDialogPeer(long self, TLRPC.Message message)` -> `TLGen_Peer`
 - `getSecretTimeLeft()` -> `int`
 - `getSecretTimeString()` -> `CharSequence`
 - `getSenderId()` -> `long`
@@ -210,7 +218,7 @@
 - `getStickerEmoji()` -> `String`
 - `static getStickerSetId(TLRPC.Document document)` -> `long`
 - `static getStickerSetName(TLRPC.Document document)` -> `String`
-- `getStoryMentionWebpage()` -> `TLRPC.WebPage`
+- `getStoryMentionWebpage()` -> `TLGen_WebPage`
 - `static getTabletChatWidth()` -> `int`
 - `getTextPaint()` -> `TextPaint`
 - `getTopicId()` -> `long`
@@ -219,18 +227,20 @@
 - `static getUnreadFlags(TLRPC.Message message)` -> `int`
 - `static getVideoCodec(TLRPC.Document document)` -> `String`
 - `getVideoCover()` -> `TLRPC.Photo`
+- `getVideoDisplayMetadata()` -> `TLGen_VideoMessageDisplayMetadata`
 - `static getVideoHeight(TLRPC.Document document)` -> `int`
 - `getVideoSavedProgress()` -> `float`
 - `getVideoStartsTimestamp()` -> `int`
 - `static getVideoWidth(TLRPC.Document document)` -> `int`
 - `getVoiceTranscription()` -> `CharSequence`
 - `getWaveform()` -> `byte[]`
-- `static getWebDocumentDuration(TLRPC.WebDocument document)` -> `double`
-- `static getWebDocumentWidthAndHeight(TLRPC.WebDocument document)` -> `int[]`
+- `static getWebDocumentDuration(TLGen_WebDocument document)` -> `double`
+- `static getWebDocumentWidthAndHeight(TLGen_WebDocument document)` -> `int[]`
 - `getWebPagePhotos(ArrayList<MessageObject> array, ArrayList<TL_iv.PageBlock> blocksToSearch)` -> `ArrayList<MessageObject>`
 - `static groupSpan()` -> `CharSequence`
 - `hasAttachedStickers()` -> `boolean`
 - `hasChosenReaction(ReactionsLayoutInBubble.VisibleReaction reaction)` -> `boolean`
+- `hasCompactAvatarColumn()` -> `boolean`
 - `hasEntitiesFromServer()` -> `boolean`
 - `hasExtendedMedia()` -> `boolean`
 - `hasExtendedMediaPreview()` -> `boolean`
@@ -243,9 +253,12 @@
 - `hasReactions()` -> `boolean`
 - `hasReplies()` -> `boolean`
 - `hasRevealedExtendedMedia()` -> `boolean`
+- `hasRoundVideoDisplay()` -> `boolean`
+- `static hasSavedTranscription(TLRPC.Message message)` -> `boolean`
+- `hasSavedTranscription()` -> `boolean`
 - `hasSuggestionInlineButtons()` -> `boolean`
 - `static hasUnreadReactions(TLRPC.Message message)` -> `boolean`
-- `static hasUnreadReactions(TLRPC.TL_messageReactions reactions)` -> `boolean`
+- `static hasUnreadReactions(TLGen_MessageReactions reactions)` -> `boolean`
 - `hasValidGroupId()` -> `boolean`
 - `hasValidGroupIdFast()` -> `boolean`
 - `hasValidReplyMessageObject()` -> `boolean`
@@ -270,6 +283,9 @@
 - `static isBlueBlock(TL_iv.PageBlock block)` -> `boolean`
 - `isBotPreview()` -> `boolean`
 - `isComments()` -> `boolean`
+- `isCompactBotChat()` -> `boolean`
+- `isCompactChannelPost()` -> `boolean`
+- `isCompactInlineHeader()` -> `boolean`
 - `isCompactMode()` -> `boolean`
 - `static isCompleted(MessageObject messageObject, int taskId)` -> `boolean`
 - `static isCompleted(TLRPC.TL_messageMediaToDo mediaTodo, int taskId)` -> `boolean`
@@ -293,7 +309,7 @@
 - `static isEphemeralMessageId(int id)` -> `boolean`
 - `isExpiredLiveLocation(int date)` -> `boolean`
 - `isExpiredStory()` -> `boolean`
-- `static isExtendedVideo(TLRPC.MessageExtendedMedia em)` -> `boolean`
+- `static isExtendedVideo(TLGen_MessageExtendedMedia em)` -> `boolean`
 - `isFactCheckable()` -> `boolean`
 - `isFcmMessage()` -> `boolean`
 - `isForwarded()` -> `boolean`
@@ -355,7 +371,7 @@
 - `isPoll()` -> `boolean`
 - `isPollClosed()` -> `boolean`
 - `static isPremiumEmojiPack(TLRPC.TL_messages_stickerSet set)` -> `boolean`
-- `static isPremiumEmojiPack(TLRPC.StickerSetCovered covered)` -> `boolean`
+- `static isPremiumEmojiPack(TLGen_StickerSetCovered covered)` -> `boolean`
 - `static isPremiumSticker(TLRPC.Document document)` -> `boolean`
 - `isPremiumSticker()` -> `boolean`
 - `isPrivateForward()` -> `boolean`
@@ -398,6 +414,7 @@
 - `isTheme()` -> `boolean`
 - `isTodo()` -> `boolean`
 - `static isTopicActionMessage(MessageObject message)` -> `boolean`
+- `isTranscriptionPreview()` -> `boolean`
 - `isUnread()` -> `boolean`
 - `static isUnread(TLRPC.Message message)` -> `boolean`
 - `isUnsupported()` -> `boolean`
@@ -434,6 +451,7 @@
 - `isWelcomeMessage()` -> `boolean`
 - `static isWelcomeMessage(TLRPC.Message message)` -> `boolean`
 - `isYouTubeVideo()` -> `boolean`
+- `static keepViaBot(TLRPC.Message oldMessage, TLRPC.Message message)` -> `void`
 - `loadAnimatedEmojiDocument()` -> `void`
 - `static makeStaticLayout(CharSequence text_, TextPaint paint, int width, float lineSpacingMult, float lineSpacingAdd, boolean dontIncludePad, Layout.Alignment alignment, boolean simpleBreak)` -> `StaticLayout`
 - `markPollVotesAsRead()` -> `void`
@@ -448,14 +466,14 @@
 - `obtainSuggestionOffer()` -> `MessageSuggestionParams`
 - `obtainSuggestionOfferFromReply()` -> `MessageSuggestionParams`
 - `onWidgetMessageSent(int oldId)` -> `void`
-- `static peerNameWithIcon(int currentAccount, TLRPC.Peer peer)` -> `CharSequence`
-- `static peerNameWithIcon(int currentAccount, TLRPC.Peer peer, boolean anotherChat)` -> `CharSequence`
+- `static peerNameWithIcon(int currentAccount, TLGen_Peer peer)` -> `CharSequence`
+- `static peerNameWithIcon(int currentAccount, TLGen_Peer peer, boolean anotherChat)` -> `CharSequence`
 - `static peerNameWithIcon(int currentAccount, long did)` -> `CharSequence`
 - `static peerNameWithIcon(int currentAccount, long did, boolean anotherChat)` -> `CharSequence`
-- `static peersEqual(TLRPC.InputPeer a, TLRPC.InputPeer b)` -> `boolean`
-- `static peersEqual(TLRPC.InputPeer a, TLRPC.Peer b)` -> `boolean`
-- `static peersEqual(TLRPC.Peer a, TLRPC.Peer b)` -> `boolean`
-- `static peersEqual(TLRPC.Chat a, TLRPC.Peer b)` -> `boolean`
+- `static peersEqual(TLGen_InputPeer a, TLGen_InputPeer b)` -> `boolean`
+- `static peersEqual(TLGen_InputPeer a, TLGen_Peer b)` -> `boolean`
+- `static peersEqual(TLGen_Peer a, TLGen_Peer b)` -> `boolean`
+- `static peersEqual(TLGen_Chat a, TLGen_Peer b)` -> `boolean`
 - `probablyRingtone()` -> `boolean`
 - `static removeLinks(TLRPC.TL_textWithEntities text)` -> `TLRPC.TL_textWithEntities`
 - `replaceAnimatedEmoji(CharSequence text, Paint.FontMetricsInt fontMetricsInt)` -> `Spannable`
@@ -463,7 +481,7 @@
 - `static replaceAnimatedEmoji(CharSequence text, ArrayList<TLRPC.MessageEntity> entities, Paint.FontMetricsInt fontMetricsInt, boolean top)` -> `Spannable`
 - `static replaceAnimatedEmoji(CharSequence text, ArrayList<TLRPC.MessageEntity> entities, Paint.FontMetricsInt fontMetricsInt, boolean top, float scale, int minusLimit)` -> `Spannable`
 - `replaceEmojiToLottieFrame(CharSequence text, int[] emojiOnly)` -> `void`
-- `replaceWithLink(CharSequence source, String param, ArrayList<Long> uids, AbstractMap<Long, TLRPC.User> usersDict, LongSparseArray<TLRPC.User> sUsersDict)` -> `CharSequence`
+- `replaceWithLink(CharSequence source, String param, ArrayList<Long> uids, AbstractMap<Long, TLGen_User> usersDict, LongSparseArray<TLGen_User> sUsersDict)` -> `CharSequence`
 - `static replaceWithLink(CharSequence source, String param, CharSequence object)` -> `CharSequence`
 - `static replaceWithLink(CharSequence source, String param, TLObject object)` -> `CharSequence`
 - `static replaceWithLink(CharSequence source, String param, TLObject object, boolean makeShort)` -> `CharSequence`
@@ -493,9 +511,9 @@
 - `static toggleTodo(int currentAccount, long dialogId, TLRPC.TL_messageMediaToDo mediaTodo, int taskId, boolean enable, int currentDate)` -> `void`
 - `updateLinksHidden()` -> `boolean`
 - `updateMessageText()` -> `void`
-- `static updatePollResults(TLRPC.TL_messageMediaPoll media, TLRPC.PollResults results)` -> `void`
+- `static updatePollResults(TLRPC.TL_messageMediaPoll media, TLGen_PollResults results)` -> `void`
 - `updateQualitiesCached(boolean useFileDatabaseQueue)` -> `void`
-- `static updateReactions(TLRPC.Message message, TLRPC.TL_messageReactions reactions)` -> `void`
+- `static updateReactions(TLRPC.Message message, TLGen_MessageReactions reactions)` -> `void`
 - `updateSideMenuEnabled(boolean enabled)` -> `boolean`
 - `updateTranslation()` -> `boolean`
 - `updateTranslation(boolean force)` -> `boolean`
@@ -545,14 +563,14 @@
 - `sendSelectedItems(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia)` -> `boolean`
 
 ## `org.telegram.ui.Cells.ChatMessageCell`
-- `checkLoadCaughtPremiumFloodWait()` -> `boolean`
+- `checkLoadCaughtPremiumFloodWait()` -> `int`
 - `checkNeedDrawShareButton(MessageObject messageObject)` -> `boolean`
 - `checkPollFileState()` -> `void`
 - `checkPollVoteSendingStatus(boolean animated)` -> `void`
 - `checkSpoilersMotionEvent(MotionEvent event, int n)` -> `boolean`
 - `checkUnreadPollVotes()` -> `boolean`
 - `checkUnreadReactions(float clipTop, int clipBottom)` -> `boolean`
-- `checkUploadCaughtPremiumFloodWait()` -> `boolean`
+- `checkUploadCaughtPremiumFloodWait()` -> `int`
 - `checkVideoPlayback(boolean allowStart, Bitmap thumb)` -> `void`
 - `hasCaptionLayout()` -> `boolean`
 - `hasCommentLayout()` -> `boolean`
@@ -577,6 +595,7 @@
 - `canPerformReply()` -> `default boolean`
 - `canSaveRichDocument(ChatMessageCell cell)` -> `default boolean`
 - `canToggleRichMessageCheckbox(ChatMessageCell cell)` -> `default boolean`
+- `getChatContentHeight()` -> `default int`
 - `getChatMode()` -> `default int`
 - `getDraftMessageMeasureController()` -> `default ChatActivityDraftMessageMeasureController`
 - `hasSelectedMessages()` -> `default boolean`
@@ -608,8 +627,8 @@
 - `hasSelectedMessages()` -> `boolean`
 - `hasTextSelection()` -> `boolean`
 - `onSearchLoadingUpdate(boolean loading)` -> `void`
-- `processInlineBotContextPM(TLRPC.TL_inlineBotSwitchPM object)` -> `void`
-- `processInlineBotWebView(TLRPC.TL_inlineBotWebView object)` -> `void`
+- `processInlineBotContextPM(TLGen_InlineBotSwitchPM object)` -> `void`
+- `processInlineBotWebView(TLGen_InlineBotWebView object)` -> `void`
 - `processSwitchButton(TL_keyboard.TL_inlineButtonTypeSwitchInline button)` -> `boolean`
 - `removeFromSponsored(MessageObject message)` -> `void`
 - `removeKeyboardPositionBeforeTransition()` -> `void`
@@ -620,8 +639,8 @@
 - `saveSelfArgs(Bundle args)` -> `void`
 - `sendAnimatedEmoji(TLRPC.Document emoji, boolean notify, int scheduleDate)` -> `void`
 - `sendAudio(ArrayList<MessageObject> audios, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long effectId, boolean invertMedia, long payStars)` -> `void`
-- `sendContact(TLRPC.User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars)` -> `void`
-- `sendContacts(ArrayList<TLRPC.User> users, String caption, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars)` -> `void`
+- `sendContact(TLGen_User user, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars)` -> `void`
+- `sendContacts(ArrayList<TLGen_User> users, String caption, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars)` -> `void`
 - `sendMedia(MediaController.PhotoEntry photoEntry, VideoEditedInfo videoEditedInfo, boolean notify, int scheduleDate, int scheduleRepeatPeriod, boolean forceDocument, long stars)` -> `void`
 - `sendPoll(TLRPC.TL_messageMediaPoll poll, CharSequence caption, PollAttachedMediaPack media, ArrayList<Integer> correctAnswers, boolean notify, int scheduleDate, long payStars)` -> `void`
 - `sendTodo(TLRPC.TL_messageMediaToDo todo, boolean notify, int scheduleDate, long payStars)` -> `void`
@@ -660,6 +679,7 @@
 - `canPerformReply()` -> `boolean`
 - `canSaveRichDocument(ChatMessageCell cell)` -> `boolean`
 - `canToggleRichMessageCheckbox(ChatMessageCell cell)` -> `boolean`
+- `getChatContentHeight()` -> `int`
 - `getChatMode()` -> `int`
 - `getDraftMessageMeasureController()` -> `ChatActivityDraftMessageMeasureController`
 - `hasSelectedMessages()` -> `boolean`
@@ -728,7 +748,7 @@
 - `hasVoiceLangMenu()` -> `boolean`
 - `onAdjustPanTransitionUpdate(float y, float progress, boolean keyboardVisible)` -> `void`
 - `processSendingText(CharSequence text, boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars)` -> `boolean`
-- `saveRichDraft(TL_iv.RichMessage rich)` -> `void`
+- `saveRichDraft(TLGen_RichMessage rich)` -> `void`
 - `sendConvertedRichAsSimple(CharSequence simpleText, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `void`
 - `sendMessage()` -> `boolean`
 - `sendMessageInternal(boolean notify, int scheduleDate, int scheduleRepeatPeriod, long payStars, boolean allowConfirm)` -> `boolean`
@@ -750,8 +770,8 @@
 
 ## `org.telegram.ui.Components.ChatActivityInterface`
 - `checkAndUpdateAvatar()` -> `default void`
-- `getCurrentChat()` -> `default TLRPC.Chat`
-- `getCurrentUser()` -> `default TLRPC.User`
+- `getCurrentChat()` -> `default TLGen_Chat`
+- `getCurrentUser()` -> `default TLGen_User`
 - `getMergeDialogId()` -> `default long`
 - `isRightFragment()` -> `default boolean`
 - `shouldShowImport()` -> `default boolean`
@@ -848,6 +868,11 @@
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GalleryListener`
 - `onGalleryUpdate(GallerySnapshot previous, GallerySnapshot current, Object prepared, int[] guids)` -> `void`
 
+## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GridZoomHost`
+- `canZoom(float x, float y)` -> `boolean`
+- `cancelClicks()` -> `void`
+- `isCellsTopFixed()` -> `boolean`
+
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview`
 - `shouldHideBottomButtons()` -> `boolean`
 
@@ -874,6 +899,7 @@
 - `hasAdditionalHeight()` -> `boolean`
 - `setMessageIdToOverride(int messageIdToOverride, long groupIdToOverride)` -> `boolean`
 - `setPreviousMessageHeight(int previousMessageHeight)` -> `void`
+- `setSentMessageToOverride(MessageObject messageObject)` -> `void`
 
 ## `org.telegram.ui.Components.chat.buttons.ChatActivityBlurredRoundPageDownButton`
 - `addButtonView(ChatActivityBlurredRoundButton button, int size)` -> `void`
@@ -885,7 +911,7 @@
 - `hasOverlappingRendering()` -> `boolean`
 
 ## `org.telegram.ui.Delegates.ChatActivityMemberRequestsDelegate`
-- `setChatInfo(@Nullable TLRPC.ChatFull chatInfo, boolean animated)` -> `void`
+- `setChatInfo(@Nullable TLGen_ChatFull chatInfo, boolean animated)` -> `void`
 
 ## `org.telegram.ui.bots.ChatActivityBotWebViewButton`
 - `addColorKeys(HashSet<Integer> colors)` -> `void`
@@ -909,4 +935,5 @@
 - `shouldHideBottomButtons()` -> `boolean`
 
 ## `org.telegram.ui.recyclerview.ChatListItemAnimator`
+- `canReuseUpdatedViewHolder(@NonNull RecyclerView.ViewHolder viewHolder, @NonNull List<Object> payloads)` -> `boolean`
 - `setOnSnapMessage(Utilities.Callback0Return<Boolean> supportsThanosEffectContainer, Utilities.Callback0Return<ThanosEffect> getThanosEffectContainer)` -> `void`

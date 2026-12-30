@@ -177,7 +177,7 @@
 - `processIgnoreStories()` -> `void`
 - `processIgnoreStories(long dialogId)` -> `void`
 - `processIgnoreStoryReactions()` -> `void`
-- `processLoadedUnreadMessages(LongSparseArray<Integer> dialogs, ArrayList<TLRPC.Message> messages, ArrayList<MessageObject> push, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, Collection<StoryNotification> storyPushes)` -> `void`
+- `processLoadedUnreadMessages(LongSparseArray<Integer> dialogs, ArrayList<TLRPC.Message> messages, ArrayList<MessageObject> push, ArrayList<TLGen_User> users, ArrayList<TLGen_Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, Collection<StoryNotification> storyPushes)` -> `void`
 - `processNewMessages(ArrayList<MessageObject> messageObjects, boolean isLast, boolean isFcm, CountDownLatch countDownLatch)` -> `void`
 - `processReadMessages(LongSparseIntArray inbox, long dialogId, int maxDate, int maxId, boolean isPopup)` -> `void`
 - `processReadStories(long dialogId, int maxId)` -> `void`

@@ -1,10 +1,11 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.Plugin;
 import com.tgyou.core.Section;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
 import java.util.Arrays;
 import java.util.List;
@@ -27,10 +28,10 @@ final class Tweaks {
         return Arrays.asList(
                 new Tweak("no_link_preview", "Без превью при наборе",
                         "Не запрашивает у сервера превью ссылок, пока вы печатаете: адрес не уходит Telegram до отправки.",
-                        Section.PRIVACY, false, r -> r instanceof TL_account.getWebPagePreview),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_getWebPagePreview),
                 new Tweak("no_telemetry", "Без телеметрии и своих обновлений Telegram",
                         "Блокирует отправку журналов приложения и проверку обновлений Telegram: обновляет только TgYou.",
-                        Section.PRIVACY, true, r -> r instanceof TLRPC.TL_help_saveAppLog || r instanceof TLRPC.TL_help_getAppUpdate),
+                        Section.PRIVACY, true, r -> r instanceof TLMethod_help_saveAppLog || r instanceof TLMethod_help_getAppUpdate),
                 new Tweak("protect_sent", "Запретить пересылку моих сообщений",
                         "Все ваши сообщения отправляются с защитой от пересылки и сохранения.",
                         Section.PRIVACY, false, r -> {
@@ -43,7 +44,7 @@ final class Tweaks {
                 }),
                 new Tweak("no_read_mentions", "Не отмечать упоминания и реакции прочитанными",
                         "Прочитав упоминания и реакции у себя, вы не сообщаете об этом серверу.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_readMentions || r instanceof TLRPC.TL_messages_readReactions),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_readMentions || r instanceof TLMethod_messages_readReactions),
                 new Tweak("silent_send", "Отправлять без звука",
                         "Все сообщения и пересылки уходят «тихо»: у получателя не звучит уведомление.",
                         Section.MESSAGES, false, r -> {
@@ -51,10 +52,10 @@ final class Tweaks {
                         ((TLRPC.TL_messages_sendMessage) r).silent = true;
                     } else if (r instanceof TLRPC.TL_messages_sendMedia) {
                         ((TLRPC.TL_messages_sendMedia) r).silent = true;
-                    } else if (r instanceof TLRPC.TL_messages_sendMultiMedia) {
-                        ((TLRPC.TL_messages_sendMultiMedia) r).silent = true;
-                    } else if (r instanceof TLRPC.TL_messages_forwardMessages) {
-                        ((TLRPC.TL_messages_forwardMessages) r).silent = true;
+                    } else if (r instanceof TLMethod_messages_sendMultiMedia) {
+                        ((TLMethod_messages_sendMultiMedia) r).silent = true;
+                    } else if (r instanceof TLMethod_messages_forwardMessages) {
+                        ((TLMethod_messages_forwardMessages) r).silent = true;
                     }
                     return false;
                 }),
@@ -69,16 +70,16 @@ final class Tweaks {
                 new Tweak("forward_no_author", "Пересылать без автора",
                         "Пересланные сообщения не показывают, от кого они.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_forwardMessages) {
-                        ((TLRPC.TL_messages_forwardMessages) r).drop_author = true;
+                    if (r instanceof TLMethod_messages_forwardMessages) {
+                        ((TLMethod_messages_forwardMessages) r).drop_author = true;
                     }
                     return false;
                 }),
                 new Tweak("forward_no_caption", "Пересылать без подписей к медиа",
                         "У пересылаемых фото и видео убирается подпись.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_forwardMessages) {
-                        ((TLRPC.TL_messages_forwardMessages) r).drop_media_captions = true;
+                    if (r instanceof TLMethod_messages_forwardMessages) {
+                        ((TLMethod_messages_forwardMessages) r).drop_media_captions = true;
                     }
                     return false;
                 }),
@@ -101,25 +102,25 @@ final class Tweaks {
                 new Tweak("big_reactions", "Всегда большие реакции",
                         "Реакции отправляются с большой анимацией.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_sendReaction) {
-                        ((TLRPC.TL_messages_sendReaction) r).big = true;
+                    if (r instanceof TLMethod_messages_sendReaction) {
+                        ((TLMethod_messages_sendReaction) r).big = true;
                     }
                     return false;
                 }),
                 new Tweak("keep_recent_reactions", "Не менять недавние реакции",
                         "Поставленная реакция не попадает в список недавних.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_sendReaction) {
-                        ((TLRPC.TL_messages_sendReaction) r).add_to_recent = false;
+                    if (r instanceof TLMethod_messages_sendReaction) {
+                        ((TLMethod_messages_sendReaction) r).add_to_recent = false;
                     }
                     return false;
                 }),
                 new Tweak("no_cloud_drafts", "Черновики только на устройстве",
                         "Недописанный текст не отправляется на сервер Telegram и не появляется на других устройствах.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_saveDraft),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_saveDraft),
                 new Tweak("no_top_peers", "Не копить «частые контакты»",
                         "Не сообщает серверу, кому вы пишете чаще всего, поэтому список недавних не меняется.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_contacts_resetTopPeerRating),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_contacts_resetTopPeerRating),
                 new Tweak("invert_media", "Медиа над текстом",
                         "Подпись отправляется под вложением: ссылки показывают превью над текстом.",
                         Section.MESSAGES, false, r -> {
@@ -132,17 +133,17 @@ final class Tweaks {
                 }),
                 new Tweak("no_contact_sync", "Не загружать контакты на сервер",
                         "Приложение не отправляет вашу адресную книгу в Telegram.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_contacts_importContacts),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_contacts_importContacts),
                 new Tweak("no_recent_stickers", "Не запоминать недавние стикеры",
                         "Отправка стикера не добавляет его в список недавних.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_saveRecentSticker),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_saveRecentSticker),
                 new Tweak("delete_for_all", "Удалять у всех по умолчанию",
                         "Удаление сообщений и переписки в личных чатах всегда идёт «и у собеседника», даже если галочку не ставили.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_deleteMessages) {
-                        ((TLRPC.TL_messages_deleteMessages) r).revoke = true;
-                    } else if (r instanceof TLRPC.TL_messages_deleteHistory) {
-                        ((TLRPC.TL_messages_deleteHistory) r).revoke = true;
+                    if (r instanceof TLMethod_messages_deleteMessages) {
+                        ((TLMethod_messages_deleteMessages) r).revoke = true;
+                    } else if (r instanceof TLMethod_messages_deleteHistory) {
+                        ((TLMethod_messages_deleteHistory) r).revoke = true;
                     }
                     return false;
                 }),
@@ -151,8 +152,8 @@ final class Tweaks {
                         Section.MESSAGES, false, r -> {
                     if (r instanceof TLRPC.TL_messages_sendMedia) {
                         spoil(((TLRPC.TL_messages_sendMedia) r).media);
-                    } else if (r instanceof TLRPC.TL_messages_sendMultiMedia) {
-                        for (TLRPC.TL_inputSingleMedia item : ((TLRPC.TL_messages_sendMultiMedia) r).multi_media) {
+                    } else if (r instanceof TLMethod_messages_sendMultiMedia) {
+                        for (TLGen_InputSingleMedia item : ((TLMethod_messages_sendMultiMedia) r).multi_media) {
                             spoil(item.media);
                         }
                     }
@@ -160,38 +161,38 @@ final class Tweaks {
                 }),
                 new Tweak("no_recent_gifs", "Не запоминать недавние GIF",
                         "Отправка GIF не добавляет его в список недавних на сервере.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_saveGif),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_saveGif),
                 new Tweak("no_featured_read", "Не отмечать новые наборы стикеров просмотренными",
                         "Просмотр рекомендуемых наборов не сообщается серверу.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_readFeaturedStickers),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_readFeaturedStickers),
                 new Tweak("silent_pin", "Закреплять без уведомления",
                         "Закрепление сообщения не будит участников чата.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_updatePinnedMessage && !((TLRPC.TL_messages_updatePinnedMessage) r).unpin) {
-                        ((TLRPC.TL_messages_updatePinnedMessage) r).silent = true;
+                    if (r instanceof TLMethod_messages_updatePinnedMessage && !((TLMethod_messages_updatePinnedMessage) r).unpin) {
+                        ((TLMethod_messages_updatePinnedMessage) r).silent = true;
                     }
                     return false;
                 }),
                 new Tweak("pin_oneside", "Закреплять в личных чатах только у себя",
                         "В личных чатах закрепление видно только вам, у собеседника сообщение не закрепляется.",
                         Section.MESSAGES, false, r -> {
-                    if (r instanceof TLRPC.TL_messages_updatePinnedMessage && !((TLRPC.TL_messages_updatePinnedMessage) r).unpin) {
-                        ((TLRPC.TL_messages_updatePinnedMessage) r).pm_oneside = true;
+                    if (r instanceof TLMethod_messages_updatePinnedMessage && !((TLMethod_messages_updatePinnedMessage) r).unpin) {
+                        ((TLMethod_messages_updatePinnedMessage) r).pm_oneside = true;
                     }
                     return false;
                 }),
                 new Tweak("no_translate", "Не отправлять текст в переводчик Telegram",
                         "Серверный перевод сообщений отключён: текст не уходит Telegram на перевод.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_translateText),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_translateText),
                 new Tweak("no_inline_query", "Без inline-запросов к ботам",
                         "Ввод «@бот запрос» не отправляет текст боту, пока вы не отправите сообщение сами.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_getInlineBotResults),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_getInlineBotResults),
                 new Tweak("no_top_peers_load", "Не загружать «частые контакты»",
                         "Приложение не запрашивает список часто используемых контактов у сервера.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_contacts_getTopPeers),
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_contacts_getTopPeers),
                 new Tweak("no_outbox_date", "Не запрашивать дату прочтения",
                         "Не запрашивает у сервера точное время, когда собеседник прочитал ваше сообщение.",
-                        Section.PRIVACY, false, r -> r instanceof TLRPC.TL_messages_getOutboxReadDate)
+                        Section.PRIVACY, false, r -> r instanceof TLMethod_messages_getOutboxReadDate)
         );
     }
 }

@@ -1,5 +1,7 @@
 package com.tgyou.core;
 
+import org.telegram.tlgen.*;
+
 /** Настройки экрана «Чаты», которые читают точки входа в чат. */
 public final class TgYouChatTweaks {
 
@@ -71,7 +73,7 @@ public final class TgYouChatTweaks {
             if (!TgYouPrefs.bool(REPLY_MENTION, false) || fragment == null || message == null || message.messageOwner == null) {
                 return;
             }
-            org.telegram.tgnet.TLRPC.Chat chat = fragment.getCurrentChat();
+            TLGen_Chat chat = fragment.getCurrentChat();
             org.telegram.ui.Components.ChatActivityEnterView view = fragment.getChatActivityEnterView();
             if (chat == null || view == null || view.getFieldText() != null && view.getFieldText().length() > 0) {
                 return;
@@ -80,7 +82,7 @@ public final class TgYouChatTweaks {
             if (from <= 0 || from == org.telegram.messenger.UserConfig.getInstance(message.currentAccount).getClientUserId()) {
                 return;
             }
-            org.telegram.tgnet.TLRPC.User user = org.telegram.messenger.MessagesController.getInstance(message.currentAccount).getUser(from);
+            TLGen_User user = org.telegram.messenger.MessagesController.getInstance(message.currentAccount).getUser(from);
             String username = user == null ? null : org.telegram.messenger.UserObject.getPublicUsername(user);
             if (username != null && !username.isEmpty()) {
                 view.setFieldText("@" + username + " ");
@@ -138,7 +140,7 @@ public final class TgYouChatTweaks {
         if (!longTextAsFile() || accountInstance == null || text == null) {
             return false;
         }
-        org.telegram.tgnet.TLRPC.User me = accountInstance.getUserConfig().getCurrentUser();
+        TLGen_User me = accountInstance.getUserConfig().getCurrentUser();
         boolean realPremium = me != null && me.premium;
         org.telegram.messenger.AppGlobalConfig cfg = accountInstance.getMessagesController().config;
         int maxLength = realPremium ? cfg.messageLengthLimitPremium.get() : cfg.messageLengthLimitDefault.get();

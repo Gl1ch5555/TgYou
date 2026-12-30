@@ -1,4 +1,4 @@
-# visual / chat (2407 методов)
+# visual / chat (2477 методов)
 
 ## `org.telegram.messenger.MessageObject`
 - `static formatTextWithEntities(TLRPC.TL_textWithEntities text)` -> `CharSequence`
@@ -70,15 +70,13 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setCurrentId(int id)` -> `void`
-- `setData(TLRPC.User user, CharSequence name, CharSequence status, boolean divider)` -> `void`
-- `setData(TLRPC.User user, CharSequence name, CharSequenceCallback status, boolean divider)` -> `void`
+- `setData(TLGen_User user, CharSequence name, CharSequence status, boolean divider)` -> `void`
+- `setData(TLGen_User user, CharSequence name, CharSequenceCallback status, boolean divider)` -> `void`
 - `setStatus(CharSequence status)` -> `void`
 - `update(int mask)` -> `void`
 
 ## `org.telegram.ui.Cells.ChatMessageCell`
 - `allowDrawPhotoImage()` -> `boolean`
-- `applyServiceShaderMatrix()` -> `void`
-- `applyServiceShaderMatrix(int measuredWidth, int backgroundHeight, float x, float viewTop)` -> `void`
 - `areTags()` -> `boolean`
 - `captionFlag()` -> `int`
 - `computeHeight(MessageObject object, MessageObject.GroupedMessages groupedMessages, boolean withCaption)` -> `int`
@@ -173,16 +171,20 @@
 - `getCheckBoxTranslation()` -> `float`
 - `getChecksX()` -> `int`
 - `getChecksY()` -> `int`
+- `getCompactAvatarColumnDp()` -> `int`
+- `getCompactAvatarColumnWidth()` -> `int`
 - `getCompactContentWidth()` -> `int`
+- `getCompactForwardHintTop()` -> `float`
 - `getCompactLeft()` -> `int`
+- `getCompactMessageSpacing()` -> `int`
 - `getCompactRight()` -> `int`
 - `getCurrentBackgroundDrawable(boolean update)` -> `MessageDrawable`
 - `getCurrentBackgroundLeft()` -> `int`
 - `getCurrentBackgroundRight()` -> `int`
-- `getCurrentChat()` -> `TLRPC.Chat`
+- `getCurrentChat()` -> `TLGen_Chat`
 - `getCurrentMessagesGroup()` -> `MessageObject.GroupedMessages`
 - `getCurrentPosition()` -> `MessageObject.GroupedMessagePosition`
-- `getCurrentUser()` -> `TLRPC.User`
+- `getCurrentUser()` -> `TLGen_User`
 - `getDelegate()` -> `ChatMessageCellDelegate`
 - `getDeltaBottom()` -> `float`
 - `getDeltaLeft()` -> `float`
@@ -191,7 +193,7 @@
 - `getDescriptionLayoutX()` -> `float`
 - `getDescriptionLayoutY()` -> `float`
 - `getDescriptionlayout()` -> `StaticLayout`
-- `getEffect()` -> `TLRPC.TL_availableEffect`
+- `getEffect()` -> `TLGen_AvailableEffect`
 - `getEventX(MotionEvent event)` -> `float`
 - `getEventY(MotionEvent event)` -> `float`
 - `getExplanationLayout()` -> `MessageObject.TextLayoutBlocks`
@@ -234,12 +236,15 @@
 - `getPrimaryMessageObject()` -> `MessageObject`
 - `getRadialProgress()` -> `RadialProgress2`
 - `getReactionButton(ReactionsLayoutInBubble.VisibleReaction visibleReaction)` -> `ReactionsLayoutInBubble.ReactionButton`
+- `getReactionHeight()` -> `int`
 - `getReactionsLayout()` -> `ReactionsLayoutInBubble`
 - `getRealSpanStartAndEnd(Spannable buffer, CharacterStyle link)` -> `int[]`
 - `getRepliesCount()` -> `int`
 - `getResourcesProvider()` -> `Theme.ResourcesProvider`
 - `getScrimBlockBounds()` -> `RectF`
 - `getSeekBarWaveform()` -> `SeekBarWaveform`
+- `getServiceFill()` -> `ServiceFill`
+- `getServicePaint(ServiceType type, float alpha)` -> `Paint`
 - `getSideButtonStartX()` -> `float`
 - `getSideButtonStartY()` -> `float`
 - `getSlidingOffsetX()` -> `float`
@@ -261,12 +266,13 @@
 - `getTransitionParams()` -> `ChatMessageTransitionParams`
 - `getVideoTranscriptionProgress()` -> `float`
 - `getViewTop()` -> `float`
+- `getVoiceHeaderTop()` -> `float`
+- `getVoiceRowBackgroundWidth(int seekBarX)` -> `int`
 - `getWidthForButtons()` -> `int`
 - `hasReactionsToDraw()` -> `boolean`
 - `invalidate()` -> `void`
 - `invalidate(int l, int t, int r, int b)` -> `void`
 - `invalidateDrawable(Drawable drawable)` -> `void`
-- `invalidateLite()` -> `void`
 - `invalidateOutbounds()` -> `void`
 - `invalidateParentForce()` -> `boolean`
 - `isAdminLayoutChanged()` -> `boolean`
@@ -286,6 +292,7 @@
 - `isHighlightedAnimated()` -> `boolean`
 - `isInsideBackground(float x, float y)` -> `boolean`
 - `isLastInChatList()` -> `boolean`
+- `isLongVoiceTranscription()` -> `boolean`
 - `isNeedAuthorName()` -> `boolean`
 - `isOpenChatByShare(MessageObject messageObject)` -> `boolean`
 - `isPinnedBottom()` -> `boolean`
@@ -342,6 +349,10 @@
 - `setCheckBoxVisible(boolean visible, boolean animated)` -> `void`
 - `setCheckPressed(boolean value, boolean pressed)` -> `void`
 - `setChecked(boolean checked, boolean allChecked, boolean animated)` -> `void`
+- `setCompactAfterOwn(boolean afterOwn)` -> `void`
+- `setCompactAfterService(boolean afterService)` -> `void`
+- `setCompactAfterUnread(boolean afterUnread)` -> `void`
+- `static setCompactCurvePath(Path path, float ax, float centerY, float endX, float bottom)` -> `void`
 - `setCurrentDiceValue(boolean instant)` -> `boolean`
 - `setDelegate(ChatMessageCellDelegate chatMessageCellDelegate)` -> `void`
 - `setDrawSelectionBackground(boolean value)` -> `void`
@@ -375,6 +386,9 @@
 - `setScrimBlockBounds(RectF bounds)` -> `void`
 - `setScrimReaction(Integer scrimViewReaction)` -> `void`
 - `setSelectedBackgroundProgress(float value)` -> `void`
+- `setServicePosition(float visibleTop, int parentH)` -> `void`
+- `setServicePosition()` -> `void`
+- `setServicePosition(int measuredWidth, int backgroundHeight, float x, float viewTop)` -> `void`
 - `setShowTopic(boolean show)` -> `void`
 - `setSlidingOffset(float offsetX)` -> `void`
 - `setSpoilersSuppressed(boolean s)` -> `void`
@@ -409,11 +423,11 @@
 - `allowAddPollOptions()` -> `default boolean`
 - `didLongPress(ChatMessageCell cell, float x, float y)` -> `default void`
 - `didLongPressBotButton(ChatMessageCell cell, TL_keyboard.KeyboardButtonProto button)` -> `default void`
-- `didLongPressChannelAvatar(ChatMessageCell cell, TLRPC.Chat chat, int postId, float touchX, float touchY)` -> `default boolean`
+- `didLongPressChannelAvatar(ChatMessageCell cell, TLGen_Chat chat, int postId, float touchX, float touchY)` -> `default boolean`
 - `didLongPressCustomBotButton(ChatMessageCell cell, BotInlineKeyboard.ButtonCustom button)` -> `default void`
 - `didLongPressPollOption(ChatMessageCell cell, TLRPC.PollAnswer answer)` -> `default boolean`
-- `didLongPressToDoButton(ChatMessageCell cell, TLRPC.TodoItem task)` -> `default boolean`
-- `didLongPressUserAvatar(ChatMessageCell cell, TLRPC.User user, float touchX, float touchY)` -> `default boolean`
+- `didLongPressToDoButton(ChatMessageCell cell, TLGen_TodoItem task)` -> `default boolean`
+- `didLongPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY)` -> `default boolean`
 - `didPressAboutRevenueSharingAds()` -> `default void`
 - `didPressAddPollOptionButton(ChatMessageCell cell)` -> `default void`
 - `didPressAdmin(ChatMessageCell cell)` -> `default void`
@@ -422,7 +436,7 @@
 - `didPressBoostCounter(ChatMessageCell cell)` -> `default void`
 - `didPressBotButton(ChatMessageCell cell, TL_keyboard.KeyboardButtonProto button)` -> `default void`
 - `didPressCancelSendButton(ChatMessageCell cell)` -> `default void`
-- `didPressChannelAvatar(ChatMessageCell cell, TLRPC.Chat chat, int postId, float touchX, float touchY, boolean asForward)` -> `default void`
+- `didPressChannelAvatar(ChatMessageCell cell, TLGen_Chat chat, int postId, float touchX, float touchY, boolean asForward)` -> `default void`
 - `didPressChannelRecommendation(ChatMessageCell cell, TLObject chat, boolean longPress)` -> `default void`
 - `didPressChannelRecommendationsClose(ChatMessageCell cell)` -> `default void`
 - `didPressCodeCopy(ChatMessageCell cell, MessageObject.TextLayoutBlock block)` -> `default void`
@@ -435,7 +449,7 @@
 - `didPressFactCheck(ChatMessageCell cell)` -> `default void`
 - `didPressFactCheckWhat(ChatMessageCell cell, int cx, int cy)` -> `default void`
 - `didPressGiveawayChatButton(ChatMessageCell cell, int pressedPos)` -> `default void`
-- `didPressGroupImage(ChatMessageCell cell, ImageReceiver imageReceiver, TLRPC.MessageExtendedMedia media, float x, float y)` -> `default void`
+- `didPressGroupImage(ChatMessageCell cell, ImageReceiver imageReceiver, TLGen_MessageExtendedMedia media, float x, float y)` -> `default void`
 - `didPressHiddenForward(ChatMessageCell cell)` -> `default void`
 - `didPressHint(ChatMessageCell cell, int type)` -> `default void`
 - `didPressImage(ChatMessageCell cell, float x, float y, boolean fullPreview)` -> `default void`
@@ -454,15 +468,15 @@
 - `didPressSponsoredInfo(ChatMessageCell cell, float x, float y)` -> `default void`
 - `didPressSummarize(ChatMessageCell cell, boolean byReply)` -> `default void`
 - `didPressTime(ChatMessageCell cell)` -> `default void`
-- `didPressToDoButton(ChatMessageCell cell, TLRPC.TodoItem task, boolean enable)` -> `default boolean`
+- `didPressToDoButton(ChatMessageCell cell, TLGen_TodoItem task, boolean enable)` -> `default boolean`
 - `didPressTopicButton(ChatMessageCell cell)` -> `default void`
 - `didPressUrl(ChatMessageCell cell, CharacterStyle url, boolean longPress)` -> `default void`
-- `didPressUserAvatar(ChatMessageCell cell, TLRPC.User user, float touchX, float touchY, boolean asForward)` -> `default void`
-- `didPressUserStatus(ChatMessageCell cell, TLRPC.User user, TLRPC.Document document, String giftSlug)` -> `default void`
+- `didPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY, boolean asForward)` -> `default void`
+- `didPressUserStatus(ChatMessageCell cell, TLGen_User user, TLRPC.Document document, String giftSlug)` -> `default void`
 - `didPressViaBot(ChatMessageCell cell, String username)` -> `default void`
 - `didPressViaBotNotInline(ChatMessageCell cell, long botId)` -> `default void`
 - `didPressVoteButtons(ChatMessageCell cell, ArrayList<TLRPC.PollAnswer> buttons, int showCount, int x, int y)` -> `default void`
-- `didPressWebPage(ChatMessageCell cell, TLRPC.WebPage webpage, String url, boolean safe)` -> `default void`
+- `didPressWebPage(ChatMessageCell cell, TLGen_WebPage webpage, String url, boolean safe)` -> `default void`
 - `didQuickShareEnd(ChatMessageCell cell, float x, float y)` -> `default void`
 - `didQuickShareMove(ChatMessageCell cell, float x, float y)` -> `default void`
 - `didQuickShareStart(ChatMessageCell cell, float x, float y)` -> `default void`
@@ -496,6 +510,7 @@
 
 ## `org.telegram.ui.Cells.ChatMessageCell$CompactHeaderRow`
 - `set(CharSequence label, TLObject peer, CharSequence name, TextPaint namePaint, CharSequence text, int maxWidth)` -> `void`
+- `set(CharSequence label, TLObject peer, CharSequence name, TextPaint namePaint, CharSequence text, int maxWidth, boolean noIcon)` -> `void`
 
 ## `org.telegram.ui.Cells.ChatMessageCell$MaskDrawable`
 - `draw(@NonNull Canvas canvas)` -> `void`
@@ -508,6 +523,11 @@
 - `attach()` -> `void`
 - `destroy()` -> `void`
 - `detach()` -> `void`
+
+## `org.telegram.ui.Cells.ChatMessageCell$StylePreview`
+- `map(Canvas canvas, RectF rect)` -> `void`
+- `noteTextOrigin(Canvas canvas)` -> `void`
+- `reset()` -> `void`
 
 ## `org.telegram.ui.ChannelAdminLogActivity$ChatActivityAdapter`
 - `getItemCount()` -> `int`
@@ -569,6 +589,7 @@
 - `dismissDialogOnPause(Dialog dialog)` -> `boolean`
 - `doOnIdle(Runnable runnable)` -> `void`
 - `drawEdgeNavigationBar()` -> `boolean`
+- `dustRecordCircle(Bitmap picture, RectF circle, Runnable onDone)` -> `boolean`
 - `extendActionMode(Menu menu)` -> `boolean`
 - `fallbackFieldPanel()` -> `void`
 - `static fillActionModeMenu(Menu menu, TLRPC.EncryptedChat encryptedChat, boolean chat, boolean includeLinks)` -> `void`
@@ -576,7 +597,7 @@
 - `fillMessageMenu(MessageObject primaryMessage, ArrayList<Integer> icons, ArrayList<CharSequence> items, ArrayList<Integer> options)` -> `void`
 - `findCell(int id, boolean visibleForUser)` -> `View`
 - `findMessageCell(int id, boolean visibleForUser)` -> `BaseCell`
-- `findWalletSendLanding(TL_wallet.walletTransaction transaction)` -> `ChatActionCell`
+- `findWalletSendLanding(TL_wallet.walletTransaction transaction)` -> `ChatWalletActionCell`
 - `finishFragment()` -> `void`
 - `firstLoadMessages()` -> `void`
 - `forceEmptyHistory()` -> `void`
@@ -591,11 +612,11 @@
 - `getClipBottom()` -> `float`
 - `getClipTop()` -> `float`
 - `getContentView()` -> `SizeNotifierFrameLayout`
-- `getCurrentChat()` -> `TLRPC.Chat`
-- `getCurrentChatInfo()` -> `TLRPC.ChatFull`
+- `getCurrentChat()` -> `TLGen_Chat`
+- `getCurrentChatInfo()` -> `TLGen_ChatFull`
 - `getCurrentEncryptedChat()` -> `TLRPC.EncryptedChat`
-- `getCurrentUser()` -> `TLRPC.User`
-- `getCurrentUserInfo()` -> `TLRPC.UserFull`
+- `getCurrentUser()` -> `TLGen_User`
+- `getCurrentUserInfo()` -> `TLGen_UserFull`
 - `getDialogFilterId()` -> `int`
 - `getDialogFolderId()` -> `int`
 - `getDialogId()` -> `long`
@@ -612,7 +633,7 @@
 - `getHeaderItem()` -> `ActionBarMenuItem`
 - `getInlineReturn()` -> `long`
 - `getInputIslandHeightTarget()` -> `float`
-- `getLinkedMonoForumChat()` -> `TLRPC.Chat`
+- `getLinkedMonoForumChat()` -> `TLGen_Chat`
 - `getMergeDialogId()` -> `long`
 - `static getMessageCaption(MessageObject messageObject, MessageObject.GroupedMessages group, int[] msgId)` -> `CharSequence`
 - `getMessageChatSendParams()` -> `SendMessageChatArguments`
@@ -622,6 +643,9 @@
 - `getPreviewHeight()` -> `int`
 - `getPullingDownOffset()` -> `float`
 - `getQuickReplyId()` -> `int`
+- `getRecordButtonSlide()` -> `float`
+- `getRecordControlsAnchor(int[] outCenterInWindow)` -> `boolean`
+- `getRecordTrashAnchor(int[] outCenterInWindow)` -> `boolean`
 - `getReplyMessage()` -> `MessageObject`
 - `getReplyNameTextView()` -> `SimpleTextView`
 - `getReplyObjectTextView()` -> `SimpleTextView`
@@ -662,6 +686,7 @@
 - `isLightStatusBar()` -> `boolean`
 - `isNewsPreviewPending()` -> `boolean`
 - `isPeerNoForwards()` -> `boolean`
+- `isRecordLocked()` -> `boolean`
 - `isReplyChatComment()` -> `boolean`
 - `isReport()` -> `boolean`
 - `isSearchListShown()` -> `boolean`
@@ -714,7 +739,7 @@
 - `static openReportChat(long dialogId, String title, byte[] option, String message)` -> `ChatActivity`
 - `openSearchWithText(String text)` -> `void`
 - `openThisProfile()` -> `void`
-- `openVCard(TLRPC.User user, String phone, String vcard, String first_name, String last_name)` -> `void`
+- `openVCard(TLGen_User user, String phone, String vcard, String first_name, String last_name)` -> `void`
 - `openVideoEditor(String videoPath, CharSequence caption)` -> `void`
 - `openedInstantly()` -> `void`
 - `openedWithLivestream()` -> `boolean`
@@ -733,7 +758,7 @@
 - `searchLinks(final CharSequence charSequence, final boolean force)` -> `void`
 - `selectReaction(View cell, MessageObject primaryMessage, ReactionsContainerLayout reactionsLayout, View fromView, float x, float y, ReactionsLayoutInBubble.VisibleReaction visibleReaction, boolean fromDoubleTap, boolean bigEmoji, boolean addToRecent, boolean withoutAnimation)` -> `void`
 - `setBotUser(String value)` -> `void`
-- `setChatInvite(TLRPC.ChatInvite invite)` -> `void`
+- `setChatInvite(TLGen_ChatInvite invite)` -> `void`
 - `setClearingHistory(long threadId, boolean isClearingHistory)` -> `void`
 - `setHighlightMessageId(int id)` -> `void`
 - `setHighlightQuote(int id, String quote, int quote_offset)` -> `void`
@@ -743,41 +768,45 @@
 - `setKeepVoiceRecordingOnPause(boolean value)` -> `void`
 - `setMonoForumThreadMessages(int maxInboxReadId, int maxOutboxReadId, TLRPC.TL_forumTopic forumTopic)` -> `void`
 - `setNewsPreviewMessage(MessageObject message)` -> `void`
-- `setNextChannels(ArrayList<TLRPC.Chat> channels)` -> `void`
+- `setNextChannels(ArrayList<TLGen_Chat> channels)` -> `void`
 - `setOpenImport()` -> `void`
 - `setPreloadedSticker(TLRPC.Document preloadedSticker, boolean historyEmpty)` -> `void`
 - `setQuickReplyId(long topicId)` -> `void`
-- `setResolvedChatLink(TL_account.resolvedBusinessChatLinks resolvedChatLink)` -> `void`
+- `setRecordPlaceholderFrame(Bitmap frame)` -> `void`
+- `setRecordPlaceholderKeyframes(ArrayList<Bitmap> keyframes)` -> `void`
+- `setResolvedChatLink(TLGen_account_ResolvedBusinessChatLinks resolvedChatLink)` -> `void`
 - `setSavedDialog(long savedDialogId)` -> `void`
 - `setSearchQuery(String text)` -> `void`
 - `setSwitchFromTopics(boolean switchFromTopics)` -> `void`
 - `setTagFilter(ReactionsLayoutInBubble.VisibleReaction reaction)` -> `void`
-- `setThreadMessages(ArrayList<MessageObject> messageObjects, TLRPC.Chat originalChat, int originalMessage, int maxInboxReadId, int maxOutboxReadId, TLRPC.TL_forumTopic forumTopic)` -> `void`
+- `setThreadMessages(ArrayList<MessageObject> messageObjects, TLGen_Chat originalChat, int originalMessage, int maxInboxReadId, int maxOutboxReadId, TLRPC.TL_forumTopic forumTopic)` -> `void`
 - `setupStickerVibrationAndSound(ChatMessageCell cell)` -> `void`
 - `shakeContent()` -> `void`
 - `shareMyContact(int type, MessageObject messageObject)` -> `void`
+- `showAgentMenu(View chip)` -> `void`
 - `showAlert(String name, String message)` -> `void`
 - `showBottomOverlayProgress(boolean show, boolean animated)` -> `void`
 - `showEmojiHint()` -> `boolean`
-- `showFieldPanel(boolean show, MessageObject messageObjectToReply, MessageObject messageObjectToEdit, ArrayList<MessageObject> messageObjectsToForward, TLRPC.WebPage webPage, boolean notify, int scheduleDate, ReplyQuote quote, boolean cancel, long payStars, boolean animated)` -> `void`
-- `showFieldPanel(boolean show, MessageObject messageObjectToReply, MessageObject messageObjectToEdit, ArrayList<MessageObject> messageObjectsToForward, TLRPC.WebPage webPage, boolean notify, int scheduleDate, ReplyQuote quote, boolean cancel, long payStars, MessageSuggestionParams suggestionParams, boolean animated)` -> `void`
+- `showFieldPanel(boolean show, MessageObject messageObjectToReply, MessageObject messageObjectToEdit, ArrayList<MessageObject> messageObjectsToForward, TLGen_WebPage webPage, boolean notify, int scheduleDate, ReplyQuote quote, boolean cancel, long payStars, boolean animated)` -> `void`
+- `showFieldPanel(boolean show, MessageObject messageObjectToReply, MessageObject messageObjectToEdit, ArrayList<MessageObject> messageObjectsToForward, TLGen_WebPage webPage, boolean notify, int scheduleDate, ReplyQuote quote, boolean cancel, long payStars, MessageSuggestionParams suggestionParams, boolean animated)` -> `void`
 - `showFieldPanelForEdit(boolean show, MessageObject messageObjectToEdit)` -> `void`
 - `showFieldPanelForForward(boolean show, ArrayList<MessageObject> messageObjectsToForward)` -> `void`
 - `showFieldPanelForReply(MessageObject messageObjectToReply)` -> `void`
 - `showFieldPanelForReplyQuote(MessageObject messageObjectToReply, ReplyQuote quote)` -> `void`
 - `showFieldPanelForSuggestionParams(MessageSuggestionParams suggestionParams)` -> `void`
-- `showFieldPanelForWebPage(boolean show, TLRPC.WebPage webPage, boolean cancel)` -> `void`
+- `showFieldPanelForWebPage(boolean show, TLGen_WebPage webPage, boolean cancel)` -> `void`
 - `showHeaderItem(boolean show)` -> `void`
 - `showNoQuoteFound()` -> `void`
-- `showOpenGameAlert(final TLRPC.TL_game game, final MessageObject messageObject, final String urlStr, boolean ask, final long uid)` -> `void`
-- `showPremiumFloodWaitBulletin(final boolean isUpload)` -> `void`
+- `showOpenGameAlert(final TLGen_Game game, final MessageObject messageObject, final String urlStr, boolean ask, final long uid)` -> `void`
+- `showPremiumFloodWaitBulletin(final boolean isUpload, final boolean force)` -> `void`
 - `showQuoteMessageUpdate()` -> `void`
-- `showRequestUrlAlert(final TLRPC.TL_urlAuthResultRequest request, TLRPC.TL_messages_requestUrlAuth buttonReq, String url, boolean ask)` -> `void`
+- `showRequestUrlAlert(final TLGen_UrlAuthResult_urlAuthResultRequest request, TLMethod_messages_requestUrlAuth buttonReq, String url, boolean ask)` -> `void`
 - `showSuggestionOfferForEditMessage(MessageSuggestionParams oldParams)` -> `void`
 - `showTimerHint()` -> `void`
 - `startDocumentSelectActivity()` -> `void`
 - `startFireworks()` -> `void`
 - `supportsThanosEffect()` -> `boolean`
+- `updateAgentMenus()` -> `void`
 - `updateBottomOverlay()` -> `void`
 - `updateBottomOverlay(boolean animated)` -> `void`
 - `updateMessages(ArrayList<MessageObject> messageObjects, boolean replace)` -> `void`
@@ -826,7 +855,7 @@
 - `didPressSuggestionButton()` -> `void`
 - `getContentViewHeight()` -> `int`
 - `getReplyQuote()` -> `ReplyQuote`
-- `getSendAsPeers()` -> `TLRPC.TL_channels_sendAsPeers`
+- `getSendAsPeers()` -> `TLGen_channels_SendAsPeers`
 - `measureKeyboardHeight()` -> `int`
 - `needChangeVideoPreviewState(int state, float seekProgress)` -> `void`
 - `needSendTyping()` -> `void`
@@ -911,10 +940,10 @@
 - `allowAddPollOptions()` -> `boolean`
 - `didLongPress(ChatMessageCell cell, float x, float y)` -> `void`
 - `didLongPressBotButton(ChatMessageCell cell, TL_keyboard.KeyboardButtonProto button)` -> `void`
-- `didLongPressChannelAvatar(ChatMessageCell cell, TLRPC.Chat chat, int postId, float touchX, float touchY)` -> `boolean`
+- `didLongPressChannelAvatar(ChatMessageCell cell, TLGen_Chat chat, int postId, float touchX, float touchY)` -> `boolean`
 - `didLongPressPollOption(ChatMessageCell cell, TLRPC.PollAnswer answer)` -> `boolean`
-- `didLongPressToDoButton(ChatMessageCell cell, TLRPC.TodoItem task)` -> `boolean`
-- `didLongPressUserAvatar(ChatMessageCell cell, TLRPC.User user, float touchX, float touchY)` -> `boolean`
+- `didLongPressToDoButton(ChatMessageCell cell, TLGen_TodoItem task)` -> `boolean`
+- `didLongPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY)` -> `boolean`
 - `didPressAboutRevenueSharingAds()` -> `void`
 - `didPressAddPollOptionButton(ChatMessageCell cell)` -> `void`
 - `didPressAdmin(ChatMessageCell cell)` -> `void`
@@ -923,7 +952,7 @@
 - `didPressBoostCounter(ChatMessageCell cell)` -> `void`
 - `didPressBotButton(ChatMessageCell cell, TL_keyboard.KeyboardButtonProto button)` -> `void`
 - `didPressCancelSendButton(ChatMessageCell cell)` -> `void`
-- `didPressChannelAvatar(ChatMessageCell cell, TLRPC.Chat chat, int postId, float touchX, float touchY, boolean asForward)` -> `void`
+- `didPressChannelAvatar(ChatMessageCell cell, TLGen_Chat chat, int postId, float touchX, float touchY, boolean asForward)` -> `void`
 - `didPressChannelRecommendation(ChatMessageCell cell, TLObject peer, boolean longPress)` -> `void`
 - `didPressChannelRecommendationsClose(ChatMessageCell cell)` -> `void`
 - `didPressCodeCopy(ChatMessageCell cell, MessageObject.TextLayoutBlock block)` -> `void`
@@ -935,7 +964,7 @@
 - `didPressFactCheck(ChatMessageCell cell)` -> `void`
 - `didPressFactCheckWhat(ChatMessageCell cell, int cx, int cy)` -> `void`
 - `didPressGiveawayChatButton(ChatMessageCell cell, int pressedPos)` -> `void`
-- `didPressGroupImage(ChatMessageCell cell, ImageReceiver imageReceiver, TLRPC.MessageExtendedMedia media, float x, float y)` -> `void`
+- `didPressGroupImage(ChatMessageCell cell, ImageReceiver imageReceiver, TLGen_MessageExtendedMedia media, float x, float y)` -> `void`
 - `didPressHiddenForward(ChatMessageCell cell)` -> `void`
 - `didPressHint(ChatMessageCell cell, int type)` -> `void`
 - `didPressImage(ChatMessageCell cell, float x, float y, boolean fullPreview)` -> `void`
@@ -954,15 +983,15 @@
 - `didPressSponsoredInfo(ChatMessageCell cell, float x, float y)` -> `void`
 - `didPressSummarize(ChatMessageCell cell, boolean byReply)` -> `void`
 - `didPressTime(ChatMessageCell cell)` -> `void`
-- `didPressToDoButton(ChatMessageCell cell, TLRPC.TodoItem task, boolean enable)` -> `boolean`
+- `didPressToDoButton(ChatMessageCell cell, TLGen_TodoItem task, boolean enable)` -> `boolean`
 - `didPressTopicButton(ChatMessageCell cell)` -> `void`
 - `didPressUrl(ChatMessageCell cell, final CharacterStyle url, boolean longPress)` -> `void`
-- `didPressUserAvatar(ChatMessageCell cell, TLRPC.User user, float touchX, float touchY, boolean asForward)` -> `void`
-- `didPressUserStatus(ChatMessageCell cell, TLRPC.User user, TLRPC.Document document, String giftSlug)` -> `void`
+- `didPressUserAvatar(ChatMessageCell cell, TLGen_User user, float touchX, float touchY, boolean asForward)` -> `void`
+- `didPressUserStatus(ChatMessageCell cell, TLGen_User user, TLRPC.Document document, String giftSlug)` -> `void`
 - `didPressViaBot(ChatMessageCell cell, String username)` -> `void`
 - `didPressViaBotNotInline(ChatMessageCell cell, long botId)` -> `void`
 - `didPressVoteButtons(ChatMessageCell cell, ArrayList<TLRPC.PollAnswer> buttons, int showCount, int x, int y)` -> `void`
-- `didPressWebPage(ChatMessageCell cell, TLRPC.WebPage webpage, String url, boolean safe)` -> `void`
+- `didPressWebPage(ChatMessageCell cell, TLGen_WebPage webpage, String url, boolean safe)` -> `void`
 - `didQuickShareEnd(ChatMessageCell cell, float x, float y)` -> `void`
 - `didQuickShareMove(ChatMessageCell cell, float x, float y)` -> `void`
 - `didQuickShareStart(ChatMessageCell cell, float x, float y)` -> `void`
@@ -1037,20 +1066,20 @@
 - `showClearForCaption()` -> `boolean`
 
 ## `org.telegram.ui.ChatActivity$ThemeDelegate`
-- `applyServiceShaderMatrix(int w, int h, float translationX, float translationY)` -> `void`
 - `getColor(int key)` -> `int`
 - `getCurrentColor(int key)` -> `int`
 - `getCurrentColor(int key, boolean ignoreAnimation)` -> `int`
 - `getCurrentColor()` -> `int`
 - `getCurrentTheme()` -> `EmojiThemes`
-- `getCurrentWallpaper()` -> `TLRPC.WallPaper`
+- `getCurrentWallpaper()` -> `TLGen_WallPaper`
 - `getDrawable(String drawableKey)` -> `Drawable`
 - `getPaint(String paintKey)` -> `Paint`
+- `getServiceBackground()` -> `ServiceBackground`
 - `getWallpaperDrawable()` -> `Drawable`
 - `hasGradientService()` -> `boolean`
 - `setAnimatedColor(int key, int color)` -> `void`
-- `setCurrentTheme(final EmojiThemes chatTheme, TLRPC.WallPaper newWallpaper, boolean animated, Boolean forceDark)` -> `void`
-- `setCurrentTheme(final EmojiThemes chatTheme, TLRPC.WallPaper newWallpaper, boolean animated, Boolean forceDark, boolean force)` -> `void`
+- `setCurrentTheme(final EmojiThemes chatTheme, TLGen_WallPaper newWallpaper, boolean animated, Boolean forceDark)` -> `void`
+- `setCurrentTheme(final EmojiThemes chatTheme, TLGen_WallPaper newWallpaper, boolean animated, Boolean forceDark, boolean force)` -> `void`
 
 ## `org.telegram.ui.ChatActivity$TrackingWidthSimpleTextView`
 - `createLayout(int width)` -> `boolean`
@@ -1084,6 +1113,7 @@
 - `setOnlyIconMode(boolean onlyIconMode)` -> `void`
 
 ## `org.telegram.ui.Components.ChatActivityEnterView`
+- `addVibrantIcon(View v)` -> `void`
 - `animateSendButton(boolean show)` -> `ValueAnimator`
 - `applyConvertedSimpleDraft(CharSequence simple)` -> `void`
 - `static applyMessageEntities(ArrayList<TLRPC.MessageEntity> entities, CharSequence text, Paint.FontMetricsInt fontMetricsInt)` -> `CharSequence`
@@ -1138,6 +1168,7 @@
 - `getParentFragment()` -> `ChatActivity`
 - `getPopupViewHeight(View view)` -> `int`
 - `getRecordCircle()` -> `RecordCircle`
+- `getRecordLockCenterInWindow(int[] out)` -> `boolean`
 - `getRecordTimerStartTime()` -> `long`
 - `getReplyingMessageObject()` -> `MessageObject`
 - `getRestingFieldHeight()` -> `int`
@@ -1162,6 +1193,8 @@
 - `getTrendingStickersAlert()` -> `TrendingStickersAlert`
 - `getVisibleEmojiPadding()` -> `int`
 - `getVisualHeight()` -> `float`
+- `getVmButtonSlide()` -> `float`
+- `getVmTrashCenterInWindow(int[] out)` -> `boolean`
 - `hideBotCommands()` -> `void`
 - `hideEmojiView()` -> `void`
 - `hideHints()` -> `void`
@@ -1222,6 +1255,7 @@
 - `onSizeChanged(int w, int h, int oldw, int oldh)` -> `void`
 - `onSizeChanged(int height, boolean isWidthGreater)` -> `void`
 - `onStickerSelected(TLRPC.Document sticker, String query, Object parent, MessageObject.SendAnimationData sendAnimationData, boolean clearsInputField, boolean notify, int scheduleDate, int scheduleRepeatPeriod)` -> `void`
+- `onTextTransitionEnd()` -> `void`
 - `openKeyboard()` -> `void`
 - `openKeyboardInternal()` -> `void`
 - `openRichEditor()` -> `void`
@@ -1239,21 +1273,21 @@
 - `setAllowStickersAndGifs(boolean needAnimatedEmoji, boolean needStickers, boolean needGifs, boolean waitingForKeyboardOpen)` -> `void`
 - `setAnimatedTop(int animatedTop)` -> `void`
 - `setBlockedByStreaming(BotForumHelper.SteamingSendButtonState state, boolean animated)` -> `void`
-- `setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo)` -> `void`
-- `setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo, boolean animate)` -> `void`
+- `setBotInfo(LongSparseArray<TLGen_BotInfo> botInfo)` -> `void`
+- `setBotInfo(LongSparseArray<TLGen_BotInfo> botInfo, boolean animate)` -> `void`
 - `setBotWebViewButtonOffsetX(float offset)` -> `void`
 - `setBotsCount(int count, boolean hasCommands, boolean hasQuickReplies, boolean animated)` -> `void`
 - `setButtons(MessageObject messageObject)` -> `void`
 - `setButtons(MessageObject messageObject, boolean openKeyboard)` -> `void`
 - `setButtons(MessageObject messageObject, boolean openBotKeyboard, boolean openKeyboard)` -> `void`
 - `setCaption(String caption)` -> `void`
-- `setChatInfo(TLRPC.ChatFull chatInfo)` -> `void`
+- `setChatInfo(TLGen_ChatFull chatInfo)` -> `void`
 - `setCommand(MessageObject messageObject, String command, boolean longPress, boolean username)` -> `void`
 - `setComposeShadowAlpha(float alpha)` -> `void`
 - `setCustomWindowView(View v)` -> `void`
 - `setDelegate(ChatActivityEnterViewDelegate chatActivityEnterViewDelegate)` -> `void`
 - `setDialogId(long id, int account)` -> `void`
-- `setEditingBusinessLink(TL_account.TL_businessChatLink businessLink)` -> `void`
+- `setEditingBusinessLink(TLGen_BusinessChatLink businessLink)` -> `void`
 - `setEditingMessageObject(MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, boolean caption)` -> `void`
 - `setEffectId(long effectId)` -> `void`
 - `setExitTransition(float value)` -> `void`
@@ -1275,7 +1309,7 @@
 - `setOverrideKeyboardAnimation(boolean overrideKeyboardAnimation)` -> `void`
 - `setReplyingMessageObject(MessageObject messageObject, ChatActivity.ReplyQuote quote)` -> `void`
 - `setReplyingMessageObject(MessageObject messageObject, ChatActivity.ReplyQuote quote, MessageObject replyingTopMessage)` -> `void`
-- `setRichDraftPreview(TL_iv.RichMessage rich)` -> `void`
+- `setRichDraftPreview(TLGen_RichMessage rich)` -> `void`
 - `setRoundVideoUiFrameClockActive(boolean active)` -> `void`
 - `setSelection(int start)` -> `void`
 - `setSideButtonsForAttach(ChatActivitySideControlsButtonsLayout sideButtons)` -> `void`
@@ -1290,7 +1324,7 @@
 - `setViewParentForEmoji(ViewGroup viewParent)` -> `void`
 - `setVisibility(int visibility)` -> `void`
 - `setVoiceDraft(MediaDataController.DraftVoice draft)` -> `void`
-- `setWebPage(TLRPC.WebPage webPage, boolean searchWebPages)` -> `void`
+- `setWebPage(TLGen_WebPage webPage, boolean searchWebPages)` -> `void`
 - `showConfirmAlert(Runnable onConfirmed)` -> `boolean`
 - `showContextProgress(boolean show)` -> `void`
 - `showEditDoneProgress(final boolean show, boolean animated)` -> `void`
@@ -1305,13 +1339,26 @@
 - `updateColors()` -> `void`
 - `updateFieldHint(boolean animated)` -> `void`
 - `updateGiftButton(boolean animated)` -> `void`
-- `updateRecordButton(TLRPC.Chat chat, TLRPC.UserFull userFull)` -> `void`
+- `updateRecordButton(TLGen_Chat chat, TLGen_UserFull userFull)` -> `void`
 - `updateRecordInterface(int recordState, boolean animated)` -> `void`
 - `updateScheduleButton(boolean animated)` -> `void`
 - `updateSendAsButton()` -> `void`
 - `updateSendAsButton(boolean animated)` -> `void`
 - `updateSendAsButton(boolean forceHide, boolean animated)` -> `void`
 - `updateSendButtonPaid()` -> `void`
+- `vmAnimateStop(boolean toPreview)` -> `void`
+- `vmDust(Bitmap picture, RectF windowCircle, Runnable onDone)` -> `boolean`
+- `static vmFlashBlend(int normal, boolean dark)` -> `int`
+- `static vmIslandSurface(int composerColor, boolean dark)` -> `int`
+- `static vmOnFlashChanged()` -> `void`
+- `vmOnceDemo()` -> `boolean`
+- `vmOnceOn()` -> `boolean`
+- `vmResetStop(boolean animated)` -> `void`
+- `static vmRimShader(RectF bounds, boolean dark)` -> `Shader`
+- `vmSetPlaceholderFrame(Bitmap frame)` -> `void`
+- `vmSetPlaceholderKeyframes(ArrayList<Bitmap> keyframes)` -> `void`
+- `static vmShownK(View row)` -> `float`
+- `vmVideoMode()` -> `boolean`
 - `static vtBinOut(float t, float[] out)` -> `void`
 
 ## `org.telegram.ui.Components.ChatActivityEnterView$ChatActivityEditTextCaption`
@@ -1333,10 +1380,10 @@
 - `didPressStreamingStop()` -> `default void`
 - `didPressSuggestionButton()` -> `default void`
 - `getContentViewHeight()` -> `default int`
-- `getDefaultSendAs()` -> `default TLRPC.Peer`
+- `getDefaultSendAs()` -> `default TLGen_Peer`
 - `getReplyQuote()` -> `default ChatActivity.ReplyQuote`
 - `getReplyToStory()` -> `default TL_stories.StoryItem`
-- `getSendAsPeers()` -> `default TLRPC.TL_channels_sendAsPeers`
+- `getSendAsPeers()` -> `default TLGen_channels_SendAsPeers`
 - `measureKeyboardHeight()` -> `default int`
 - `onContextMenuClose()` -> `default void`
 - `onContextMenuOpen()` -> `default void`
@@ -1407,6 +1454,7 @@
 - `onExternalFrame(long durationMs)` -> `void`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `playDeleteAnimation()` -> `void`
+- `playTimedTrash()` -> `void`
 - `prepareTrash()` -> `void`
 - `resetAlpha()` -> `void`
 - `setDictBin(boolean on)` -> `void`
@@ -1504,6 +1552,12 @@
 - `stop()` -> `void`
 - `updateColors()` -> `void`
 
+## `org.telegram.ui.Components.ChatActivityEnterView$VideoMessageHaloView`
+- `hasOverlappingRendering()` -> `boolean`
+- `onCameraFrame()` -> `void`
+- `onDraw(Canvas canvas)` -> `void`
+- `place(boolean shown, float x, float y, float k)` -> `void`
+
 ## `org.telegram.ui.Components.ChatActivityEnterViewAnimatedIconView`
 - `getCurrentState()` -> `State`
 - `isFormatMode()` -> `boolean`
@@ -1542,13 +1596,13 @@
 - `dismissWithButtonClick(int item)` -> `void`
 - `enableDefaultMode()` -> `void`
 - `enablePollAttachMode(int allowedLayouts)` -> `void`
-- `enableStickerMode(Utilities.Callback2<String, TLRPC.InputDocument> customStickerHandler)` -> `void`
+- `enableStickerMode(Utilities.Callback2<String, TLGen_InputDocument> customStickerHandler)` -> `void`
 - `fillPhotoHeaderSpec(HeaderSpec spec, boolean preview)` -> `void`
 - `getAdditionalMessagesCount()` -> `int`
 - `getAvatarFor()` -> `ImageUpdater.AvatarFor`
 - `getBaseFragment()` -> `BaseFragment`
 - `getBottomPanelShift()` -> `int`
-- `getChat()` -> `TLRPC.Chat`
+- `getChat()` -> `TLGen_Chat`
 - `getClipLayoutBottom()` -> `float`
 - `getCommentTextView()` -> `EditTextEmoji`
 - `getCommentTextViewTop()` -> `int`
@@ -1603,7 +1657,7 @@
 - `onKeyDown(int keyCode, KeyEvent event)` -> `boolean`
 - `onKeyboardFrame()` -> `void`
 - `onKeyboardStateReset()` -> `void`
-- `onLongClickBotButton(TLRPC.TL_attachMenuBot attachMenuBot, TLRPC.User currentUser)` -> `void`
+- `onLongClickBotButton(TLGen_AttachMenuBot attachMenuBot, TLGen_User currentUser)` -> `void`
 - `onOpenAnimationEnd()` -> `void`
 - `onOpenAnimationStart()` -> `void`
 - `onPause()` -> `void`
@@ -1738,8 +1792,8 @@
 
 ## `org.telegram.ui.Components.ChatAttachAlert$AttachBotButton`
 - `onAttachedToWindow()` -> `void`
-- `setAttachBot(TLRPC.User user, TLRPC.TL_attachMenuBot bot)` -> `void`
-- `setUser(TLRPC.User user)` -> `void`
+- `setAttachBot(TLGen_User user, TLGen_AttachMenuBot bot)` -> `void`
+- `setUser(TLGen_User user)` -> `void`
 - `updateCheckedState(boolean animate)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$AttachButton`
@@ -1765,7 +1819,7 @@
 - `spreadWidth(int targetWidth)` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlert$ChatAttachViewDelegate`
-- `didSelectBot(TLRPC.User user)` -> `default void`
+- `didSelectBot(TLGen_User user)` -> `default void`
 - `doOnIdle(Runnable runnable)` -> `default void`
 - `getRevealView()` -> `default View`
 - `needEnterComment()` -> `default boolean`
@@ -1848,7 +1902,7 @@
 - `getCurrentItemTop()` -> `int`
 - `getFirstOffset()` -> `int`
 - `getListTopPadding()` -> `int`
-- `getSelected()` -> `ArrayList<TLRPC.User>`
+- `getSelected()` -> `ArrayList<TLGen_User>`
 - `getSelectedItemsCount()` -> `int`
 - `getThemeDescriptions()` -> `ArrayList<ThemeDescription>`
 - `onBackPressed()` -> `boolean`
@@ -1872,7 +1926,7 @@
 - `static of(Object object)` -> `ListItemID`
 
 ## `org.telegram.ui.Components.ChatAttachAlertContactsLayout$PhonebookShareAlertDelegate`
-- `didSelectContacts(ArrayList<TLRPC.User> users, String caption, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars)` -> `default void`
+- `didSelectContacts(ArrayList<TLGen_User> users, String caption, boolean notify, int scheduleDate, long effectId, boolean invertMedia, long payStars)` -> `default void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertContactsLayout$ShareAdapter`
 - `getCountForSection(int section)` -> `int`
@@ -1904,8 +1958,8 @@
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setChecked(boolean checked, boolean animated)` -> `void`
 - `setCurrentId(int id)` -> `void`
-- `setData(TLRPC.User user, CharSequence name, CharSequence status, boolean divider)` -> `void`
-- `setData(TLRPC.User user, CharSequence name, CharSequenceCallback status, boolean divider)` -> `void`
+- `setData(TLGen_User user, CharSequence name, CharSequence status, boolean divider)` -> `void`
+- `setData(TLGen_User user, CharSequence name, CharSequenceCallback status, boolean divider)` -> `void`
 - `setStatus(CharSequence status)` -> `void`
 - `update(int mask)` -> `void`
 
@@ -2145,6 +2199,7 @@
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$CameraViewItemDecoration`
 - `capture(Canvas canvas, RectF position)` -> `void`
 - `captureCalculateHash(IBlur3Hash builder, RectF position)` -> `void`
+- `drawZoomedTile(@NonNull Canvas c, float left, float top, float cell, float height, boolean capture)` -> `void`
 - `forgetCameraGlassFrame()` -> `void`
 - `onCameraFrame()` -> `void`
 - `onDraw(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state)` -> `void`
@@ -2153,6 +2208,26 @@
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GridBackgroundDecoration`
 - `onDraw(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state)` -> `void`
+
+## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GridZoomDrawing`
+- `drawChild(@NonNull Canvas canvas, @NonNull View child, long drawingTime)` -> `void`
+- `drawTile(@NonNull Canvas canvas, float left, float top, float width, float height, boolean capture)` -> `void`
+- `getBackgroundColor()` -> `int`
+- `getFirstRowCornerRadius()` -> `int`
+- `keyOf(@NonNull View child)` -> `int`
+
+## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$GridZoomHost`
+- `applyColumns(int columns, float cellsTop, int key, float keyTop)` -> `void`
+- `fillModel(@NonNull GridZoomModel model)` -> `void`
+- `findKey(@NonNull Object identity)` -> `int`
+- `getLayoutColumns()` -> `int`
+- `getMaxCellsTop()` -> `float`
+- `identityOf(int key)` -> `Object`
+- `keyOf(@NonNull View child)` -> `int`
+- `onListReleased()` -> `void`
+- `onZoomEnd(int columns, boolean changed)` -> `void`
+- `onZoomFrame()` -> `void`
+- `onZoomStart()` -> `void`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayout$PhotoAttachAdapter`
 - `createCache()` -> `void`
@@ -2164,6 +2239,7 @@
 - `getPositionForScrollProgress(RecyclerListView listView, float progress, int[] position)` -> `void`
 - `getScrollProgress(RecyclerListView listView)` -> `float`
 - `isEnabled(RecyclerView.ViewHolder holder)` -> `boolean`
+- `isFullWidth(int position)` -> `boolean`
 - `isInFastScroll()` -> `boolean`
 - `itemKeys()` -> `Object[]`
 - `notifyDataSetChanged()` -> `void`
@@ -2172,6 +2248,7 @@
 - `onFinishFastScroll(RecyclerListView listView)` -> `void`
 - `onStartFastScroll()` -> `void`
 - `onViewAttachedToWindow(RecyclerView.ViewHolder holder)` -> `void`
+- `photoIndexOf(int position)` -> `int`
 
 ## `org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview`
 - `applyCaption(CharSequence text)` -> `void`
@@ -2347,7 +2424,7 @@
 ## `org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController`
 - `filter(View view)` -> `boolean`
 - `filter(MessageObject messageObject)` -> `boolean`
-- `getOverrideMeasureHeight(MessageObject messageObject, int measuredHeight)` -> `int`
+- `getOverrideMeasureHeight(MessageObject messageObject, int measuredHeight, int topSpacing)` -> `int`
 - `onMessageIdChanged(int oldMessageId, int newMessageId, long groupId)` -> `boolean`
 - `onRequestLayout()` -> `void`
 - `onScroll()` -> `void`
@@ -2355,7 +2432,7 @@
 
 ## `org.telegram.ui.Components.chat.ChatActivityMessageMetricsView`
 - `feedAction(MessageObject message, String action, String kind, String ivUrl)` -> `void`
-- `feedForwardHeader(MessageObject message, TLRPC.Chat source, android.os.Bundle args)` -> `void`
+- `feedForwardHeader(MessageObject message, TLGen_Chat source, android.os.Bundle args)` -> `void`
 - `feedInstantView(MessageObject message, String url)` -> `void`
 - `feedLink(MessageObject message, String url)` -> `void`
 - `feedPlay(MessageObject message)` -> `void`
@@ -2405,6 +2482,7 @@
 - `updateColors()` -> `void`
 
 ## `org.telegram.ui.Components.chat.layouts.ChatActivityActionsButtonsLayout`
+- `dispatchDraw(Canvas canvas)` -> `void`
 - `getForwardButton()` -> `View`
 - `onMeasure(int widthMeasureSpec, int heightMeasureSpec)` -> `void`
 - `setForwardButtonEnabled(boolean enabled, boolean animated)` -> `void`

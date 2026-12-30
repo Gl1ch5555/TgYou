@@ -1,5 +1,7 @@
 package com.tgyou.plugins;
 
+import org.telegram.tlgen.*;
+
 import com.tgyou.core.Hooks;
 import com.tgyou.core.Plugin;
 import com.tgyou.core.PluginContext;
@@ -38,6 +40,6 @@ public final class ScreenshotNoticePlugin implements Plugin {
     @Override
     public void onLoad(PluginContext context) {
         context.on(Hooks.SCREENSHOT_NOTICE, (ignored, blocked) -> true);
-        context.on(Hooks.OUTGOING_REQUEST, (request, blocked) -> blocked || request instanceof TLRPC.TL_messages_sendScreenshotNotification);
+        context.on(Hooks.OUTGOING_REQUEST, (request, blocked) -> blocked || request instanceof TLMethod_messages_sendScreenshotNotification);
     }
 }
